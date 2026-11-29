@@ -14,6 +14,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
+| Group coordination and belief memory | coordination.md | lib/coordination.mjs |
 | AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
 | Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
 | Mesh reduction | simplification.md | bin/simplify.mjs |
