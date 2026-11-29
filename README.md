@@ -210,3 +210,7 @@ Bounded deterministic 3D sphere contact resolution with residual reporting; 300-
 ## Private exploration and individual learning
 
 Sparse observed-cell maps, frontier navigation and bounded contextual reward learning. See [learning and memory](docs/learning-memory.md).
+
+## Local motion and granular transport
+
+Predictive local disc steering, explicit conflict/budget reporting and deterministic discrete material settling. See [local motion and material](docs/local-motion-material.md).
