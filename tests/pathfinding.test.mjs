@@ -15,3 +15,7 @@ test("coarse path legal or complete fallback",()=>assert.ok((()=>Array.from({len
 test("coarse expansion cap",()=>assert.ok((()=>coarseRoute(new Grid(80,80),0,6399,{maxExpansions:3}).expanded<=3)()));
 test("flow chooses cheapest of multiple goals",()=>assert.ok((()=>{const g=new Grid(5,1,[1,1,1,1,1],false),f=flowField(g,[0,4]);return f.dist[1]===1&&f.dist[3]===1&&f.dist[2]===2})()));
 test("path verifier rejects jumps",()=>assert.ok((()=>verifyPath(new Grid(5,5),[0,24],0,24)===null)()));
+
+test("coarse diagonal open map is exact",()=>{const g=new Grid(160,160),a=findPath(g,0,g.n-1),b=coarseRoute(g,0,g.n-1);assert.equal(b.status,"found");assert.ok(Math.abs(b.cost-a.cost)<1e-8);assert.ok(b.expanded<500)});
+test("guarded corridor respects requested bound",()=>{for(let seed=30;seed<42;seed++){const g=randomGrid(seed,48,48,.16),a=findPath(g,0,g.n-1),b=coarseRoute(g,0,g.n-1,{maxCostRatio:1.1});assert.equal(a.status,b.status);if(a.cost!==null){assert.ok(b.cost<=a.cost*1.1+1e-8);assert.ok(Math.abs(verifyPath(g,b.path,0,g.n-1)-b.cost)<1e-8)}}});
+test("guard never returns unverified result on budget",()=>{const g=randomGrid(730,160,160,.12),a=findPath(g,0,g.n-1),b=coarseRoute(g,0,g.n-1,{maxCostRatio:1.01,maxExpansions:100});assert.ok(b.expanded<=100);assert.ok(b.status!=="found"||b.cost<=a.cost*1.01+1e-8)});
