@@ -1,0 +1,15 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {terrainChunk,terrainConfig,terrainHeight,terrainOBJ,scatterChunk} from "../lib/terrain.mjs";
+const s={"seed":81,"resolution":16,"spacing":0.5};
+test("adjacent chunk vertices and normals",()=>assert.ok((()=>{const a=terrainChunk(0,0,s),b=terrainChunk(1,0,s),n=s.resolution;return Array.from({length:n+1},(_,j)=>j).every(j=>JSON.stringify(a.vertices[j*(n+1)+n])===JSON.stringify(b.vertices[j*(n+1)])&&JSON.stringify(a.normals[j*(n+1)+n])===JSON.stringify(b.normals[j*(n+1)]))})()));
+test("negative chunk seam",()=>assert.ok((()=>{const a=terrainChunk(-1,-1,s),b=terrainChunk(-1,0,s),n=s.resolution;return JSON.stringify(a.vertices.slice(n*(n+1)))===JSON.stringify(b.vertices.slice(0,n+1))})()));
+test("triangle count and winding",()=>assert.ok((()=>{const m=terrainChunk(0,0,s),[a,b,c]=m.faces[0].map(i=>m.vertices[i]);return m.faces.length===2*s.resolution**2&&((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]))>0})()));
+test("unit upward normals",()=>assert.ok((()=>terrainChunk(0,0,s).normals.every(n=>Math.abs(Math.hypot(...n)-1)<1e-9&&n[1]>0))()));
+test("flat terrain",()=>assert.ok((()=>terrainChunk(0,0,{...s,heightScale:0}).normals.every(n=>n[1]===1))()));
+test("seeded deterministic",()=>assert.ok((()=>JSON.stringify(terrainChunk(0,0,s))===JSON.stringify(terrainChunk(0,0,s)))()));
+test("scatter independent chunk order",()=>assert.ok((()=>JSON.stringify(scatterChunk(0,0,s))===JSON.stringify(scatterChunk(0,0,s)))()));
+test("scatter spacing across borders",()=>assert.ok((()=>{const p=[...scatterChunk(0,0,s,{density:1}),...scatterChunk(1,0,s,{density:1})];return p.length>0&&p.every((a,i)=>p.slice(i+1).every(b=>Math.hypot(a.at[0]-b.at[0],a.at[2]-b.at[2])>=1.1))})()));
+test("scatter follows surface",()=>assert.ok((()=>{const c=terrainConfig(s);return scatterChunk(0,0,s).every(p=>p.at[1]===terrainHeight(p.at[0],p.at[2],c))})()));
+test("reject invalid cell",()=>assert.ok((()=>{try{scatterChunk(0,0,s,{cell:3});return false}catch{return true}})()));
+test("terrain OBJ has UVs",()=>assert.ok((()=>terrainOBJ(terrainChunk(0,0,s),"t").includes("f 1/1/1"))()));

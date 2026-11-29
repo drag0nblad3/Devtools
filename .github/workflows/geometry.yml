@@ -20,6 +20,7 @@ jobs:
       - run: node bin/district.mjs roofed_hall 7 godot-lab/districts/roofed_hall
       - run: node bin/simplify.mjs examples/simplify.json 140 godot-lab/simplified
       - run: node bin/textures.mjs examples/materials.json godot-lab/materials
+      - run: node bin/terrain.mjs examples/terrain.json godot-lab/terrain
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip

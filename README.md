@@ -62,6 +62,10 @@ Offline quadric-cost edge collapse for closed untextured triangle meshes, with s
 
 Generate original tileable albedo, normal, ORM and height PNGs for six material families. See [materials](docs/materials.md).
 
+## Seam-consistent terrain and scatter
+
+Generate deterministic heightfield chunks with world UVs, matching edge normals and slope-filtered cross-chunk scatter. See [terrain](docs/terrain.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
