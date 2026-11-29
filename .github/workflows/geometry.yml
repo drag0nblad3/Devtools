@@ -26,6 +26,7 @@ jobs:
       - run: node bin/pack.mjs create . examples/pack.json portable-demo
       - run: node bin/pack.mjs verify portable-demo
       - run: node bin/branching.mjs examples/branching.json godot-lab/branches
+      - run: node bin/ambient.mjs examples/ambient.json godot-lab/ambient
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
@@ -83,6 +84,9 @@ jobs:
           godot --headless --path godot-lab -s check_gait.gd 2>&1 | tee /tmp/gait.log
           grep -q DEVTOOLS_GAIT_OK /tmp/gait.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/gait.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_ambient.gd 2>&1 | tee /tmp/ambient.log
+          grep -q DEVTOOLS_AMBIENT_OK /tmp/ambient.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ambient.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

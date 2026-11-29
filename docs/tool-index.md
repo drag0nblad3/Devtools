@@ -20,8 +20,10 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | LOD and IK | runtime.md | runtime/assembly_lod.gd; runtime/motion_math.gd |
 | Animation and feet | animation.md; gait.md | bin/animation.mjs; runtime/gait_planner.gd |
 | Visual effects | effects.md | runtime/effect_pool.gd; runtime/spring_motion.gd |
-| Sound effects | audio.md | bin/audio.mjs |
+| Sound effects and ambience | audio.md; ambient.md | bin/audio.mjs; bin/ambient.mjs |
 | Responsive UI | ui-audit.md | runtime/ui_audit.gd; runtime/safe_layout.gd |
 | Verified asset bundles | asset-packs.md | bin/pack.mjs |
 
 All runtime paths are under godot-lab/runtime/. Verify availability at a pinned revision; these are reusable components, not automatically installed plugins. Read the linked docs for limitations before adopting.
+
+For continuation, read development-checkpoint.md and verify its revision against current CI.

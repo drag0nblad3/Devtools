@@ -1,0 +1,28 @@
+{
+  "loops": [
+    {
+      "id": "wind",
+      "kind": "wind",
+      "seed": 901,
+      "duration": 4,
+      "sampleRate": 24000,
+      "peak": 0.65
+    },
+    {
+      "id": "water",
+      "kind": "water",
+      "seed": 902,
+      "duration": 4,
+      "sampleRate": 24000,
+      "peak": 0.65
+    },
+    {
+      "id": "machine",
+      "kind": "machine",
+      "seed": 903,
+      "duration": 4,
+      "sampleRate": 24000,
+      "peak": 0.65
+    }
+  ]
+}
