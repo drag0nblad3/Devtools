@@ -1,0 +1,17 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {quaternion,slerp,normalizeClip,sampleClip,blendPose,eventCrossings} from "../lib/animation.mjs";
+const example={"clips":[{"id":"idle_scan","duration":2,"loop":true,"tracks":[{"path":"Body/HeadPivot","channel":"rotation","keys":[{"time":0,"value":[0,0,0,1]},{"time":0.5,"value":[0,0.19866933079506122,0,0.9800665778412416]},{"time":1.5,"value":[0,-0.19866933079506122,0,0.9800665778412416]},{"time":2,"value":[0,0,0,1]}]},{"path":"Body/LeftShoulder","channel":"rotation","keys":[{"time":0,"value":[0,0,-0.07492970727274234,0.9971888181122075]},{"time":1,"value":[0,0,0.04997916927067833,0.9987502603949663]},{"time":2,"value":[0,0,-0.07492970727274234,0.9971888181122075]}]},{"path":"Body","channel":"position","keys":[{"time":0,"value":[0,0,0]},{"time":1,"value":[0,0.045,0]},{"time":2,"value":[0,0,0]}]}],"events":[{"id":"scan_peak","time":0.5},{"id":"scan_peak","time":1.5}]},{"id":"raise_arm","duration":1,"loop":false,"tracks":[{"path":"Body/LeftShoulder","channel":"rotation","keys":[{"time":0,"value":[0,0,-0.07492970727274234,0.9971888181122075]},{"time":0.45,"value":[0,0,-0.5646424733950354,0.8253356149096783]},{"time":1,"value":[0,0,-0.31930878585700095,0.9476507264148157]}]},{"path":"Body/LeftShoulder/LeftElbow","channel":"rotation","keys":[{"time":0,"value":[0,0,0,1]},{"time":0.5,"value":[0.29552020666133955,0,0,0.955336489125606]},{"time":1,"value":[0.09983341664682815,0,0,0.9950041652780258]}]},{"path":"Body","channel":"position","keys":[{"time":0,"value":[0,0,0]},{"time":0.5,"value":[0,0.03,0]},{"time":1,"value":[0,0,0]}]}],"events":[{"id":"gesture","time":0.45}]}]};
+const clip=normalizeClip(example.clips[0]);
+test("quaternion normalization",()=>assert.ok((()=>Math.abs(Math.hypot(...quaternion([0,0,0,2]))-1)<1e-12)()));
+test("shortest quaternion path",()=>assert.ok((()=>slerp([0,0,0,1],[0,0,0,-1],.5)[3]===1)()));
+test("known midpoint",()=>assert.ok((()=>Math.abs(slerp([0,0,0,1],[0,1,0,0],.5)[1]-Math.SQRT1_2)<1e-9)()));
+test("loop periodic pose",()=>assert.ok((()=>JSON.stringify(sampleClip(clip,.5))===JSON.stringify(sampleClip(clip,2.5)))()));
+test("negative loop sample",()=>assert.ok((()=>JSON.stringify(sampleClip(clip,-.5))===JSON.stringify(sampleClip(clip,1.5)))()));
+test("linear position",()=>assert.ok((()=>Math.abs(sampleClip(clip,.5).find(x=>x.channel==="position").value[1]-.0225)<1e-9)()));
+test("nonloop clamp",()=>assert.ok((()=>JSON.stringify(sampleClip(normalizeClip(example.clips[1]),8))===JSON.stringify(sampleClip(normalizeClip(example.clips[1]),1)))()));
+test("events cross loop",()=>assert.ok((()=>eventCrossings(clip,1,4).map(x=>x.absoluteTime).join(",")==="1.5,2.5,3.5")()));
+test("events exclude old boundary",()=>assert.ok((()=>eventCrossings(clip,.5,1.5).length===1)()));
+test("blend identical",()=>assert.ok((()=>blendPose(sampleClip(clip,0),sampleClip(clip,0),.5).every((t,i)=>t.value.every((v,k)=>Math.abs(v-sampleClip(clip,0)[i].value[k])<1e-12)))()));
+test("reject bad loop",()=>assert.ok((()=>{const c={...example.clips[1],loop:true};try{normalizeClip(c);return false}catch{return true}})()));
+test("reject path traversal",()=>assert.ok((()=>{const c={...example.clips[0],tracks:[{...example.clips[0].tracks[0],path:"../Other"}]};try{normalizeClip(c);return false}catch{return true}})()));

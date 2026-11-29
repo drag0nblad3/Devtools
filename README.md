@@ -78,6 +78,10 @@ Generate original layered, seeded PCM16 sound effects and inspect duration, peak
 
 Create explicitly allowlisted, reproducible asset bundles and verify SHA-256 integrity before importing. See [asset packs](docs/asset-packs.md).
 
+## Portable animation clips
+
+Validated quaternion tracks, looping and blend sampling, event marker windows and a Godot Animation adapter. See [animation](docs/animation.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

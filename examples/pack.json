@@ -7,7 +7,7 @@
     },
     {
       "source": "godot-lab/simplified/manifest.json",
-      "target": "reports/simplification.json"
+      "target": "meshes/manifest.json"
     },
     {
       "source": "godot-lab/materials/stone_albedo.png",
@@ -164,6 +164,14 @@
     {
       "source": "godot-lab/terrain/terrain.json",
       "target": "terrain/terrain.json"
+    },
+    {
+      "source": "godot-lab/simplified/original.obj",
+      "target": "meshes/original.obj"
+    },
+    {
+      "source": "godot-lab/animations/clips.json",
+      "target": "animations/clips.json"
     }
   ]
 }
