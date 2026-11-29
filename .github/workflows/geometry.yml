@@ -144,6 +144,9 @@ jobs:
           godot --headless --path godot-lab -s check_agent_checkpoint.gd 2>&1 | tee /tmp/agent-checkpoint.log
           grep -q DEVTOOLS_AGENT_CHECKPOINT_OK /tmp/agent-checkpoint.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/agent-checkpoint.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_sparse_field.gd 2>&1 | tee /tmp/sparse-field.log
+          grep -q DEVTOOLS_SPARSE_FIELD_OK /tmp/sparse-field.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/sparse-field.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

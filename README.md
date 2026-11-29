@@ -282,3 +282,7 @@ End-to-end 1,000-entity example combining staggered decisions, three worker thre
 ## Native agent persistence
 
 Versioned private AI checkpoints with exact RNG and pending receipt restoration. See [native checkpoints](docs/native-checkpoints.md).
+
+## Native sparse environmental fields
+
+Bounded active-cell directional transport with atomic publication and Variant checkpoints. See [native sparse field](docs/native-sparse-field.md).

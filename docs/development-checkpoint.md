@@ -51,3 +51,5 @@ Stage: worker head 35e40b70b2c5878c997247e70f492f3a5f70a59e passed both workflow
 Stage: bundle head 12a84e87722ff64e8feda1f9972a45fb1a3832f3 passed both CI workflows. Added integrated native pipeline fixture combining 1000 entities, staggered agent clock, 3 threads, stable barrier publication and presentation interpolation, compared against serial oracle. Hardened numeric patch metadata aliasing and full-width snapshot tick accessor. Verify newest full CI. Next: native local-agent save/restore and field transport, real performance profiling and cross-consumer adoption. No consumer changes.
 
 Previous head 854a5a4399d4394be5cf05240d34aa461eb70a5b passed both workflows including threaded pipeline. Added native LocalAgent checkpoint and validated restore at planning boundary, exact Variant RNG and pending receipt tests. Verify latest CI. Next sparse native field and simulation detail. No consumer changes.
+
+Stage: native sparse environmental transport, dynamic barriers, validated checkpoint and dense oracle added. Verify CI including native agent persistence. Next simulation detail and incremental routes. No consumer changes.

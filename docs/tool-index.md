@@ -33,6 +33,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |
+| Native sparse environmental transport | native-sparse-field.md | runtime/sparse_field.gd |
 | Large sparse environmental transport | sparse-field.md | lib/sparse-field.mjs |
 | Resource exchange, needs, weighted budgets | resources-budgets.md | lib/resource-ledger.mjs; lib/needs.mjs; lib/work-budget.mjs |
 | Native population scheduling | native-agent-clock.md | runtime/agent_clock.gd; examples/scale-scheduler.mjs |
