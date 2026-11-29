@@ -36,6 +36,12 @@ Generate original closed meshes, seeded variants and discrete LODs from tapered,
 
 Combine arbitrary-axis sweep and ring meshes with named parent/child pivots, visual offsets, material roles and LODs. See [assemblies and turntable workflow](docs/assemblies.md) for Godot validation and captures.
 
+## Procedural environments and static batching
+
+    node bin/district.mjs gatehouse 7 godot-lab/districts/gatehouse
+
+Generate concave extrusions, archways, stairs, wall openings, roofed structures and deterministic scatter. Export individual and material/chunk-batched meshes with matching triangle counts and bounds. See [district workflow](docs/districts.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
