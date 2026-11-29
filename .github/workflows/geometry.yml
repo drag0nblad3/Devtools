@@ -87,6 +87,9 @@ jobs:
           godot --headless --path godot-lab -s check_ambient.gd 2>&1 | tee /tmp/ambient.log
           grep -q DEVTOOLS_AMBIENT_OK /tmp/ambient.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ambient.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_physics_ai.gd 2>&1 | tee /tmp/physics-ai.log
+          grep -q DEVTOOLS_PHYSICS_AI_OK /tmp/physics-ai.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/physics-ai.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

@@ -150,6 +150,10 @@ Analytic trajectories, continuous sphere sweeps, impulses, plane bounces and fix
 
 Explainable utility policies, controlled seeded variation, exact fact planning and bounded forward lookahead. See [decision](docs/decision.md).
 
+## Native physics queries and utility AI
+
+Ground and swept-sphere queries against real physics shapes; native explainable utility policy with bounded choice variation. See [native physics and AI](docs/native-physics-ai.md).
+
 ## Agent use
 
 Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
