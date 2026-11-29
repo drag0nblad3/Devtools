@@ -102,6 +102,10 @@ Bounded source inventory, compact failure logs, dependency-aware work planning, 
 
 Revision-bound route service, component rejection, route/flow caches and native Godot aggregate hotspot timing. See [optimization](docs/optimization.md).
 
+## Incremental generation
+
+Content-addressed, integrity-checked asset cache with explicit generator dependencies. See [incremental assets](docs/incremental-assets.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

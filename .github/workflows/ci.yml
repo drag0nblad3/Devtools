@@ -18,3 +18,15 @@ jobs:
       - run: node bin/devtools.mjs plan Sporelike
       - run: node bin/pathbench.mjs
       - run: node bin/repeat-route-bench.mjs
+      - name: Check bounded developer utilities
+        run: |
+          node bin/context.mjs . "routing movement cache" 6000 > /tmp/context.json
+          node bin/workflow.mjs tasks examples/tasks.json
+          node bin/workflow.mjs changes examples/changes.json
+          printf 'start\nERROR: fixture\nexit 1\n' > /tmp/fixture.log
+          node bin/workflow.mjs log /tmp/fixture.log
+      - name: Verify cold and warm asset generation
+        run: |
+          node bin/asset-cache.mjs . /tmp/devtools-assets examples/cache-plan.json > /tmp/cold.json
+          node bin/asset-cache.mjs . /tmp/devtools-assets examples/cache-plan.json > /tmp/warm.json
+          node -e 'const a=require("/tmp/cold.json"),b=require("/tmp/warm.json");if(a.misses!==3||b.hits!==3)process.exit(1);console.log(JSON.stringify({cold:a.misses,warm:b.hits}))'
