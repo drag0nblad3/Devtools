@@ -22,6 +22,8 @@ jobs:
       - run: node bin/textures.mjs examples/materials.json godot-lab/materials
       - run: node bin/terrain.mjs examples/terrain.json godot-lab/terrain
       - run: node bin/audio.mjs examples/audio.json godot-lab/audio
+      - run: node bin/pack.mjs create . examples/pack.json portable-demo
+      - run: node bin/pack.mjs verify portable-demo
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
@@ -87,6 +89,11 @@ jobs:
         with:
           name: model-turntable
           path: godot-lab/shots/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-demo
+          path: portable-demo/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:

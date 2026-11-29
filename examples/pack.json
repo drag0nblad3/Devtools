@@ -1,0 +1,169 @@
+{
+  "name": "portable_demo",
+  "files": [
+    {
+      "source": "godot-lab/simplified/simplified.obj",
+      "target": "meshes/simplified.obj"
+    },
+    {
+      "source": "godot-lab/simplified/manifest.json",
+      "target": "reports/simplification.json"
+    },
+    {
+      "source": "godot-lab/materials/stone_albedo.png",
+      "target": "materials/stone_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/stone_normal.png",
+      "target": "materials/stone_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/stone_orm.png",
+      "target": "materials/stone_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/stone_height.png",
+      "target": "materials/stone_height.png"
+    },
+    {
+      "source": "godot-lab/materials/wood_albedo.png",
+      "target": "materials/wood_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/wood_normal.png",
+      "target": "materials/wood_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/wood_orm.png",
+      "target": "materials/wood_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/wood_height.png",
+      "target": "materials/wood_height.png"
+    },
+    {
+      "source": "godot-lab/materials/metal_albedo.png",
+      "target": "materials/metal_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/metal_normal.png",
+      "target": "materials/metal_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/metal_orm.png",
+      "target": "materials/metal_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/metal_height.png",
+      "target": "materials/metal_height.png"
+    },
+    {
+      "source": "godot-lab/materials/scales_albedo.png",
+      "target": "materials/scales_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/scales_normal.png",
+      "target": "materials/scales_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/scales_orm.png",
+      "target": "materials/scales_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/scales_height.png",
+      "target": "materials/scales_height.png"
+    },
+    {
+      "source": "godot-lab/materials/soil_albedo.png",
+      "target": "materials/soil_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/soil_normal.png",
+      "target": "materials/soil_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/soil_orm.png",
+      "target": "materials/soil_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/soil_height.png",
+      "target": "materials/soil_height.png"
+    },
+    {
+      "source": "godot-lab/materials/fabric_albedo.png",
+      "target": "materials/fabric_albedo.png"
+    },
+    {
+      "source": "godot-lab/materials/fabric_normal.png",
+      "target": "materials/fabric_normal.png"
+    },
+    {
+      "source": "godot-lab/materials/fabric_orm.png",
+      "target": "materials/fabric_orm.png"
+    },
+    {
+      "source": "godot-lab/materials/fabric_height.png",
+      "target": "materials/fabric_height.png"
+    },
+    {
+      "source": "godot-lab/materials/materials.json",
+      "target": "materials/materials.json"
+    },
+    {
+      "source": "godot-lab/audio/ui_tap.wav",
+      "target": "audio/ui_tap.wav"
+    },
+    {
+      "source": "godot-lab/audio/ui_confirm.wav",
+      "target": "audio/ui_confirm.wav"
+    },
+    {
+      "source": "godot-lab/audio/ui_cancel.wav",
+      "target": "audio/ui_cancel.wav"
+    },
+    {
+      "source": "godot-lab/audio/impact.wav",
+      "target": "audio/impact.wav"
+    },
+    {
+      "source": "godot-lab/audio/sweep.wav",
+      "target": "audio/sweep.wav"
+    },
+    {
+      "source": "godot-lab/audio/sparkle.wav",
+      "target": "audio/sparkle.wav"
+    },
+    {
+      "source": "godot-lab/audio/machine_start.wav",
+      "target": "audio/machine_start.wav"
+    },
+    {
+      "source": "godot-lab/audio/wind_gust.wav",
+      "target": "audio/wind_gust.wav"
+    },
+    {
+      "source": "godot-lab/audio/audio.json",
+      "target": "audio/audio.json"
+    },
+    {
+      "source": "godot-lab/terrain/terrain_n1_n1.obj",
+      "target": "terrain/terrain_n1_n1.obj"
+    },
+    {
+      "source": "godot-lab/terrain/terrain_0_n1.obj",
+      "target": "terrain/terrain_0_n1.obj"
+    },
+    {
+      "source": "godot-lab/terrain/terrain_n1_0.obj",
+      "target": "terrain/terrain_n1_0.obj"
+    },
+    {
+      "source": "godot-lab/terrain/terrain_0_0.obj",
+      "target": "terrain/terrain_0_0.obj"
+    },
+    {
+      "source": "godot-lab/terrain/terrain.json",
+      "target": "terrain/terrain.json"
+    }
+  ]
+}
