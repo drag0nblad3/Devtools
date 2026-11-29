@@ -8,6 +8,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Asset generation cache | incremental-assets.md | bin/asset-cache.mjs |
 | Grid route, flow, corridors | pathfinding.md | lib/pathfinding.mjs; runtime/grid_route.gd |
 | Native moving points and dependency jobs | native-spatial-jobs.md | runtime/spatial_points.gd; lib/dependency-jobs.mjs |
+| Bounded behavior trees | behavior-tree.md | lib/behavior-tree.mjs |
 | Moving 3D objects and explicit behavior states | spatial-behavior.md | lib/spatial-3d.mjs; lib/behavior-machine.mjs |
 | Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
 | Layered routes, portals and incremental cost updates | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
