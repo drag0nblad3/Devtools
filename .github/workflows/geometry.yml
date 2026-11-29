@@ -114,6 +114,9 @@ jobs:
           godot --headless --path godot-lab -s check_local_agent.gd 2>&1 | tee /tmp/local-agent.log
           grep -q DEVTOOLS_LOCAL_AGENT_OK /tmp/local-agent.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-agent.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_local_sensor.gd 2>&1 | tee /tmp/local-sensor.log
+          grep -q DEVTOOLS_LOCAL_SENSOR_OK /tmp/local-sensor.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-sensor.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

@@ -35,3 +35,4 @@ jobs:
       - run: node examples/simulation.mjs
       - run: node examples/policy-comparison.mjs
       - run: node bin/parallel-bench.mjs
+      - run: node examples/decentralized-agents.mjs
