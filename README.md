@@ -270,3 +270,7 @@ Persistent Godot numeric workers and dynamic Node worker mapping with bounded qu
 ## Cross-project tool adoption
 
 Read-only transitive runtime bundle planning and destination drift checks. See [tool bundle](docs/tool-bundle.md).
+
+## Numeric changes and rendering snapshots
+
+Lossless typed numeric patches and a native stable-ID presentation interpolation bridge. See [numeric state](docs/numeric-state.md).

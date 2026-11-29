@@ -19,6 +19,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
 | Causal simulation diagnostics | event-trace.md | lib/event-trace.mjs |
+| Numeric deltas and presentation interpolation | numeric-state.md | lib/numeric-patches.mjs; runtime/position_snapshots.gd |
 | Native packed entities and dirty tracking | native-entities.md | runtime/entity_table.gd; lib/change-journal.mjs |
 | Incremental state and packed entities | state-entity.md | lib/state-delta.mjs; lib/entity-table.mjs |
 | Versioned simulation checkpoints | checkpoint.md | lib/checkpoint.mjs |
