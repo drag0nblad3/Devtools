@@ -198,3 +198,7 @@ Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant
 4. Camera and mobile safe-area test harness, screenshot/contact sheets and visual regressions.
 5. Procedural prop, terrain and articulated model libraries with game adapters.
 6. Benchmark baselines, batch model review and opt-in CI integration.
+
+## Emergent simulation systems
+
+Deterministic local-agent scheduling, spatial sensory events and conservative 2D/3D diffusion fields. See [emergent systems](docs/emergent-systems.md).
