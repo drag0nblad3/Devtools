@@ -21,6 +21,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
 | Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs; runtime/local_steering.gd |
 | Granular/crowd contact proxies | local-contacts.md | lib/local-contacts.mjs; examples/emergent-workload.mjs |
+| Delayed commands and frictional impulses | event-agenda-contact.md | lib/event-agenda.mjs; lib/contact-impulse.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |

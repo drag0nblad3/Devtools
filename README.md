@@ -234,3 +234,7 @@ Atomic resource exchange, individual need meters with hysteresis, weighted resum
 ## Native population scheduling
 
 Indexed due-time Godot scheduling and a 1,000-agent cadence and fairness regression. See [native agent clock](docs/native-agent-clock.md).
+
+## Delayed events and frictional contact response
+
+Serializable indexed event agenda and bounded translational normal/friction impulse solver. See [event agenda and contact response](docs/event-agenda-contact.md).
