@@ -12,6 +12,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
 | Background routes | background-jobs.md | runtime/route_worker.gd |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
+| Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |

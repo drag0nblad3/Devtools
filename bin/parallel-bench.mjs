@@ -1,0 +1,11 @@
+import {performance} from "node:perf_hooks";
+import {fileURLToPath} from "node:url";
+import adapter from "../examples/trial-adapter.mjs";
+import {runBatch} from "../lib/simulation.mjs";
+import {runParallel} from "../lib/parallel-simulation.mjs";
+import assert from "node:assert/strict";
+const seeds=Array.from({length:512},(_,i)=>i+1),file=fileURLToPath(new URL("../examples/trial-adapter.mjs",import.meta.url));
+const t=performance.now(),serial=runBatch(adapter,seeds),serialMs=performance.now()-t;
+const p=performance.now(),{workers,...parallel}=await runParallel(file,seeds,{workers:4}),parallelMs=performance.now()-p;
+assert.deepEqual(parallel,serial);
+console.log(JSON.stringify({trials:seeds.length,workers,serialMs,parallelMs,identical:true,note:"Tiny workload: thread startup can dominate; timing is diagnostic only."}));

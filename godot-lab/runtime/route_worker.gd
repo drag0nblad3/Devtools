@@ -108,7 +108,7 @@ func _run() -> void:
 		_mutex.unlock()
 		var q: RefCounted
 		if job["kind"] == "snapshot":
-			q = GraphRoute.from_snapshot(job["snapshot"], job["start"], job["goal"], job["weight"], job["limit"])
+			q = GraphRoute.new(PackedVector3Array(), PackedInt32Array(), PackedInt32Array(), PackedFloat64Array(), job["start"], job["goal"], job["weight"], job["limit"], job["snapshot"])
 		elif job["kind"] == "graph":
 			q = GraphRoute.new(job["positions"], job["sources"], job["destinations"], job["costs"], job["start"], job["goal"], job["weight"], job["limit"])
 		else:
