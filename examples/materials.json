@@ -1,0 +1,46 @@
+{
+  "materials": [
+    {
+      "id": "stone",
+      "kind": "stone",
+      "size": 256,
+      "seed": 150,
+      "strength": 0.08
+    },
+    {
+      "id": "wood",
+      "kind": "wood",
+      "size": 256,
+      "seed": 151,
+      "strength": 0.08
+    },
+    {
+      "id": "metal",
+      "kind": "metal",
+      "size": 256,
+      "seed": 152,
+      "strength": 0.03
+    },
+    {
+      "id": "scales",
+      "kind": "scales",
+      "size": 256,
+      "seed": 153,
+      "strength": 0.08
+    },
+    {
+      "id": "soil",
+      "kind": "soil",
+      "size": 256,
+      "seed": 154,
+      "strength": 0.08
+    },
+    {
+      "id": "fabric",
+      "kind": "fabric",
+      "size": 256,
+      "seed": 155,
+      "strength": 0.08
+    }
+  ]
+}

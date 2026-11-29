@@ -1,0 +1,16 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {inflateSync} from "node:zlib";
+import {texture,noise} from "../lib/texture.mjs";
+import {pngRGB,crc32} from "../lib/png.mjs";
+test("periodic value noise",()=>assert.ok((()=>Math.abs(noise(1.3,2.4,8,7)-noise(9.3,10.4,8,7))<1e-12)()));
+test("negative coordinate periodic",()=>assert.ok((()=>Math.abs(noise(-.3,2,8,7)-noise(7.7,2,8,7))<1e-12)()));
+test("deterministic material",()=>assert.ok((()=>JSON.stringify(texture({size:16,seed:9,kind:"wood"}))===JSON.stringify(texture({size:16,seed:9,kind:"wood"})))()));
+test("seed changes map",()=>assert.ok((()=>JSON.stringify(texture({size:16,seed:9}).maps.albedo)!==JSON.stringify(texture({size:16,seed:10}).maps.albedo))()));
+test("six material families",()=>assert.ok((()=>["stone","wood","metal","scales","soil","fabric"].every(kind=>Object.values(texture({kind,size:32}).maps).every(m=>m.length===32*32*3)))()));
+test("neutral AO and metal channel",()=>assert.ok((()=>{const t=texture({kind:"metal",size:16});return t.maps.orm.every((v,i)=>i%3===0?v===255:i%3===2?v===204:true)})()));
+test("zero strength flat normal",()=>assert.ok((()=>texture({size:16,strength:0}).maps.normal.every((v,i)=>v===(i%3===2?255:128)))()));
+test("normal z positive",()=>assert.ok((()=>texture({size:32,kind:"scales"}).maps.normal.every((v,i)=>i%3!==2||v>=128))()));
+test("invalid texture size",()=>assert.ok((()=>{try{texture({size:31});return false}catch{return true}})()));
+test("crc reference",()=>assert.ok((()=>crc32([49,50,51,52,53,54,55,56,57])===0xcbf43926)()));
+test("PNG chunk CRC and decoded scanlines",()=>{const bytes=pngRGB(2,1,Uint8Array.from([1,2,3,4,5,6]));assert.equal(bytes.readUInt32BE(16),2);let offset=8;while(offset<bytes.length){const len=bytes.readUInt32BE(offset),type=bytes.toString("ascii",offset+4,offset+8);assert.equal(crc32(bytes.subarray(offset+4,offset+8+len)),bytes.readUInt32BE(offset+8+len));if(type==="IDAT")assert.deepEqual([...inflateSync(bytes.subarray(offset+8,offset+8+len))],[0,1,2,3,4,5,6]);offset+=len+12;}});

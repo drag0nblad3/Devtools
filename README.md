@@ -58,6 +58,10 @@ Chunk static repeated geometry into MultiMesh instances and recommend visual qua
 
 Offline quadric-cost edge collapse for closed untextured triangle meshes, with sharp-edge protection, displacement bounds and topology checks. See [simplification](docs/simplification.md).
 
+## Procedural material maps
+
+Generate original tileable albedo, normal, ORM and height PNGs for six material families. See [materials](docs/materials.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
