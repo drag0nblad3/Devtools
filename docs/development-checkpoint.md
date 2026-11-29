@@ -27,3 +27,5 @@ Stage: added atomic integer resource transactions, independent needs with hyster
 Stage: checkpoint head 5a75b4a36191d354e604b075f6ca98c3a28a3658 passed both workflows. Added native due-time heap, 1000-agent cadence/work fairness fixture and headless test; verify latest full CI. No game changes.
 
 Stage: resource/needs/budget head 7a60981a8f7fe0f27268062c41e666a1c9a3bec1 passed both workflows. Added serializable delayed event heap and deterministic Coulomb-limited translational contact response. Verify CI including native agent clock. No consumer changes. Next: richer state deltas, native physics integration, runtime profiling and optimization.
+
+Stage: native scheduling head a1160c6cf05cbb53e96b6bcbe56328d7deb7c9ec passed both workflows, including 1000-agent cadence. Expanded portable checkpoints to LocalAgent beliefs/plans/receipts/RNG, SpatialMemory and SparseField with restoration parity tests. Latest event/impulse and checkpoint additions require final CI. No consumer games/builds.
