@@ -226,3 +226,7 @@ Atomic sliced diffusion and directional drift over active cells, with dynamic ba
 ## Versioned simulation checkpoints
 
 Integrity-checked deterministic sessions and explicit restoration of scheduler, granular material and learned preferences. See [checkpoint](docs/checkpoint.md).
+
+## Resource transactions and adaptive work
+
+Atomic resource exchange, individual need meters with hysteresis, weighted resumable work budgets and opt-in timing feedback. See [resources and budgets](docs/resources-budgets.md).
