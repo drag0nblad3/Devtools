@@ -105,6 +105,9 @@ jobs:
           godot --headless --path godot-lab -s check_goal_field.gd 2>&1 | tee /tmp/goal-field.log
           grep -q DEVTOOLS_GOAL_FIELD_OK /tmp/goal-field.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/goal-field.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_beam_planner.gd 2>&1 | tee /tmp/beam-planner.log
+          grep -q DEVTOOLS_BEAM_PLANNER_OK /tmp/beam-planner.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/beam-planner.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
