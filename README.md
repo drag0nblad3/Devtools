@@ -30,6 +30,12 @@ See [3D workflow](docs/3d-workflow.md) for how to capture logs. Render compariso
 
 Generate original closed meshes, seeded variants and discrete LODs from tapered, offset, twisted superellipse rings. Export OBJ plus an inspection manifest. See [geometry workflow](docs/geometry.md) and the independent Godot import fixture.
 
+## Curved geometry and articulated models
+
+    node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
+
+Combine arbitrary-axis sweep and ring meshes with named parent/child pivots, visual offsets, material roles and LODs. See [assemblies and turntable workflow](docs/assemblies.md) for Godot validation and captures.
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

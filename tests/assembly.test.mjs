@@ -1,0 +1,17 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {sweep} from "../lib/sweep.mjs";
+import {assembly} from "../lib/assembly.mjs";
+import {buildMesh,inspect} from "../lib/geometry.mjs";
+const sample={"segments":12,"path":[{"at":[0,0,0],"rx":0.2,"rz":0.2},{"at":[0.2,0.6,0],"rx":0.18,"rz":0.16},{"at":[0.6,1.1,0.2],"rx":0.09,"rz":0.08}]};
+const fakeInspect=inspect;
+const make=(g,n)=>g.path?sweep(g,n):buildMesh(g,n);
+test("sweep topology counts",()=>assert.ok((()=>{const m=sweep(sample);return m.vertices.length===38&&m.faces.length===72})()));
+test("sweep orientation and manifold edges",()=>assert.ok((()=>{const m=sweep(sample);const edges=new Map();let volume=0;for(const [a,b,c] of m.faces){const [u,v,w]=[a,b,c].map(i=>m.vertices[i]);volume+=(u[0]*(v[1]*w[2]-v[2]*w[1])+u[1]*(v[2]*w[0]-v[0]*w[2])+u[2]*(v[0]*w[1]-v[1]*w[0]))/6;for(const [x,y] of [[a,b],[b,c],[c,a]]){const k=[Math.min(x,y),Math.max(x,y)].join(":");const [n,d]=edges.get(k)??[0,0];edges.set(k,[n+1,d+(x<y?1:-1)])}}return volume>0&&[...edges.values()].every(([n,d])=>n===2&&d===0)})()));
+test("reject zero length",()=>assert.ok((()=>{try{sweep({segments:8,path:[sample.path[0],sample.path[0]]});return false}catch{return true}})()));
+test("reject sharp bend",()=>assert.ok((()=>{try{sweep({segments:8,path:[sample.path[0],{...sample.path[1],at:[0,1,0]},{...sample.path[2],at:[1,1,0]}]});return false}catch{return true}})()));
+test("assembly parent and pivot",()=>assert.ok((()=>{const a=assembly({id:"Demo",parts:[{id:"Root"},{id:"Arm",parent:"Root",position:[1,2,3],meshOffset:[0,.1,0],geometry:{...sample,lods:[12,6]}}]},make,fakeInspect);return a.manifest.parts[1].parent==="Root"&&a.manifest.parts[1].meshOffset[1]===.1&&a.meshes.length===2&&a.manifest.triangleCount===72})()));
+test("reject missing parent",()=>assert.ok((()=>{try{assembly({id:"Demo",parts:[{id:"Arm",parent:"Root",geometry:sample}]},make,fakeInspect);return false}catch{return true}})()));
+test("reject budget",()=>assert.ok((()=>{try{assembly({id:"Demo",maxTriangles:1,parts:[{id:"Arm",geometry:sample}]},make,fakeInspect);return false}catch{return true}})()));
+test("reject case collision",()=>assert.ok((()=>{try{assembly({id:"Demo",parts:[{id:"Arm",geometry:sample},{id:"arm",geometry:sample}]},make,fakeInspect);return false}catch{return true}})()));
+test("sweep passes full inspector",()=>assert.ok(inspect(sweep(sample)).ok));

@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: node --test
       - run: node bin/geometry.mjs batch examples/geometry.json godot-lab/generated
+      - run: node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
@@ -27,6 +28,23 @@ jobs:
           godot --headless --path godot-lab -s check_meshes.gd 2>&1 | tee /tmp/check.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/import.log /tmp/check.log; then exit 1; fi
           grep -q 'DEVTOOLS_MESH_IMPORT_OK 24' /tmp/check.log
+          godot --headless --path godot-lab -s check_assembly.gd 2>&1 | tee /tmp/assembly.log
+          grep -q DEVTOOLS_ASSEMBLY_OK /tmp/assembly.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/assembly.log; then exit 1; fi
+      - name: Render turntable
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          timeout 90s xvfb-run -a -s '-screen 0 800x800x24' godot --path godot-lab --rendering-method gl_compatibility -s gallery.gd 2>&1 | tee /tmp/gallery.log
+          grep -q 'DEVTOOLS_GALLERY_OK 12' /tmp/gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/gallery.log; then exit 1; fi
+          test "$(find godot-lab/shots -name '*.png' | wc -l)" -eq 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-turntable
+          path: godot-lab/shots/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: example-geometry
