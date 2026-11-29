@@ -147,6 +147,9 @@ jobs:
           godot --headless --path godot-lab -s check_sparse_field.gd 2>&1 | tee /tmp/sparse-field.log
           grep -q DEVTOOLS_SPARSE_FIELD_OK /tmp/sparse-field.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/sparse-field.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_simulation_detail.gd 2>&1 | tee /tmp/simulation-detail.log
+          grep -q DEVTOOLS_SIMULATION_DETAIL_OK /tmp/simulation-detail.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/simulation-detail.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

@@ -286,3 +286,7 @@ Versioned private AI checkpoints with exact RNG and pending receipt restoration.
 ## Native sparse environmental fields
 
 Bounded active-cell directional transport with atomic publication and Variant checkpoints. See [native sparse field](docs/native-sparse-field.md).
+
+## Simulation levels of detail
+
+Deterministic optional refresh cadence with observer-distance hysteresis and critical wakeups. See [simulation detail](docs/simulation-detail.md).

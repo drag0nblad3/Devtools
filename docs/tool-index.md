@@ -36,6 +36,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Native sparse environmental transport | native-sparse-field.md | runtime/sparse_field.gd |
 | Large sparse environmental transport | sparse-field.md | lib/sparse-field.mjs |
 | Resource exchange, needs, weighted budgets | resources-budgets.md | lib/resource-ledger.mjs; lib/needs.mjs; lib/work-budget.mjs |
+| Optional simulation detail | simulation-detail.md | lib/simulation-detail.mjs; runtime/simulation_detail.gd |
 | Native population scheduling | native-agent-clock.md | runtime/agent_clock.gd; examples/scale-scheduler.mjs |
 | Agent cadence, local events, environmental fields | emergent-systems.md | lib/agent-clock.mjs; lib/local-signals.mjs; lib/scalar-field.mjs; runtime/scalar_field.gd |
 | Individual learning and exploration | learning-memory.md | lib/individual-learning.mjs; lib/spatial-memory.mjs |
