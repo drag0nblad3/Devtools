@@ -110,6 +110,10 @@ Content-addressed, integrity-checked asset cache with explicit generator depende
 
 Generate seeded recursive organic or structural branch meshes with hierarchy metadata, tips and repeat UVs. See [branching](docs/branching.md).
 
+## Pooled effects and spring motion
+
+Bounded deterministic MultiMesh bursts and exact critically damped scalar/vector spring helpers. See [effects](docs/effects.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
