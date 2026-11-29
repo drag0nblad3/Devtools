@@ -19,3 +19,5 @@ Stage: added local velocity sampling with closest-approach prediction and materi
 Stage: private learning/map head 92d69d87e9332366ef00a7d455ccfdf89d14484c passed both workflows. Native local steering plus bounded causal event journal added, with Godot and Node checks. Verify newest CI. No game changes.
 
 Stage: local motion/material head 53231a7377c010306da12a0d1de27bb9f4f2b0e3 passed both workflows. Added sparse atomic transport with active-cell budgets, dynamic walls and drift; dense parity and million-cell work count tests. Verify newest CI, especially native steering. Next: save/restore and native high-population scheduling; improve granular physical fidelity. No consumer changes.
+
+Latest previous head 8f3e2cefdd1d372dfe903346cf8e243cf93e440e passed both CI workflows. Added versioned checkpoint envelope, incremental deterministic session, scheduler/granular/learner save-restore and exact replay tests. Verify CI; next resource transactions and work scheduling. No consumer changes.

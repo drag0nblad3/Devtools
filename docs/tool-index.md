@@ -15,6 +15,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
 | Causal simulation diagnostics | event-trace.md | lib/event-trace.mjs |
+| Versioned simulation checkpoints | checkpoint.md | lib/checkpoint.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
 | Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |

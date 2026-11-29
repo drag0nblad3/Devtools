@@ -222,3 +222,7 @@ Fixed-capacity event traces with actor/kind filters, explicit causal links and e
 ## Sparse environmental transport
 
 Atomic sliced diffusion and directional drift over active cells, with dynamic barriers and explicit capacity limits. See [sparse field](docs/sparse-field.md).
+
+## Versioned simulation checkpoints
+
+Integrity-checked deterministic sessions and explicit restoration of scheduler, granular material and learned preferences. See [checkpoint](docs/checkpoint.md).
