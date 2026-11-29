@@ -14,10 +14,11 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Background routes | background-jobs.md | runtime/route_worker.gd |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
+| Causal simulation diagnostics | event-trace.md | lib/event-trace.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
 | Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
-| Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs |
+| Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs; runtime/local_steering.gd |
 | Granular/crowd contact proxies | local-contacts.md | lib/local-contacts.mjs; examples/emergent-workload.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |

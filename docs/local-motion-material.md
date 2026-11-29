@@ -5,3 +5,7 @@ The portable steer function chooses a reachable 2D velocity from a bounded set o
 GranularLattice stores compact material IDs in a 2D or 3D regular lattice. Empty=0, fixed barrier=65535, other IDs are mobile grains. Gravity is negative Y; each full sweep processes bottom-up and lets a grain fall one cell or slide into a lower neighboring cell through an open side. Seeded side order avoids a fixed left/right preference. Deposits and excavation transfer material explicitly; count is exact. The approach is a discrete cellular transport proxy for digging, settling and visual granular rearrangement, not a DEM simulation, cohesive soil model, friction coefficient, avalanche-angle model or force solver. Outer boundaries are sealed, no grain rotation or momentum, and each tick scans the full lattice. Use real physics/XPBD or calibrated domain models where appropriate.
 
     node --test tests/local-motion-material.test.mjs
+
+Native runtime/local_steering.gd provides a Godot Vector2 implementation of the same predictive sample model (fixed speed fractions, no side preference), with a headless regression. The caller must exclude the observing body from neighbors; the native function receives no self ID. Not numerically identical to JS.
+
+    godot --headless --path godot-lab -s check_local_steering.gd

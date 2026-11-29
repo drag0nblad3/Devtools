@@ -214,3 +214,7 @@ Sparse observed-cell maps, frontier navigation and bounded contextual reward lea
 ## Local motion and granular transport
 
 Predictive local disc steering, explicit conflict/budget reporting and deterministic discrete material settling. See [local motion and material](docs/local-motion-material.md).
+
+## Causal simulation diagnostics
+
+Fixed-capacity event traces with actor/kind filters, explicit causal links and eviction reporting. See [event trace](docs/event-trace.md).

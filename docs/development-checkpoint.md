@@ -15,3 +15,5 @@ Stage: first emergent batch dddfbdce2309e4cf4f29e21e7da5b5b6b0814b73 passed both
 Latest prior head cffe1230d2eb15885cffec93af08b4825497b258 passed both CI workflows. Added private sparse observed-cell route/frontier memory and contextual bandit learning with reward receipts, tests and docs. Verify CI; next local steering and granular movement.
 
 Stage: added local velocity sampling with closest-approach prediction and material-conserving 2D/3D granular lattice with excavation, seeded settling, and tests. Prior head 92d69d87e9332366ef00a7d455ccfdf89d14484c. Verify CI. Next: native local steering and budget-aware runtime work.
+
+Stage: private learning/map head 92d69d87e9332366ef00a7d455ccfdf89d14484c passed both workflows. Native local steering plus bounded causal event journal added, with Godot and Node checks. Verify newest CI. No game changes.
