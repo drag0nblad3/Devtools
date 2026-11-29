@@ -1,0 +1,72 @@
+{
+  "profiles": [
+    {
+      "id": "phone_portrait",
+      "size": [
+        360,
+        800
+      ],
+      "insets": [
+        12,
+        42,
+        12,
+        24
+      ],
+      "minTarget": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "phone_landscape",
+      "size": [
+        800,
+        360
+      ],
+      "insets": [
+        42,
+        12,
+        24,
+        18
+      ],
+      "minTarget": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "tablet",
+      "size": [
+        1024,
+        768
+      ],
+      "insets": [
+        12,
+        16,
+        12,
+        16
+      ],
+      "minTarget": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "desktop",
+      "size": [
+        1280,
+        720
+      ],
+      "insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minTarget": [
+        44,
+        44
+      ]
+    }
+  ]
+}

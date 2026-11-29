@@ -82,6 +82,10 @@ Create explicitly allowlisted, reproducible asset bundles and verify SHA-256 int
 
 Validated quaternion tracks, looping and blend sampling, event marker windows and a Godot Animation adapter. See [animation](docs/animation.md).
 
+## Responsive UI auditing
+
+Apply explicit safe-area insets, audit touch targets and overlaps, and capture portrait/landscape/tablet/desktop fixtures. See [UI audit](docs/ui-audit.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
