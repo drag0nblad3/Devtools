@@ -126,6 +126,9 @@ jobs:
           godot --headless --path godot-lab -s check_agent_clock.gd 2>&1 | tee /tmp/agent-clock.log
           grep -q DEVTOOLS_AGENT_CLOCK_OK /tmp/agent-clock.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/agent-clock.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_spatial_points.gd 2>&1 | tee /tmp/spatial-points.log
+          grep -q DEVTOOLS_SPATIAL_POINTS_OK /tmp/spatial-points.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/spatial-points.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

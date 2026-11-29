@@ -33,3 +33,5 @@ Stage: native scheduling head a1160c6cf05cbb53e96b6bcbe56328d7deb7c9ec passed bo
 Latest previous head 1f8ee07316dcc9d52027955a607f7cd85fda2025 passed both CI workflows. Added atomic revisioned state deltas and packed numeric entity storage with bounded revision-aware queries. Verify CI; next 3D index and reusable behavior execution. No consumer changes.
 
 Stage: added dynamic moving AABB spatial index, sphere queries, segment slab, 1500-object brute-force oracle and receipt-based finite-state machine with checkpoint parity. Prior head c7794ee76b2ed7e77e0aac038c860907e616d21e. Verify CI. Next native moving index and dependency jobs.
+
+Stage: state/entity head c7794ee76b2ed7e77e0aac038c860907e616d21e passed both CI workflows. Native point spatial hash and dependency DAG jobs added with exhaustive oracle and failure propagation tests. Verify newest CI. Next general world chunk streaming and test instrumentation.

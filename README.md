@@ -246,3 +246,7 @@ Atomic revisioned record deltas, bounded history, dense numeric columns and revi
 ## Moving 3D objects and behavior states
 
 Dynamic multi-cell AABB index with bounded proximity queries, segment tests and serializable receipt-driven state machines. See [spatial and behavior](docs/spatial-behavior.md).
+
+## Native spatial queries and dependency jobs
+
+Moving 3D point index with oracle validation and bounded DAG-aware cooperative execution. See [native spatial queries and jobs](docs/native-spatial-jobs.md).
