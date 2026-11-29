@@ -262,3 +262,7 @@ Seed-matched parameter candidate evaluation with independent holdout, and bounde
 ## Native entities and dirty records
 
 Packed Godot numeric entity table with atomic writes and coalescing revisioned dirty IDs. See [native entities](docs/native-entities.md).
+
+## Reusable background worker execution
+
+Persistent Godot numeric workers and dynamic Node worker mapping with bounded queues and result validation. See [general workers](docs/general-workers.md).

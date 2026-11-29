@@ -1,0 +1,140 @@
+extends RefCounted
+## Persistent workers for trusted pure numeric kernels. Main-thread public API.
+## No scene objects, Nodes, Resources, or mutable shared world data in job payloads.
+var _threads: Array[Thread] = []
+var _mutex := Mutex.new()
+var _wake := Semaphore.new()
+var _pending: Array[Dictionary] = []
+var _completed: Array[Dictionary] = []
+var _active: Dictionary = {}
+var _cancelled: Dictionary = {}
+var _revision: int = 0
+var _serial: int = 0
+var _capacity: int = 0
+var _stopping: bool = false
+var _kernel: Callable
+
+func start(kernel: Callable, workers: int = 2, capacity: int = 16) -> bool:
+	if not _threads.is_empty() or not kernel.is_valid() or workers < 1 or workers > 8 or capacity < workers or capacity > 256:
+		return false
+	_kernel = kernel
+	_capacity = capacity
+	_stopping = false
+	for i: int in range(workers):
+		var thread := Thread.new()
+		if thread.start(_run) != OK:
+			shutdown()
+			return false
+		_threads.append(thread)
+	return true
+
+func set_revision(value: int) -> bool:
+	_mutex.lock()
+	if value < _revision:
+		_mutex.unlock()
+		return false
+	if value != _revision:
+		_revision = value
+		_pending.clear()
+		_completed.clear()
+	_mutex.unlock()
+	return true
+
+func submit(input: PackedFloat64Array, revision: int, priority: int = 0) -> int:
+	if _threads.is_empty() or input.size() > 2000000 or priority < -1000000 or priority > 1000000:
+		return -1
+	_mutex.lock()
+	if _stopping or revision != _revision or _pending.size()+_completed.size()+_active.size() >= _capacity or _serial >= 9223372036854775806:
+		_mutex.unlock()
+		return -1
+	_serial += 1
+	var id: int = _serial
+	_pending.append({"id":id,"revision":revision,"priority":priority,"input":input.duplicate()})
+	_mutex.unlock()
+	_wake.post()
+	return id
+
+func cancel(id: int) -> bool:
+	_mutex.lock()
+	for i: int in range(_pending.size()):
+		if _pending[i]["id"] == id:
+			_pending.remove_at(i)
+			_mutex.unlock()
+			return true
+	for i: int in range(_completed.size()):
+		if _completed[i]["id"] == id:
+			_completed.remove_at(i)
+			_mutex.unlock()
+			return true
+	if _active.has(id):
+		_cancelled[id] = true
+		_mutex.unlock()
+		return true
+	_mutex.unlock()
+	return false
+
+func drain(max_results: int = 256) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if max_results < 1:
+		return out
+	_mutex.lock()
+	var n: int = mini(max_results,_completed.size())
+	for i: int in range(n):
+		out.append(_completed[i])
+	_completed = _completed.slice(n)
+	_mutex.unlock()
+	return out
+
+func stats() -> Dictionary:
+	_mutex.lock()
+	var result: Dictionary = {"pending":_pending.size(),"active":_active.size(),"completed":_completed.size(),"revision":_revision}
+	_mutex.unlock()
+	return result
+
+func _run() -> void:
+	while true:
+		_wake.wait()
+		_mutex.lock()
+		if _stopping:
+			_mutex.unlock()
+			return
+		if _pending.is_empty():
+			_mutex.unlock()
+			continue
+		var best: int = 0
+		for i: int in range(1,_pending.size()):
+			if _pending[i]["priority"] > _pending[best]["priority"]:
+				best = i
+		var job: Dictionary = _pending[best]
+		_pending.remove_at(best)
+		var id: int = job["id"]
+		_active[id] = true
+		_mutex.unlock()
+		# The kernel must be a pure, thread-safe function with bounded runtime.
+		var result: Variant = _kernel.call(job["input"])
+		var valid: bool = result is PackedFloat64Array and result.size() <= 2000000
+		if valid:
+			for x: float in result:
+				if not is_finite(x):
+					valid = false
+					break
+		_mutex.lock()
+		_active.erase(id)
+		if not _stopping and not _cancelled.has(id) and job["revision"] == _revision:
+			_completed.append({"id":id,"revision":job["revision"],"status":"complete" if valid else "failed","output":result if valid else PackedFloat64Array()})
+		_cancelled.erase(id)
+		_mutex.unlock()
+
+func shutdown() -> void:
+	_mutex.lock()
+	_stopping = true
+	_pending.clear()
+	_completed.clear()
+	_mutex.unlock()
+	for thread: Thread in _threads:
+		_wake.post()
+	for thread: Thread in _threads:
+		thread.wait_to_finish()
+	_threads.clear()
+	_wake = Semaphore.new()
+	_kernel = Callable()

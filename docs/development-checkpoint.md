@@ -41,3 +41,5 @@ Stage: portable moving index/behavior head 2e7aa0893fda7a55bd4b53a808df98f2ba9fa
 Stage: native spatial/dependency head 27b55771ed40f0ca10c56e5625843787b065118e passed both CI workflows. Added explicit parameter candidate evaluation with paired train/disjoint holdout, constraints and trial cap; nested inclusive/exclusive profiling with bounded recent samples. Latest world streaming and tuning/profiling require final CI. Next: native packed entities, actual worker pipelines, compatibility and integration tools. No consumer changes.
 
 Previous head 1568db34f4054f02118f914f5ebef069fd290399 passed both workflows. Added native packed numeric table, batch writes, 10000-entity fixture and portable coalescing dirty journal. Verify CI; next reusable native worker execution. No consumer changes.
+
+Stage: added reusable native numeric worker pool, stale/cancelled result suppression and bounded drain; dynamic Node parallel map with trusted local modules, timeout cleanup and task failure isolation. Verify CI including native entity head 537e3f8d841ca747ce920e4d850e6fbc8aad719c. Next integration inventory and reusable incremental simulation buffers.

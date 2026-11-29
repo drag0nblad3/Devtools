@@ -132,6 +132,9 @@ jobs:
           godot --headless --path godot-lab -s check_entity_table.gd 2>&1 | tee /tmp/entity-table.log
           grep -q DEVTOOLS_ENTITY_TABLE_OK /tmp/entity-table.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/entity-table.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_numeric_workers.gd 2>&1 | tee /tmp/numeric-workers.log
+          grep -q DEVTOOLS_NUMERIC_WORKERS_OK /tmp/numeric-workers.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/numeric-workers.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
