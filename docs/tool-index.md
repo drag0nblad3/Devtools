@@ -13,7 +13,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
-| AI utility and planning | decision.md; native-physics-ai.md | lib/decision.mjs; runtime/utility_ai.gd |
+| AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
 | Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
 | Mesh reduction | simplification.md | bin/simplify.mjs |
 | Terrain and architecture | terrain.md; districts.md | bin/terrain.mjs; bin/district.mjs |

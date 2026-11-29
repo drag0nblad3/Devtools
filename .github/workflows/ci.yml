@@ -33,3 +33,4 @@ jobs:
       - run: node bin/portal-bench.mjs
       - run: node bin/routing-gate.mjs
       - run: node examples/simulation.mjs
+      - run: node examples/policy-comparison.mjs
