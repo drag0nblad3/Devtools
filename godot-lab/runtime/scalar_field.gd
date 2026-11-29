@@ -1,0 +1,136 @@
+extends RefCounted
+## Stable, face-connected diffusion; publish only a fully completed field step.
+var _shape: Vector3i
+var _data := PackedFloat64Array()
+var _next := PackedFloat64Array()
+var _solid := PackedByteArray()
+var _edges := PackedByteArray()
+var _cursor: int = -1
+var _coefficients: Vector3
+var _decay: float = 0.0
+
+func configure(shape: Vector3i, blocked: Array[Vector3i] = []) -> bool:
+	if _cursor >= 0 or shape.x < 1 or shape.y < 1 or shape.z < 1 or shape.x > 2000000 or shape.y > 2000000 or shape.z > 2000000 or shape.x * shape.y * shape.z > 2000000:
+		return false
+	for p: Vector3i in blocked:
+		if p.x < 0 or p.y < 0 or p.z < 0 or p.x >= shape.x or p.y >= shape.y or p.z >= shape.z:
+			return false
+	_shape = shape
+	var n: int = shape.x * shape.y * shape.z
+	_data.resize(n)
+	_data.fill(0.0)
+	_next.resize(n)
+	_next.fill(0.0)
+	_solid.resize(n)
+	_solid.fill(0)
+	_edges.resize(n)
+	_edges.fill(0)
+	for p: Vector3i in blocked:
+		_solid[_index(p)] = 1
+	var plane: int = shape.x * shape.y
+	for z: int in range(shape.z):
+		for y: int in range(shape.y):
+			for x: int in range(shape.x):
+				var i: int = x + shape.x * y + plane * z
+				if _solid[i] != 0:
+					continue
+				if x + 1 < shape.x and _solid[i + 1] == 0:
+					_edges[i] |= 1
+				if y + 1 < shape.y and _solid[i + shape.x] == 0:
+					_edges[i] |= 2
+				if z + 1 < shape.z and _solid[i + plane] == 0:
+					_edges[i] |= 4
+	return true
+
+func _index(p: Vector3i) -> int:
+	if p.x < 0 or p.y < 0 or p.z < 0 or p.x >= _shape.x or p.y >= _shape.y or p.z >= _shape.z:
+		return -1
+	return p.x + _shape.x * (p.y + _shape.y * p.z)
+
+func sample(p: Vector3i) -> float:
+	var i: int = _index(p)
+	return _data[i] if i >= 0 else NAN
+
+func deposit(p: Vector3i, amount: float) -> bool:
+	var i: int = _index(p)
+	if _cursor >= 0 or i < 0 or _solid[i] != 0 or not is_finite(amount) or amount < 0.0 or not is_finite(_data[i] + amount):
+		return false
+	_data[i] += amount
+	return true
+
+func withdraw(p: Vector3i, amount: float) -> float:
+	var i: int = _index(p)
+	if _cursor >= 0 or i < 0 or not is_finite(amount) or amount < 0.0:
+		return NAN
+	var removed: float = minf(amount, _data[i])
+	_data[i] -= removed
+	return removed
+
+func total() -> float:
+	var sum: float = 0.0
+	for v: float in _data:
+		sum += v
+	return sum
+
+func snapshot() -> PackedFloat64Array:
+	return _data.duplicate()
+
+func begin_step(coefficients: Vector3, decay: float = 0.0) -> bool:
+	if _data.is_empty() or _cursor >= 0 or not coefficients.is_finite() or coefficients.x < 0.0 or coefficients.y < 0.0 or coefficients.z < 0.0 or 2.0 * (coefficients.x + coefficients.y + coefficients.z) > 1.0 or not is_finite(decay) or decay < 0.0 or decay > 1.0:
+		return false
+	_coefficients = coefficients
+	_decay = decay
+	_cursor = 0
+	return true
+
+func cancel_step() -> bool:
+	if _cursor < 0:
+		return false
+	_cursor = -1
+	return true
+
+func advance(budget: int) -> Dictionary:
+	if _cursor < 0 or budget < 1:
+		return {"status":"invalid","used":0}
+	var w: int = _shape.x
+	var plane: int = w * _shape.y
+	var a: Vector3 = _coefficients
+	var used: int = mini(budget, _data.size() - _cursor)
+	var end: int = _cursor + used
+	for i: int in range(_cursor, end):
+		if _solid[i] != 0:
+			_next[i] = 0.0
+			continue
+		var incoming: float = 0.0
+		var outgoing: float = 0.0
+		if (_edges[i] & 1) != 0:
+			incoming += _data[i + 1] * a.x
+			outgoing += a.x
+		if i % w > 0 and (_edges[i - 1] & 1) != 0:
+			incoming += _data[i - 1] * a.x
+			outgoing += a.x
+		if (_edges[i] & 2) != 0:
+			incoming += _data[i + w] * a.y
+			outgoing += a.y
+		if i >= w and (_edges[i - w] & 2) != 0:
+			incoming += _data[i - w] * a.y
+			outgoing += a.y
+		if (_edges[i] & 4) != 0:
+			incoming += _data[i + plane] * a.z
+			outgoing += a.z
+		if i >= plane and (_edges[i - plane] & 4) != 0:
+			incoming += _data[i - plane] * a.z
+			outgoing += a.z
+		var value: float = (incoming + _data[i] * maxf(0.0, 1.0 - outgoing)) * (1.0 - _decay)
+		if not is_finite(value):
+			_cursor = -1
+			return {"status":"overflow","used":i - (end - used) + 1}
+		_next[i] = value
+	_cursor = end
+	if _cursor < _data.size():
+		return {"status":"pending","used":used,"remaining":_data.size() - _cursor}
+	var swap: PackedFloat64Array = _data
+	_data = _next
+	_next = swap
+	_cursor = -1
+	return {"status":"complete","used":used,"remaining":0}

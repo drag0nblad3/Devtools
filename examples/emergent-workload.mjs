@@ -14,7 +14,7 @@ export function workload(seed=19,{count=300,ticks=120}={}){
    // World adapter supplies only a local measurement. Individual policy sees only private facts.
    const [gx,gy]=field.gradient(p.x,p.y);
    agent.observe({gradientX:Math.sign(gx),gradientY:Math.sign(gy),atSignal:field.get(p.x,p.y)>.03},now);
-   const q=agent.decide(now,v=>({goals:[{id:"respond",features:{value:1},target:{acted:true}}],actions:[
+   const q=agent.decide(now,v=>({goals:[{id:"respond",legal:true,features:{value:1},target:{acted:true}}],actions:[
     {id:v.facts.heard||v.facts.atSignal?"deposit":"explore",requires:{acted:false},effects:{acted:true},cost:1}
    ]}),{maxExpansions:8,maxStates:16});
    counts.decisions++;

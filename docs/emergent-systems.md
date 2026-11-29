@@ -9,3 +9,9 @@ These are independent, engine-neutral building blocks for decentralized agents, 
 Use separate clocks for fixed-rate world physics and slower/asynchronous cognition. Use explicit environmental deposits and observations, not shared agent memory. A consumer may integrate clock wakeups with stimuli, choose a local gradient to influence movement, and validate physical action legality before supplying receipts to LocalAgent.
 
     node --test tests/emergent-systems.test.mjs
+
+## Godot sliced diffusion
+
+The native runtime/scalar_field.gd uses packed arrays and immutable published snapshots during a step. Configure a Vector3i grid and optional blocked cells; deposit/withdraw between steps, begin_step with per-axis coefficients and decay, then advance with a bounded cell count until complete. Readers see the preceding completed field throughout; mutations during a step are rejected. Cancel leaves published state unchanged. This is a main-thread cooperative slice, not parallel computation. Grid setup and explicit snapshot/total scans are not sliced; profile before using large fields. No guarantee of exact floating-point parity with JavaScript (Godot Vector3 coefficient precision may differ).
+
+    godot --headless --path godot-lab -s check_scalar_field.gd
