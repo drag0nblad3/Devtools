@@ -230,3 +230,7 @@ Integrity-checked deterministic sessions and explicit restoration of scheduler, 
 ## Resource transactions and adaptive work
 
 Atomic resource exchange, individual need meters with hysteresis, weighted resumable work budgets and opt-in timing feedback. See [resources and budgets](docs/resources-budgets.md).
+
+## Native population scheduling
+
+Indexed due-time Godot scheduling and a 1,000-agent cadence and fairness regression. See [native agent clock](docs/native-agent-clock.md).

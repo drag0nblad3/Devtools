@@ -23,3 +23,5 @@ Stage: local motion/material head 53231a7377c010306da12a0d1de27bb9f4f2b0e3 passe
 Latest previous head 8f3e2cefdd1d372dfe903346cf8e243cf93e440e passed both CI workflows. Added versioned checkpoint envelope, incremental deterministic session, scheduler/granular/learner save-restore and exact replay tests. Verify CI; next resource transactions and work scheduling. No consumer changes.
 
 Stage: added atomic integer resource transactions, independent needs with hysteresis, weighted work grants and opt-in adaptive budget feedback, tests and docs. Prior head 5a75b4a36191d354e604b075f6ca98c3a28a3658. Next: native scheduler and scaling fixture. Verify both CI suites.
+
+Stage: checkpoint head 5a75b4a36191d354e604b075f6ca98c3a28a3658 passed both workflows. Added native due-time heap, 1000-agent cadence/work fairness fixture and headless test; verify latest full CI. No game changes.

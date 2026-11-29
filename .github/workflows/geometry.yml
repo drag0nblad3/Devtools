@@ -123,6 +123,9 @@ jobs:
           godot --headless --path godot-lab -s check_local_steering.gd 2>&1 | tee /tmp/local-steering.log
           grep -q DEVTOOLS_LOCAL_STEERING_OK /tmp/local-steering.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-steering.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_agent_clock.gd 2>&1 | tee /tmp/agent-clock.log
+          grep -q DEVTOOLS_AGENT_CLOCK_OK /tmp/agent-clock.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/agent-clock.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
