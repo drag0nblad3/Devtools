@@ -10,7 +10,7 @@ func _run() -> void:
 		quit(1)
 		return
 	for entry: Dictionary in data["loops"]:
-		var source := load("res://ambient/" + str(entry["file"])) as AudioStreamWAV
+		var source := AudioStreamWAV.load_from_file("res://ambient/" + str(entry["file"]), {"compress/mode": 0})
 		var stream := Ambient.build(source, int(entry["loopBegin"]), int(entry["loopEnd"]))
 		if stream == null or stream == source or stream.loop_mode != AudioStreamWAV.LOOP_FORWARD or stream.loop_begin != 0 or stream.loop_end != int(entry["loopEnd"]) or absf(stream.get_length() - float(entry["duration"])) > 0.025:
 			push_error("Ambient loop import failed")
