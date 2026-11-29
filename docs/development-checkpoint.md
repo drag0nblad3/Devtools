@@ -43,3 +43,5 @@ Stage: native spatial/dependency head 27b55771ed40f0ca10c56e5625843787b065118e p
 Previous head 1568db34f4054f02118f914f5ebef069fd290399 passed both workflows. Added native packed numeric table, batch writes, 10000-entity fixture and portable coalescing dirty journal. Verify CI; next reusable native worker execution. No consumer changes.
 
 Stage: added reusable native numeric worker pool, stale/cancelled result suppression and bounded drain; dynamic Node parallel map with trusted local modules, timeout cleanup and task failure isolation. Verify CI including native entity head 537e3f8d841ca747ce920e4d850e6fbc8aad719c. Next integration inventory and reusable incremental simulation buffers.
+
+Stage: native entity head 537e3f8d841ca747ce920e4d850e6fbc8aad719c passed both CI workflows. Added read-only runtime dependency closure, hashes, target drift and pack recipe planner; tests actual AI and worker dependencies. Native worker head 35e40b70b2c5878c997247e70f492f3a5f70a59e toolkit passed, Godot pending at last check. Verify latest CI. No consumer changes.

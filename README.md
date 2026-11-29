@@ -266,3 +266,7 @@ Packed Godot numeric entity table with atomic writes and coalescing revisioned d
 ## Reusable background worker execution
 
 Persistent Godot numeric workers and dynamic Node worker mapping with bounded queues and result validation. See [general workers](docs/general-workers.md).
+
+## Cross-project tool adoption
+
+Read-only transitive runtime bundle planning and destination drift checks. See [tool bundle](docs/tool-bundle.md).
