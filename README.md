@@ -86,6 +86,10 @@ Validated quaternion tracks, looping and blend sampling, event marker windows an
 
 Apply explicit safe-area insets, audit touch targets and overlaps, and capture portrait/landscape/tablet/desktop fixtures. See [UI audit](docs/ui-audit.md).
 
+## Pathfinding and routing
+
+Deterministic weighted grids, A*/Dijkstra, resumable search, coarse corridor refinement and multi-goal flow fields. See [pathfinding](docs/pathfinding.md) and `node bin/pathbench.mjs`.
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

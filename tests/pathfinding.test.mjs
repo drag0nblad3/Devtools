@@ -1,0 +1,17 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {Grid,Search,findPath,flowField,coarseRoute,verifyPath,randomGrid} from "../lib/pathfinding.mjs";
+test("open diagonal cost",()=>assert.ok((()=>Math.abs(findPath(new Grid(12,12),0,143).cost-11*Math.SQRT2)<1e-9)()));
+test("blocked diagonal corner",()=>assert.ok((()=>findPath(new Grid(2,2,[1,0,0,1]),0,3).status==="unreachable")()));
+test("orthogonal routing",()=>assert.ok((()=>findPath(new Grid(5,5,null,false),0,24).cost===8)()));
+test("weighted terrain detour",()=>assert.ok((()=>{const g=new Grid(3,2,[1,100,1,1,1,1],false);return findPath(g,0,2).cost===4})()));
+test("start equals goal",()=>assert.ok((()=>findPath(new Grid(1,1),0,0).cost===0)()));
+test("blocked endpoint",()=>assert.ok((()=>findPath(new Grid(2,1,[0,1]),0,1).status==="unreachable")()));
+test("budget exhaustion explicit",()=>assert.ok((()=>findPath(new Grid(20,20),0,399,{maxExpansions:2}).status==="budget")()));
+test("incremental equivalence",()=>assert.ok((()=>{const g=randomGrid(17,24,24,.12),q=new Search(g,0,g.n-1);while(q.status==="pending")q.step(1);return JSON.stringify(q.result())===JSON.stringify(findPath(g,0,g.n-1))})()));
+test("A star equals Dijkstra on 20 seeded maps",()=>assert.ok((()=>Array.from({length:20},(_,i)=>randomGrid(i+31,20,18)).every(g=>{const a=findPath(g,0,g.n-1),b=findPath(g,0,g.n-1,{weight:0});return a.status===b.status&&(a.cost===null||Math.abs(a.cost-b.cost)<1e-8)}))()));
+test("flow equals Dijkstra with weighted reverse costs",()=>assert.ok((()=>{const g=randomGrid(21,12,10,.1),f=flowField(g,[g.n-1]);return Array.from({length:g.n},(_,i)=>i).filter(i=>g.pass(i)).every(i=>{const r=findPath(g,i,g.n-1,{weight:0});return r.cost===null?!Number.isFinite(f.dist[i]):Math.abs(r.cost-f.dist[i])<1e-8})})()));
+test("coarse path legal or complete fallback",()=>assert.ok((()=>Array.from({length:12},(_,i)=>randomGrid(i,40,40,.19)).every(g=>{const r=coarseRoute(g,0,g.n-1),f=findPath(g,0,g.n-1);return r.status===f.status&&(r.cost===null||Math.abs(verifyPath(g,r.path,0,g.n-1)-r.cost)<1e-8)}))()));
+test("coarse expansion cap",()=>assert.ok((()=>coarseRoute(new Grid(80,80),0,6399,{maxExpansions:3}).expanded<=3)()));
+test("flow chooses cheapest of multiple goals",()=>assert.ok((()=>{const g=new Grid(5,1,[1,1,1,1,1],false),f=flowField(g,[0,4]);return f.dist[1]===1&&f.dist[3]===1&&f.dist[2]===2})()));
+test("path verifier rejects jumps",()=>assert.ok((()=>verifyPath(new Grid(5,5),[0,24],0,24)===null)()));
