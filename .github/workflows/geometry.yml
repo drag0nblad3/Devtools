@@ -18,6 +18,7 @@ jobs:
       - run: node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
       - run: node bin/district.mjs gatehouse 7 godot-lab/districts/gatehouse
       - run: node bin/district.mjs roofed_hall 7 godot-lab/districts/roofed_hall
+      - run: node bin/simplify.mjs examples/simplify.json 140 godot-lab/simplified
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
