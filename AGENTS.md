@@ -1,0 +1,14 @@
+# Devtools agent guide
+
+- Read the consuming game's AGENTS.md/CLAUDE.md first; game constraints take precedence.
+- Keep tooling engine-independent where possible and use Godot 4.5-compatible GDScript where necessary.
+- No game-specific rules or proprietary assets here; never copy credentials, saves or rulebook text.
+- Keep commands explicit, predictable, non-destructive and low-noise. Preserve raw logs; report concise JSON.
+- Use real rendering for graphics validation; never equate software-rendered timing with Android device performance.
+- Use fixed seed, camera, scenario, resolution, renderer and quality for comparisons. Distinguish visual cost from rules/AI time.
+- Run node --test before proposing changes. For Godot code, add real engine smoke tests.
+- No game builds or publishing unless requested. Use a PR; do not modify consumer games as a side effect.
+
+- For nontrivial work use skills/efficient-development/SKILL.md; preserve concise revision-bound checkpoints, inspect scoped context, benchmark first, and summarize failures rather than replaying full logs.
+
+- Start with docs/tool-index.md to select only relevant tool documentation. Keep game-specific rules in the consumer adapter; use reproducible seeds and invariants for simulations.

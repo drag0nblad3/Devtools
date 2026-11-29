@@ -1,0 +1,12 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {compareReports,summarizeRuns} from "../lib/regression.mjs";
+const report=(metrics,extra={})=>({case:"route",workload:"seed-7",engine:"node22",configuration:"exact",hardware:"fixture",metrics,...extra});
+test("regression catches increased operations",()=>assert.equal(compareReports(report({ops:100}),report({ops:120}),[{metric:"ops",relative:.1}]).ok,false));
+test("absolute tolerance near zero",()=>assert.equal(compareReports(report({ops:0}),report({ops:2}),[{metric:"ops",absolute:2}]).ok,true));
+test("higher-is-better and hard limit",()=>assert.equal(compareReports(report({hits:90}),report({hits:85}),[{metric:"hits",direction:"higher",relative:.2,limit:88}]).ok,false));
+test("correctness equality",()=>assert.equal(compareReports(report({cost:1}),report({cost:1.01}),[{metric:"cost",direction:"equal"}]).ok,false));
+test("missing metric fails closed",()=>assert.throws(()=>compareReports(report({ops:1}),report({}),[{metric:"ops"}])));
+test("different seed refused",()=>assert.throws(()=>compareReports(report({ops:1}),report({ops:1},{workload:"seed-8"}),[{metric:"ops"}])));
+test("timing cannot compare different hardware",()=>assert.throws(()=>compareReports(report({ms:1}),report({ms:1},{hardware:"other"}),[{metric:"ms",kind:"timing"}])));
+test("percentiles robust to order",()=>assert.deepEqual(summarizeRuns([5,1,2,4,3]),{count:5,min:1,median:3,p95:5,p99:5,max:5,mean:3}));

@@ -1,0 +1,37 @@
+{
+  "changed": [
+    "lib/pathfinding.mjs",
+    "godot-lab/runtime/grid_route.gd"
+  ],
+  "rules": [
+    {
+      "prefixes": [
+        "lib",
+        "bin",
+        "tests"
+      ],
+      "checks": [
+        "node-tests"
+      ]
+    },
+    {
+      "prefixes": [
+        "godot-lab"
+      ],
+      "checks": [
+        "godot-import",
+        "runtime-tests"
+      ]
+    },
+    {
+      "prefixes": [
+        "docs",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "checks": [
+        "docs-review"
+      ]
+    }
+  ]
+}

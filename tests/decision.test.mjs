@@ -1,0 +1,15 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {rankActions,chooseAction,planFacts,beamPlan} from "../lib/decision.mjs";
+import {Random} from "../lib/simulation.mjs";
+const actions=[{id:"a",legal:true,features:{benefit:.8,risk:.2}},{id:"b",legal:true,features:{benefit:.7,risk:.1}},{id:"illegal",legal:false,features:{benefit:1,risk:0}}];
+const weights={benefit:2,risk:-1};
+test("utility excludes illegal actions and explains scores",()=>{const r=rankActions(actions,weights);assert.deepEqual(r.map(x=>x.id),["a","b"]);assert.equal(r[0].contributions.benefit,1.6);assert.equal(chooseAction(actions,weights).selected.id,"a")});
+test("seeded imperfect policy obeys regret and legality",()=>{const rng=new Random(7),seen=new Set();for(let i=0;i<200;i++){const r=chooseAction(actions,weights,{temperature:1,topK:2,maxRegret:.11,random:()=>rng.next()});assert.ok(r.regret<=.11);seen.add(r.selected.id)}assert.equal(seen.size,2)});
+test("regret guard excludes weak choice",()=>assert.equal(chooseAction(actions,weights,{temperature:1,maxRegret:.05,random:()=>.99}).selected.id,"a"));
+test("no legal action",()=>assert.equal(chooseAction([actions[2]],weights).status,"no_legal_action"));
+const plans=[{id:"get_key",requires:{key:false},effects:{key:true},cost:1},{id:"open",requires:{key:true},effects:{open:true},cost:2},{id:"break",requires:{open:false},effects:{open:true},cost:8}];
+test("fact planner finds cheapest prerequisite plan",()=>{const r=planFacts({key:false,open:false},{open:true},plans);assert.equal(r.cost,3);assert.deepEqual(r.actions,["get_key","open"]);assert.equal(r.final.open,true)});
+test("fact planner detects unreachable and bounded work",()=>{assert.equal(planFacts({key:false},{missing:true},plans).status,"unreachable");assert.equal(planFacts({key:false,open:false},{open:true},plans,{maxExpansions:1}).status,"budget")});
+test("state limit never returns false unreachable",()=>assert.equal(planFacts({key:false,open:false},{open:true},plans,{maxStates:1}).status,"budget"));
+test("beam looks beyond immediate gain and preserves input",()=>{const initial={stage:0,value:0,prepared:false};const adapter={actions:s=>s.stage===0?["quick","prepare"]:s.stage===1?["finish"]:[],apply:(s,a)=>{s.stage++;if(a==="quick")s.value=5;else if(a==="prepare")s.prepared=true;else s.value+=s.prepared?12:1;return s},evaluate:s=>s.value};const r=beamPlan(adapter,initial,{depth:2,width:2});assert.deepEqual(r.actions,["prepare","finish"]);assert.equal(r.score,12);assert.deepEqual(initial,{stage:0,value:0,prepared:false});assert.equal(beamPlan(adapter,initial,{maxEvaluations:1}).status,"budget")});

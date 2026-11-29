@@ -1,0 +1,39 @@
+{
+  "budget": 12,
+  "tasks": [
+    {
+      "id": "reproduce",
+      "cost": 2,
+      "value": 10
+    },
+    {
+      "id": "profile",
+      "cost": 2,
+      "value": 9,
+      "depends": [
+        "reproduce"
+      ]
+    },
+    {
+      "id": "patch",
+      "cost": 4,
+      "value": 15,
+      "depends": [
+        "profile"
+      ]
+    },
+    {
+      "id": "regression",
+      "cost": 3,
+      "value": 14,
+      "depends": [
+        "patch"
+      ]
+    },
+    {
+      "id": "unrelated_refactor",
+      "cost": 8,
+      "value": 2
+    }
+  ]
+}

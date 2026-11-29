@@ -1,0 +1,16 @@
+{
+  "jobs": [
+    {
+      "generator": "geometry",
+      "recipe": "examples/geometry.json"
+    },
+    {
+      "generator": "textures",
+      "recipe": "examples/materials.json"
+    },
+    {
+      "generator": "audio",
+      "recipe": "examples/audio.json"
+    }
+  ]
+}

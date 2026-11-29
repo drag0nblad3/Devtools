@@ -1,0 +1,17 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {extrude,arch,stairs,boxProfile} from "../lib/extrude.mjs";
+import {buildDistrict,staticBatches} from "../lib/district.mjs";
+import {inspect} from "../lib/geometry.mjs";
+test("rectangle volume",()=>assert.ok((()=>{const m=extrude(boxProfile(2,3,4).polygon,4);return m.faces.length===12&&m.vertices.length===8})()));
+test("concave polygon triangulation",()=>assert.ok((()=>{const p=stairs({steps:5});return extrude(p.polygon,p.depth).faces.length===44})()));
+test("bowtie rejected",()=>assert.ok((()=>{try{extrude([[0,0],[1,1],[0,1],[1,0]],1);return false}catch{return true}})()));
+test("orientation normalized",()=>assert.ok((()=>JSON.stringify(extrude([[0,0],[1,0],[1,1],[0,1]],1))===JSON.stringify(extrude([[0,1],[1,1],[1,0],[0,0]],1)))()));
+test("arch opening profile",()=>assert.ok((()=>{const p=arch();return extrude(p.polygon,p.depth).faces.length>80})()));
+test("facade profile",()=>assert.ok((()=>{const p=arch({facade:true});return extrude(p.polygon,p.depth).faces.length>40})()));
+test("deterministic environment",()=>assert.ok((()=>JSON.stringify(buildDistrict({seed:4}))===JSON.stringify(buildDistrict({seed:4})))()));
+test("different seeds vary rubble",()=>assert.ok((()=>JSON.stringify(buildDistrict({seed:4}))!==JSON.stringify(buildDistrict({seed:5})))()));
+test("static batching preserves triangles",()=>assert.ok((()=>{const d=buildDistrict({seed:4}),r=staticBatches(d,extrude,m=>({ok:true,triangles:m.faces.length}));return r.batches.length<r.individual.length&&r.batches.reduce((s,b)=>s+b.triangles,0)===r.triangles})()));
+test("hall geometry",()=>assert.ok((()=>buildDistrict({type:"roofed_hall"}).parts.length>10)()));
+for(const type of ["gatehouse","roofed_hall"])test(type+" all meshes pass inspector",()=>{const r=staticBatches(buildDistrict({type}),extrude,inspect);for(const b of r.batches)assert.ok(inspect(b.mesh).ok,b.id);});
+test("extrusion volume",()=>assert.ok(Math.abs(inspect(extrude([[0,0],[2,0],[2,3],[0,3]],4)).volume-24)<1e-9));

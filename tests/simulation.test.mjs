@@ -1,0 +1,12 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {Random,fingerprint,runTrial,runBatch,replayCheck} from "../lib/simulation.mjs";
+const adapter={create:()=>({x:0,n:0}),step:(s,rng)=>({x:s.x+rng.int(5)-2,n:s.n+1}),done:s=>s.n===20,metrics:s=>({score:s.x}),invariant:s=>s.n>=0&&Number.isInteger(s.x)};
+test("PRNG deterministic and bounded",()=>{const a=new Random(7),b=new Random(7);for(let i=0;i<1000;i++){const x=a.int(13);assert.equal(x,b.int(13));assert.ok(x>=0&&x<13)}});
+test("canonical key order",()=>assert.equal(fingerprint({a:1,b:[2,3]}),fingerprint({b:[2,3],a:1})));
+test("reject nonfinite and sparse values",()=>{assert.throws(()=>fingerprint({x:Infinity}));assert.throws(()=>fingerprint(Array(3)))});
+test("reproducible trace and outcome",()=>{const a=runTrial(adapter,5,{traceEvery:3});assert.equal(a.status,"complete");assert.equal(a.steps,20);assert.equal(a.trace.at(-1).step,20);assert.deepEqual(a,runTrial(adapter,5,{traceEvery:3}));assert.ok(replayCheck(adapter,a,{traceEvery:3}).ok)});
+test("detect changed logic and first divergence",()=>{const a=runTrial(adapter,5,{traceEvery:1}),b={...adapter,step:(s,rng)=>({x:s.x+rng.int(5)-1,n:s.n+1})};const r=replayCheck(b,a,{traceEvery:1});assert.equal(r.ok,false);assert.equal(r.firstDivergenceStep,1)});
+test("limit is separate from completion",()=>assert.equal(runTrial(adapter,1,{maxSteps:5}).status,"limit"));
+test("invariant failure retains seed and step",()=>{const r=runTrial({...adapter,invariant:s=>s.n<3||"bad state"},15);assert.equal(r.status,"failed");assert.equal(r.seed,15);assert.equal(r.steps,3);assert.equal(r.error,"bad state")});
+test("batch reports signed outcomes and distinct counts",()=>{const b=runBatch(adapter,[1,2,3,4]);assert.equal(b.counts.complete,4);assert.equal(b.metrics.score.count,4);assert.equal(b.metrics.score.min,Math.min(...b.results.map(r=>r.metrics.score)));assert.throws(()=>runBatch(adapter,[0,4294967296]))});

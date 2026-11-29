@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {compactLog,taskPlan,changePlan} from "../lib/workflow.mjs";
+test("log keeps first error and final status",()=>assert.ok((()=>{const l=compactLog("hello\nERROR: failed\n"+Array(150).fill("noise").join("\n")+"\nexit 1");return l.errorHits===1&&l.excerpt.includes("ERROR: failed")&&l.excerpt.includes("exit 1")&&l.omittedLines>100})()));
+test("deduplicates repeated failure",()=>assert.ok((()=>compactLog("ERROR: failed\nERROR: failed\nERROR: failed").errors[0].count===3)()));
+test("ANSI removal",()=>assert.ok((()=>!compactLog("\x1b[31mERROR: red\x1b[0m").excerpt.includes("\x1b"))()));
+test("budget and dependency",()=>assert.ok((()=>{const p=taskPlan({budget:5,tasks:[{id:"a",cost:2,value:4},{id:"b",cost:3,value:10,depends:["a"]},{id:"c",cost:6,value:30}]});return p.selected.join(",")==="a,b"&&p.remaining===0})()));
+test("blocked prerequisite",()=>assert.ok((()=>taskPlan({budget:10,tasks:[{id:"a",status:"blocked",cost:1,value:1},{id:"b",cost:1,value:10,depends:["a"]}]}).selected.length===0)()));
+test("dependency cycle",()=>assert.ok((()=>{try{taskPlan({budget:10,tasks:[{id:"a",cost:1,value:1,depends:["b"]},{id:"b",cost:1,value:1,depends:["a"]}]});return false}catch{return true}})()));
+test("change scope",()=>assert.ok((()=>changePlan(["lib/a.mjs"],[{prefixes:["lib"],checks:["node"]}]).checks[0]==="node")()));
+test("unknown files fail open to full suite",()=>assert.ok((()=>changePlan(["elsewhere"],[{prefixes:["lib"],checks:["node"]}]).fullSuite)()));

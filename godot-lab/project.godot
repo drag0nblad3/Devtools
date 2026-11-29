@@ -1,0 +1,7 @@
+; Independent Devtools geometry import fixture.
+config_version=5
+[application]
+config/name="Devtools Geometry Lab"
+config/features=PackedStringArray("4.5","GL Compatibility")
+[rendering]
+renderer/rendering_method="gl_compatibility"

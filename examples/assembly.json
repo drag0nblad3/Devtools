@@ -1,0 +1,470 @@
+{
+  "id": "SurveyAutomaton",
+  "maxTriangles": 1600,
+  "parts": [
+    {
+      "id": "Body",
+      "role": "structure",
+      "color": "#586f79",
+      "geometry": {
+        "segments": 16,
+        "lods": [
+          16,
+          8,
+          4
+        ],
+        "flat": true,
+        "rings": [
+          {
+            "y": 0.55,
+            "rx": 0.26,
+            "rz": 0.2,
+            "exponent": 0.5
+          },
+          {
+            "y": 0.7,
+            "rx": 0.48,
+            "rz": 0.27,
+            "exponent": 0.4
+          },
+          {
+            "y": 1.2,
+            "rx": 0.45,
+            "rz": 0.25,
+            "exponent": 0.4
+          },
+          {
+            "y": 1.35,
+            "rx": 0.24,
+            "rz": 0.2,
+            "exponent": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "HeadPivot",
+      "parent": "Body",
+      "position": [
+        0,
+        1.35,
+        0
+      ],
+      "role": "armor",
+      "color": "#b6a274",
+      "geometry": {
+        "segments": 16,
+        "lods": [
+          16,
+          8,
+          4
+        ],
+        "flat": true,
+        "rings": [
+          {
+            "y": 0,
+            "rx": 0.15,
+            "rz": 0.17
+          },
+          {
+            "y": 0.09,
+            "rx": 0.27,
+            "rz": 0.22,
+            "exponent": 0.5
+          },
+          {
+            "y": 0.35,
+            "rx": 0.2,
+            "rz": 0.2,
+            "exponent": 0.5
+          },
+          {
+            "y": 0.42,
+            "rx": 0.13,
+            "rz": 0.13
+          }
+        ]
+      }
+    },
+    {
+      "id": "LeftShoulder",
+      "parent": "Body",
+      "position": [
+        -0.48,
+        1.13,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.15
+      ],
+      "role": "armor",
+      "color": "#a2a99b",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.15,
+            "rz": 0.16
+          },
+          {
+            "at": [
+              -0.12,
+              -0.2,
+              0
+            ],
+            "rx": 0.14,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              -0.16,
+              -0.45,
+              0.04
+            ],
+            "rx": 0.1,
+            "rz": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "LeftElbow",
+      "parent": "LeftShoulder",
+      "position": [
+        -0.16,
+        -0.45,
+        0.04
+      ],
+      "role": "structure",
+      "color": "#6a8b96",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.1,
+            "rz": 0.1
+          },
+          {
+            "at": [
+              -0.08,
+              -0.14,
+              0.1
+            ],
+            "rx": 0.13,
+            "rz": 0.12
+          },
+          {
+            "at": [
+              -0.13,
+              -0.27,
+              0.23
+            ],
+            "rx": 0.08,
+            "rz": 0.09
+          }
+        ]
+      }
+    },
+    {
+      "id": "LeftHip",
+      "parent": "Body",
+      "position": [
+        -0.23,
+        0.6,
+        0
+      ],
+      "role": "armor",
+      "color": "#a2a99b",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.14,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              -0.07,
+              -0.26,
+              0.04
+            ],
+            "rx": 0.17,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              -0.07,
+              -0.54,
+              0
+            ],
+            "rx": 0.12,
+            "rz": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "id": "LeftFoot",
+      "parent": "LeftHip",
+      "position": [
+        -0.07,
+        -0.54,
+        0
+      ],
+      "meshOffset": [
+        0,
+        0,
+        -0.06
+      ],
+      "role": "structure",
+      "color": "#586f79",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "rings": [
+          {
+            "y": -0.06,
+            "rx": 0.16,
+            "rz": 0.26,
+            "exponent": 0.4
+          },
+          {
+            "y": 0.08,
+            "rx": 0.13,
+            "rz": 0.19,
+            "exponent": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "RightShoulder",
+      "parent": "Body",
+      "position": [
+        0.48,
+        1.13,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.15
+      ],
+      "role": "armor",
+      "color": "#a2a99b",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.15,
+            "rz": 0.16
+          },
+          {
+            "at": [
+              0.12,
+              -0.2,
+              0
+            ],
+            "rx": 0.14,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              0.16,
+              -0.45,
+              0.04
+            ],
+            "rx": 0.1,
+            "rz": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RightElbow",
+      "parent": "RightShoulder",
+      "position": [
+        0.16,
+        -0.45,
+        0.04
+      ],
+      "role": "structure",
+      "color": "#6a8b96",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.1,
+            "rz": 0.1
+          },
+          {
+            "at": [
+              0.08,
+              -0.14,
+              0.1
+            ],
+            "rx": 0.13,
+            "rz": 0.12
+          },
+          {
+            "at": [
+              0.13,
+              -0.27,
+              0.23
+            ],
+            "rx": 0.08,
+            "rz": 0.09
+          }
+        ]
+      }
+    },
+    {
+      "id": "RightHip",
+      "parent": "Body",
+      "position": [
+        0.23,
+        0.6,
+        0
+      ],
+      "role": "armor",
+      "color": "#a2a99b",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "path": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "rx": 0.14,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              0.07,
+              -0.26,
+              0.04
+            ],
+            "rx": 0.17,
+            "rz": 0.14
+          },
+          {
+            "at": [
+              0.07,
+              -0.54,
+              0
+            ],
+            "rx": 0.12,
+            "rz": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "id": "RightFoot",
+      "parent": "RightHip",
+      "position": [
+        0.07,
+        -0.54,
+        0
+      ],
+      "meshOffset": [
+        0,
+        0,
+        -0.06
+      ],
+      "role": "structure",
+      "color": "#586f79",
+      "geometry": {
+        "segments": 12,
+        "lods": [
+          12,
+          6,
+          3
+        ],
+        "flat": true,
+        "rings": [
+          {
+            "y": -0.06,
+            "rx": 0.16,
+            "rz": 0.26,
+            "exponent": 0.4
+          },
+          {
+            "y": 0.08,
+            "rx": 0.13,
+            "rz": 0.19,
+            "exponent": 0.4
+          }
+        ]
+      }
+    }
+  ]
+}

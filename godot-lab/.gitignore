@@ -1,0 +1,12 @@
+.godot/
+generated/
+assemblies/
+shots/
+districts/
+simplified/
+materials/
+terrain/
+audio/
+animations/
+branches/
+ambient/

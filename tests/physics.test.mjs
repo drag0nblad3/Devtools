@@ -1,0 +1,13 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {ballistic,sphereSweep,planeImpact,impulse,bounceStep,FixedStepper} from "../lib/physics.mjs";
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+test("analytic ballistic position",()=>{const a=ballistic([0,10,0],[2,0,0],[0,-10,0],1);assert.deepEqual(a.position,[2,5,0]);assert.deepEqual(a.velocity,[2,-10,0])});
+test("swept sphere catches tunneling",()=>{near(sphereSweep([0,0,0],[100,0,0],1,[50,0,0],1),.48);assert.equal(sphereSweep([0,0,0],[100,0,0],1,[50,3,0],1),null);assert.equal(sphereSweep([0,0,0],[0,0,0],1,[0,0,0],1),0)});
+test("plane impact and ascending contact",()=>{near(planeImpact([0,5,0],[0,0,0],[0,-10,0],0,0,2),1);near(planeImpact([0,0,0],[0,5,0],[0,-10,0],0,0,2),1)});
+test("elastic equal masses exchange velocity",()=>{const r=impulse({velocity:[2,0,0],invMass:1},{velocity:[0,0,0],invMass:1},[1,0,0],1);assert.deepEqual(r.a,[0,0,0]);assert.deepEqual(r.b,[2,0,0])});
+test("inelastic momentum conserved",()=>{const r=impulse({velocity:[3,0,0],invMass:.5},{velocity:[0,0,0],invMass:1},[1,0,0],0);near(r.a[0],2);near(r.b[0],2);near(r.a[0]*2+r.b[0],6)});
+test("separating bodies receive no impulse",()=>assert.equal(impulse({velocity:[-1,0,0],invMass:1},{velocity:[1,0,0],invMass:1},[1,0,0]).impulse,0));
+test("plane bounce catches fast impact",()=>{const r=bounceStep({position:[0,2,0],velocity:[0,-100,0],radius:.5},.1,{gravity:[0,0,0],restitution:1,friction:0});near(r.position[1],9);near(r.velocity[1],100);assert.equal(r.contacts,1)});
+test("resting sphere remains on plane",()=>{const r=bounceStep({position:[0,.5,0],velocity:[0,0,0],radius:.5},1);near(r.position[1],.5);near(r.velocity[1],0);assert.equal(r.status,"resting")});
+test("fixed steps preserve backlog instead of dropping time",()=>{const s=new FixedStepper({step:.1,maxSteps:2}),ticks=[];assert.equal(s.advance(.5,(_,i)=>ticks.push(i)).behind,true);s.advance(0,(_,i)=>ticks.push(i));const r=s.advance(0,(_,i)=>ticks.push(i));assert.deepEqual(ticks,[0,1,2,3,4]);near(r.backlog,0)});
