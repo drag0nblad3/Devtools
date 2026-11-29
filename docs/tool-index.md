@@ -23,6 +23,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |
+| Large sparse environmental transport | sparse-field.md | lib/sparse-field.mjs |
 | Agent cadence, local events, environmental fields | emergent-systems.md | lib/agent-clock.mjs; lib/local-signals.mjs; lib/scalar-field.mjs; runtime/scalar_field.gd |
 | Individual learning and exploration | learning-memory.md | lib/individual-learning.mjs; lib/spatial-memory.mjs |
 | Individual perception and communication | local-perception.md | lib/perception.mjs; runtime/local_sensor.gd |

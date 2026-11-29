@@ -218,3 +218,7 @@ Predictive local disc steering, explicit conflict/budget reporting and determini
 ## Causal simulation diagnostics
 
 Fixed-capacity event traces with actor/kind filters, explicit causal links and eviction reporting. See [event trace](docs/event-trace.md).
+
+## Sparse environmental transport
+
+Atomic sliced diffusion and directional drift over active cells, with dynamic barriers and explicit capacity limits. See [sparse field](docs/sparse-field.md).

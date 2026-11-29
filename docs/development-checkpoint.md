@@ -17,3 +17,5 @@ Latest prior head cffe1230d2eb15885cffec93af08b4825497b258 passed both CI workfl
 Stage: added local velocity sampling with closest-approach prediction and material-conserving 2D/3D granular lattice with excavation, seeded settling, and tests. Prior head 92d69d87e9332366ef00a7d455ccfdf89d14484c. Verify CI. Next: native local steering and budget-aware runtime work.
 
 Stage: private learning/map head 92d69d87e9332366ef00a7d455ccfdf89d14484c passed both workflows. Native local steering plus bounded causal event journal added, with Godot and Node checks. Verify newest CI. No game changes.
+
+Stage: local motion/material head 53231a7377c010306da12a0d1de27bb9f4f2b0e3 passed both workflows. Added sparse atomic transport with active-cell budgets, dynamic walls and drift; dense parity and million-cell work count tests. Verify newest CI, especially native steering. Next: save/restore and native high-population scheduling; improve granular physical fidelity. No consumer changes.
