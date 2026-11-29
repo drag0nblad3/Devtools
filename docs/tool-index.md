@@ -38,6 +38,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
 | Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
 | Mesh reduction | simplification.md | bin/simplify.mjs |
+| World chunk streaming and generation seeds | chunk-stream.md | lib/chunk-stream.mjs |
 | Terrain and architecture | terrain.md; districts.md | bin/terrain.mjs; bin/district.mjs |
 | Material maps | materials.md | bin/textures.mjs |
 | Rendering and instancing | performance-lab.md; instancing.md | godot-lab/scene_probe.gd; runtime/static_instances.gd |

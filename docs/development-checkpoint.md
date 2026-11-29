@@ -35,3 +35,5 @@ Latest previous head 1f8ee07316dcc9d52027955a607f7cd85fda2025 passed both CI wor
 Stage: added dynamic moving AABB spatial index, sphere queries, segment slab, 1500-object brute-force oracle and receipt-based finite-state machine with checkpoint parity. Prior head c7794ee76b2ed7e77e0aac038c860907e616d21e. Verify CI. Next native moving index and dependency jobs.
 
 Stage: state/entity head c7794ee76b2ed7e77e0aac038c860907e616d21e passed both CI workflows. Native point spatial hash and dependency DAG jobs added with exhaustive oracle and failure propagation tests. Verify newest CI. Next general world chunk streaming and test instrumentation.
+
+Stage: portable moving index/behavior head 2e7aa0893fda7a55bd4b53a808df98f2ba9fad3b passed both CI workflows. Added bounded chunk residency planner, generation seed derivation, hysteresis and cancellation-safe load tokens. Verify CI including native spatial point fixture. Next profiling, automated tuning and native packed state tools. No consumer changes.

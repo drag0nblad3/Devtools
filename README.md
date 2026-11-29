@@ -250,3 +250,7 @@ Dynamic multi-cell AABB index with bounded proximity queries, segment tests and 
 ## Native spatial queries and dependency jobs
 
 Moving 3D point index with oracle validation and bounded DAG-aware cooperative execution. See [native spatial queries and jobs](docs/native-spatial-jobs.md).
+
+## World streaming coordination
+
+Independent chunk generation seeds, bounded residency planning, multiple observers and stale-load rejection. See [world chunks](docs/chunk-stream.md).
