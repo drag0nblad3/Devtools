@@ -258,3 +258,7 @@ Independent chunk generation seeds, bounded residency planning, multiple observe
 ## Parameter experiments and nested profiling
 
 Seed-matched parameter candidate evaluation with independent holdout, and bounded inclusive/exclusive cost traces. See [tuning and profiling](docs/tuning-profiling.md).
+
+## Native entities and dirty records
+
+Packed Godot numeric entity table with atomic writes and coalescing revisioned dirty IDs. See [native entities](docs/native-entities.md).

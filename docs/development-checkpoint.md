@@ -39,3 +39,5 @@ Stage: state/entity head c7794ee76b2ed7e77e0aac038c860907e616d21e passed both CI
 Stage: portable moving index/behavior head 2e7aa0893fda7a55bd4b53a808df98f2ba9fad3b passed both CI workflows. Added bounded chunk residency planner, generation seed derivation, hysteresis and cancellation-safe load tokens. Verify CI including native spatial point fixture. Next profiling, automated tuning and native packed state tools. No consumer changes.
 
 Stage: native spatial/dependency head 27b55771ed40f0ca10c56e5625843787b065118e passed both CI workflows. Added explicit parameter candidate evaluation with paired train/disjoint holdout, constraints and trial cap; nested inclusive/exclusive profiling with bounded recent samples. Latest world streaming and tuning/profiling require final CI. Next: native packed entities, actual worker pipelines, compatibility and integration tools. No consumer changes.
+
+Previous head 1568db34f4054f02118f914f5ebef069fd290399 passed both workflows. Added native packed numeric table, batch writes, 10000-entity fixture and portable coalescing dirty journal. Verify CI; next reusable native worker execution. No consumer changes.

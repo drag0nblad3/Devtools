@@ -129,6 +129,9 @@ jobs:
           godot --headless --path godot-lab -s check_spatial_points.gd 2>&1 | tee /tmp/spatial-points.log
           grep -q DEVTOOLS_SPATIAL_POINTS_OK /tmp/spatial-points.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/spatial-points.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_entity_table.gd 2>&1 | tee /tmp/entity-table.log
+          grep -q DEVTOOLS_ENTITY_TABLE_OK /tmp/entity-table.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/entity-table.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
