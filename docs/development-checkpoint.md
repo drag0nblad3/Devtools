@@ -55,3 +55,5 @@ Previous head 854a5a4399d4394be5cf05240d34aa461eb70a5b passed both workflows inc
 Stage: native sparse environmental transport, dynamic barriers, validated checkpoint and dense oracle added. Verify CI including native agent persistence. Next simulation detail and incremental routes. No consumer changes.
 
 Stage: optional simulation-detail selection (JS and Godot), staggered refresh, hysteresis, critical wake and 1200-entity native check added. Verify CI. Never skip authoritative physics or rules by camera distance. Next incremental route invalidation. No consumer changes.
+
+Stage: native persistence d3f891f56bbe5020f7e353d50286caca9e5a6453 and sparse transport 8df64b2ad1612aaa0e16c35a718ef1b9de5a7f1d passed both workflows. Added atomic fixed-topology cost updates to exact portal router, selective regional cache invalidation, 500-route Dijkstra oracle. Verify latest detail and route CI. Next hierarchical behavior and performance instrumentation. No consumer changes.

@@ -290,3 +290,5 @@ Bounded active-cell directional transport with atomic publication and Variant ch
 ## Simulation levels of detail
 
 Deterministic optional refresh cadence with observer-distance hysteresis and critical wakeups. See [simulation detail](docs/simulation-detail.md).
+
+Portal routing now supports fixed-topology incremental cost changes with regional cache invalidation and exact shortest paths. See [graph routing](docs/graph-routing.md).

@@ -10,7 +10,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Native moving points and dependency jobs | native-spatial-jobs.md | runtime/spatial_points.gd; lib/dependency-jobs.mjs |
 | Moving 3D objects and explicit behavior states | spatial-behavior.md | lib/spatial-3d.mjs; lib/behavior-machine.mjs |
 | Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
-| Layered routes, portals | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
+| Layered routes, portals and incremental cost updates | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
 | Native shared-goal routes | goal-fields.md | runtime/goal_field.gd |
 | Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
 | Composed native simulation pipeline | runtime-pipeline.md | godot-lab/check_runtime_pipeline.gd |
