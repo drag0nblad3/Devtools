@@ -12,6 +12,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Background routes | background-jobs.md | runtime/route_worker.gd |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
+| Structural supports, constraints, broadphase | advanced-physics.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
 | Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |

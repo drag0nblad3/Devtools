@@ -158,6 +158,10 @@ Ground and swept-sphere queries against real physics shapes; native explainable 
 
 Paired-seed AI comparisons, explicit failed-trial reporting and native rigid-body smoke testing. See [policy comparison](docs/policy-comparison.md).
 
+## Structural and constraint simulation
+
+Directed support cascades, compliant point-particle constraints and bounded AABB broadphase. See [advanced physics](docs/advanced-physics.md).
+
 ## Agent use
 
 Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
