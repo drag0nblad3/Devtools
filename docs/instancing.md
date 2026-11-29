@@ -10,3 +10,5 @@ The headless fixture validates world bounds, instance counts, transform restrict
     xvfb-run -a -s "-screen 0 800x800x24" godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s instance_gallery.gd
 
 Generate and import example geometry first; create godot-lab/shots if running the gallery separately.
+
+In the Godot 4.5.1 compatibility renderer on this runner, the primitive monitor reports mesh triangles per MultiMesh draw rather than multiplying by all instances. The fixture therefore verifies actual authored triangle totals and instance counts independently; it reports the engine monitor as-is. Do not interpret that counter difference as a reduction in rendered triangle geometry.

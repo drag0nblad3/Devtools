@@ -59,7 +59,21 @@ func _run() -> void:
 		world.add_child(group)
 		var metrics: Dictionary = await Probe.sample(self, 12, 40)
 		metrics["visual_nodes"] = group.get_child_count()
-		metrics["instances"] = placements.size()
+		var actual_instances: int = 0
+		var authored_triangles: int = 0
+		for child: Node in group.get_children():
+			if child is MultiMeshInstance3D:
+				actual_instances += child.multimesh.instance_count
+				authored_triangles += int(child.multimesh.mesh.get_faces().size() / 3.0) * child.multimesh.instance_count
+			elif child is MeshInstance3D:
+				actual_instances += 1
+				authored_triangles += int(child.mesh.get_faces().size() / 3.0)
+		metrics["instances"] = actual_instances
+		metrics["authored_triangles"] = authored_triangles
+		if actual_instances != placements.size():
+			push_error("Instance count mismatch")
+			quit(1)
+			return
 		reports.append(metrics)
 		print("DEVTOOLS_INSTANCE_PROBE ", mode, " ", JSON.stringify(metrics))
 		var image := root.get_texture().get_image()
@@ -70,7 +84,7 @@ func _run() -> void:
 		group.free()
 	var diff := Diff.compare(images[0], images[1])
 	print("DEVTOOLS_INSTANCE_DIFF ", JSON.stringify(diff))
-	if diff.is_empty() or float(diff["changed_fraction"]) > 0.05 or float(reports[1]["draw_calls"]) >= float(reports[0]["draw_calls"]) or reports[0]["render_primitives"] != reports[1]["render_primitives"]:
+	if diff.is_empty() or float(diff["changed_fraction"]) > 0.05 or float(reports[1]["draw_calls"]) >= float(reports[0]["draw_calls"]) or reports[0]["authored_triangles"] != reports[1]["authored_triangles"]:
 		push_error("Instance rendering parity or draw-call reduction failed")
 		quit(1)
 		return
