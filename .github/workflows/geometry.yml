@@ -25,6 +25,7 @@ jobs:
       - run: node bin/animation.mjs examples/animations.json godot-lab/animations
       - run: node bin/pack.mjs create . examples/pack.json portable-demo
       - run: node bin/pack.mjs verify portable-demo
+      - run: node bin/branching.mjs examples/branching.json godot-lab/branches
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
@@ -67,6 +68,9 @@ jobs:
           godot --headless --path godot-lab -s check_hotspots.gd 2>&1 | tee /tmp/hotspots.log
           grep -q DEVTOOLS_HOTSPOTS_OK /tmp/hotspots.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/hotspots.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_branches.gd 2>&1 | tee /tmp/branches.log
+          grep -q DEVTOOLS_BRANCHES_OK /tmp/branches.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/branches.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

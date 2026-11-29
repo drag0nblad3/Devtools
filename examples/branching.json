@@ -1,0 +1,14 @@
+{
+  "seed": 812,
+  "depth": 3,
+  "children": 3,
+  "length": 3,
+  "radius": 0.22,
+  "shrink": 0.65,
+  "taper": 0.62,
+  "spread": 0.83,
+  "segments": 12,
+  "bend": 0.18,
+  "maxTriangles": 5000,
+  "uvScale": 0.8
+}
