@@ -70,6 +70,10 @@ Generate deterministic heightfield chunks with world UVs, matching edge normals 
 
 Check generated mesh and texture imports and render material swatches, terrain/scatter, and simplification comparisons. See [portable gallery](docs/portable-gallery.md).
 
+## Procedural audio
+
+Generate original layered, seeded PCM16 sound effects and inspect duration, peak and RMS metrics. See [audio](docs/audio.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

@@ -21,6 +21,7 @@ jobs:
       - run: node bin/simplify.mjs examples/simplify.json 140 godot-lab/simplified
       - run: node bin/textures.mjs examples/materials.json godot-lab/materials
       - run: node bin/terrain.mjs examples/terrain.json godot-lab/terrain
+      - run: node bin/audio.mjs examples/audio.json godot-lab/audio
       - name: Install Godot 4.5.1
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
@@ -48,6 +49,9 @@ jobs:
           godot --headless --path godot-lab -s check_assets.gd 2>&1 | tee /tmp/assets.log
           grep -q DEVTOOLS_PORTABLE_ASSETS_OK /tmp/assets.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/assets.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_audio.gd 2>&1 | tee /tmp/audio.log
+          grep -q DEVTOOLS_AUDIO_OK /tmp/audio.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/audio.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
