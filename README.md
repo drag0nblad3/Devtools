@@ -278,3 +278,7 @@ Lossless typed numeric patches and a native stable-ID presentation interpolation
 ## Native runtime composition
 
 End-to-end 1,000-entity example combining staggered decisions, three worker threads, deterministic publication and render interpolation. See [runtime pipeline](docs/runtime-pipeline.md).
+
+## Native agent persistence
+
+Versioned private AI checkpoints with exact RNG and pending receipt restoration. See [native checkpoints](docs/native-checkpoints.md).

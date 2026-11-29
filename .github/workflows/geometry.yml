@@ -141,6 +141,9 @@ jobs:
           godot --headless --path godot-lab -s check_runtime_pipeline.gd 2>&1 | tee /tmp/runtime-pipeline.log
           grep -q DEVTOOLS_RUNTIME_PIPELINE_OK /tmp/runtime-pipeline.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/runtime-pipeline.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_agent_checkpoint.gd 2>&1 | tee /tmp/agent-checkpoint.log
+          grep -q DEVTOOLS_AGENT_CHECKPOINT_OK /tmp/agent-checkpoint.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/agent-checkpoint.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

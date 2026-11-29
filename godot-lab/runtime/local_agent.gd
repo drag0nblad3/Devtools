@@ -201,3 +201,76 @@ func acknowledge(token: int, success: bool, observations: Dictionary, now: float
 func cancel() -> void:
 	_pending = 0
 	_clear_plan()
+
+## Save only at a planning boundary. A pending execution receipt is preserved.
+## Restore into an existing agent with identical configuration.
+func _configuration() -> Dictionary:
+	return {"id":_id,"weights":_weights.duplicate(true),"half_life":_half_life,"max_age":_max_age,"threshold":_threshold,"temperature":_temperature,"switch_margin":_switch_margin,"capacity":_capacity}
+
+func checkpoint() -> Dictionary:
+	if not valid or _planner != null:
+		return {}
+	var beliefs: Array[Dictionary] = []
+	for k: String in _memory:
+		beliefs.append(_memory[k].duplicate(true))
+	return {"version":1,"config":_configuration(),"time":_time,"rng":_rng.state,"beliefs":beliefs,"goal":_goal,"model":_model.duplicate(true),"remaining":_remaining.duplicate(),"signature":_signature,"expected":_expected,"token":_token,"pending":_pending,"pending_expected":_pending_expected}
+
+func restore_checkpoint(data: Dictionary) -> bool:
+	if not valid or data.get("version") != 1 or data.get("config") != _configuration():
+		return false
+	var time: Variant = data.get("time")
+	var rng: Variant = data.get("rng")
+	var beliefs: Variant = data.get("beliefs")
+	var goal: Variant = data.get("goal")
+	var model: Variant = data.get("model")
+	var remaining: Variant = data.get("remaining")
+	var signature: Variant = data.get("signature")
+	var expected: Variant = data.get("expected")
+	var token: Variant = data.get("token")
+	var pending: Variant = data.get("pending")
+	var pending_expected: Variant = data.get("pending_expected")
+	if not (time is int or time is float) or not is_finite(float(time)) or time < 0 or not rng is int or not beliefs is Array or beliefs.size() > _capacity or not goal is String or not model is Array or model.size() > 512 or not remaining is Array or remaining.size() > 200000 or not signature is String or not expected is String or not token is int or token < 0 or not pending is int or pending < 0 or (pending != 0 and pending != token) or not pending_expected is String:
+		return false
+	var memory: Dictionary = {}
+	for b: Variant in beliefs:
+		if not b is Dictionary:
+			return false
+		var k: Variant = b.get("key")
+		var observed: Variant = b.get("observed_at")
+		var confidence: Variant = b.get("confidence")
+		var source: Variant = b.get("source")
+		var direct: Variant = b.get("direct")
+		if not k is String or memory.has(k) or not b.has("value") or not Fact.valid_facts({k:b["value"]}) or not (observed is int or observed is float) or not is_finite(float(observed)) or observed < 0 or observed > time or time-observed > _max_age or not (confidence is int or confidence is float) or not is_finite(float(confidence)) or confidence < 0 or confidence > 1 or not source is String or source.is_empty() or not direct is bool or (direct and source != _id):
+			return false
+		memory[k] = b.duplicate(true)
+	var actions: Array[Dictionary] = []
+	var ids: Dictionary = {}
+	for a: Variant in model:
+		if not a is Dictionary or not a.get("id") is String or a["id"].is_empty() or ids.has(a["id"]) or not a.get("requires") is Dictionary or not a.get("effects") is Dictionary or not Fact.valid_facts(a["requires"]) or not Fact.valid_facts(a["effects"]):
+			return false
+		var cost: Variant = a.get("cost")
+		if not (cost is int or cost is float) or not is_finite(float(cost)) or cost <= 0 or cost > 1.0e12:
+			return false
+		ids[a["id"]] = true
+		actions.append(a.duplicate(true))
+	var plan: Array[String] = []
+	for a: Variant in remaining:
+		if not a is String or not ids.has(a):
+			return false
+		plan.append(a)
+	if (goal.is_empty() and (not plan.is_empty() or pending != 0)) or (pending != 0 and (plan.is_empty() or pending_expected.is_empty())):
+		return false
+	# Commit after every field has been validated.
+	_time = float(time)
+	_rng.state = rng
+	_memory = memory
+	_goal = goal
+	_model = actions
+	_remaining = plan
+	_signature = signature
+	_expected = expected
+	_token = token
+	_pending = pending
+	_pending_expected = pending_expected
+	_planner = null
+	return true
