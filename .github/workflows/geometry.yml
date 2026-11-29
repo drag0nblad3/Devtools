@@ -36,6 +36,9 @@ jobs:
           godot --headless --path godot-lab -s check_district.gd 2>&1 | tee /tmp/district.log
           grep -q DEVTOOLS_DISTRICT_OK /tmp/district.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/district.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_runtime.gd 2>&1 | tee /tmp/runtime.log
+          grep -q DEVTOOLS_RUNTIME_OK /tmp/runtime.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/runtime.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

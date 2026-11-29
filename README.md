@@ -46,6 +46,10 @@ Generate concave extrusions, archways, stairs, wall openings, roofed structures 
 
 The district lab captures before/after screenshots, contact sheets, rendering monitors and frame-time percentiles with a fixed reference camera. Use [performance lab](docs/performance-lab.md) for repeatable measurements and visual parity checks.
 
+## Runtime building blocks
+
+Screen-space LOD hysteresis, in-place articulated mesh switching, two-bone IK, gait trajectories and compressed scene baking. See [runtime primitives](docs/runtime.md) for integration constraints and Godot tests.
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
