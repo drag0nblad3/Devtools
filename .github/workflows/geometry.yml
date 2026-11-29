@@ -80,6 +80,9 @@ jobs:
           godot --headless --path godot-lab -s check_graph.gd 2>&1 | tee /tmp/graph.log
           grep -q DEVTOOLS_GRAPH_OK /tmp/graph.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/graph.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_gait.gd 2>&1 | tee /tmp/gait.log
+          grep -q DEVTOOLS_GAIT_OK /tmp/gait.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/gait.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

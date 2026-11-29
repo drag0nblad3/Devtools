@@ -45,5 +45,27 @@ func _run() -> void:
 		push_error("Worker capacity failed")
 		quit(1)
 		return
+	if not worker.start_worker(2):
+		quit(1)
+		return
+	var positions := PackedVector3Array([Vector3.ZERO, Vector3(1,0,0), Vector3(1,2,0)])
+	var sources := PackedInt32Array([0,1])
+	var destinations := PackedInt32Array([1,2])
+	var weights := PackedFloat64Array([1,4])
+	var graph_id: int = worker.submit_graph(positions, sources, destinations, weights, 0, 2, 1)
+	weights.fill(99)
+	var graph_found := false
+	deadline = Time.get_ticks_msec() + 10000
+	while Time.get_ticks_msec() < deadline and not graph_found:
+		for item: Dictionary in worker.drain():
+			var r: Dictionary = item["result"]
+			graph_found = item["id"] == graph_id and item["kind"] == "graph" and item["revision"] == 1 and r["status"] == "found" and r["cost"] == 5.0 and r["edges"] == [0,1]
+			if not graph_found: bad = true
+		await create_timer(0.005).timeout
+	worker.shutdown()
+	if bad or not graph_found:
+		push_error("Background graph snapshot failed")
+		quit(1)
+		return
 	print("DEVTOOLS_WORKER_OK")
 	quit(0)

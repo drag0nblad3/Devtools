@@ -2,6 +2,7 @@ extends RefCounted
 ## One persistent worker; bounded pending and completed queues. Main-thread API.
 ## Only plain data crosses thread boundaries. No scene tree or resource mutation.
 const Route = preload("res://runtime/grid_route.gd")
+const GraphRoute = preload("res://runtime/graph_route.gd")
 var _thread: Thread
 var _mutex := Mutex.new()
 var _wake := Semaphore.new()
@@ -45,7 +46,21 @@ func submit(w: int, h: int, costs: PackedFloat64Array, start: int, goal: int, re
 		return -1
 	var id: int = _next_id
 	_next_id += 1
-	_pending.append({"id": id, "revision": revision, "w": w, "h": h, "costs": costs.duplicate(), "start": start, "goal": goal, "diagonal": diagonal, "weight": weight, "limit": limit})
+	_pending.append({"kind": "grid", "id": id, "revision": revision, "w": w, "h": h, "costs": costs.duplicate(), "start": start, "goal": goal, "diagonal": diagonal, "weight": weight, "limit": limit})
+	_mutex.unlock()
+	_wake.post()
+	return id
+
+func submit_graph(positions: PackedVector3Array, sources: PackedInt32Array, destinations: PackedInt32Array, costs: PackedFloat64Array, start: int, goal: int, revision: int, weight: float = 1.0, limit: int = -1) -> int:
+	if _thread == null or positions.is_empty() or positions.size() > 200000 or sources.size() > 2000000 or sources.size() != destinations.size() or destinations.size() != costs.size():
+		return -1
+	_mutex.lock()
+	if _stopping or revision != _revision or _pending.size() + _completed.size() + int(_active) >= _capacity:
+		_mutex.unlock()
+		return -1
+	var id: int = _next_id
+	_next_id += 1
+	_pending.append({"kind": "graph", "id": id, "revision": revision, "positions": positions.duplicate(), "sources": sources.duplicate(), "destinations": destinations.duplicate(), "costs": costs.duplicate(), "start": start, "goal": goal, "weight": weight, "limit": limit})
 	_mutex.unlock()
 	_wake.post()
 	return id
@@ -76,14 +91,18 @@ func _run() -> void:
 		var job: Dictionary = _pending.pop_front()
 		_active = true
 		_mutex.unlock()
-		var q := Route.new(job["w"], job["h"], job["costs"], job["start"], job["goal"], job["diagonal"], job["weight"], job["limit"])
+		var q: RefCounted
+		if job["kind"] == "graph":
+			q = GraphRoute.new(job["positions"], job["sources"], job["destinations"], job["costs"], job["start"], job["goal"], job["weight"], job["limit"])
+		else:
+			q = Route.new(job["w"], job["h"], job["costs"], job["start"], job["goal"], job["diagonal"], job["weight"], job["limit"])
 		while q.status == "pending" and not _obsolete(job["revision"]):
 			q.step(256)
 		var result: Dictionary = q.result()
 		_mutex.lock()
 		_active = false
 		if not _stopping and job["revision"] == _revision:
-			_completed.append({"id": job["id"], "revision": job["revision"], "result": result})
+			_completed.append({"id": job["id"], "revision": job["revision"], "kind": job["kind"], "result": result})
 		_mutex.unlock()
 
 func shutdown() -> void:
