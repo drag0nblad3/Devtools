@@ -90,6 +90,10 @@ Apply explicit safe-area insets, audit touch targets and overlaps, and capture p
 
 Deterministic weighted grids, A*/Dijkstra, resumable search, coarse corridor refinement and multi-goal flow fields. See [pathfinding](docs/pathfinding.md) and `node bin/pathbench.mjs`.
 
+## Spatial queries and native Godot routing
+
+Spatial hash, bounded LRU, cooperative scheduler and native weighted A* with work slicing. See [spatial tools](docs/spatial.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

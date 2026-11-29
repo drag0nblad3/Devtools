@@ -1,0 +1,10 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {SpatialHash,LRU,schedule} from "../lib/spatial.mjs";
+test("negative cells and radius",()=>assert.ok((()=>{const s=new SpatialHash(2);s.put("a",-1,-1).put("b",1,1);return s.radius(0,0,1.5).hits.length===2})()));
+test("move removes old cell",()=>assert.ok((()=>{const s=new SpatialHash(2);s.put("a",0,0).put("a",20,20);return s.radius(0,0,1).hits.length===0&&s.radius(20,20,0).hits.length===1})()));
+test("remove idempotent",()=>assert.ok((()=>{const s=new SpatialHash();s.put(1,0,0);return s.remove(1)&&!s.remove(1)&&s.cells.size===0})()));
+test("radius agrees with brute force",()=>assert.ok((()=>{const s=new SpatialHash(3);for(let i=0;i<500;i++)s.put(i,Math.sin(i*1.7)*100,Math.cos(i*.7)*100);for(let i=0;i<20;i++){const x=i-10,y=i*2-20,r=12;const a=s.radius(x,y,r).hits.map(p=>p.id).sort((a,b)=>a-b),b=[...s.items.values()].filter(p=>Math.hypot(p.x-x,p.y-y)<=r).map(p=>p.id);if(JSON.stringify(a)!==JSON.stringify(b))return false}return true})()));
+test("cache eviction uses recency",()=>assert.ok((()=>{const c=new LRU(2);c.set("a",1);c.set("b",2);c.get("a");c.set("c",3);return c.get("b")===undefined&&c.get("a")===1})()));
+test("cooperative round robin",()=>assert.ok((()=>{let log=[];const tasks=[0,1,2].map(id=>({step(){log.push(id);return {used:1,done:false}}}));const r=schedule(tasks,5);return log.join(",")==="0,1,2,0,1"&&r.pending.length===3})()));
+test("finished tasks removed",()=>assert.ok((()=>schedule([{step(){return {used:1,done:true}}}],10).pending.length===0)()));
