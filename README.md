@@ -202,3 +202,7 @@ Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant
 ## Emergent simulation systems
 
 Deterministic local-agent scheduling, spatial sensory events and conservative 2D/3D diffusion fields. See [emergent systems](docs/emergent-systems.md).
+
+## Local physical contacts
+
+Bounded deterministic 3D sphere contact resolution with residual reporting; 300-agent replay workload. See [local contacts](docs/local-contacts.md).
