@@ -93,6 +93,9 @@ jobs:
           godot --headless --path godot-lab -s check_rigid_body.gd 2>&1 | tee /tmp/rigid-body.log
           grep -q DEVTOOLS_RIGID_BODY_OK /tmp/rigid-body.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/rigid-body.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_graph_snapshot.gd 2>&1 | tee /tmp/graph-snapshot.log
+          grep -q DEVTOOLS_GRAPH_SNAPSHOT_OK /tmp/graph-snapshot.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/graph-snapshot.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

@@ -166,6 +166,10 @@ Directed support cascades, compliant point-particle constraints and bounded AABB
 
 Optimal task allocation with idle options, bounded observation memory and approximate threat influence. See [coordination](docs/coordination.md).
 
+## Shared native navigation snapshots
+
+Reuse validated CSR adjacency across directed graph searches and background jobs. See [shared graph](docs/shared-graph.md).
+
 ## Agent use
 
 Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

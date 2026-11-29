@@ -9,6 +9,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Grid route, flow, corridors | pathfinding.md | lib/pathfinding.mjs; runtime/grid_route.gd |
 | Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
 | Layered routes, portals | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
+| Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
 | Background routes | background-jobs.md | runtime/route_worker.gd |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |

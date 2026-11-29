@@ -3,6 +3,7 @@ extends RefCounted
 ## Only plain data crosses thread boundaries. No scene tree or resource mutation.
 const Route = preload("res://runtime/grid_route.gd")
 const GraphRoute = preload("res://runtime/graph_route.gd")
+const Snapshot = preload("res://runtime/graph_snapshot.gd")
 var _thread: Thread
 var _mutex := Mutex.new()
 var _wake := Semaphore.new()
@@ -65,6 +66,20 @@ func submit_graph(positions: PackedVector3Array, sources: PackedInt32Array, dest
 	_wake.post()
 	return id
 
+func submit_snapshot(snapshot: RefCounted, start: int, goal: int, revision: int, weight: float = 1.0, limit: int = -1) -> int:
+	if _thread == null or not snapshot is Snapshot or not snapshot.valid or snapshot.revision != revision:
+		return -1
+	_mutex.lock()
+	if _stopping or revision != _revision or _pending.size() + _completed.size() + int(_active) >= _capacity:
+		_mutex.unlock()
+		return -1
+	var id: int = _next_id
+	_next_id += 1
+	_pending.append({"kind": "snapshot", "id": id, "revision": revision, "snapshot": snapshot, "start": start, "goal": goal, "weight": weight, "limit": limit})
+	_mutex.unlock()
+	_wake.post()
+	return id
+
 func drain() -> Array[Dictionary]:
 	_mutex.lock()
 	var out: Array[Dictionary] = _completed.duplicate()
@@ -92,7 +107,9 @@ func _run() -> void:
 		_active = true
 		_mutex.unlock()
 		var q: RefCounted
-		if job["kind"] == "graph":
+		if job["kind"] == "snapshot":
+			q = GraphRoute.from_snapshot(job["snapshot"], job["start"], job["goal"], job["weight"], job["limit"])
+		elif job["kind"] == "graph":
 			q = GraphRoute.new(job["positions"], job["sources"], job["destinations"], job["costs"], job["start"], job["goal"], job["weight"], job["limit"])
 		else:
 			q = Route.new(job["w"], job["h"], job["costs"], job["start"], job["goal"], job["diagonal"], job["weight"], job["limit"])
