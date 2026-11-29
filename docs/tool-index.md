@@ -22,6 +22,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |
 | Agent cadence, local events, environmental fields | emergent-systems.md | lib/agent-clock.mjs; lib/local-signals.mjs; lib/scalar-field.mjs; runtime/scalar_field.gd |
+| Individual learning and exploration | learning-memory.md | lib/individual-learning.mjs; lib/spatial-memory.mjs |
 | Individual perception and communication | local-perception.md | lib/perception.mjs; runtime/local_sensor.gd |
 | Decentralized individual agents | local-agents.md; native-local-agents.md | lib/local-agent.mjs; runtime/local_agent.gd; runtime/fact_planner.gd |
 | AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |

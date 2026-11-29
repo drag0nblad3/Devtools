@@ -11,3 +11,5 @@ Stage: latest previous head e5d0e996bbb1cf49a4e6706c267f26dd61beb86d passed both
 Stage: added 3D contact solver, deterministic 300-agent fixture and regression tests. Prior stage head dddfbdce2309e4cf4f29e21e7da5b5b6b0814b73. Check full CI before merge. Next: optimized native equivalents and physically integrated sensor/decision scheduling.
 
 Stage: first emergent batch dddfbdce2309e4cf4f29e21e7da5b5b6b0814b73 passed both CI workflows. Added sliced native diffusion, atomic publication and headless check, corrected workload explicit legal goal. Verify new full CI.
+
+Latest prior head cffe1230d2eb15885cffec93af08b4825497b258 passed both CI workflows. Added private sparse observed-cell route/frontier memory and contextual bandit learning with reward receipts, tests and docs. Verify CI; next local steering and granular movement.

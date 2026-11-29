@@ -206,3 +206,7 @@ Deterministic local-agent scheduling, spatial sensory events and conservative 2D
 ## Local physical contacts
 
 Bounded deterministic 3D sphere contact resolution with residual reporting; 300-agent replay workload. See [local contacts](docs/local-contacts.md).
+
+## Private exploration and individual learning
+
+Sparse observed-cell maps, frontier navigation and bounded contextual reward learning. See [learning and memory](docs/learning-memory.md).
