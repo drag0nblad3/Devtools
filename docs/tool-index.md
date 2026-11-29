@@ -16,6 +16,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
+| Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
 | Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
 | Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |

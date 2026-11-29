@@ -178,6 +178,10 @@ Independent Node worker threads, deterministic trial ordering and serial-equival
 
 Packed-array support cascades and coordinated task assignment, with headless Godot tests. See [native simulation](docs/native-advanced-sim.md).
 
+## Runtime navigation and tactical planning
+
+Shared native goal fields, sliced beam lookahead, opponent/chance search and physics-aware traversal probes. See [goal fields](docs/goal-fields.md), [tactical planning](docs/tactical-planning.md), and [traversal probes](docs/traversal-probe.md).
+
 ## Agent use
 
 Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
