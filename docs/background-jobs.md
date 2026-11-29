@@ -7,3 +7,7 @@ Speculative planning can submit a likely future route while another task execute
 The headless fixture checks stale result rejection, input snapshot isolation, exact path cost, capacity, and restart after shutdown. No consumer integration.
 
 submit_graph accepts copied positions, source/destination edge indices and costs. Result kind identifies grid or graph. All jobs share the same revision and capacity; graph initialization may be expensive and the work budget counts heap pops, not individual outgoing edges.
+
+## Priority and individual cancellation
+
+All submit methods accept an optional final integer priority (-1000000 to 1000000). Higher priority queued jobs start first; equal priority stays FIFO. Active jobs are not preempted automatically. `cancel(id)` removes pending or completed-undrained work or requests cancellation of active work; active searches check cancellation between slices. The slot for an active cancelled job is freed when the worker finishes its slice/initialization. Cancellation and revision invalidation discard results rather than emit unreachable results. A cancelled request may already have been drained; the consumer still validates IDs/revisions before committing. Excess semaphore posts after removing pending jobs are harmless; the worker checks the queue. No automatic priority aging; consumers should avoid starving speculative work.

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Resumable directed graph A*. Positions only inform an admissible heuristic.
 ## Use explicit edge IDs for traversals; no implicit adjacency between floors.
+const Snapshot = preload("res://runtime/graph_snapshot.gd")
 var status: String = "pending"
 var expanded: int = 0
 var stale: int = 0
@@ -8,7 +9,8 @@ var _positions: PackedVector3Array
 var _from: PackedInt32Array
 var _to: PackedInt32Array
 var _cost: PackedFloat64Array
-var _out: Array[PackedInt32Array] = []
+var _offsets: PackedInt32Array
+var _edge_ids: PackedInt32Array
 var _g := PackedFloat64Array()
 var _parent := PackedInt32Array()
 var _heap: Array[Array] = []
@@ -19,45 +21,31 @@ var _start: int
 var _goal: int
 var _limit: int
 
-func _init(positions: PackedVector3Array, from: PackedInt32Array, to: PackedInt32Array, cost: PackedFloat64Array, start: int, goal: int, weight: float = 1.0, limit: int = -1) -> void:
-	var n: int = positions.size()
-	if n < 1 or n > 200000 or from.size() > 2000000 or from.size() != to.size() or to.size() != cost.size() or start < 0 or start >= n or goal < 0 or goal >= n or not is_finite(weight) or weight < 0.0 or weight > 5.0 or limit < -1:
+func _init(positions: PackedVector3Array, from: PackedInt32Array, to: PackedInt32Array, cost: PackedFloat64Array, start: int, goal: int, weight: float = 1.0, limit: int = -1, snapshot: RefCounted = null) -> void:
+	var data: RefCounted = snapshot if snapshot != null else Snapshot.new(positions, from, to, cost)
+	if not data is Snapshot or not data.valid or start < 0 or start >= data.node_count() or goal < 0 or goal >= data.node_count() or not is_finite(weight) or weight < 0.0 or weight > 5.0 or limit < -1:
 		status = "invalid"
 		return
-	_positions = positions.duplicate()
-	_from = from.duplicate()
-	_to = to.duplicate()
-	_cost = cost.duplicate()
+	_positions = data._positions
+	_from = data._from
+	_to = data._to
+	_cost = data._cost
+	_offsets = data._offsets
+	_edge_ids = data._edge_ids
+	_scale = data._scale
 	_start = start
 	_goal = goal
 	_weight = weight
 	_limit = limit
-	for p: Vector3 in positions:
-		if not p.is_finite():
-			status = "invalid"
-			return
-		_out.append(PackedInt32Array())
-	for i: int in _from.size():
-		var a: int = _from[i]
-		var b: int = _to[i]
-		if a < 0 or a >= n or b < 0 or b >= n or a == b or not is_finite(_cost[i]) or _cost[i] <= 0.0 or _cost[i] > 1.0e12:
-			status = "invalid"
-			return
-		_out[a].append(i)
-		var d: float = _positions[a].distance_to(_positions[b])
-		if not is_finite(d):
-			status = "invalid"
-			return
-		if d > 0.0:
-			_scale = minf(_scale, _cost[i] / d)
-	if not is_finite(_scale):
-		_scale = 0.0
-	_g.resize(n)
+	_g.resize(_positions.size())
 	_g.fill(INF)
-	_parent.resize(n)
+	_parent.resize(_positions.size())
 	_parent.fill(-1)
 	_g[start] = 0.0
 	_push(start, 0.0)
+
+static func from_snapshot(snapshot: RefCounted, start: int, goal: int, weight: float = 1.0, limit: int = -1) -> RefCounted:
+	return load("res://runtime/graph_route.gd").new(PackedVector3Array(), PackedInt32Array(), PackedInt32Array(), PackedFloat64Array(), start, goal, weight, limit, snapshot)
 
 func _less(a: Array, b: Array) -> bool:
 	return a[0] < b[0] or (a[0] == b[0] and (a[1] < b[1] or (a[1] == b[1] and a[2] < b[2])))
@@ -111,7 +99,8 @@ func step(budget: int = 256) -> String:
 		if id == _goal:
 			status = "found"
 			break
-		for e: int in _out[id]:
+		for cursor: int in range(_offsets[id], _offsets[id + 1]):
+			var e: int = _edge_ids[cursor]
 			var next: int = _to[e]
 			var g: float = _g[id] + _cost[e]
 			if g < _g[next]:

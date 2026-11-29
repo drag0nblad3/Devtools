@@ -1,0 +1,10 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {fileURLToPath} from "node:url";
+import {runBatch} from "../lib/simulation.mjs";
+import {runParallel} from "../lib/parallel-simulation.mjs";
+import adapter from "../examples/trial-adapter.mjs";
+const file=fileURLToPath(new URL("../examples/trial-adapter.mjs",import.meta.url));
+test("parallel batches match serial state, metrics and traces",async()=>{const seeds=Array.from({length:48},(_,i)=>i+1),trialOptions={traceEvery:10};const expected=runBatch(adapter,seeds,trialOptions);const {workers,...actual}=await runParallel(file,seeds,{workers:3,trialOptions});assert.equal(workers,3);assert.deepEqual(actual,expected)});
+test("limit outcomes preserved in seed order",async()=>{const seeds=[9,1,7,3],trialOptions={maxSteps:2};const {workers,...actual}=await runParallel(file,seeds,{workers:2,trialOptions});assert.deepEqual(actual,runBatch(adapter,seeds,trialOptions));assert.equal(actual.counts.limit,4)});
+test("bad adapter or invalid duplicate stream fails",async()=>{await assert.rejects(runParallel(file+".missing",[1],{workers:1}));await assert.rejects(runParallel(file,[0,4294967296],{workers:1}))});

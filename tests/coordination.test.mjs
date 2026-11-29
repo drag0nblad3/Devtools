@@ -1,0 +1,9 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {assignTasks,BeliefMemory,threatField} from "../lib/coordination.mjs";
+test("global assignment beats greedy individual choices",()=>{const r=assignTasks(["a","b"],["x","y"],[[9,8],[8,0]]);assert.equal(r.total,16);assert.deepEqual(r.assignments.map(a=>a.task),["y","x"])});
+test("forbidden and undesirable tasks remain idle",()=>{const r=assignTasks(["a","b"],["x"],[[null],[-1]]);assert.deepEqual(r.assignments.map(a=>a.task),[null,null])});
+test("assignment matches exhaustive oracle on seeded small matrices",()=>{let x=81;const rand=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);for(let k=0;k<60;k++){const s=Array.from({length:4},()=>Array.from({length:3},()=>rand()<.2?null:Math.floor(rand()*12)-4));function brute(i,used){if(i===4)return 0;let best=brute(i+1,used);for(let j=0;j<3;j++)if(!used.has(j)&&s[i][j]!==null)best=Math.max(best,s[i][j]+brute(i+1,new Set([...used,j])));return best}assert.equal(assignTasks(["a","b","c","d"],["x","y","z"],s).total,brute(0,new Set()))}});
+test("memory decays, expires and isolates positions",()=>{const m=new BeliefMemory({halfLife:2,maxAge:5}),p=[1,2,3];m.observe("a",p,1,0);p[0]=99;const v=m.snapshot(2);assert.equal(v[0].confidence,.5);assert.equal(v[0].position[0],1);v[0].position[0]=88;assert.equal(m.snapshot(3)[0].position[0],1);assert.deepEqual(m.snapshot(6),[]);assert.throws(()=>m.snapshot(5))});
+test("bounded memory evicts oldest observation",()=>{const m=new BeliefMemory({capacity:2});for(let i=0;i<3;i++)m.observe(String(i),[0,0,0],1,i);assert.deepEqual(m.snapshot(3).map(x=>x.id),["1","2"])});
+test("threat falloff and partial budget",()=>{const t=[{position:[0,0,0],radius:4,strength:8,confidence:.5}];assert.deepEqual(threatField([[0,0,0],[2,0,0],[4,0,0]],t).values,[4,1,0]);assert.equal(threatField([[0,0,0],[2,0,0]],t,{maxChecks:1}).status,"budget")});
