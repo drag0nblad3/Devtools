@@ -45,7 +45,17 @@ jobs:
           grep -q 'DEVTOOLS_GALLERY_OK 12' /tmp/gallery.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/gallery.log; then exit 1; fi
           test "$(find godot-lab/shots -name '*.png' | wc -l)" -eq 12
+      - name: Compare district renders and performance
+        run: |
+          set -o pipefail
+          timeout 120s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s district_gallery.gd 2>&1 | tee /tmp/district-gallery.log
+          grep -q DEVTOOLS_DISTRICT_GALLERY_OK /tmp/district-gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/district-gallery.log; then exit 1; fi
+          for type in gatehouse roofed_hall; do
+            node bin/probe.mjs godot-lab/shots/${type}_individual.json godot-lab/shots/${type}_batched.json | tee godot-lab/shots/${type}_comparison.json
+          done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: model-turntable
           path: godot-lab/shots/

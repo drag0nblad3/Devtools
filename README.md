@@ -42,6 +42,10 @@ Combine arbitrary-axis sweep and ring meshes with named parent/child pivots, vis
 
 Generate concave extrusions, archways, stairs, wall openings, roofed structures and deterministic scatter. Export individual and material/chunk-batched meshes with matching triangle counts and bounds. See [district workflow](docs/districts.md).
 
+## Real-renderer inspection and performance
+
+The district lab captures before/after screenshots, contact sheets, rendering monitors and frame-time percentiles with a fixed reference camera. Use [performance lab](docs/performance-lab.md) for repeatable measurements and visual parity checks.
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
