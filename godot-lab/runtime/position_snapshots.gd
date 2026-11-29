@@ -44,9 +44,8 @@ func sample_batch(ids: PackedInt64Array, alpha: float) -> Dictionary:
 			positions.append(v)
 	return {"status":"complete","ids":present,"positions":positions,"previous_tick":_previous_tick,"current_tick":_current_tick}
 
-func ticks() -> Vector2i:
-	# Small convenience for display; authoritative tick values are in sample_batch.
-	return Vector2i(_previous_tick,_current_tick)
+func ticks() -> Dictionary:
+	return {"previous_tick":_previous_tick,"current_tick":_current_tick}
 
 func clear() -> void:
 	_previous = {}

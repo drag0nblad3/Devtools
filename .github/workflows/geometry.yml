@@ -138,6 +138,9 @@ jobs:
           godot --headless --path godot-lab -s check_position_snapshots.gd 2>&1 | tee /tmp/position-snapshots.log
           grep -q DEVTOOLS_POSITION_SNAPSHOTS_OK /tmp/position-snapshots.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/position-snapshots.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_runtime_pipeline.gd 2>&1 | tee /tmp/runtime-pipeline.log
+          grep -q DEVTOOLS_RUNTIME_PIPELINE_OK /tmp/runtime-pipeline.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/runtime-pipeline.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

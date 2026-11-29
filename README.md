@@ -274,3 +274,7 @@ Read-only transitive runtime bundle planning and destination drift checks. See [
 ## Numeric changes and rendering snapshots
 
 Lossless typed numeric patches and a native stable-ID presentation interpolation bridge. See [numeric state](docs/numeric-state.md).
+
+## Native runtime composition
+
+End-to-end 1,000-entity example combining staggered decisions, three worker threads, deterministic publication and render interpolation. See [runtime pipeline](docs/runtime-pipeline.md).

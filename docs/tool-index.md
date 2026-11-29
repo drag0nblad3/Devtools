@@ -13,6 +13,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Layered routes, portals | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
 | Native shared-goal routes | goal-fields.md | runtime/goal_field.gd |
 | Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
+| Composed native simulation pipeline | runtime-pipeline.md | godot-lab/check_runtime_pipeline.gd |
 | General background workers | general-workers.md | runtime/numeric_worker_pool.gd; lib/parallel-map.mjs |
 | Background routes | background-jobs.md | runtime/route_worker.gd |
 | Parameter tuning and nested profiling | tuning-profiling.md | lib/parameter-tuning.mjs; lib/span-profiler.mjs |
