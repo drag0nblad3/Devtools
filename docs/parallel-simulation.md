@@ -6,3 +6,5 @@ runParallel accepts the path of a trusted local ESM adapter exporting the same d
     node bin/parallel-bench.mjs
 
 The fixture checks serial/parallel parity including hashes, traces, metrics and seed order. Startup and serialization can dominate small workloads, so benchmark realistic campaigns before choosing a worker count. This is Node offline simulation, not Godot scene-tree parallelism. No universal speedup implied.
+
+Initial CI diagnostic: 512 tiny 100-step trials, approximately 12.7 ms serial versus 74.6 ms with four workers on the shared runner, identical results. This is a startup-overhead example, not a performance forecast for a full game. Prefer serial for short batches; use workers when representative computation outweighs startup and serialization.

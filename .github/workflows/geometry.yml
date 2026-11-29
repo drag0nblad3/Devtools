@@ -99,6 +99,9 @@ jobs:
           godot --headless --path godot-lab -s check_advanced_sim.gd 2>&1 | tee /tmp/advanced-sim.log
           grep -q DEVTOOLS_ADVANCED_SIM_OK /tmp/advanced-sim.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-sim.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_worker_priority.gd 2>&1 | tee /tmp/worker-priority.log
+          grep -q DEVTOOLS_WORKER_PRIORITY_OK /tmp/worker-priority.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/worker-priority.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
