@@ -1,0 +1,27 @@
+# Agent quick index
+
+Read AGENTS.md and consumer constraints first. Use only the section needed for the current task.
+
+| Goal | Start here | Main entry |
+|---|---|---|
+| Scoped context, logs, task plan | efficient-development.md | bin/context.mjs; bin/workflow.mjs |
+| Asset generation cache | incremental-assets.md | bin/asset-cache.mjs |
+| Grid route, flow, corridors | pathfinding.md | lib/pathfinding.mjs; runtime/grid_route.gd |
+| Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
+| Layered routes, portals | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
+| Background routes | background-jobs.md | runtime/route_worker.gd |
+| Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
+| Deterministic playtests | simulation.md | lib/simulation.mjs |
+| Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
+| Mesh reduction | simplification.md | bin/simplify.mjs |
+| Terrain and architecture | terrain.md; districts.md | bin/terrain.mjs; bin/district.mjs |
+| Material maps | materials.md | bin/textures.mjs |
+| Rendering and instancing | performance-lab.md; instancing.md | godot-lab/scene_probe.gd; runtime/static_instances.gd |
+| LOD and IK | runtime.md | runtime/assembly_lod.gd; runtime/motion_math.gd |
+| Animation and feet | animation.md; gait.md | bin/animation.mjs; runtime/gait_planner.gd |
+| Visual effects | effects.md | runtime/effect_pool.gd; runtime/spring_motion.gd |
+| Sound effects | audio.md | bin/audio.mjs |
+| Responsive UI | ui-audit.md | runtime/ui_audit.gd; runtime/safe_layout.gd |
+| Verified asset bundles | asset-packs.md | bin/pack.mjs |
+
+All runtime paths are under godot-lab/runtime/. Verify availability at a pinned revision; these are reusable components, not automatically installed plugins. Read the linked docs for limitations before adopting.

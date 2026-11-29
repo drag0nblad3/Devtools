@@ -32,3 +32,4 @@ jobs:
           node -e 'const a=require("/tmp/cold.json"),b=require("/tmp/warm.json");if(a.misses!==3||b.hits!==3)process.exit(1);console.log(JSON.stringify({cold:a.misses,warm:b.hits}))'
       - run: node bin/portal-bench.mjs
       - run: node bin/routing-gate.mjs
+      - run: node examples/simulation.mjs

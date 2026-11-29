@@ -134,9 +134,13 @@ Godot sliced graph A* for layered surfaces and arbitrary explicit directed edges
 
 World-space foot locking, bounded swing scheduling and terrain-target IK integration. See [gait](docs/gait.md).
 
+## Deterministic simulation and replay
+
+Seeded trial orchestration, state fingerprints, replay divergence checks and compact batch statistics. See [simulation](docs/simulation.md).
+
 ## Agent use
 
-Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
+Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
 
 ## Roadmap
 

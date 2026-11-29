@@ -10,3 +10,5 @@
 - No game builds or publishing unless requested. Use a PR; do not modify consumer games as a side effect.
 
 - For nontrivial work use skills/efficient-development/SKILL.md; preserve concise revision-bound checkpoints, inspect scoped context, benchmark first, and summarize failures rather than replaying full logs.
+
+- Start with docs/tool-index.md to select only relevant tool documentation. Keep game-specific rules in the consumer adapter; use reproducible seeds and invariants for simulations.
