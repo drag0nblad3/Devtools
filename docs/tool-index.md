@@ -7,6 +7,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Scoped context, logs, task plan | efficient-development.md | bin/context.mjs; bin/workflow.mjs |
 | Asset generation cache | incremental-assets.md | bin/asset-cache.mjs |
 | Grid route, flow, corridors | pathfinding.md | lib/pathfinding.mjs; runtime/grid_route.gd |
+| Moving 3D objects and explicit behavior states | spatial-behavior.md | lib/spatial-3d.mjs; lib/behavior-machine.mjs |
 | Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
 | Layered routes, portals | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
 | Native shared-goal routes | goal-fields.md | runtime/goal_field.gd |

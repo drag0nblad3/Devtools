@@ -31,3 +31,5 @@ Stage: resource/needs/budget head 7a60981a8f7fe0f27268062c41e666a1c9a3bec1 passe
 Stage: native scheduling head a1160c6cf05cbb53e96b6bcbe56328d7deb7c9ec passed both workflows, including 1000-agent cadence. Expanded portable checkpoints to LocalAgent beliefs/plans/receipts/RNG, SpatialMemory and SparseField with restoration parity tests. Latest event/impulse and checkpoint additions require final CI. No consumer games/builds.
 
 Latest previous head 1f8ee07316dcc9d52027955a607f7cd85fda2025 passed both CI workflows. Added atomic revisioned state deltas and packed numeric entity storage with bounded revision-aware queries. Verify CI; next 3D index and reusable behavior execution. No consumer changes.
+
+Stage: added dynamic moving AABB spatial index, sphere queries, segment slab, 1500-object brute-force oracle and receipt-based finite-state machine with checkpoint parity. Prior head c7794ee76b2ed7e77e0aac038c860907e616d21e. Verify CI. Next native moving index and dependency jobs.

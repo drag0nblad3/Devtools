@@ -242,3 +242,7 @@ Serializable indexed event agenda and bounded translational normal/friction impu
 ## Incremental state and packed entity storage
 
 Atomic revisioned record deltas, bounded history, dense numeric columns and revision-bound entity queries. See [state and entities](docs/state-entity.md).
+
+## Moving 3D objects and behavior states
+
+Dynamic multi-cell AABB index with bounded proximity queries, segment tests and serializable receipt-driven state machines. See [spatial and behavior](docs/spatial-behavior.md).
