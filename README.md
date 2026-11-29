@@ -24,6 +24,12 @@ The CLI consumes existing game reports rather than changing their graphics or ru
 
 See [3D workflow](docs/3d-workflow.md) for how to capture logs. Render comparisons require one row per log, matching graphics mode, and an explicit case label. Ensure scenario, camera, resolution, seed, renderer and device match; the label does not prove this. Primitive counts from the existing report are rounded to thousands. Xvfb wall time and draw counts are not Android device frame-time measurements. Voxel count is not triangle count or combat damage.
 
+## Geometry construction and batch assets
+
+    node bin/geometry.mjs batch examples/geometry.json ./generated-demo
+
+Generate original closed meshes, seeded variants and discrete LODs from tapered, offset, twisted superellipse rings. Export OBJ plus an inspection manifest. See [geometry workflow](docs/geometry.md) and the independent Godot import fixture.
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

@@ -1,0 +1,33 @@
+name: Geometry and Godot import
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test
+      - run: node bin/geometry.mjs batch examples/geometry.json godot-lab/generated
+      - name: Install Godot 4.5.1
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v4.5.1-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Import and check geometry
+        run: |
+          set -o pipefail
+          godot --headless --path godot-lab --import 2>&1 | tee /tmp/import.log
+          godot --headless --path godot-lab -s check_meshes.gd 2>&1 | tee /tmp/check.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/import.log /tmp/check.log; then exit 1; fi
+          grep -q 'DEVTOOLS_MESH_IMPORT_OK 24' /tmp/check.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-geometry
+          path: godot-lab/generated/

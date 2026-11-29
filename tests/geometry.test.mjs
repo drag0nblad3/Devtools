@@ -1,0 +1,18 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {buildMesh,inspect,obj,batch} from "../lib/geometry.mjs";
+const ring=(y,rx=1,rz=1)=>({y,rx,rz});
+test("closed cylinder",()=>assert.ok((()=>{const r=inspect(buildMesh({segments:8,rings:[ring(0),ring(1)]}));return r.ok&&r.triangles===32&&r.vertices===18&&Math.abs(r.volume-2*Math.sqrt(2))<1e-8})()));
+test("taper and twist",()=>assert.ok((()=>inspect(buildMesh({segments:16,rings:[ring(0),{y:1,rx:.5,rz:.6,twist:.2,x:.1,exponent:.5},ring(2,.3,.3)]})).ok)()));
+test("hole detected",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces.pop();return !inspect(m).ok&&inspect(m).boundary===3})()));
+test("duplicate detected",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces.push(m.faces[0]);return !inspect(m).ok&&inspect(m).duplicates===1})()));
+test("winding detected",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces[0].reverse();return !inspect(m).ok&&inspect(m).winding===3})()));
+test("degenerate detected",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces[0][1]=m.faces[0][0];return !inspect(m).ok&&inspect(m).degenerate===1})()));
+test("inside-out detected",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces.forEach(f=>f.reverse());return !inspect(m).ok&&inspect(m).volume<0})()));
+test("reject unsorted rings",()=>assert.ok((()=>{try{buildMesh({segments:8,rings:[ring(1),ring(0)]});return false}catch{return true}})()));
+test("reject excessive twist",()=>assert.ok((()=>{try{buildMesh({segments:8,rings:[ring(0),{...ring(1),twist:2}]});return false}catch{return true}})()));
+test("deterministic batch",()=>assert.ok((()=>{const s={seed:19,assets:[{id:"a",segments:16,lods:[16,8,4],rings:[ring(0),ring(1)],variants:2,variation:.2}]};return JSON.stringify(batch(s))===JSON.stringify(batch(s))&&batch(s).length===6&&batch(s)[2].report.triangles===16})()));
+test("budget fails",()=>assert.ok((()=>{try{batch({assets:[{id:"a",segments:8,rings:[ring(0),ring(1)],maxTriangles:31}]});return false}catch{return true}})()));
+test("OBJ valid normals and faces",()=>assert.ok((()=>{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});const s=obj(m);return s.split("\n").filter(l=>l.startsWith("f ")).length===32&&!s.includes("NaN")&&s.includes("vn ")})()));
+test("reject invalid indices",()=>assert.ok((()=>{try{const m=buildMesh({segments:8,rings:[ring(0),ring(1)]});m.faces[0][0]=-1;inspect(m);return false}catch{return true}})()));
+test("reject incompatible LOD",()=>assert.ok((()=>{try{batch({assets:[{id:"a",segments:16,lods:[16,7],rings:[ring(0),ring(1)]}]});return false}catch{return true}})()));
