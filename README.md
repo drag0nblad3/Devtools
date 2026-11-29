@@ -98,6 +98,10 @@ Spatial hash, bounded LRU, cooperative scheduler and native weighted A* with wor
 
 Bounded source inventory, compact failure logs, dependency-aware work planning, change-based test suggestions and checkpoint convention. See [efficient development](docs/efficient-development.md).
 
+## Repeated queries and low-noise profiling
+
+Revision-bound route service, component rejection, route/flow caches and native Godot aggregate hotspot timing. See [optimization](docs/optimization.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

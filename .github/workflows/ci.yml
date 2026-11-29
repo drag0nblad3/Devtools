@@ -17,3 +17,4 @@ jobs:
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike
       - run: node bin/pathbench.mjs
+      - run: node bin/repeat-route-bench.mjs
