@@ -114,6 +114,10 @@ Generate seeded recursive organic or structural branch meshes with hierarchy met
 
 Bounded deterministic MultiMesh bursts and exact critically damped scalar/vector spring helpers. See [effects](docs/effects.md).
 
+## Background routing
+
+Persistent native Godot worker, bounded queues, snapshot isolation and revision-based invalidation. See [background jobs](docs/background-jobs.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
