@@ -111,6 +111,9 @@ jobs:
           godot --headless --path godot-lab -s check_traversal.gd 2>&1 | tee /tmp/traversal.log
           grep -q DEVTOOLS_TRAVERSAL_OK /tmp/traversal.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/traversal.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_local_agent.gd 2>&1 | tee /tmp/local-agent.log
+          grep -q DEVTOOLS_LOCAL_AGENT_OK /tmp/local-agent.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-agent.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
