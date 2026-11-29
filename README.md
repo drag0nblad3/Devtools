@@ -50,6 +50,10 @@ The district lab captures before/after screenshots, contact sheets, rendering mo
 
 Screen-space LOD hysteresis, in-place articulated mesh switching, two-bone IK, gait trajectories and compressed scene baking. See [runtime primitives](docs/runtime.md) for integration constraints and Godot tests.
 
+## Repeated scenery and adaptive quality
+
+Chunk static repeated geometry into MultiMesh instances and recommend visual quality tiers based on sustained frame pressure. See [instancing and adaptive quality](docs/instancing.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

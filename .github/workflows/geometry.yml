@@ -39,6 +39,9 @@ jobs:
           godot --headless --path godot-lab -s check_runtime.gd 2>&1 | tee /tmp/runtime.log
           grep -q DEVTOOLS_RUNTIME_OK /tmp/runtime.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/runtime.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_instances.gd 2>&1 | tee /tmp/instances.log
+          grep -q DEVTOOLS_INSTANCES_OK /tmp/instances.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/instances.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
@@ -57,6 +60,12 @@ jobs:
           for type in gatehouse roofed_hall; do
             node bin/probe.mjs godot-lab/shots/${type}_individual.json godot-lab/shots/${type}_batched.json | tee godot-lab/shots/${type}_comparison.json
           done
+      - name: Compare repeated meshes and MultiMesh
+        run: |
+          set -o pipefail
+          timeout 120s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s instance_gallery.gd 2>&1 | tee /tmp/instance-gallery.log
+          grep -q DEVTOOLS_INSTANCE_GALLERY_OK /tmp/instance-gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/instance-gallery.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
