@@ -1,1 +1,38 @@
 # Devtools
+
+Reusable, agent-first Godot 4.5 tooling for Android-oriented 3D games. The first adapters support Frostgame, BtechMobile and Sporelike. No game code, assets, signing credentials or rulebook text is bundled.
+
+## Quick start
+
+Requires Node.js 20+; validation also requires the project's supported Godot executable. Run from the toolkit checkout (or use an absolute path to the CLI).
+
+    node bin/devtools.mjs plan Frostgame
+    node bin/devtools.mjs check ../Frostgame
+    node bin/devtools.mjs check ../BtechMobile
+    node bin/devtools.mjs check ../Sporelike-
+    node --test
+
+The check command imports classes, runs available project-specific tests and smoke runs, fails on engine/script errors even with exit 0, and saves full logs in a temporary directory. Sporelike must complete three generation markers. Stops after first failure; no APK export, push, or release. Import writes the project's Godot cache. Linux saves/configs are isolated in temporary XDG directories; on Windows/macOS use a disposable test environment, since user data is not isolated there. Use only trusted checkouts: running a game executes its code. Specify an alternate Godot executable as the second argument if needed.
+
+## 3D measurements
+
+The CLI consumes existing game reports rather than changing their graphics or rule engines.
+
+    node bin/devtools.mjs render render.log
+    node bin/devtools.mjs compare-render before.log after.log "treasure_skirmish / balanced / 1280x720"
+    node bin/devtools.mjs voxels voxels.log
+
+See [3D workflow](docs/3d-workflow.md) for how to capture logs. Render comparisons require one row per log, matching graphics mode, and an explicit case label. Ensure scenario, camera, resolution, seed, renderer and device match; the label does not prove this. Primitive counts from the existing report are rounded to thousands. Xvfb wall time and draw counts are not Android device frame-time measurements. Voxel count is not triangle count or combat damage.
+
+## Agent use
+
+Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
+
+## Roadmap
+
+1. Cross-project check runner and existing 3D metrics ingestion (this change).
+2. Shared real-renderer scene probe with frame-time percentiles, node/mesh/material inventory, bounding boxes and explicit per-platform budgets.
+3. Deterministic mesh/LOD, scene baking and MultiMesh tooling, with round-trip geometry and pivot checks.
+4. Camera and mobile safe-area test harness, screenshot/contact sheets and visual regressions.
+5. Procedural prop, terrain and articulated model libraries with game adapters.
+6. Benchmark baselines, batch model review and opt-in CI integration.

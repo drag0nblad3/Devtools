@@ -1,0 +1,18 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {plan,assess,renderRows,compare,voxelRows} from "../lib/core.mjs";
+test("test plan",()=>assert.ok((()=>plan("Frostgame").length===3)()));
+test("spore plan",()=>assert.ok((()=>plan("Sporelike")[1].minimum===3)()));
+test("reject unknown",()=>assert.ok((()=>{try{plan("unknown");return false}catch{return true}})()));
+test("zero exit script error",()=>assert.ok((()=>!assess({}, "SCRIPT ERROR: bad",0).ok)()));
+test("shutdown exception",()=>assert.ok((()=>assess({}, "ERROR: 2 resources still in use at exit",0).ok)()));
+test("nonzero exit",()=>assert.ok((()=>!assess({},"",1).ok)()));
+test("timeout",()=>assert.ok((()=>!assess({},"",null,true).ok)()));
+test("generation marker",()=>assert.ok((()=>!assess({marker:"generation",minimum:3},"generation\ngeneration",0).ok)()));
+test("render parser",()=>assert.ok((()=>renderRows("render_stats mode=1 draws=120 prims=45k objects=90 process=2.30ms")[0].prims===45000)()));
+test("render compare",()=>assert.ok((()=>compare({mode:1,draws:100},{mode:1,draws:80}).draws.percent===-20)()));
+test("reject mixed modes",()=>assert.ok((()=>{try{compare({mode:1},{mode:2});return false}catch{return true}})()));
+test("zero baseline",()=>assert.ok((()=>compare({mode:1,draws:0},{mode:1,draws:8}).draws.percent===null)()));
+test("voxel parser",()=>assert.ok((()=>voxelRows("VOXEL_COUNT|a|A|10|1|0.1\nVOXEL_COUNT_COMPLETE|1").a.voxels===10)()));
+test("truncated report",()=>assert.ok((()=>{try{voxelRows("VOXEL_COUNT|a|A|10|1|0.1");return false}catch{return true}})()));
+test("duplicate voxel",()=>assert.ok((()=>{try{voxelRows("VOXEL_COUNT|a|A|10|1|0.1\nVOXEL_COUNT|a|A|10|1|0.1\nVOXEL_COUNT_COMPLETE|2");return false}catch{return true}})()));
