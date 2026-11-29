@@ -254,3 +254,7 @@ Moving 3D point index with oracle validation and bounded DAG-aware cooperative e
 ## World streaming coordination
 
 Independent chunk generation seeds, bounded residency planning, multiple observers and stale-load rejection. See [world chunks](docs/chunk-stream.md).
+
+## Parameter experiments and nested profiling
+
+Seed-matched parameter candidate evaluation with independent holdout, and bounded inclusive/exclusive cost traces. See [tuning and profiling](docs/tuning-profiling.md).

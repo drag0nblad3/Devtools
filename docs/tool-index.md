@@ -14,6 +14,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Native shared-goal routes | goal-fields.md | runtime/goal_field.gd |
 | Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
 | Background routes | background-jobs.md | runtime/route_worker.gd |
+| Parameter tuning and nested profiling | tuning-profiling.md | lib/parameter-tuning.mjs; lib/span-profiler.mjs |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
 | Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
 | Causal simulation diagnostics | event-trace.md | lib/event-trace.mjs |
