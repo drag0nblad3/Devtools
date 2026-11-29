@@ -118,6 +118,10 @@ Bounded deterministic MultiMesh bursts and exact critically damped scalar/vector
 
 Persistent native Godot worker, bounded queues, snapshot isolation and revision-based invalidation. See [background jobs](docs/background-jobs.md).
 
+## Layered graph and portal routing
+
+Exact directed 3D graph routes and cached region-local paths through explicit portals. See [graph routing](docs/graph-routing.md).
+
 ## Agent use
 
 Read AGENTS.md, then skills/godot-3d-audit/SKILL.md. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.

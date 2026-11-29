@@ -1,0 +1,13 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {Graph,graphRoute,PortalRouter,verifyGraphPath} from "../lib/graph-route.mjs";
+const nodes=[{at:[0,0,0],region:0},{at:[1,0,0],region:0},{at:[1,2,0],region:1},{at:[0,2,0],region:1},{at:[8,0,0],region:0}];
+const edges=[{from:0,to:1,cost:1},{from:1,to:2,cost:4},{from:2,to:3,cost:1},{from:0,to:4,cost:8}];
+test("layers do not implicitly connect at same horizontal position",()=>{const g=new Graph(nodes,edges);const r=graphRoute(g,0,3);assert.equal(r.cost,6);assert.deepEqual(r.edges,[0,1,2]);assert.equal(graphRoute(g,3,0).status,"unreachable")});
+test("one-way links and disconnected region",()=>{const p=new PortalRouter(nodes,edges);assert.equal(p.query(0,3).cost,6);assert.equal(p.query(4,3).status,"unreachable");assert.equal(p.query(3,0).status,"unreachable")});
+test("cheap teleport scales heuristic correctly",()=>{const g=new Graph(nodes,[...edges,{from:0,to:3,cost:.001}]);assert.equal(graphRoute(g,0,3).cost,.001);assert.equal(graphRoute(g,0,3,{weight:0}).cost,.001)});
+test("same-region route may leave and reenter",()=>{const ns=nodes.map((n,i)=>({...n,region:i===3?0:n.region}));const es=[...edges,{from:0,to:3,cost:100}];assert.equal(new PortalRouter(ns,es).query(0,3).cost,6)});
+test("parallel edges preserved",()=>{const es=[...edges,{from:0,to:1,cost:.5}],g=new Graph(nodes,es),r=new PortalRouter(nodes,es).query(0,3);assert.equal(r.cost,5.5);assert.equal(verifyGraphPath(g,0,3,r.edges),5.5)});
+test("cache reuse and copied snapshot",()=>{const ns=structuredClone(nodes),es=structuredClone(edges),p=new PortalRouter(ns,es,{revision:7});const a=p.query(0,3);es[1].cost=90;ns[1].region=5;const b=p.query(0,3);assert.equal(b.cost,a.cost);assert.equal(b.revision,7);assert.equal(b.localExpanded,0);assert.ok(b.hits>0)});
+test("exact portal results on directed random graphs",()=>{let x=91;const rand=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);for(let i=0;i<12;i++){const ns=Array.from({length:48},(_,j)=>({at:[j%8,Math.floor(j/16),Math.floor(j/8)%2],region:Math.floor(j/8)})),es=[];for(let a=0;a<48;a++)for(let b=0;b<48;b++)if(a!==b&&rand()<.05)es.push({from:a,to:b,cost:.1+rand()*8});const g=new Graph(ns,es),p=new PortalRouter(ns,es,{capacity:32});for(let j=0;j<10;j++){const a=Math.floor(rand()*48),b=Math.floor(rand()*48),r=graphRoute(g,a,b,{weight:0}),q=p.query(a,b),h=graphRoute(g,a,b);assert.equal(q.status,r.status);assert.equal(h.status,r.status);if(r.cost!==null){assert.ok(Math.abs(q.cost-r.cost)<1e-8);assert.ok(Math.abs(h.cost-r.cost)<1e-8);assert.equal(verifyGraphPath(g,a,b,q.edges),q.cost)}}}});
+test("budget not unreachable",()=>{assert.equal(graphRoute(new Graph(nodes,edges),0,3,{maxExpansions:1}).status,"budget")});
