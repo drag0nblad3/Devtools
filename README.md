@@ -238,3 +238,7 @@ Indexed due-time Godot scheduling and a 1,000-agent cadence and fairness regress
 ## Delayed events and frictional contact response
 
 Serializable indexed event agenda and bounded translational normal/friction impulse solver. See [event agenda and contact response](docs/event-agenda-contact.md).
+
+## Incremental state and packed entity storage
+
+Atomic revisioned record deltas, bounded history, dense numeric columns and revision-bound entity queries. See [state and entities](docs/state-entity.md).
