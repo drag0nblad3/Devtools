@@ -8,3 +8,5 @@
 - Use fixed seed, camera, scenario, resolution, renderer and quality for comparisons. Distinguish visual cost from rules/AI time.
 - Run node --test before proposing changes. For Godot code, add real engine smoke tests.
 - No game builds or publishing unless requested. Use a PR; do not modify consumer games as a side effect.
+
+- For nontrivial work use skills/efficient-development/SKILL.md; preserve concise revision-bound checkpoints, inspect scoped context, benchmark first, and summarize failures rather than replaying full logs.
