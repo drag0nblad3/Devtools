@@ -12,3 +12,5 @@
 - Added native Variant manifest and file lifecycle, exact int64, migration, integrity and backup recovery fixture. Verify latest native CI.
 
 - Added portable authoritative action session, pure legality previews, revision/hash checks, atomic candidate/RNG commit, explicit information/randomness undo barriers and checkpoint replay. Verify CI.
+
+- Added typed game-agnostic content registry, atomic replacement, stable IDs, one-hop aliases, bounded diagnostics and reference audit. Verify CI.
