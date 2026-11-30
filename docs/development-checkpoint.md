@@ -10,3 +10,5 @@
 - Implemented portable save manifest, explicit component migrations and atomic local save/backup lifecycle. Verify tests. Next native Variant save lifecycle and action regression.
 
 - Added native Variant manifest and file lifecycle, exact int64, migration, integrity and backup recovery fixture. Verify latest native CI.
+
+- Added portable authoritative action session, pure legality previews, revision/hash checks, atomic candidate/RNG commit, explicit information/randomness undo barriers and checkpoint replay. Verify CI.

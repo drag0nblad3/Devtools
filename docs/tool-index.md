@@ -54,6 +54,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Authoritative action transactions and safe undo | [action-session](action-session.md) | `lib/action-session.mjs` |
 | Native game save lifecycle | [native-save-lifecycle](native-save-lifecycle.md) | `runtime/save_manifest.gd`; `runtime/save_file.gd` |
 | Game save manifest, migration and backup recovery | [save-lifecycle](save-lifecycle.md) | `lib/save-manifest.mjs`; `lib/save-file.mjs` |
 
