@@ -2,6 +2,21 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Local economy and production integration
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Bilateral local market clearing | [local-economy](local-economy.md) | `lib/local-market-clearing.mjs` |
+| Persistent production and station occupancy | [local-economy](local-economy.md) | `lib/production-jobs.mjs` |
+| Authorized business liquidation | [local-economy](local-economy.md) | `lib/business-liquidation.mjs` |
+| Progressive marginal tax assessment | [local-economy](local-economy.md) | `lib/tax-assessment.mjs` |
+| Voluntary housing occupancy | [local-economy](local-economy.md) | `lib/housing-allocation.mjs` |
+| Weighted collective decisions | [local-economy](local-economy.md) | `lib/collective-decisions.mjs` |
+| Upstream input bill forecast | [local-economy](local-economy.md) | `lib/production-input-forecast.mjs` |
+| Bounded historical statistics | [local-economy](local-economy.md) | `lib/historical-aggregates.mjs` |
+| Funded owner dividends | [local-economy](local-economy.md) | `lib/dividend-distribution.mjs` |
+| Cashflow reconciliation | [local-economy](local-economy.md) | `lib/cashflow-history.mjs` |
+
 ## Regional history and development
 
 | Goal | Documentation | Main entry |
