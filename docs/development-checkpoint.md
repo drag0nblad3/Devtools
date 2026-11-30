@@ -27,3 +27,5 @@
 - Expanded standalone smoke runner and CI to all seven native profiles; added physical-world/crowd composition fixtures. Verify latest CI; no consumer changes.
 
 - Added native AgentClock data-only checkpoint and callback resolver restore, overdue/FIFO replay and invalid snapshot tests; protected serial exhaustion. Verify latest CI.
+
+- Added CI crossover report (eight cases, five repetitions, raw artifact plus compact log). Correctness required; no timing gates. Verify CI including all seven standalone profiles and clock restoration.

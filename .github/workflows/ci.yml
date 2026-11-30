@@ -36,3 +36,13 @@ jobs:
       - run: node examples/policy-comparison.mjs
       - run: node bin/parallel-bench.mjs
       - run: node examples/decentralized-agents.mjs
+
+      - name: Record algorithm crossover benchmarks
+        run: |
+          mkdir -p /tmp/devtools-benchmarks
+          node bin/compare-algorithms.mjs all 5 > /tmp/devtools-benchmarks/crossover.json
+          node -e 'const x=require("/tmp/devtools-benchmarks/crossover.json");for(const r of x.rows){if(r.case==="field")console.log(JSON.stringify({case:r.case,sources:r.sources,denseVisits:r.dense.cellVisits,sparseVisits:r.sparse.cellVisits,denseMedianMs:r.dense.timing_ms.median,sparseMedianMs:r.sparse.timing_ms.median,maxError:r.maxError}));else console.log(JSON.stringify({case:r.case,motion:r.motion,reindexed:r.persistent.reindexed,sweepChecks:r.sweep.pairChecks,cachedChecks:r.persistent.pairChecks,updateChecks:r.persistent.updateChecks,sweepMedianMs:r.sweep.timing_ms.median,persistentMedianMs:r.persistent.timing_ms.median,hits:r.sweep.hits}))}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: algorithm-crossover
+          path: /tmp/devtools-benchmarks/crossover.json
