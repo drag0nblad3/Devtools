@@ -110,6 +110,12 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Delayed commands and frictional impulses | [event-agenda-contact](event-agenda-contact.md) | `lib/event-agenda.mjs`; `lib/contact-impulse.mjs` |
 | Physical predictions and collision | [physics](physics.md); [native-physics-ai](native-physics-ai.md) | `lib/physics.mjs`; `runtime/physics_queries.gd` |
 
+## Procedural content generation
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Seed streams and finite-domain constraints | [constraint-content](constraint-content.md) | `lib/generation-seeds.mjs`; `lib/constraint-content.mjs` |
+
 ## Graphics, assets and presentation
 
 | Goal | Documentation | Main entry |

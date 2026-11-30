@@ -6,3 +6,5 @@
 - Added two adoption profiles (11 total), multi-fixture standalone smoke runner, practical integration guide, and native multi-component action rollback/replay fixture through 9f77c0e52e02fbacc4675e98b2b406d52a75f2a6. Toolkit passed there; final native profile/composition CI pending at checkpoint creation.
 - Next: verify latest CI and review roadmap gaps. Focus on practical integrated workflows, scenario realization and validation, designer visualization, audio transitions/ducking, asset scene-generation handoff, and reducing duplication. Avoid reinventing built-in Godot systems or adding unmeasured optimization complexity. Consumer integration requires separate approval. 
 - History: development-history.md; scope: roadmap.md; practical guide: integration-content-services.md.
+
+- Verified 86c49ca02d87267499f6374a19cddc6be8ef61fa both workflows passed, including all adoption profiles and combined rollback. Started deeper procedural generation: addressed RNG streams, versioned identity and exact bounded finite-domain constraint solver with binary compatibility and scoped cost/tag limits, brute-force oracle. Verify Toolkit.
