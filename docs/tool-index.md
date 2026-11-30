@@ -2,6 +2,27 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Decentralized development
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Preventive maintenance forecast | [decentralized-development](decentralized-development.md) | `lib/maintenance-forecast.mjs` |
+| Bounded imperfect asset inspection | [decentralized-development](decentralized-development.md) | `lib/asset-inspection.mjs` |
+| Replay-safe embodied material accounting | [decentralized-development](decentralized-development.md) | `lib/embodied-materials.mjs` |
+| Repair versus replacement analysis | [decentralized-development](decentralized-development.md) | `lib/asset-replacement.mjs` |
+| Private household purchase intentions | [decentralized-development](decentralized-development.md) | `lib/household-demand.mjs` |
+| Local enterprise production planning | [decentralized-development](decentralized-development.md) | `lib/enterprise-planning.mjs` |
+| Adaptive posted prices | [decentralized-development](decentralized-development.md) | `lib/local-price-adjustment.mjs` |
+| Bilateral labor commitments | [decentralized-development](decentralized-development.md) | `lib/labor-market.mjs` |
+| Balanced institutional transfers | [decentralized-development](decentralized-development.md) | `lib/treasury-transfers.mjs` |
+| Shared service allocation | [decentralized-development](decentralized-development.md) | `lib/shared-service-flow.mjs` |
+| Vehicle fleet dispatch and arrivals | [decentralized-development](decentralized-development.md) | `lib/fleet-dispatch.mjs` |
+| Voluntary settlement founding | [decentralized-development](decentralized-development.md) | `lib/settlement-founding.mjs` |
+| Local knowledge diffusion | [decentralized-development](decentralized-development.md) | `lib/knowledge-diffusion.mjs` |
+| Exact bounded capital portfolio | [decentralized-development](decentralized-development.md) | `lib/capital-project-selection.mjs` |
+| Perishable stock aging | [decentralized-development](decentralized-development.md) | `lib/stock-aging.mjs` |
+| Settlement decline and recovery | [decentralized-development](decentralized-development.md) | `lib/settlement-continuity.mjs` |
+
 ## Societal lifecycle and logistics
 
 | Goal | Documentation | Main entry |
