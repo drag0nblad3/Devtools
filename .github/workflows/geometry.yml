@@ -16,6 +16,7 @@ jobs:
       - run: node --test
       - run: node bin/geometry.mjs batch examples/geometry.json godot-lab/generated
       - run: node examples/workshop-rig.mjs godot-lab/workshop-rig
+      - run: node examples/export-workshop-character.mjs godot-lab/workshop-character
       - run: node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
       - run: node bin/district.mjs gatehouse 7 godot-lab/districts/gatehouse
       - run: node bin/district.mjs roofed_hall 7 godot-lab/districts/roofed_hall
@@ -456,6 +457,17 @@ jobs:
         with:
           name: workshop-rig-and-sprites
           path: godot-lab/workshop-rig/
+      - name: Render textured modular character
+        run: |
+          set -o pipefail
+          timeout 90s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s character_gallery.gd 2>&1 | tee /tmp/character-gallery.log
+          grep -q DEVTOOLS_CHARACTER_GALLERY_OK /tmp/character-gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/character-gallery.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workshop-character
+          path: godot-lab/workshop-character/
       - name: Render pooled effects
         run: |
           set -o pipefail

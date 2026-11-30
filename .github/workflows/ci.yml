@@ -23,6 +23,10 @@ jobs:
           test -s /tmp/devtools-workshop-rig/limb.gltf
           test -s /tmp/devtools-workshop-rig/limb.bin
           test -s /tmp/devtools-workshop-rig/original-stereo.wav
+          node examples/export-workshop-character.mjs /tmp/devtools-workshop-character
+          test -s /tmp/devtools-workshop-character/character.gltf
+          test -s /tmp/devtools-workshop-character/character.bin
+          test -s /tmp/devtools-workshop-character/character.png
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike

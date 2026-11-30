@@ -2,6 +2,25 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop character and campaign pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| pareto front | [workshop-character-campaign](workshop-character-campaign.md) | `lib/pareto-front.mjs` |
+| adversarial policy audit | [workshop-character-campaign](workshop-character-campaign.md) | `lib/adversarial-policy-audit.mjs` |
+| pacing sequence | [workshop-character-campaign](workshop-character-campaign.md) | `lib/pacing-sequence.mjs` |
+| campaign branches | [workshop-character-campaign](workshop-character-campaign.md) | `lib/campaign-branches.mjs` |
+| character mesh assembly | [workshop-character-campaign](workshop-character-campaign.md) | `lib/character-mesh-assembly.mjs` |
+| triangle uv layout | [workshop-character-campaign](workshop-character-campaign.md) | `lib/triangle-uv-layout.mjs` |
+| chart material bake | [workshop-character-campaign](workshop-character-campaign.md) | `lib/chart-material-bake.mjs` |
+| mesh vertex normals | [workshop-character-campaign](workshop-character-campaign.md) | `lib/mesh-vertex-normals.mjs` |
+| audio environment | [workshop-character-campaign](workshop-character-campaign.md) | `lib/audio-environment.mjs` |
+| instrument envelope | [workshop-character-campaign](workshop-character-campaign.md) | `lib/instrument-envelope.mjs` |
+| render suite audit | [workshop-character-campaign](workshop-character-campaign.md) | `lib/render-suite-audit.mjs` |
+| skeleton rest | [workshop-character-campaign](workshop-character-campaign.md) | `lib/skeleton-rest.mjs` |
+| quest template generation | [workshop-character-campaign](workshop-character-campaign.md) | `lib/quest-template-generation.mjs` |
+| Native debug property editor | [workshop-character-campaign](workshop-character-campaign.md) | `runtime/property_inspector_view.gd` |
+
 ## Workshop production pipelines
 
 | Goal | Documentation | Main entry |

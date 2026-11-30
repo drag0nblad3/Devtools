@@ -145,3 +145,5 @@ the additional optimization fixture is retained as a regression. Actual
 file export, Godot import and renderer capture are registered in CI.
 No full Node/Godot CI success, rendered image quality, audio quality,
 or device performance claim without those tests.
+
+**Subsequent extension:** the [character and campaign pipeline](workshop-character-campaign.md) adds optional UVs, supplied normals, one PBR material and external PNG base color, plus full positive-scale TRS rest hierarchy and inverse binds to the exporter. The older translation-only fixture remains supported.
