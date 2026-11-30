@@ -29,6 +29,7 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/geological-voxels.mjs":[],
   "lib/resource-prospecting.mjs":[],
   "lib/resource-depletion.mjs":[],
+  "godot-lab/runtime/voxel_realization.gd":[],
   "lib/voxel-surface.mjs":[],
   "lib/groundwater-exchange.mjs":[],
   "lib/trophic-transfer.mjs":[],
