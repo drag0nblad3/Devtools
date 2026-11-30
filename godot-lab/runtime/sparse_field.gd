@@ -8,7 +8,9 @@ var _next: Dictionary = {}
 var _keys: Array = []
 var _cursor: int = -1
 var _fractions := PackedFloat64Array()
-var _decay: float = 0.0
+var _survival: float = 1.0
+var _enabled := PackedInt32Array()
+const DIRECTIONS = [Vector3i(1,0,0),Vector3i(-1,0,0),Vector3i(0,1,0),Vector3i(0,-1,0),Vector3i(0,0,1),Vector3i(0,0,-1)]
 var revision: int = 0
 
 func configure(shape: Vector3i, capacity: int = 100000) -> bool:
@@ -83,7 +85,11 @@ func begin_step(fractions: PackedFloat64Array, decay: float = 0.0) -> bool:
 	if sum > 1.0:
 		return false
 	_fractions = fractions.duplicate()
-	_decay = decay
+	_survival = 1.0-decay
+	_enabled.clear()
+	for j: int in range(6):
+		if _fractions[j] > 0.0:
+			_enabled.append(j)
 	_keys = _values.keys()
 	_next = {}
 	_cursor = 0
@@ -100,7 +106,7 @@ func cancel_step() -> bool:
 func _accumulate(p: Vector3i, amount: float) -> bool:
 	if amount == 0.0:
 		return true
-	if not _next.has(p) and _next.size() >= _capacity:
+	if _next.size() >= _capacity and not _next.has(p):
 		return false
 	var value: float = float(_next.get(p,0.0))+amount
 	if not is_finite(value):
@@ -111,7 +117,7 @@ func _accumulate(p: Vector3i, amount: float) -> bool:
 func advance(budget: int) -> Dictionary:
 	if _cursor < 0 or budget < 1:
 		return {"status":"invalid","used":0}
-	var dirs: Array[Vector3i] = [Vector3i(1,0,0),Vector3i(-1,0,0),Vector3i(0,1,0),Vector3i(0,-1,0),Vector3i(0,0,1),Vector3i(0,0,-1)]
+	var has_walls: bool = not _walls.is_empty()
 	var used: int = 0
 	while used < budget and _cursor < _keys.size():
 		var p: Vector3i = _keys[_cursor]
@@ -119,14 +125,14 @@ func advance(budget: int) -> Dictionary:
 		var sent: float = 0.0
 		used += 1
 		_cursor += 1
-		for j: int in range(6):
-			var n: Vector3i = p+dirs[j]
-			if _fractions[j] > 0.0 and _inside(n) and not _walls.has(n):
+		for j: int in _enabled:
+			var n: Vector3i = p+DIRECTIONS[j]
+			if _inside(n) and (not has_walls or not _walls.has(n)):
 				sent += _fractions[j]
-				if not _accumulate(n,mass*_fractions[j]*(1.0-_decay)):
+				if not _accumulate(n,mass*_fractions[j]*_survival):
 					cancel_step()
 					return {"status":"capacity_or_overflow","used":used}
-		if not _accumulate(p,mass*maxf(0.0,1.0-sent)*(1.0-_decay)):
+		if not _accumulate(p,mass*maxf(0.0,1.0-sent)*_survival):
 			cancel_step()
 			return {"status":"capacity_or_overflow","used":used}
 	if _cursor < _keys.size():

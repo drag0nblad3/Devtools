@@ -63,5 +63,22 @@ func _initialize() -> void:
 	if _finish(bounded,1)["status"] != "capacity_or_overflow" or bounded.checkpoint() != saved:
 		quit(1)
 		return
+	# Changing directional masks and wall state must retain exact source ordering.
+	var drift := Sparse.new()
+	if not drift.configure(Vector3i(4,1,1)) or not drift.deposit(Vector3i.ZERO,8.0) or not drift.set_blocked(Vector3i(1,0,0)):
+		quit(1)
+		return
+	if not drift.begin_step(PackedFloat64Array([1,0,0,0,0,0]),0.25) or _finish(drift,1)["status"] != "complete" or drift.sample(Vector3i.ZERO) != 6.0:
+		quit(1)
+		return
+	if not drift.set_blocked(Vector3i(1,0,0),false) or not drift.begin_step(PackedFloat64Array([1,0,0,0,0,0])) or _finish(drift,1)["status"] != "complete" or drift.sample(Vector3i(1,0,0)) != 6.0:
+		quit(1)
+		return
+	if not drift.begin_step(PackedFloat64Array([0,0.5,0,0,0,0])) or _finish(drift,1)["status"] != "complete" or drift.sample(Vector3i.ZERO) != 3.0 or drift.sample(Vector3i(1,0,0)) != 3.0:
+		quit(1)
+		return
+	if not drift.begin_step(PackedFloat64Array([0,0,0,0,0,0]),1.0) or _finish(drift,1)["status"] != "complete" or drift.active() != 0 or drift.total() != 0.0:
+		quit(1)
+		return
 	print("DEVTOOLS_SPARSE_FIELD_OK visits=",visits," dense=10000000")
 	quit(0)
