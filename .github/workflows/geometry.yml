@@ -250,6 +250,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_recipe_book.gd 2>&1 | tee /tmp/recipe-book.log
           grep -q DEVTOOLS_RECIPE_BOOK_OK /tmp/recipe-book.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/recipe-book.log; then exit 1; fi
+      - name: Check equipment slot transactions
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_equipment_slots.gd 2>&1 | tee /tmp/equipment-slots.log
+          grep -q DEVTOOLS_EQUIPMENT_SLOTS_OK /tmp/equipment-slots.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/equipment-slots.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
