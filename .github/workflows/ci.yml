@@ -48,3 +48,5 @@ jobs:
         with:
           name: algorithm-crossover
           path: /tmp/devtools-benchmarks/
+
+      - run: node bin/content-check.mjs examples/content-schema.json examples/content-records.json

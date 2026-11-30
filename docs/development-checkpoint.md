@@ -26,3 +26,5 @@
 - Added native effect scopes with ordered stat modifiers, explicit stack policy, timed expiration, trigger descriptors and exact compatibility checkpoints. Verify CI; next standalone gameplay foundation profile.
 
 - Added eighth adoption profile gameplay-foundations, composed native action/effect/save fixture, standalone staging and integration guide. Verify latest full CI.
+
+- Added standalone content-check CLI, generic schema/records fixture and regression; verifies content pre-import without modifying files.

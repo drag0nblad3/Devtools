@@ -57,7 +57,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Deterministic gameplay command regression | [gameplay-regression](gameplay-regression.md) | `lib/gameplay-regression.mjs` |
-| Typed content registry and reference audit | [content-registry](content-registry.md) | `lib/content-registry.mjs` |
+| Typed content registry and reference audit | [content-registry](content-registry.md) | `lib/content-registry.mjs`; `bin/content-check.mjs` |
 | Native effects and ordered modifiers | [native-effect-set](native-effect-set.md) | `runtime/effect_set.gd` |
 | Ordered gameplay modifiers and effect lifetimes | [effect-set](effect-set.md) | `lib/effect-set.mjs` |
 | Native authoritative action transactions | [native-action-session](native-action-session.md) | `runtime/action_session.gd` |

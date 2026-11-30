@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "type": "material",
+      "records": [
+        {
+          "id": "raw",
+          "mass": 1,
+          "tags": [
+            "solid"
+          ]
+        },
+        {
+          "id": "processed",
+          "mass": 0.9
+        }
+      ]
+    },
+    {
+      "type": "transformation",
+      "records": [
+        {
+          "id": "process",
+          "inputs": [
+            "old_raw"
+          ],
+          "output": "processed",
+          "cost": 2
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "type": "material",
+      "from": "old_raw",
+      "to": "raw"
+    }
+  ]
+}
