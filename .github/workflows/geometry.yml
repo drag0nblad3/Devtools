@@ -198,6 +198,16 @@ jobs:
           godot --headless --path godot-lab -s check_active_field.gd 2>&1 | tee /tmp/active-field.log
           grep -q DEVTOOLS_ACTIVE_FIELD_OK /tmp/active-field.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/active-field.log; then exit 1; fi
+      - name: Check worker dispatch crossover
+        run: |
+          set -o pipefail
+          godot --headless --path godot-lab -s check_worker_dispatch_benchmark.gd 2>&1 | tee /tmp/worker-dispatch.log
+          grep -q 'DEVTOOLS_WORKER_DISPATCH_OK cases=2' /tmp/worker-dispatch.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/worker-dispatch.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-worker-dispatch
+          path: /tmp/worker-dispatch.log
       - name: Render turntable
         run: |
           set -o pipefail

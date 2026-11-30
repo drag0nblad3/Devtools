@@ -18,3 +18,7 @@ Godot 4.5.1 shared Linux CI, revision 5546ecb8073b1489a580dad0445cc194602008d7, 
 | 131,072 | 59.849 | 66.135 | 35.133 | 30.584 |
 
 All nine worker configurations exactly matched serial results. Four workers approximately halved the largest barrier latency on this runner; a single worker increased latency. A one-worker architecture can still help rendering responsiveness by moving work off the main thread. This benchmark does not measure that benefit. No Android timing, universal worker-count recommendation, or fixed speedup guarantee.
+
+## Batch dispatch comparison
+
+Run `godot --headless --path godot-lab -s check_worker_dispatch_benchmark.gd` to compare 128 small jobs (32 values each) submitted separately versus atomically as one batch, with one and four workers. Five measured repeats after warmup, alternating order. Dispatch time includes snapshot creation/copy and enqueue; barrier additionally includes mapping IDs, worker processing and result collection. Serial oracle checks every returned array outside the timed scope. Both modes use the same persistent pool for each worker count; timing is informational, with no fixed speed threshold. This measures the many-small-jobs case, not the cost of a full simulation phase.
