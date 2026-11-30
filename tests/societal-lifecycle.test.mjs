@@ -105,7 +105,7 @@ test('construction stages and prerequisite completion do not cascade during same
 test('conditioned infrastructure closes, restores and penalizes nominal routes',()=>{
  const e={id:'road',from:'a',to:'b',assets:['bridge','surface'],capacity:10,ticks:2,cost:2,failureThreshold:.2,fullThreshold:.8,maxPenalty:3};
  const at=v=>conditionInfrastructure({edges:[e],conditions:[{id:'bridge',condition:v},{id:'surface',condition:1}]}).edges[0];
- assert.equal(at(.2).capacity,0);assert.equal(at(.8).capacity,10);assert.equal(at(.8).ticks,2);assert.equal(at(.5).capacity,4); // floating floor at a fractional boundary is conservative
+ assert.equal(at(.2).capacity,0);assert.equal(at(.8).capacity,10);assert.equal(at(.8).ticks,2);assert.equal(at(.5).capacity,5); // avoid one-unit loss at a floating boundary
  assert.equal(at(.5).ticks,4);
 });
 test('training conserves workers, seats and teacher-hours without cascade',()=>{
