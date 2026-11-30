@@ -7,6 +7,7 @@
 | Independent content variants and stable IDs | generation-seeds | Typed path streams, versioned identity; no global RNG |
 | Compatible traits, rosters, equipment, role assignment | constraint-content | Exact finite-domain search within budgets; no uniform solution distribution |
 | Fixed numeric stat or resource budgets | budget-allocation | Exact integer sum, weighted completion counts; bounded DP |
+| Modular 3D assemblies | modular-attachments | Explicit typed socket alignment, cost and conservative overlap checks |
 | Hierarchical assets, encounters, creatures, structured records | content-grammar | Bounded weighted rules and independently addressed child slots |
 | Correlated dimensions, data recipes, mesh variations | parametric-content | Typed named distributions and affine dependencies, no executable expressions |
 | Modular adjacency tiles | socket-tiles | Rotation, sockets, pins, holes, quotas; connectivity separate |

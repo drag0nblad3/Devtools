@@ -117,6 +117,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Typed 3D modular attachment assembly | [modular-attachments](modular-attachments.md) | `lib/modular-attachments.mjs` |
 | Typed parametric asset and data recipes | [parametric-content](parametric-content.md) | `lib/parametric-content.mjs`; `examples/parametric-mesh.mjs` |
 | Exact numeric budget allocation | [budget-allocation](budget-allocation.md) | `lib/budget-allocation.mjs` |
 | Exemplar pattern synthesis and organic layouts | [pattern-organic](pattern-organic.md) | `lib/pattern-synthesis.mjs`; `lib/organic-layout.mjs` |
