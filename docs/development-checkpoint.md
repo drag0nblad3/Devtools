@@ -16,3 +16,5 @@
 - Added native dense field data-only checkpoint/restore, revision tracking and exact continuation/invalid wall restore tests. Dense, packed active and dictionary sparse now all support completed-state persistence; formats are backend-specific. Verify latest CI.
 
 - Added native single-vs-batch dispatch benchmark, 128 small jobs, one/four workers, five repetitions, exact result parity and separate dispatch/barrier timings. Verify latest full CI; no speed claim until measured.
+
+- Fixed native workflow YAML: packed field commands were inadvertently inserted under an artifact upload mapping, preventing Godot workflow from starting on recent commits. Moved to explicit run step. Toolkit passed through 8a2d9db00180ce85a9e58e5c784629b8e3fdcc92; full native verification now required at corrected head.
