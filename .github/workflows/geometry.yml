@@ -294,6 +294,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_debug_inspector.gd 2>&1 | tee /tmp/debug-inspector.log
           grep -q DEVTOOLS_DEBUG_INSPECTOR_OK /tmp/debug-inspector.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-inspector.log; then exit 1; fi
+      - name: Check native occupancy geometry
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_occupancy_geometry.gd 2>&1 | tee /tmp/occupancy-geometry.log
+          grep -q DEVTOOLS_OCCUPANCY_GEOMETRY_OK /tmp/occupancy-geometry.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/occupancy-geometry.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

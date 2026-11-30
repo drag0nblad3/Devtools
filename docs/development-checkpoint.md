@@ -16,3 +16,5 @@
 - Added procedural room/corridor realization and independent footprint/crossing audit, 100 seeds; exact bounded generic state reachability with witness and monotonic capability wrapper. Fixed tile JSON-safe output and grammar deep-address budget guard. Verify Toolkit.
 
 - Added named world-space noise channels and region classification reusing terrain noise; finite tagged site placement with footprint spatial hash, quotas, costs, obstacles, bounded checks. Verify Toolkit.
+
+- Added exact labelled occupancy rectangle partition, boundary walls, native detached box geometry and optional static collision. Real native raycast fixture, no visual quality claim. Verify CI.
