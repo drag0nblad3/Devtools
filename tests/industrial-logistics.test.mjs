@@ -21,6 +21,7 @@ test('funded purchase escrows cash, dispatch debits goods, arrivals pay only del
  assert.equal(arrived.accounts[0].cash,24);assert.equal(arrived.accounts[1].cash,16);assert.equal(arrived.accounts[0].goods[0].quantity,4);assert.equal(arrived.contracts[0].escrow,0);
  const repeated=advanceDeliveryContracts({...arrived,actions:[{id:'again',kind:'resolve',shipment:'x',delivered:4,lost:1}]});
  assert.equal(repeated.receipts[0].status,'already_resolved');assert.deepEqual(repeated.accounts,arrived.accounts);
+ assert.throws(()=>advanceDeliveryContracts({...arrived,shipments:[],actions:[]}));
 });
 test('partial dispatch respects reserve and cancellation never confiscates in-transit goods',()=>{
  const accounts=[{id:'b',cash:20,goods:[]},{id:'s',cash:0,goods:[{id:'g',quantity:5,reserve:2}]}];
