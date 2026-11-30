@@ -34,7 +34,7 @@
     node bin/procedural-example.mjs portfolio 17 /tmp/content-portfolio.json
     godot --headless --path godot-lab -s check_procedural_pack.gd -- /tmp/content-portfolio.json
 
-Reference mode provides the portable offline authoring/generation libraries; example programs and CLI remain in the DevTools checkout because example paths are outside the bundle planner's runtime/library roots. native mode includes topology and occupancy geometry. The cross-language example creates a curated portfolio, imports one chosen layout and compares exact rectangle partitions plus real native collision rays at room centers and wall regions. This is not a complete consumer importer or finished art. Node generators can run during development/build-time to avoid runtime stalls; use native pieces for selected runtime needs.
+Reference mode provides the portable offline authoring/generation libraries; example programs and CLI remain in the DevTools checkout because example paths are outside the bundle planner's runtime/library roots. Native mode includes topology and occupancy geometry. The cross-language example creates a curated portfolio, imports one chosen layout and compares exact rectangle partitions plus real native collision rays at room centers and wall regions. This is not a complete consumer importer or finished art. Node generators can run during development/build-time to avoid runtime stalls; use native pieces for selected runtime needs.
 
 ## Deeper planned work
 
