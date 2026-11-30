@@ -11,3 +11,5 @@
 - Verified both workflows at 615f3c789a4468d8e0d8f041f312f1c1927e5674, including modular realization. Added constrained semantic relationship networks with asymmetric types, reciprocal labels, degree quotas and pins. Verify CI.
 
 - Added bounded procedural objective network generator with monotonic capabilities, mandatory tasks, costs, task-count constraints, seeded search and sufficient DAG receipt. Verify CI.
+
+- Added seeded habitat and resource initialization with environmental suitability, shared site capacity and explicit shortfalls; no implied ecology dynamics. Verify CI.
