@@ -12,3 +12,5 @@
 - Added modular rotated socket tile solver (pins, holes, boundary, custom socket pair compatibility, quotas/costs); shared relation compilation and explicit table capacity. Verify Toolkit.
 
 - Added bounded weighted hierarchical content grammar with stable child seed paths and structured data, plus offline quality/diversity portfolio selection, rejection reporting and deduplication. Verify Toolkit.
+
+- Added procedural room/corridor realization and independent footprint/crossing audit, 100 seeds; exact bounded generic state reachability with witness and monotonic capability wrapper. Fixed tile JSON-safe output and grammar deep-address budget guard. Verify Toolkit.

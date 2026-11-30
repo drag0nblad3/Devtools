@@ -114,6 +114,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Room realization and stateful solvability audits | [room-realization](room-realization.md) | `lib/room-realization.mjs`; `lib/state-reachability.mjs` |
 | Hierarchical content grammar and curated portfolios | [content-grammar](content-grammar.md) | `lib/content-grammar.mjs`; `lib/content-portfolio.mjs` |
 | Rotated modular socket tile generation | [socket-tiles](socket-tiles.md) | `lib/socket-tiles.mjs` |
 | Seed streams and finite-domain constraints | [constraint-content](constraint-content.md) | `lib/generation-seeds.mjs`; `lib/constraint-content.mjs` |
