@@ -114,6 +114,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Room realization and stateful solvability audits | [room-realization](room-realization.md) | `lib/room-realization.mjs`; `lib/state-reachability.mjs` |
 | Hierarchical content grammar and curated portfolios | [content-grammar](content-grammar.md) | `lib/content-grammar.mjs`; `lib/content-portfolio.mjs` |
 | Rotated modular socket tile generation | [socket-tiles](socket-tiles.md) | `lib/socket-tiles.mjs` |

@@ -14,3 +14,5 @@
 - Added bounded weighted hierarchical content grammar with stable child seed paths and structured data, plus offline quality/diversity portfolio selection, rejection reporting and deduplication. Verify Toolkit.
 
 - Added procedural room/corridor realization and independent footprint/crossing audit, 100 seeds; exact bounded generic state reachability with witness and monotonic capability wrapper. Fixed tile JSON-safe output and grammar deep-address budget guard. Verify Toolkit.
+
+- Added named world-space noise channels and region classification reusing terrain noise; finite tagged site placement with footprint spatial hash, quotas, costs, obstacles, bounded checks. Verify Toolkit.
