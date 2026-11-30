@@ -15,3 +15,5 @@
 - Added independent discrete grouped population transition kernel (no imports), explicit births/deaths/transfers, conservative admission and capacity/accounting tests. Verify Toolkit.
 
 - Added dependency-free bilateral offer lifecycle with private participant views, expiration, explicit acceptance/settlement separation, checkpoint and optional ledger adapter test. Verify Toolkit.
+
+- Added dependency-free finite terrain drainage kernel, strict downhill flow, basin IDs, sink totals and stream threshold; 30 seeded brute path oracles. Verify Toolkit.
