@@ -296,3 +296,7 @@ Portal routing now supports fixed-topology incremental cost changes with regiona
 ## Bounded behavior trees
 
 Iterative memory sequence/selector trees with explicit external action receipts. See [behavior trees](docs/behavior-tree.md).
+
+## Persistent collision candidates
+
+Incremental fat-bound broadphase with conservative adjacency and exact AABB filtering. See [persistent broadphase](docs/persistent-broadphase.md).

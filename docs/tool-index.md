@@ -26,6 +26,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Incremental state and packed entities | state-entity.md | lib/state-delta.mjs; lib/entity-table.mjs |
 | Versioned simulation checkpoints | checkpoint.md | lib/checkpoint.mjs |
 | Deterministic playtests | simulation.md | lib/simulation.mjs |
+| Persistent collision candidates | persistent-broadphase.md | lib/persistent-broadphase.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
 | Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
 | Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs; runtime/local_steering.gd |
