@@ -75,6 +75,17 @@ replaced or invalidated. Put returns displaced entries including replacement;
 consumer owns resource disposal and shared ownership. A value is returned by
 reference; mutation policy belongs to the consumer. No background work or clock.
 
+## Native voxel realization
+
+`godot-lab/runtime/voxel_realization.gd` consumes the portable voxel mesh
+dictionary, validates triangles, groups faces by integer material ID, flips
+winding for Godot, and creates flat normals. Palette is an optional dictionary
+of material ID to Material. Static concave collision is opt-in; the caller
+owns main-thread attachment, transforms and revision publication. Empty meshes
+return an empty detached Node3D. No greedy meshing, UVs or convex body physics.
+A cross-language fixture generates two adjacent material cells and checks
+surface count and actual downward collision raycasts in Godot CI.
+
 ## Validation
 
 Run `node --test tests/cross-suite-kernels.test.mjs`. The suite covers every
