@@ -13,3 +13,5 @@
 - Added generation-safe native asset group handoff with required/optional assets, bounded fallback, cancellation and stale suppression, real resource fixture and runtime-services profile. Verify CI.
 
 - Added native presentation gain model with equal-power crossfades, independent overlapping duck tokens, continuous envelopes and stale transition receipts. Verify CI.
+
+- Added layered procedural room layouts with independently seeded planes, aligned unique connector reservations and directed reachability audit. 20 three-layer seed fixtures; physical connectors remain consumer work. Verify CI.

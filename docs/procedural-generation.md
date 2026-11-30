@@ -12,6 +12,7 @@
 | Modular adjacency tiles | socket-tiles | Rotation, sockets, pins, holes, quotas; connectivity separate |
 | Recombine local example patterns | pattern-synthesis | Every overlapping window belongs to learned catalog; global structure separate |
 | Organic caves or regions | organic-layout | Cellular automata, explicit island policies; no clearance guarantee |
+| Stacked room networks | layered-layout | Independent layer audits and explicit connector reachability; physical openings separate |
 | Connected room layouts | scenario-topology + room-realization | Explicit graph, varied rectangles, corridors, clearance/crossing audit |
 | Large continuous environmental channels | procedural-fields | Seam-free coordinate samples and region classification; not physical climate |
 | Place objects or groups | content-placement | Exact circular overlap tests, zones, budgets and quota shortfall; greedy |
