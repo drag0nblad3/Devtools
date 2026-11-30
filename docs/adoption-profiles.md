@@ -21,3 +21,5 @@ For touch/modal routing, camera and playback, see the [player-presentation profi
 For content-driven mechanics, `content-progression` includes recipes, equipment slots, prerequisite and reward tools, contextual objectives and scenario graphs. `runtime-services` is native-only (reference mode intentionally has no portable roots); use native mode for asset requests, audio admission and debug inspection. See [content and runtime services integration](integration-content-services.md).
 
 For deeper procedural authoring and validated runtime realization, see the [procedural-generation profile](procedural-generation.md). Most of its generation algorithms are portable offline modules; native mode includes topology and occupancy geometry.
+
+For settlement, maintenance, supply and independent economic decisions, use `societal-development reference` for the portable kernels. Native mode supplies only existing Godot ledger, leases and event scheduling support; it does not implement the entire societal suite. See [societal lifecycle](societal-lifecycle.md) and [decentralized development](decentralized-development.md). Review individual roots before adoption.
