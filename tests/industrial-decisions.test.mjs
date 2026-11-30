@@ -65,3 +65,10 @@ test("negotiated purchase and carrier escrow integrate without creating cash or 
  const paid=settleCarrierFees({accounts:done.accounts,fees:fee.fees,actions:[{id:"pay",kind:"pay",fee:"f",approved:true}]});
  assert.deepEqual(paid.accounts.map(a=>a.cash),[11,6,3]);assert.equal(paid.accounts[0].goods[0].quantity,3);assert.equal(done.contracts[0].lost,1);assert.equal(done.contracts[0].escrow,0);
 });
+
+test("sparse scheduler processes twenty thousand wakes without actor polling",()=>{
+ const agenda=new ActorAgenda(20000);for(let i=0;i<20000;i++)assert.equal(agenda.schedule("a"+i,1+i%1000),true);
+ let processed=0,batches=0;const seen=new Set();
+ while(agenda.peek()!==null){const due=agenda.peek(),result=agenda.drain(due,1000);for(const e of result.ready){assert.equal(e.due,due);assert.ok(!seen.has(e.actor));seen.add(e.actor)}processed+=result.ready.length;batches++}
+ assert.equal(processed,20000);assert.equal(batches,1000);assert.equal(seen.size,20000);
+});
