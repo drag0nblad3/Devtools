@@ -310,3 +310,5 @@ Native Godot memory behavior trees now support bounded iterative traversal and e
 ## Subjective uncertainty and risk
 
 Per-individual hypothesis probabilities, explicit evidence and downside-aware utility ranking. See [uncertain decisions](docs/uncertain-decision.md).
+
+Native private reward learning with checkpointed estimates and action receipts. See [native individual learning](docs/native-individual-learning.md).

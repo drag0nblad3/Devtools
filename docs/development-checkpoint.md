@@ -67,3 +67,5 @@ Stage: granular material mobility and persistent load-ratio fatigue/repair with 
 Stage: native bounded iterative behavior trees with fallback, receipt validation, cancellation and deep-tree test. Verify CI. Next uncertainty and individual behavioral adaptation. No consumer changes.
 
 Stage: broadphase head 41d26684f56d762e9a8b52ebf379e6c24d8b8924 passed both CI workflows. Added subjective hypothesis evidence, explicit forgetting, bounded probability outcomes and lower-tail risk ranking. Verify latest full CI. Next native individual learning, stress tests and diagnostics. No consumer changes.
+
+Stage: added native individual contextual reward learning, independent RNG, bounded memory and exact Variant restore; 100-decision replay and receipt checks. Verify final full CI including native behavior and subjective decisions. Next profiling, cross-project adoption, stress workloads and consolidation. No consumer changes.

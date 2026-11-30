@@ -42,6 +42,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Optional simulation detail | simulation-detail.md | lib/simulation-detail.mjs; runtime/simulation_detail.gd |
 | Native population scheduling | native-agent-clock.md | runtime/agent_clock.gd; examples/scale-scheduler.mjs |
 | Agent cadence, local events, environmental fields | emergent-systems.md | lib/agent-clock.mjs; lib/local-signals.mjs; lib/scalar-field.mjs; runtime/scalar_field.gd |
+| Native individual reward learning | native-individual-learning.md | runtime/individual_learning.gd |
 | Individual learning and exploration | learning-memory.md | lib/individual-learning.mjs; lib/spatial-memory.mjs |
 | Individual perception and communication | local-perception.md | lib/perception.mjs; runtime/local_sensor.gd |
 | Native agent persistence | native-checkpoints.md | runtime/local_agent.gd |
