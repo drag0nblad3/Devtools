@@ -1,0 +1,17 @@
+import {mkdirSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {buildLimbMesh} from "../lib/limb-mesh.mjs";
+import {computeSkinInfluences} from "../lib/skin-influences.mjs";
+import {exportSkinnedGLTF} from "../lib/skinned-gltf.mjs";
+import {generateNotePlan} from "../lib/procedural-note-plan.mjs";
+import {renderPolyphonicAudio} from "../lib/polyphonic-audio.mjs";
+import {planSpriteSheet} from "../lib/sprite-sheet-frames.mjs";
+const out=process.argv[2];if(!out)throw Error("Usage: workshop-rig.mjs NEW_DIRECTORY");mkdirSync(out);
+const mesh=buildLimbMesh({rings:[{center:[0,0,0],radius:.32},{center:[0,.5,0],radius:.28},{center:[0,1,0],radius:.23},{center:[0,1.5,0],radius:.2},{center:[0,2,0],radius:.15}],segments:16});
+const skin=computeSkinInfluences({vertices:mesh.positions,bones:[{id:"upper",start:[0,0,0],end:[0,1,0]},{id:"lower",start:[0,1,0],end:[0,2,0]}],maxInfluences:2});
+const rig=exportSkinnedGLTF({...mesh,bones:[{id:"upper",parent:null,translation:[0,0,0]},{id:"lower",parent:"upper",translation:[0,1,0]}],influences:skin.influences,uri:"limb.bin",name:"Limb",animations:[{id:"bend",tracks:[{bone:"lower",keys:[{time:0,rotation:[0,0,0,1]},{time:.5,rotation:[0,0,Math.sin(Math.PI/6),Math.cos(Math.PI/6)]},{time:1,rotation:[0,0,0,1]}]}]}]});
+const melody=generateNotePlan({scale:[0,2,3,5,7,9,10],roots:[48,48,53,55],beats:16,seed:17});
+const bass=Array.from({length:8},(_,i)=>({start:8*i,duration:8,pitch:[36,41,43,36][i%4],velocity:80}));
+const audio=renderPolyphonicAudio({voices:[{notes:melody.notes,gain:.4,pan:-.4,harmonics:[1,.3,.1]},{notes:bass,gain:.35,pan:.4,harmonics:[1,.4]}]});
+const sheet=planSpriteSheet({views:["front","side"],poses:["rest","bend"],frameWidth:256,frameHeight:256,columns:2,padding:0});
+writeFileSync(join(out,"limb.gltf"),JSON.stringify(rig.gltf));writeFileSync(join(out,"limb.bin"),rig.binary);writeFileSync(join(out,"original-stereo.wav"),audio.wav);writeFileSync(join(out,"sprite-frames.json"),JSON.stringify(sheet));console.log(JSON.stringify({vertices:mesh.positions.length,triangles:mesh.indices.length,bones:rig.gltf.skins[0].joints.length,animations:rig.gltf.animations.length,bytes:rig.binary.length,notes:melody.notes.length+bass.length,audioSamples:audio.samples,sheet:sheet.frames.length}));

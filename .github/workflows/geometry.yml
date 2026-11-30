@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: node --test
       - run: node bin/geometry.mjs batch examples/geometry.json godot-lab/generated
+      - run: node examples/workshop-rig.mjs godot-lab/workshop-rig
       - run: node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
       - run: node bin/district.mjs gatehouse 7 godot-lab/districts/gatehouse
       - run: node bin/district.mjs roofed_hall 7 godot-lab/districts/roofed_hall
@@ -67,6 +68,11 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/animation.log; then exit 1; fi
           godot --headless --path godot-lab -s check_ui.gd 2>&1 | tee /tmp/ui.log
           godot --headless --path godot-lab -s check_virtual_list.gd 2>&1 | tee /tmp/virtual-list.log
+          grep -q DEVTOOLS_VIRTUAL_LIST_OK /tmp/virtual-list.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/virtual-list.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_slot_drop.gd 2>&1 | tee /tmp/slot-drop.log
+          grep -q DEVTOOLS_SLOT_DROP_OK /tmp/slot-drop.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/slot-drop.log; then exit 1; fi
           grep -q DEVTOOLS_UI_OK /tmp/ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ui.log; then exit 1; fi
           godot --headless --path godot-lab -s check_routing.gd 2>&1 | tee /tmp/routing.log
@@ -436,6 +442,17 @@ jobs:
           timeout 90s xvfb-run -a -s '-screen 0 1280x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s ui_gallery.gd 2>&1 | tee /tmp/ui-gallery.log
           grep -q 'DEVTOOLS_UI_GALLERY_OK 4' /tmp/ui-gallery.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ui-gallery.log; then exit 1; fi
+      - name: Render generated skeletal sprite sheet
+        run: |
+          set -o pipefail
+          timeout 90s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s rig_sprite_gallery.gd 2>&1 | tee /tmp/rig-sprites.log
+          grep -q DEVTOOLS_RIG_SPRITES_OK /tmp/rig-sprites.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/rig-sprites.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workshop-rig-and-sprites
+          path: godot-lab/workshop-rig/
       - name: Render pooled effects
         run: |
           set -o pipefail
