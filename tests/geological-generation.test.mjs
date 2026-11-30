@@ -132,3 +132,10 @@ test('crust remap accounts for every old and new parcel',()=>{
  const fixed=transportCrust({...options,dt:0});assert.deepEqual([...fixed.source],[0,1,2,3]);assert.equal(fixed.created.length,0);
  const wrap=transportCrust({...options,wrapX:true,velocities:[{id:0,vx:-1,vy:0},{id:1,vx:-1,vy:0}]});assert.deepEqual([...wrap.source],[1,2,3,0]);
 });
+
+test('mandatory epoch criteria prevent high weighted scores from accepting missing features',()=>{
+ const criteria=[{id:'land',min:1,max:1,tolerance:1,weight:100},{id:'mountain',min:3,max:4,tolerance:100,weight:1,required:true}];
+ const opts={initial:{v:0},step:s=>({v:s.v+1}),measure:s=>({land:1,mountain:s.v}),criteria,interval:1,minScore:.9};
+ const reached=selectGeologicalEpochs({...opts,maxSteps:5});assert.equal(reached.steps,3);assert.equal(reached.status,'target');assert.deepEqual(reached.epochs[0].missingRequired,[]);
+ const limited=selectGeologicalEpochs({...opts,maxSteps:2});assert.equal(limited.status,'budget');assert.deepEqual(limited.epochs[0].missingRequired,['mountain']);
+});
