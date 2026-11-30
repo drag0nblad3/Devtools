@@ -1,6 +1,7 @@
 extends RefCounted
 ## Single writer, trusted local user:// directory; no cloud/locking.
 const MAX_BYTES: int = 68000000
+const Manifest = preload("res://runtime/save_manifest.gd")
 
 static func _read(path: String, manifest: RefCounted) -> Dictionary:
 	if not FileAccess.file_exists(path):
@@ -13,9 +14,11 @@ static func _read(path: String, manifest: RefCounted) -> Dictionary:
 	var packet: Variant = bytes_to_var(bytes)
 	if not packet is Dictionary:
 		return {"status":"invalid"}
+	if not packet.get("body") is PackedByteArray or not packet.get("sha256") is PackedByteArray or packet["sha256"].size() != 32 or Manifest._hash(packet["body"]) != packet["sha256"]:
+		return {"status":"invalid"}
 	var prepared: Dictionary = manifest.prepare(packet)
 	if prepared.is_empty():
-		return {"status":"invalid"}
+		return {"status":"incompatible"}
 	return {"status":"valid","prepared":prepared,"bytes":bytes}
 
 static func _atomic(path: String, bytes: PackedByteArray) -> bool:
@@ -34,15 +37,19 @@ static func _atomic(path: String, bytes: PackedByteArray) -> bool:
 
 static func load_slot(path: String, manifest: RefCounted) -> Dictionary:
 	var a: Dictionary = _read(path,manifest)
-	if a["status"] == "valid":
+	if a["status"] == "incompatible":
+		return {"status":"incompatible","source":"primary"}
+	var b: Dictionary = _read(path+".bak",manifest)
+	if a["status"] == "valid" and (b["status"] != "valid" or a["prepared"]["sequence"] >= b["prepared"]["sequence"]):
 		var result: Dictionary = a["prepared"]
 		result["status"] = "loaded"
 		return result
-	var b: Dictionary = _read(path+".bak",manifest)
 	if b["status"] == "valid":
 		var result: Dictionary = b["prepared"]
 		result["status"] = "recovered"
 		return result
+	if b["status"] == "incompatible":
+		return {"status":"incompatible","source":"backup"}
 	return {"status":"missing" if a["status"] == "missing" and b["status"] == "missing" else "unrecoverable"}
 
 static func store_slot(path: String, manifest: RefCounted, packet: Dictionary) -> Dictionary:
@@ -54,11 +61,14 @@ static func store_slot(path: String, manifest: RefCounted, packet: Dictionary) -
 		return {"status":"invalid"}
 	var a: Dictionary = _read(path,manifest)
 	var b: Dictionary = _read(path+".bak",manifest)
+	if a["status"] == "incompatible" or b["status"] == "incompatible":
+		return {"status":"incompatible"}
 	var sequence: int = prepared["sequence"]
 	if (a["status"] == "valid" and sequence <= a["prepared"]["sequence"]) or (b["status"] == "valid" and sequence <= b["prepared"]["sequence"]):
 		return {"status":"stale"}
-	if a["status"] == "valid" and not _atomic(path+".bak",a["bytes"]):
+	var backup_updated: bool = a["status"] == "valid" and (b["status"] != "valid" or a["prepared"]["sequence"] >= b["prepared"]["sequence"])
+	if backup_updated and not _atomic(path+".bak",a["bytes"]):
 		return {"status":"io_error"}
 	if not _atomic(path,bytes):
 		return {"status":"io_error"}
-	return {"status":"stored","sequence":sequence,"backup_updated":a["status"] == "valid"}
+	return {"status":"stored","sequence":sequence,"backup_updated":backup_updated}

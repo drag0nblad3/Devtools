@@ -37,6 +37,9 @@ func _initialize() -> void:
 	success = success and SaveFile.store_slot(path,current,old.capture({"world":{"n":BIG-1}},2))["status"] == "stored"
 	success = success and SaveFile.load_slot(path,current)["components"]["world"]["count"] == BIG-1
 	success = success and SaveFile.store_slot(path,current,packet)["status"] == "stale"
+	success = success and SaveFile.load_slot(path,old)["status"] == "incompatible"
+	success = success and SaveFile.store_slot(path,old,old.capture({"world":{"n":BIG}},3))["status"] == "incompatible"
+	success = success and SaveFile.load_slot(path,current)["sequence"] == 2
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	if file == null:
 		quit(1)

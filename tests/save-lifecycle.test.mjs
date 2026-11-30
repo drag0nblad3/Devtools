@@ -30,3 +30,20 @@ test("atomic replacement, backup recovery and sequence guard",()=>{
   writeFileSync(path,"bad");writeFileSync(path+".bak","bad");assert.equal(loadSave(path,current).status,"unrecoverable");
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test("future or foreign intact saves are protected from overwrite and old backup fallback",()=>{
+ const dir=mkdtempSync(join(tmpdir(),"devtools-incompatible-")),path=join(dir,"slot.json");
+ try{
+  storeSave(path,old,packet(1,1));
+  storeSave(path,current,packet(2,2));
+  const before=readFileSync(path);
+  assert.equal(loadSave(path,old).status,"incompatible");
+  assert.throws(()=>storeSave(path,old,packet(3,3)),/incompatible/);assert.deepEqual(readFileSync(path),before);
+  const foreign=new SaveManifest("another",[{id:"world",version:1,validate:()=>true}]);
+  assert.equal(loadSave(path,foreign).status,"incompatible");
+  // A manually restored older primary cannot replace a newer verified backup.
+  const newer=readFileSync(path);writeFileSync(path,readFileSync(path+".bak"));writeFileSync(path+".bak",newer);
+  assert.equal(loadSave(path,current).sequence,2);
+  storeSave(path,current,packet(4,4));assert.deepEqual(readFileSync(path+".bak"),newer);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});

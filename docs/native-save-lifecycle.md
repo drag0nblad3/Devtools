@@ -5,3 +5,5 @@ runtime/save_manifest.gd: configure game ID and component definitions (id, versi
 runtime/save_file.gd: store_slot/load_slot with primary and .bak, same-directory temporary write and rename, monotonic sequence, verified backup fallback, explicit statuses. Caller owns a dedicated trusted local slot path and reserved suffixes. Single writer, no lock, cloud, authentication or guaranteed power-loss durability: Godot FileAccess.flush and filesystem rename behavior are platform dependent. If rename fails, old primary remains; temporary files may remain and are overwritten by the next attempt. Backup recovery is read-only. Use a fresh candidate world before publication, and don't treat an empty component checkpoint as valid if its schema rejects it.
 
     godot --headless --path godot-lab -s check_save_lifecycle.gd
+
+An intact checksum with unsupported game/component versions or failed migrations is incompatible, not corrupt. Never overwrite an incompatible existing file; choose another slot or explicitly migrate outside the file adapter. When both files validate, load the newest sequence and preserve a newer backup during replacement. This is deliberately conservative.
