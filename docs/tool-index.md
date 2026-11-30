@@ -112,6 +112,8 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 ## Procedural content generation
 
+[Generation workflow and algorithm selection](procedural-generation.md).
+
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Typed parametric asset and data recipes | [parametric-content](parametric-content.md) | `lib/parametric-content.mjs`; `examples/parametric-mesh.mjs` |

@@ -61,3 +61,5 @@ Run [standalone adoption smoke tests](adoption-smoke.md) before writing a consum
 Player-facing scene integration: [input, modal ownership, camera and visual playback](integration-presentation.md); [project-neutral scene regression](scene-regression.md).
 
 For reusable inventory recipes, progression, contextual objectives, topology, asset requests, audio voice arbitration and debug inspection, use [content and runtime services integration](integration-content-services.md).
+
+For procedural content generation, choose from the [procedural generation workflow and tool matrix](procedural-generation.md).

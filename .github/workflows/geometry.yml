@@ -185,6 +185,7 @@ jobs:
           node bin/adoption-smoke.mjs . runtime-diagnostics
           node bin/adoption-smoke.mjs . content-progression
           node bin/adoption-smoke.mjs . runtime-services
+          node bin/adoption-smoke.mjs . procedural-generation
           godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
           grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-ecology.log; then exit 1; fi
@@ -300,6 +301,14 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_occupancy_geometry.gd 2>&1 | tee /tmp/occupancy-geometry.log
           grep -q DEVTOOLS_OCCUPANCY_GEOMETRY_OK /tmp/occupancy-geometry.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/occupancy-geometry.log; then exit 1; fi
+      - name: Check generated procedural pack in Godot
+        run: |
+          set -o pipefail
+          temp="$(mktemp -d)"
+          node bin/procedural-example.mjs portfolio 17 "$temp/portfolio.json"
+          timeout 30s godot --headless --path godot-lab -s check_procedural_pack.gd -- "$temp/portfolio.json" 2>&1 | tee /tmp/procedural-pack.log
+          grep -q DEVTOOLS_PROCEDURAL_PACK_OK /tmp/procedural-pack.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/procedural-pack.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

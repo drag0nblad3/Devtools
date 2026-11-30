@@ -19,3 +19,5 @@ For reusable save, command and effect systems start with `gameplay-foundations`;
 For touch/modal routing, camera and playback, see the [player-presentation profile guide](integration-presentation.md).
 
 For content-driven mechanics, `content-progression` includes recipes, equipment slots, prerequisite and reward tools, contextual objectives and scenario graphs. `runtime-services` is native-only (reference mode intentionally has no portable roots); use native mode for asset requests, audio admission and debug inspection. See [content and runtime services integration](integration-content-services.md).
+
+For deeper procedural authoring and validated runtime realization, see the [procedural-generation profile](procedural-generation.md). Most of its generation algorithms are portable offline modules; native mode includes topology and occupancy geometry.

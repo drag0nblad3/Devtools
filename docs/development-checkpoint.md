@@ -26,3 +26,5 @@
 - Added exact weighted integer budget allocation via BigInt completion-count dynamic programming, small exhaustive oracle and explicit work/memory limits. Verify Toolkit.
 
 - Added typed parametric generation with independent named choices/ranges, affine dependencies, validated overrides and bounded JSON templates; 50 mesh recipe seeds x 3 LOD topology checks using existing geometry engine. Verify Toolkit.
+
+- Added twelfth adoption profile procedural-generation, algorithm selection and integration guide, native standalone fixtures plus exported curated pack to Godot parity/raycast test. Verify latest CI.
