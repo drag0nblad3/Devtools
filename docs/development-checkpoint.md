@@ -1,31 +1,9 @@
 # Current development checkpoint
 
-- Branch devtools/runtime-planning, PR #3; main baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd. User wants overall continued development and deeper procedural content generation. Keep tools optional, game-agnostic and consumer-rule-driven. No multiplayer, localization, accessibility-specific tooling, consumer modifications, builds/releases or merge.
-- Verified both workflows at 412ef8d672e5389ae222b93a3be6fba2e4b31afa (all twelve profiles and cross-language procedural pack). Verified both at debc4722da9bfb9b05332f25bb710401930dd35f (dirty constraint worklist, asset handoff, audio mix, layered layout, ramp geometry).
-- Constraint worklist opt-in preserves original full-sweep default. At e71e899ec485fd5fcb49d5df497d1399ef31a54d, exact assignment parity, 240-variable chain workload 505976 -> 3660 compatibility checks, 241 nodes, 48 mixed scoped/cyclic seed comparisons, all 448 Toolkit tests passed. This is operation count, not elapsed time or mobile speed.
-- New runtime services: generation-safe asset group handoff with required/optional/fallback semantics and stale drain; audio equal-power crossfade/duck tokens. Both full CI passed. Debug overlay batches explicit permitted line/point snapshots, disabled release; initial native error was nonexistent ImmediateMesh.surface_get_array_len, fixed at 616fc8347e2284c96e4210c3df42dac96c14599a (Toolkit passed, final native pending).
-- Procedural additions: 20 three-layer seeded layouts and aligned connector reservations (not physical openings), native straight slope-limited deck (real raycasts passed), selective pipeline LRU cache and typed modular socket assembly (Toolkit passed). Native modular pivot realization + cross-language hierarchy fixture at 0ff3b241c4f7195d0474cd51e454d823672d6233; latest full CI pending. Twelve profiles remain; procedural and runtime-services expanded.
-- Next verify actual head and latest native/portable CI; deepen layered geometry with explicit landing/opening/headroom audit, semantic dependency/mission and ecology generation, procedural materials, visual galleries and actual designer inspection UI. Explore real integrated use only with consumer approval. Avoid unmeasured optimizations and unnecessary engine duplication.
-- History: development-history.md; procedural guide: procedural-generation.md; runtime guide: integration-content-services.md.
-
-- Verified both workflows at 615f3c789a4468d8e0d8f041f312f1c1927e5674, including modular realization. Added constrained semantic relationship networks with asymmetric types, reciprocal labels, degree quotas and pins. Verify CI.
-
-- Added bounded procedural objective network generator with monotonic capabilities, mandatory tasks, costs, task-count constraints, seeded search and sufficient DAG receipt. Verify CI.
-
-- Added seeded habitat and resource initialization with environmental suitability, shared site capacity and explicit shortfalls; no implied ecology dynamics. Verify CI.
-
-- Added native straight stair geometry, bounded rise/tread/step checks, sampled real support and capsule headroom checks, standalone fixture. Verify CI.
-
-- Added exact slab opening union cuts, footprint support and connected landing audits, merged region output with atomic failure. Verify Toolkit.
-
-- Added coordinated material families reusing existing periodic texture maps, palette anchors, named variation, explicit periodic wear masks and roughness/metallic overlays. Verify Toolkit.
-
-- Added offline HTML content gallery with exact grid/RGB previews, safe labels, bounded output and example portfolio/material CLI. Verify Toolkit.
-
-- Added exact integral capacitated matching with residual rerouting, min-cut shortfall certificate and explicit budget. Exhaustive tiny oracle. Verify Toolkit.
-
-- Added cross-language two-floor opening + staircase physical integration (portable/native partition parity, clear with opening and blocked without), and actual gallery CLI smoke. Verify CI.
-
-- Added integrated semantic/ecology authoring pipeline fixture, ten seeds, conserved ledger transfers and explicitly scoped individual observations. Verify Toolkit.
-
-- Added mutable integer weighted Fenwick index and opt-in indexed habitat selection; exact linear-draw parity and eight seeded 400-site/600-unit operation-count fixtures. Verify Toolkit.
+- Branch devtools/runtime-planning, PR #3; main baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd. User requests overall continued development, with deeper procedural content generation. Keep optional and game-agnostic; consumer rules are authoritative. No multiplayer, localization, accessibility-specific tooling, consumer modifications, builds/releases or merge.
+- Verified both workflows at 615f3c789a4468d8e0d8f041f312f1c1927e5674, including cross-language modular pivot realization and debug overlay. Verified both at 503db3f362abdf880faf1f270b5ddbefd01810b8, including semantic relationship and objective networks, habitat initialization, native staircase and sampled clearance, floor openings, coordinated material families and gallery renderer.
+- Added exact integral capacity matching, with exhaustive tiny oracle and min-cut shortfall certificate; composed seven-stage semantic/ecology generation with ten deterministic seeds, conserved 48 stock units, scoped private observation projections and objective dependencies. Gallery CLI integration passed with actual generated images and exclusive output. These are synthetic content-authoring examples, not live consumer game systems.
+- Added two-level generated opening-to-stair physical integration fixture: portable/native slab parity, eight treads, ten sampled foot positions and blocked-without-opening test. Final combined native test pending at checkpoint creation; individual native stair/headroom checks passed.
+- Added opt-in indexed habitat selection using integer Fenwick tree. At f46aae8c6f010abbf0e803092696d19768faffd1, all 470 Toolkit tests passed, eight seed allocation parity tests, fixed 400-site/600-unit benchmark 165997 linear vs 14000 indexed counted work. Different algorithms count conservative charged operations, not elapsed time; default linear retained. Twelve adoption profiles remain.
+- Next verify actual head/latest CI, resolve pending integration; then deeper simulation/AI and generation: independent social memory/communication reliability, larger ecology dynamics and benchmarking, scalable regional constraints, generated mission-state and multilevel route validation, procedural architecture/material/render galleries and designer controls. Keep measured workload comparisons and actual game integrations separate; consumer changes require approval.
+- History: development-history.md; procedural selection: procedural-generation.md; semantic example: semantic-ecology-example.md.

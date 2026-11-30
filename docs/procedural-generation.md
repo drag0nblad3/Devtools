@@ -56,3 +56,9 @@ No multiplayer, localization or accessibility-specific implementation. No genera
 - Modular attachments plan typed socket alignment and conservative overlap/cost checks; native modular_realization builds parent-local pivots from a validated manifest. Add actual assets and consumer-specific animation/physics separately.
 
 For an end-to-end non-spatial/semantic example, see [semantic ecology authoring fixture](semantic-ecology-example.md): environment fields, stock allocation, individual parameters, ties, conserved resource transfer, private observation projections and objective dependencies.
+
+## Semantic, ecological and visual authoring extensions
+
+- [Semantic networks](semantic-network.md) and [objective networks](objective-network.md) build constrained relationship graphs and sufficient dependency DAGs. [Capacity matching](capacity-matching.md) handles interchangeable integer supply/demand exactly; [habitat allocation](habitat-allocation.md) initializes mixed-size populations/stocks greedily with explicit capacity/shortfall and optional indexed draws. Use the composed example for conservation and scoped knowledge.
+- [Floor openings](floor-openings.md), [stairs and headroom checks](stair-geometry.md) and ramp geometry support explicit physical realization. They do not infer arbitrary multilevel traversal or structural safety.
+- [Material families](material-family.md) and [content galleries](content-gallery.md) provide deterministic palette-linked synthetic maps and offline comparison of actual generated layouts and maps. Visual quality remains a designer decision.
