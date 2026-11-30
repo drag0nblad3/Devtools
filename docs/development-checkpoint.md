@@ -7,3 +7,5 @@
 - Integration: docs/integration-presentation.md. Headless tests use synthetic InputEvent objects, actual Camera3D and logical portrait/landscape insets; no OS touch, device ergonomics, visual-quality or Android timing claims.
 - Next: inventory/equipment/crafting on existing ledger; progression/reward/prerequisite graphs; procedural scenarios; asset loading; designer inspection; audio orchestration; contextual tutorials. Keep gameplay authority and balance in consumer, explicit receipts and seeded rules. No unnecessary engine wrappers.
 - History: development-history.md; broader roadmap: roadmap.md.
+
+- Verified 6e81f1d5df4352d8fa3f6eb3aeced9e1c8afcb5a full CI passed. Added native/portable atomic recipe execution using existing ledger, gross ingredient and output capacity checks. Verify CI.

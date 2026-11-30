@@ -57,6 +57,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Inventory quantities and atomic recipes | [crafting](crafting.md) | `lib/crafting.mjs`; `runtime/recipe_book.gd` |
 | Deterministic gameplay command regression | [gameplay-regression](gameplay-regression.md) | `lib/gameplay-regression.mjs` |
 | Typed content registry and reference audit | [content-registry](content-registry.md) | `lib/content-registry.mjs`; `bin/content-check.mjs` |
 | Native effects and ordered modifiers | [native-effect-set](native-effect-set.md) | `runtime/effect_set.gd` |
