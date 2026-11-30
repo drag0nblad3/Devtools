@@ -2,6 +2,26 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop production pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| discrete strategy search | [workshop-production](workshop-production.md) | `lib/discrete-strategy-search.mjs` |
+| counterexample reduction | [workshop-production](workshop-production.md) | `lib/counterexample-reduction.mjs` |
+| scenario test matrix | [workshop-production](workshop-production.md) | `lib/scenario-test-matrix.mjs` |
+| action costs | [workshop-production](workshop-production.md) | `lib/action-costs.mjs` |
+| conditional effects | [workshop-production](workshop-production.md) | `lib/conditional-effects.mjs` |
+| target selection | [workshop-production](workshop-production.md) | `lib/target-selection.mjs` |
+| skinned gltf | [workshop-production](workshop-production.md) | `lib/skinned-gltf.mjs` |
+| rotation retarget | [workshop-production](workshop-production.md) | `lib/rotation-retarget.mjs` |
+| stateful dialogue | [workshop-production](workshop-production.md) | `lib/stateful-dialogue.mjs` |
+| quest objectives | [workshop-production](workshop-production.md) | `lib/quest-objectives.mjs` |
+| drag drop transaction | [workshop-production](workshop-production.md) | `lib/drag-drop-transaction.mjs` |
+| polyphonic audio | [workshop-production](workshop-production.md) | `lib/polyphonic-audio.mjs` |
+| performance regression | [workshop-production](workshop-production.md) | `lib/performance-regression.mjs` |
+| sprite sheet frames | [workshop-production](workshop-production.md) | `lib/sprite-sheet-frames.mjs` |
+| Native slot drag proposal | [workshop-production](workshop-production.md) | `runtime/slot_drop_control.gd` |
+
 ## Workshop integrated pipelines
 
 | Goal | Documentation | Main entry |

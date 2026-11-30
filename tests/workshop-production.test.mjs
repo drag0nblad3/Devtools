@@ -1,4 +1,5 @@
 import {test} from "node:test";
+import {optimizeWorkshopPolicy} from "../examples/workshop-optimization.mjs";
 import assert from "node:assert/strict";
 import {searchDiscreteStrategies} from "../lib/discrete-strategy-search.mjs";
 import {reduceCounterexample} from "../lib/counterexample-reduction.mjs";
@@ -69,4 +70,8 @@ test("performance comparison rejects incompatible workloads and reports regressi
 });
 test("sprite manifests preserve fixed frame order and explicit pixel budget",()=>{
  const args={views:["front","side"],poses:["rest","bend"],frameWidth:256,frameHeight:256,columns:2,padding:0};const r=planSpriteSheet(args);assert.equal(r.width,512);assert.equal(r.height,512);assert.deepEqual(r.frames.map(x=>[x.pose,x.view,x.x,x.y]),[["rest","front",0,0],["rest","side",256,0],["bend","front",0,256],["bend","side",256,256]]);assert.equal(planSpriteSheet({...args,maxPixels:10}).status,"budget");
+});
+
+test("policy optimization uses independent scenarios and preserves minimal failing reproduction",()=>{
+ const r=optimizeWorkshopPolicy();assert.equal(r.search.status,"complete");assert.equal(r.search.evaluated,28);assert.equal(r.search.trials,1536);assert.deepEqual(r.search.ranked[0].parameters,{guardAt:4,attackCost:3,reserve:0});assert.equal(r.search.ranked[0].holdoutScore,1);assert.equal(r.matrix.cases,288);assert.equal(r.matrix.defeatsOrDraws,102);assert.deepEqual(r.reducer.script,["spend","spend"]);
 });

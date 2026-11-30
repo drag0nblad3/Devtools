@@ -19,6 +19,10 @@ jobs:
           test -s /tmp/devtools-workshop-assets/limb.obj
           test -s /tmp/devtools-workshop-assets/original.wav
           test -s /tmp/devtools-workshop-assets/skin.json
+          node examples/workshop-rig.mjs /tmp/devtools-workshop-rig
+          test -s /tmp/devtools-workshop-rig/limb.gltf
+          test -s /tmp/devtools-workshop-rig/limb.bin
+          test -s /tmp/devtools-workshop-rig/original-stereo.wav
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike
