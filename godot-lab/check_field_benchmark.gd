@@ -1,13 +1,14 @@
 extends SceneTree
 const Dense = preload("res://runtime/scalar_field.gd")
 const Sparse = preload("res://runtime/sparse_field.gd")
+const ActiveField = preload("res://runtime/active_field.gd")
 const STEPS: int = 12
 const REPEATS: int = 3
 const BUDGET: int = 4096
 
-func _run_field(shape: Vector3i, points: Array[Vector3i], sparse: bool) -> Dictionary:
-	var field: RefCounted = Sparse.new() if sparse else Dense.new()
-	var configured: bool = field.configure(shape,shape.x*shape.y) if sparse else field.configure(shape)
+func _run_field(shape: Vector3i, points: Array[Vector3i], backend: int) -> Dictionary:
+	var field: RefCounted = Dense.new() if backend == 0 else (Sparse.new() if backend == 1 else ActiveField.new())
+	var configured: bool = field.configure(shape,shape.x*shape.y) if backend != 0 else field.configure(shape)
 	if not configured:
 		return {}
 	for p: Vector3i in points:
@@ -15,13 +16,15 @@ func _run_field(shape: Vector3i, points: Array[Vector3i], sparse: bool) -> Dicti
 			return {}
 	var start: int = Time.get_ticks_usec()
 	var visits: int = 0
+	var cleaned: int = 0
 	for _tick: int in range(STEPS):
-		var begun: bool = field.begin_step(PackedFloat64Array([0.125,0.125,0.125,0.125,0,0])) if sparse else field.begin_step(Vector3(0.125,0.125,0.0))
+		var begun: bool = field.begin_step(PackedFloat64Array([0.125,0.125,0.125,0.125,0,0])) if backend != 0 else field.begin_step(Vector3(0.125,0.125,0.0))
 		if not begun:
 			return {}
 		while true:
 			var r: Dictionary = field.advance(BUDGET)
-			visits += r["used"]
+			visits += r.get("source_visits",r["used"])
+			cleaned += r.get("cleaned",0)
 			if r["status"] == "complete":
 				break
 			if r["status"] != "pending":
@@ -36,7 +39,7 @@ func _run_field(shape: Vector3i, points: Array[Vector3i], sparse: bool) -> Dicti
 			values[x+y*shape.x] = value
 			if value != 0.0:
 				active += 1
-	return {"values":values,"visits":visits,"active":active,"mass":field.total(),"usec":elapsed}
+	return {"values":values,"visits":visits,"cleaned":cleaned,"active":active,"mass":field.total(),"usec":elapsed}
 
 func _initialize() -> void:
 	var cases: int = 0
@@ -52,41 +55,50 @@ func _initialize() -> void:
 				if not selected.has(p):
 					selected[p] = true
 					points.append(p)
-			var dense: Dictionary = {}
-			var sparse: Dictionary = {}
-			var dense_times: Array[int] = []
-			var sparse_times: Array[int] = []
+			var previous: Dictionary = {}
+			var samples: Array[Array] = [[],[],[]]
 			var max_error: float = 0.0
 			for repeat: int in range(REPEATS+1):
-				# Alternate run order to reduce consistent warm-cache bias.
-				var a: Dictionary
-				var b: Dictionary
-				if repeat%2 == 0:
-					a = _run_field(shape,points,false)
-					b = _run_field(shape,points,true)
-				else:
-					b = _run_field(shape,points,true)
-					a = _run_field(shape,points,false)
-				if a.is_empty() or b.is_empty() or a["active"] != b["active"] or absf(a["mass"]-sources) > 0.000001 or absf(b["mass"]-sources) > 0.000001:
-					push_error("field benchmark conservation")
-					quit(1)
-					return
-				for i: int in range(a["values"].size()):
-					max_error = maxf(max_error,absf(a["values"][i]-b["values"][i]))
-				if max_error > 0.000000001 or (repeat > 0 and (a["values"] != dense["values"] or b["values"] != sparse["values"] or a["visits"] != dense["visits"] or b["visits"] != sparse["visits"])):
+				# Rotate backend order to distribute warm-cache and runtime bias.
+				var results: Array[Dictionary] = [{},{},{}]
+				for offset: int in range(3):
+					var backend: int = (offset+repeat)%3
+					var result: Dictionary = _run_field(shape,points,backend)
+					if result.is_empty() or absf(result["mass"]-sources) > 0.000001:
+						push_error("field benchmark conservation")
+						quit(1)
+						return
+					results[backend] = result
+					if repeat > 0:
+						samples[backend].append(result["usec"])
+						if result["values"] != previous[backend]["values"] or result["visits"] != previous[backend]["visits"] or result["cleaned"] != previous[backend]["cleaned"]:
+							push_error("field benchmark nondeterminism")
+							quit(1)
+							return
+				for backend: int in [1,2]:
+					if results[backend]["active"] != results[0]["active"]:
+						push_error("field active count mismatch")
+						quit(1)
+						return
+					for i: int in range(results[0]["values"].size()):
+						max_error = maxf(max_error,absf(results[0]["values"][i]-results[backend]["values"][i]))
+				if max_error > 0.000000001:
 					push_error("field benchmark oracle mismatch")
 					quit(1)
 					return
-				dense = a
-				sparse = b
-				if repeat > 0:
-					dense_times.append(a["usec"])
-					sparse_times.append(b["usec"])
-			var dt: Array[int] = dense_times.duplicate()
-			var st: Array[int] = sparse_times.duplicate()
-			dt.sort()
-			st.sort()
-			print("DEVTOOLS_FIELD_BENCH_ROW ",JSON.stringify({"side":side,"sources":sources,"steps":STEPS,"dense_visits":dense["visits"],"sparse_visits":sparse["visits"],"active":dense["active"],"max_error":max_error,"dense_usec":dense_times,"sparse_usec":sparse_times,"dense_median_usec":dt[1],"sparse_median_usec":st[1]}))
+				for backend: int in range(3):
+					previous[backend] = results[backend]
+			var row: Dictionary = {"side":side,"sources":sources,"steps":STEPS,"active":previous[0]["active"],"max_error":max_error}
+			var names: Array[String] = ["dense","sparse","packed_active"]
+			for backend: int in range(3):
+				var key: String = names[backend]
+				var sorted: Array = samples[backend].duplicate()
+				sorted.sort()
+				row[key+"_visits"] = previous[backend]["visits"]
+				row[key+"_cleaned"] = previous[backend]["cleaned"]
+				row[key+"_usec"] = samples[backend]
+				row[key+"_median_usec"] = sorted[1]
+			print("DEVTOOLS_FIELD_BENCH_ROW ",JSON.stringify(row))
 			cases += 1
 	print("DEVTOOLS_FIELD_BENCH_OK cases=",cases)
 	quit(0)

@@ -8,3 +8,5 @@
 - Detailed history: development-history.md.
 
 - Verified deeee2feb622b5e71e3c8f0c372f3dac32ca4eca both workflows passed; optimized native fields all eight exact. Added packed active-cell field with budgeted deferred clearing, atomic publication, directional walls/decay/cancel/checkpoint parity. Verify CI, then extend crossover benchmark to compare all three backends.
+
+- Extended native field crossover to three backends, rotating order, exact repeat parity, explicit cleanup work, shared-run measurements. Verify latest CI before interpreting crossover.
