@@ -1,4 +1,5 @@
 import {writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {deteriorateAssets} from '../lib/asset-deterioration.mjs';
 import {conditionInfrastructure} from '../lib/infrastructure-condition.mjs';
 import {salvageAssets} from '../lib/salvage-materials.mjs';
@@ -66,4 +67,4 @@ export function runLifecycleExample({maintenance=true,days=24}={}){
  return {maintenance,days,history,summary:{population:state.population,housing:state.housing,roadCondition:assets[0].condition,closedDays:history.filter(h=>h.capacity===0).length,shortageDays:history.filter(h=>h.foodCoverage<1).length,repaired,salvaged,built,consumed,materialUsed,imports,births,deaths,foodResidual:1050-total('food')-consumed,stoneResidual:100+salvaged-total('stone')-materialUsed}};
 }
 const out=process.argv[2];
-if(out){const result={reactive:runLifecycleExample(),neglect:runLifecycleExample({maintenance:false})};writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify({reactive:result.reactive.summary,neglect:result.neglect.summary,output:out}));}
+if(out&&process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result={reactive:runLifecycleExample(),neglect:runLifecycleExample({maintenance:false})};writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify({reactive:result.reactive.summary,neglect:result.neglect.summary,output:out}));}
