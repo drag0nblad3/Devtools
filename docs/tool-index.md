@@ -126,6 +126,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Offline generated content comparison gallery | [content-gallery](content-gallery.md) | `lib/content-gallery.mjs`; `bin/procedural-gallery.mjs` |
 | Versioned multi-stage generation and integrated example | [generation-pipeline](generation-pipeline.md) | `lib/generation-pipeline.mjs`; `bin/procedural-example.mjs` |
 | Occupancy partition and native physical layout | [occupancy-geometry](occupancy-geometry.md) | `lib/occupancy-regions.mjs`; `runtime/occupancy_geometry.gd` |
+| Exact compatible supply-demand capacity matching | [capacity-matching](capacity-matching.md) | `lib/capacity-matching.mjs` |
 | Habitat suitability and shared-capacity allocation | [habitat-allocation](habitat-allocation.md) | `lib/habitat-allocation.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Explicit floor openings and landing audits | [floor-openings](floor-openings.md) | `lib/floor-openings.mjs` |

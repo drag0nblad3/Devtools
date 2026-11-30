@@ -21,3 +21,5 @@
 - Added coordinated material families reusing existing periodic texture maps, palette anchors, named variation, explicit periodic wear masks and roughness/metallic overlays. Verify Toolkit.
 
 - Added offline HTML content gallery with exact grid/RGB previews, safe labels, bounded output and example portfolio/material CLI. Verify Toolkit.
+
+- Added exact integral capacitated matching with residual rerouting, min-cut shortfall certificate and explicit budget. Exhaustive tiny oracle. Verify Toolkit.
