@@ -81,6 +81,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Native worker crossover benchmark | [native-worker-benchmark](native-worker-benchmark.md) | `godot-lab/check_worker_benchmark.gd` |
 | General background workers | [general-workers](general-workers.md) | `runtime/numeric_worker_pool.gd`; `lib/parallel-map.mjs` |
 | Native ecology composition | [native-ecology-example](native-ecology-example.md) | `godot-lab/check_local_ecology.gd` |
+| Standalone grouped population transitions | [population-process](population-process.md) | `lib/population-process.mjs` |
 | Local resource access stress test | [local-exchange](local-exchange.md) | `examples/local-exchange.mjs` |
 | Native delayed events and reservations | [native-event-leases](native-event-leases.md) | `runtime/event_agenda.gd`; `runtime/resource_leases.gd` |
 | Parallel playtests | [parallel-simulation](parallel-simulation.md) | `lib/parallel-simulation.mjs` |

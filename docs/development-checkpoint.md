@@ -11,3 +11,5 @@
 - Both workflows passed at 2caf0895b52fb2741364cfe423682aa1633b0cff. User explicitly reiterated modularity. Recorded narrow-interface/optional-composition rule in AGENTS.md. Added standalone private discounted contextual trust memory with checkpoint and explicit verification. Verify CI.
 
 - Added dependency-free native social memory counterpart and standalone adoption smoke; binary restore and invalid receipt tests. Verify Godot CI.
+
+- Added independent discrete grouped population transition kernel (no imports), explicit births/deaths/transfers, conservative admission and capacity/accounting tests. Verify Toolkit.
