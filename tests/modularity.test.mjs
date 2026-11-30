@@ -16,6 +16,8 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/local-offers.mjs":[],
   "lib/drainage.mjs":[],
   "lib/depression-fill.mjs":[],
+  "lib/flow-accumulation.mjs":[],
+  "lib/thermal-erosion.mjs":[],
   "lib/weighted-tree.mjs":[],
   "godot-lab/runtime/social_memory.gd":[],
   "lib/social-memory.mjs":["lib/checkpoint-format.mjs","lib/state-fingerprint.mjs"],
