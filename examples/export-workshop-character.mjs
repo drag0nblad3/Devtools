@@ -1,0 +1,11 @@
+import {mkdirSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {pngRGB} from "../lib/png.mjs";
+import {generateWorkshopCharacter} from "./workshop-character.mjs";
+const dir=process.argv[2];if(!dir)throw Error("Usage: export-workshop-character.mjs NEW_DIRECTORY");
+const result=generateWorkshopCharacter();mkdirSync(dir);
+writeFileSync(join(dir,"character.gltf"),JSON.stringify(result.rig.gltf),{flag:"wx"});
+writeFileSync(join(dir,"character.bin"),result.rig.binary,{flag:"wx"});
+writeFileSync(join(dir,"character.png"),pngRGB(result.atlas.width,result.atlas.height,result.atlas.pixels),{flag:"wx"});
+writeFileSync(join(dir,"manifest.json"),JSON.stringify(result.summary),{flag:"wx"});
+console.log(JSON.stringify(result.summary));
