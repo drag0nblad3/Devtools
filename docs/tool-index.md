@@ -2,6 +2,22 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Industrial logistics and capital
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Escrow-backed physical delivery | [industrial-logistics](industrial-logistics.md) | `lib/delivery-contracts.mjs` |
+| Condition and technology-limited machinery | [industrial-logistics](industrial-logistics.md) | `lib/machine-capacity.mjs` |
+| Local capital investment proposals | [industrial-logistics](industrial-logistics.md) | `lib/capital-expansion.mjs` |
+| Incoming warehouse volume allocation | [industrial-logistics](industrial-logistics.md) | `lib/warehouse-capacity.mjs` |
+| Machine/labor/material planning | [industrial-logistics](industrial-logistics.md) | `lib/industrial-work-planning.mjs` |
+| Exact resource custody reconciliation | [industrial-logistics](industrial-logistics.md) | `lib/inventory-reconciliation.mjs` |
+| Seeded cargo loss | [industrial-logistics](industrial-logistics.md) | `lib/delivery-risk.mjs` |
+| Bounded local actor wakes | [industrial-logistics](industrial-logistics.md) | `lib/event-wake-planning.mjs` |
+| Persistent warehouse commitments | [industrial-logistics](industrial-logistics.md) | `lib/storage-commitments.mjs` |
+| Interrupted production and recovery | [industrial-logistics](industrial-logistics.md) | `lib/production-interruptions.mjs` |
+| Completed capital commissioning | [industrial-logistics](industrial-logistics.md) | `lib/project-commissioning.mjs` |
+
 ## Local economy and production integration
 
 | Goal | Documentation | Main entry |
