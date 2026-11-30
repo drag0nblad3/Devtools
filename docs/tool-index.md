@@ -57,6 +57,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Contextual guidance and ordered objectives | [objective-tracker](objective-tracker.md) | `lib/objective-tracker.mjs`; `runtime/objective_tracker.gd` |
 | Progression prerequisites and bounded reward pools | [progression-rewards](progression-rewards.md) | `lib/progression.mjs`; `lib/reward-pool.mjs`; `runtime/progression.gd`; `runtime/reward_pool.gd` |
 | Unique item equipment slot transactions | [equipment-slots](equipment-slots.md) | `lib/equipment-slots.mjs`; `runtime/equipment_slots.gd` |
 | Inventory quantities and atomic recipes | [crafting](crafting.md) | `lib/crafting.mjs`; `runtime/recipe_book.gd` |

@@ -274,6 +274,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_asset_requests.gd 2>&1 | tee /tmp/asset-requests.log
           grep -q DEVTOOLS_ASSET_REQUESTS_OK /tmp/asset-requests.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/asset-requests.log; then exit 1; fi
+      - name: Check contextual objective tracking
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_objective_tracker.gd 2>&1 | tee /tmp/objective-tracker.log
+          grep -q DEVTOOLS_OBJECTIVE_TRACKER_OK /tmp/objective-tracker.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/objective-tracker.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

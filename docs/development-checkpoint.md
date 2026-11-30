@@ -17,3 +17,5 @@
 - Added native/portable seeded connected scenario topology, optional loops, graph validation, BFS distance and bounded greedy spacing. 100-seed tests. Verify CI.
 
 - Added native bounded asset request coordinator using Godot threaded ResourceLoader, priorities, cancellation, progress, retained-resource cache and actual resource fixture. Verify CI.
+
+- Added native/portable contextual objectives with observed event predicates, sequence deduplication, optional skip/dismiss/restart and checkpoint closure. Verify CI.
