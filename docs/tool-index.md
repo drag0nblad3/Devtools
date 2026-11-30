@@ -121,6 +121,16 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Network resilience and critical links | [regional-development](regional-development.md) | `lib/network-audit.mjs` |
+| Demand-driven upgrade evaluation | [regional-development](regional-development.md) | `lib/network-upgrades.mjs` |
+| Road hierarchy with hysteresis | [regional-development](regional-development.md) | `lib/network-hierarchy.mjs` |
+| Weighted regional territories | [regional-development](regional-development.md) | `lib/territory-field.mjs` |
+| Street-front parcel subdivision | [regional-development](regional-development.md) | `lib/frontage-parcels.mjs` |
+| Setback-aware building footprints | [regional-development](regional-development.md) | `lib/parcel-footprint.mjs` |
+| Bounded route corner rounding | [regional-development](regional-development.md) | `lib/route-rounding.mjs` |
+| Flat junction patches | [regional-development](regional-development.md) | `lib/junction-patch.mjs` |
+| Conserved regional commodity trade | [regional-development](regional-development.md) | `lib/regional-trade.mjs` |
+| Native route surfaces and collision | [regional-development](regional-development.md) | `godot-lab/runtime/route_surface.gd` |
 | Sparse geometric network candidates | [world-networks](world-networks.md) | `lib/spatial-candidates.mjs` |
 | Reuse-priced corridor growth | [world-networks](world-networks.md) | `lib/corridor-growth.mjs` |
 | Capacity and congestion demand assignment | [world-networks](world-networks.md) | `lib/network-demand.mjs` |
