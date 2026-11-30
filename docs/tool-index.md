@@ -2,6 +2,22 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Industrial decisions and sparse scheduling
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Industrial stage throughput and bottlenecks | [industrial-decisions](industrial-decisions.md) | `lib/industrial-throughput.mjs` |
+| Counterfactual investment output | [industrial-decisions](industrial-decisions.md) | `lib/industrial-counterfactual.mjs` |
+| Fuel-limited energy generation | [industrial-decisions](industrial-decisions.md) | `lib/fuel-conversion.mjs` |
+| Integer energy storage losses | [industrial-decisions](industrial-decisions.md) | `lib/energy-storage.mjs` |
+| Revisioned bilateral purchase negotiation | [industrial-decisions](industrial-decisions.md) | `lib/purchase-negotiation.mjs` |
+| Carrier fee escrow | [industrial-decisions](industrial-decisions.md) | `lib/carrier-settlement.mjs` |
+| Household skilled time allocation | [industrial-decisions](industrial-decisions.md) | `lib/household-time-budget.mjs` |
+| Sparse actor wake agenda | [industrial-decisions](industrial-decisions.md) | `lib/actor-agenda.mjs` |
+| Round-trip fleet capacity envelope | [industrial-decisions](industrial-decisions.md) | `lib/fleet-throughput.mjs` |
+| Household wealth diagnostics | [industrial-decisions](industrial-decisions.md) | `lib/household-wealth.mjs` |
+| Shared service work gating | [industrial-decisions](industrial-decisions.md) | `lib/service-work-gating.mjs` |
+
 ## Industrial logistics and capital
 
 | Goal | Documentation | Main entry |
