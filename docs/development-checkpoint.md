@@ -10,3 +10,5 @@
 - Verified 86c49ca02d87267499f6374a19cddc6be8ef61fa both workflows passed, including all adoption profiles and combined rollback. Started deeper procedural generation: addressed RNG streams, versioned identity and exact bounded finite-domain constraint solver with binary compatibility and scoped cost/tag limits, brute-force oracle. Verify Toolkit.
 
 - Added modular rotated socket tile solver (pins, holes, boundary, custom socket pair compatibility, quotas/costs); shared relation compilation and explicit table capacity. Verify Toolkit.
+
+- Added bounded weighted hierarchical content grammar with stable child seed paths and structured data, plus offline quality/diversity portfolio selection, rejection reporting and deduplication. Verify Toolkit.
