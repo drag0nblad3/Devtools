@@ -2,6 +2,21 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Cross-suite independent kernels
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Conservative groundwater exchange | [cross-suite-kernels](cross-suite-kernels.md) | `lib/groundwater-exchange.mjs` |
+| Chunk-aware block surface extraction | [cross-suite-kernels](cross-suite-kernels.md) | `lib/voxel-surface.mjs` |
+| Competing trophic biomass transfer | [cross-suite-kernels](cross-suite-kernels.md) | `lib/trophic-transfer.mjs` |
+| Dirty chunk invalidation with halo | [cross-suite-kernels](cross-suite-kernels.md) | `lib/dirty-chunks.mjs` |
+| Subjective value of information | [cross-suite-kernels](cross-suite-kernels.md) | `lib/information-value.mjs` |
+| Continuous translating AABB collision | [cross-suite-kernels](cross-suite-kernels.md) | `lib/swept-box.mjs` |
+| Opening-stock production chains | [cross-suite-kernels](cross-suite-kernels.md) | `lib/production-tick.mjs` |
+| Connected seeded interior partition | [cross-suite-kernels](cross-suite-kernels.md) | `lib/interior-partition.mjs` |
+| Conservative frustum bounds | [cross-suite-kernels](cross-suite-kernels.md) | `lib/visibility-bounds.mjs` |
+| Weighted revision-aware LRU | [cross-suite-kernels](cross-suite-kernels.md) | `lib/revision-cache.mjs` |
+
 ## Adoption, validation and diagnostics
 
 Practical recipes: [agents](integration-agents.md), [navigation](integration-navigation.md), [threaded simulation](integration-runtime.md), [validation](integration-validation.md).
