@@ -114,6 +114,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Rotated modular socket tile generation | [socket-tiles](socket-tiles.md) | `lib/socket-tiles.mjs` |
 | Seed streams and finite-domain constraints | [constraint-content](constraint-content.md) | `lib/generation-seeds.mjs`; `lib/constraint-content.mjs` |
 
 ## Graphics, assets and presentation
