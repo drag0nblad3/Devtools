@@ -262,6 +262,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_progression_rewards.gd 2>&1 | tee /tmp/progression-rewards.log
           grep -q DEVTOOLS_PROGRESSION_REWARDS_OK /tmp/progression-rewards.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/progression-rewards.log; then exit 1; fi
+      - name: Check procedural scenario topology
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_scenario_topology.gd 2>&1 | tee /tmp/scenario-topology.log
+          grep -q DEVTOOLS_SCENARIO_TOPOLOGY_OK /tmp/scenario-topology.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/scenario-topology.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

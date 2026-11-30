@@ -13,3 +13,5 @@
 - Added portable/native unique-instance loadout with tag constraints, atomic swaps, revisions and restore. Consumer owns actual inventory ownership. Verify CI.
 
 - Added native/portable prerequisite DAGs and bounded seeded reward selection; no automatic currency/XP/grants. Verify CI.
+
+- Added native/portable seeded connected scenario topology, optional loops, graph validation, BFS distance and bounded greedy spacing. 100-seed tests. Verify CI.
