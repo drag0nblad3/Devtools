@@ -33,6 +33,7 @@ test('share exchange conserves cash and equity, respecting reserve and consent',
 test('obligations catch up elapsed installments, track arrears and avoid duplicate accrual',()=>{
  const contracts=[{id:'rent',from:'a',to:'b',amount:3,interval:2,nextDue:2,arrears:0,remaining:4,grace:3,oldestUnpaid:null}];
  const a=advanceObligations({contracts,tick:6});assert.equal(a.due[0].amount,9);assert.equal(a.due[0].delinquent,true);assert.equal(a.dueCount,3);
+ const partial=advanceObligations({contracts:a.contracts,tick:6,payments:[{id:'partial',contract:'rent',paid:6}]});assert.equal(partial.contracts[0].oldestUnpaid,6);assert.equal(partial.due[0].delinquent,false);
  const b=advanceObligations({contracts:a.contracts,tick:6,payments:[{id:'p',contract:'rent',paid:9}]});assert.equal(b.due.length,0);assert.equal(b.dueCount,0);
  assert.equal(advanceObligations({contracts,tick:6,maxDue:2}).status,'budget');
 });
