@@ -19,3 +19,5 @@
 - Added common benchmark runner and three existing workload adapters, deterministic validation, raw timings and regression-compatible reports. Verify CI. Next actual device benchmarks and consumer integration tests.
 
 - Added standalone profile execution and local ecology adapter; CI stages local-ecology and threaded-simulation in fresh projects. Verify final CI; no consumer changes.
+
+- Added larger native ecology fixture (120 individuals, 720 decisions, finite stock, conservative sparse transport and full midpoint component replay). Verify CI. Standalone profile smoke complements this fixture. No consumer changes.

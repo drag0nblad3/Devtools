@@ -25,3 +25,5 @@ Add needs.gd for individual urgency, individual_learning.gd for learned preferen
 Stagger agent_clock callbacks, but never skip time integration, collision authority or required survival processes. Use optional detail only for discretionary refreshes. Save at completed planning boundaries; preserve receipts and reconcile outstanding external actions. Native event/lease checkpoint restoration preserves queued events and ownership together; see [native event leases](native-event-leases.md).
 
 Acceptance: two agents with different observations make appropriately different plans; hidden facts remain absent; failed actions don't silently succeed; conflict and delayed reports affect only relevant individuals; deterministic replay on identical inputs; test with low food/blocked access and permit genuine failure. Start with the upstream check_local_agent.gd, check_agent_checkpoint.gd, check_needs.gd and check_agent_clock.gd.
+
+For larger composition of needs, private learning, ledger, leases and field systems with midpoint restore, see [native ecology integration example](native-ecology-example.md).

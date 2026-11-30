@@ -173,6 +173,9 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/event-checkpoint.log; then exit 1; fi
           node bin/adoption-smoke.mjs . local-ecology
           node bin/adoption-smoke.mjs . threaded-simulation
+          godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
+          grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-ecology.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
