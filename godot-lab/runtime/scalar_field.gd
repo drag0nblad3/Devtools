@@ -10,6 +10,7 @@ var _coefficients: Vector3
 var _retained := PackedFloat64Array()
 var _enabled_mask: int = 0
 var _decay: float = 0.0
+var revision: int = 0
 
 func configure(shape: Vector3i, blocked: Array[Vector3i] = []) -> bool:
 	if _cursor >= 0 or shape.x < 1 or shape.y < 1 or shape.z < 1 or shape.x > 2000000 or shape.y > 2000000 or shape.z > 2000000 or shape.x * shape.y * shape.z > 2000000:
@@ -45,6 +46,7 @@ func configure(shape: Vector3i, blocked: Array[Vector3i] = []) -> bool:
 				if z + 1 < shape.z and _solid[i + plane] == 0:
 					_edges[i] |= 16
 					_edges[i+plane] |= 32
+	revision += 1
 	return true
 
 func _index(p: Vector3i) -> int:
@@ -61,6 +63,8 @@ func deposit(p: Vector3i, amount: float) -> bool:
 	if _cursor >= 0 or i < 0 or _solid[i] != 0 or not is_finite(amount) or amount < 0.0 or not is_finite(_data[i] + amount):
 		return false
 	_data[i] += amount
+	if amount > 0.0:
+		revision += 1
 	return true
 
 func withdraw(p: Vector3i, amount: float) -> float:
@@ -69,6 +73,8 @@ func withdraw(p: Vector3i, amount: float) -> float:
 		return NAN
 	var removed: float = minf(amount, _data[i])
 	_data[i] -= removed
+	if removed > 0.0:
+		revision += 1
 	return removed
 
 func total() -> float:
@@ -150,4 +156,42 @@ func advance(budget: int) -> Dictionary:
 	_data = _next
 	_next = swap
 	_cursor = -1
+	revision += 1
 	return {"status":"complete","used":used,"remaining":0}
+
+## Exact completed state only. Connectivity is derived from walls on restore.
+func checkpoint() -> Dictionary:
+	if _cursor >= 0 or _data.is_empty():
+		return {}
+	var walls := PackedInt32Array()
+	for i: int in range(_solid.size()):
+		if _solid[i] != 0:
+			walls.append(i)
+	return {"version":1,"backend":"dense","shape":_shape,"revision":revision,"values":_data.duplicate(),"walls":walls}
+
+func restore_checkpoint(saved: Dictionary) -> bool:
+	if _cursor >= 0 or saved.get("version") != 1 or saved.get("backend") != "dense" or not saved.get("shape") is Vector3i or not saved.get("revision") is int or saved["revision"] < 1 or not saved.get("values") is PackedFloat64Array or not saved.get("walls") is PackedInt32Array:
+		return false
+	var shape: Vector3i = saved["shape"]
+	if shape.x < 1 or shape.y < 1 or shape.z < 1 or shape.x > 2000000 or shape.y > 2000000 or shape.z > 2000000 or shape.x*shape.y*shape.z > 2000000:
+		return false
+	var n: int = shape.x*shape.y*shape.z
+	var values: PackedFloat64Array = saved["values"]
+	var walls: PackedInt32Array = saved["walls"]
+	if values.size() != n or walls.size() > n:
+		return false
+	for value: float in values:
+		if not is_finite(value) or value < 0.0:
+			return false
+	var blocked: Array[Vector3i] = []
+	var seen: Dictionary = {}
+	for i: int in walls:
+		if i < 0 or i >= n or seen.has(i) or values[i] != 0.0:
+			return false
+		seen[i] = true
+		blocked.append(Vector3i(i%shape.x,(i/shape.x)%shape.y,i/(shape.x*shape.y)))
+	if not configure(shape,blocked):
+		return false
+	_data = values.duplicate()
+	revision = saved["revision"]
+	return true

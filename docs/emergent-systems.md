@@ -17,3 +17,5 @@ The native runtime/scalar_field.gd uses packed arrays and immutable published sn
     godot --headless --path godot-lab -s check_scalar_field.gd
 
 Native dense fields precompute six-direction connectivity at configuration and 64 possible retained-weight masks per step. Zero-coefficient axes are excluded from the inner loop; exact per-cell results, wall and boundary handling, cancellation and sliced publication are retained. A coordinate-based oracle covers 1-cell axes, walls, coefficient changes and decay. Setup costs and the target-device crossover still need measurement.
+
+The native dense field also has a completed-state Variant checkpoint/restore, including exact Float64 values, blocked cell IDs, grid shape and revision. Connectivity masks are rebuilt from walls; invalid data or an in-progress step is rejected without replacing published state. Revision increments on configuration, nonzero deposits/withdrawals and completed transport. Full grid scanning, configuration and snapshot allocation are synchronous; do not save every frame.

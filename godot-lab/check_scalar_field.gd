@@ -93,5 +93,34 @@ func _initialize() -> void:
 		push_error("wall leak or mass error")
 		quit(1)
 		return
-	print("DEVTOOLS_SCALAR_FIELD_OK cells=16 slice=3 mass=",f.total())
+	var saved: Dictionary = f.checkpoint()
+	var restored := Field.new()
+	if not restored.restore_checkpoint(bytes_to_var(var_to_bytes(saved))) or restored.checkpoint() != saved:
+		push_error("dense checkpoint roundtrip failed")
+		quit(1)
+		return
+	var bad: Dictionary = saved.duplicate(true)
+	var values: PackedFloat64Array = bad["values"]
+	values[2] = 1.0
+	bad["values"] = values
+	if restored.restore_checkpoint(bad) or restored.checkpoint() != saved:
+		push_error("dense invalid restore was not atomic")
+		quit(1)
+		return
+	for model: RefCounted in [f,restored]:
+		if not model.begin_step(Vector3(0.125,0.0,0.125),0.0625) or not model.checkpoint().is_empty() or model.restore_checkpoint(saved):
+			quit(1)
+			return
+		while true:
+			var result: Dictionary = model.advance(5)
+			if result["status"] == "complete":
+				break
+			if result["status"] != "pending":
+				quit(1)
+				return
+	if f.checkpoint() != restored.checkpoint():
+		push_error("dense checkpoint continuation mismatch")
+		quit(1)
+		return
+	print("DEVTOOLS_SCALAR_FIELD_OK cells=16 slice=3 mass=",f.total()," checkpoint=verified")
 	quit(0)

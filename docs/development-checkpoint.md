@@ -12,3 +12,5 @@
 - Extended native field crossover to three backends, rotating order, exact repeat parity, explicit cleanup work, shared-run measurements. Verify latest CI before interpreting crossover.
 
 - Added native atomic batch submission (2M total numeric values), snapshot staging outside queue lock, all-or-none revision/capacity validation, empty/full drain fast paths, tests and integration into native 1000-entity pipeline. Verify latest CI.
+
+- Added native dense field data-only checkpoint/restore, revision tracking and exact continuation/invalid wall restore tests. Dense, packed active and dictionary sparse now all support completed-state persistence; formats are backend-specific. Verify latest CI.
