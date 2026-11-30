@@ -2,6 +2,22 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Utility development and regional agents
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Multi-hop shared utility dispatch | [utility-development](utility-development.md) | `lib/utility-network.mjs` |
+| Sustained outages and service restoration | [utility-development](utility-development.md) | `lib/utility-outages.mjs` |
+| Discounted investment scenarios and liquidity | [utility-development](utility-development.md) | `lib/investment-scenarios.mjs` |
+| Locally informed occupational choices | [utility-development](utility-development.md) | `lib/occupational-choice.mjs` |
+| Persistent finite-resource apprenticeships | [utility-development](utility-development.md) | `lib/apprenticeship-contracts.mjs` |
+| Revisioned local subscriptions | [utility-development](utility-development.md) | `lib/local-observation-index.mjs` |
+| Atomic entity-local revisioned transactions | [utility-development](utility-development.md) | `lib/revisioned-entities.mjs` |
+| Funded infrastructure project escrow | [utility-development](utility-development.md) | `lib/public-project-finance.mjs` |
+| Actual service billing and arrears | [utility-development](utility-development.md) | `lib/utility-billing.mjs` |
+| Observed enterprise performance | [utility-development](utility-development.md) | `lib/enterprise-performance.mjs` |
+| Voluntary household labor relocation | [utility-development](utility-development.md) | `lib/labor-mobility.mjs` |
+
 ## Industrial decisions and sparse scheduling
 
 | Goal | Documentation | Main entry |
