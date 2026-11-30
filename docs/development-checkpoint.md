@@ -11,3 +11,5 @@
 - Added seven executable profiles, native/reference/both modes, plan/lock integration and documentation/index checks. Verify full CI. Next native event/resource persistence and benchmark tooling.
 
 - Added four practical subsystem adapter guides, preserving concurrent README/index/profile work. Next: native ledger and restore coverage; verify CI.
+
+- Added native bounded integer resource ledger, atomic transactions, overflow guard and Variant restore. Local-ecology adoption profile now includes native ledger. Verify CI; next event/lease restore.

@@ -63,6 +63,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Deterministic playtests | [simulation](simulation.md) | `lib/simulation.mjs` |
 | Native sparse environmental transport | [native-sparse-field](native-sparse-field.md) | `runtime/sparse_field.gd` |
 | Large sparse environmental transport | [sparse-field](sparse-field.md) | `lib/sparse-field.mjs` |
+| Native resource transactions | [native-resource-ledger](native-resource-ledger.md) | `runtime/resource_ledger.gd` |
 | Resource exchange, needs, weighted budgets | [resources-budgets](resources-budgets.md) | `lib/resource-ledger.mjs`; `lib/needs.mjs`; `lib/work-budget.mjs` |
 | Optional simulation detail | [simulation-detail](simulation-detail.md) | `lib/simulation-detail.mjs`; `runtime/simulation_detail.gd` |
 | Native population scheduling | [native-agent-clock](native-agent-clock.md) | `runtime/agent_clock.gd`; `examples/scale-scheduler.mjs` |
