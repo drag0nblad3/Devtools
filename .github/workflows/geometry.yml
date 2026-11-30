@@ -177,6 +177,7 @@ jobs:
           grep -q DEVTOOLS_EVENT_CHECKPOINT_OK /tmp/event-checkpoint.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/event-checkpoint.log; then exit 1; fi
           node bin/adoption-smoke.mjs . local-ecology
+          node bin/adoption-smoke.mjs . societal-development
           node bin/adoption-smoke.mjs . threaded-simulation
           node bin/adoption-smoke.mjs . independent-agents
           node bin/adoption-smoke.mjs . tactical-navigation
