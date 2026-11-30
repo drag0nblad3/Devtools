@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {advanceFreightNetwork} from '../lib/freight-network.mjs';
+import {forecastMaterialBills} from '../lib/material-bills.mjs';
 import {deteriorateAssets} from '../lib/asset-deterioration.mjs';
 import {performMaintenance} from '../lib/maintenance-work.mjs';
 import {rankMaintenance} from '../lib/maintenance-priority.mjs';
@@ -129,4 +131,22 @@ test('composed regional lifecycle: failure, salvage, repair, shipment, construct
  const built=advanceConstruction({projects:[{id:'housing',stage:0,progress:0,stages:[{batches:1,labor:2,materials:[{id:'stone',quantity:2}]}]}],inventory:consume.inventory,labor:2});
  assert.deepEqual(built.completed,['housing']);
  const growth=evolveSettlement({state:{population:5,housing:9},conditions:{...healthy,essentials:consume.minimum},rates});assert.equal(growth.state.population,6);
+});
+
+test('queued freight shares actual departure capacity and waits for reopened links',()=>{
+ const locations=[{id:'a',goods:[]},{id:'b',goods:[]},{id:'c',goods:[]}],edges=[{id:'ab',from:'a',to:'b',capacity:4,ticks:1},{id:'bc',from:'b',to:'c',capacity:0,ticks:1}];
+ const shipments=[{id:'low',from:'a',to:'c',good:'wood',quantity:4,path:['ab','bc']},{id:'high',from:'a',to:'c',good:'stone',quantity:4,path:['ab','bc'],priority:1}];
+ const a=advanceFreightNetwork({locations,edges,shipments});assert.equal(a.starts,1);assert.equal(a.shipments.find(s=>s.id==='high').legRemaining,1);
+ const b=advanceFreightNetwork({locations:a.locations,edges,shipments:a.shipments});assert.equal(b.shipments.find(s=>s.id==='high').leg,1);assert.equal(b.shipments.find(s=>s.id==='low').legRemaining,1);
+ const c=advanceFreightNetwork({locations:b.locations,edges,shipments:b.shipments});assert.equal(c.starts,0);assert.ok(c.receipts.some(r=>r.id==='high'&&r.status==='waiting'));
+ const open=[edges[0],{...edges[1],capacity:4}];let result=c;
+ for(let i=0;i<3;i++)result=advanceFreightNetwork({locations:result.locations,edges:open,shipments:result.shipments});
+ assert.equal(result.shipments.length,0);assert.equal(result.locations[2].goods.reduce((s,g)=>s+g.quantity,0),8);
+});
+test('material bill forecast allocates opening and inbound supplies without double promises',()=>{
+ const jobs=[{id:'repair',priority:2,batches:2,materials:[{id:'wood',quantity:2}]},{id:'house',batches:3,materials:[{id:'wood',quantity:2}]}];
+ const inventory=[{id:'wood',quantity:5}],inbound=[{id:'wood',quantity:3}];
+ const r=forecastMaterialBills({jobs,inventory,inbound});
+ assert.deepEqual(r.materials,[{id:'wood',demand:10,onHand:5,inbound:3,shortage:2}]);
+ assert.equal(r.jobs[0].ready,true);assert.equal(r.jobs[1].covered,false);assert.equal(inventory[0].quantity,5);
 });
