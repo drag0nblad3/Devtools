@@ -21,3 +21,5 @@
 - Added native/portable contextual objectives with observed event predicates, sequence deduplication, optional skip/dismiss/restart and checkpoint closure. Verify CI.
 
 - Added bounded native audio voice admission, group caps, priority steals, protected voices and expiry receipts. Actual playback and buses remain consumer engine responsibilities. Verify CI.
+
+- Added opt-in debug-build-only designer inspection boundary, detached bounded receipts and explicit providers; no global reflection/UI or privileged policy access. Verify CI.

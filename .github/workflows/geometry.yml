@@ -286,6 +286,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_audio_voices.gd 2>&1 | tee /tmp/audio-voices.log
           grep -q DEVTOOLS_AUDIO_VOICES_OK /tmp/audio-voices.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/audio-voices.log; then exit 1; fi
+      - name: Check debug inspector boundary
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_debug_inspector.gd 2>&1 | tee /tmp/debug-inspector.log
+          grep -q DEVTOOLS_DEBUG_INSPECTOR_OK /tmp/debug-inspector.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-inspector.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
