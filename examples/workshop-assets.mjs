@@ -1,0 +1,13 @@
+import {mkdirSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {buildLimbMesh} from "../lib/limb-mesh.mjs";
+import {computeSkinInfluences} from "../lib/skin-influences.mjs";
+import {exportMeshOBJ} from "../lib/mesh-obj-export.mjs";
+import {generateNotePlan} from "../lib/procedural-note-plan.mjs";
+import {synthesizeNotePlan} from "../lib/note-synthesis.mjs";
+const out=process.argv[2];if(!out)throw Error("Usage: workshop-assets.mjs NEW_DIRECTORY");mkdirSync(out);
+const mesh=buildLimbMesh({rings:[{center:[0,0,0],radius:.3},{center:[0,1,0],radius:.25},{center:[.3,2,0],radius:.18}],segments:16});
+const skin=computeSkinInfluences({vertices:mesh.positions,bones:[{id:"upper",start:[0,0,0],end:[0,1,0]},{id:"lower",start:[0,1,0],end:[.3,2,0]}],maxInfluences:2});
+const notes=generateNotePlan({scale:[0,2,3,5,7,9,10],roots:[48,48,53,55],beats:16,seed:17});
+const audio=synthesizeNotePlan({notes:notes.notes});
+writeFileSync(join(out,"limb.obj"),exportMeshOBJ({...mesh,name:"limb"}));writeFileSync(join(out,"skin.json"),JSON.stringify(skin));writeFileSync(join(out,"original.wav"),audio.wav);writeFileSync(join(out,"notes.json"),JSON.stringify(notes));console.log(JSON.stringify({vertices:mesh.positions.length,triangles:mesh.indices.length,skinVertices:skin.influences.length,notes:notes.notes.length,samples:audio.samples,sampleRate:audio.sampleRate}));
