@@ -36,6 +36,7 @@ jobs:
         run: |
           set -o pipefail
           node bin/adoption-smoke.mjs . gameplay-foundations
+          node bin/adoption-smoke.mjs . player-presentation
       - name: Import and check geometry
         run: |
           set -o pipefail

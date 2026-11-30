@@ -15,3 +15,5 @@ Suggested starting profiles: tactical-navigation for Frostgame, physical-world f
 See [standalone adoption smoke tests](adoption-smoke.md) for native execution outside the toolkit lab.
 
 For reusable save, command and effect systems start with `gameplay-foundations`; portable reference mode also includes content schema validation and gameplay regression. See [gameplay adapter guide](integration-gameplay.md).
+
+For touch/modal routing, camera and playback, see the [player-presentation profile guide](integration-presentation.md).

@@ -1,0 +1,75 @@
+extends SceneTree
+const Router = preload("res://runtime/input_router.gd")
+const Orbit = preload("res://runtime/orbit_camera.gd")
+const Playback = preload("res://runtime/presentation_queue.gd")
+const Safe = preload("res://runtime/safe_layout.gd")
+
+func _touch(index: int, position: Vector2, pressed: bool) -> InputEventScreenTouch:
+	var e := InputEventScreenTouch.new()
+	e.index = index
+	e.position = position
+	e.pressed = pressed
+	return e
+
+func _drag(index: int, position: Vector2) -> InputEventScreenDrag:
+	var e := InputEventScreenDrag.new()
+	e.index = index
+	e.position = position
+	return e
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var router := Router.new()
+	var camera_model := Orbit.new()
+	var queue := Playback.new()
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	var bounds := AABB(Vector3(-20,-1,-20),Vector3(40,5,40))
+	if not camera_model.configure(bounds,Vector3.ZERO,0.0,0.8,10.0):
+		quit(1)
+		return
+	var before: Vector3 = camera_model.pose()["position"]
+	router.route(_touch(0,Vector2(100,100),true),"",0)
+	var moved: Dictionary = router.route(_drag(0,Vector2(130,100)),"",10)
+	for receipt: Dictionary in moved["events"]:
+		if receipt["kind"] == "drag":
+			camera_model.orbit(receipt["delta"].x*0.01,0.0)
+	camera_model.advance(0.5)
+	if not camera_model.apply_to(camera) or camera.global_position.distance_to(before) < 0.1:
+		quit(1)
+		return
+	var modal: int = router.ownership.push("menu")
+	var cancel_receipt: Dictionary = router.route(_touch(0,Vector2(130,100),false),"menu",20)
+	if cancel_receipt["events"].size() != 1 or cancel_receipt["events"][0]["kind"] != "cancel" or cancel_receipt["events"][0]["owner"] != "":
+		quit(1)
+		return
+	router.route(_touch(1,Vector2(1,1),true),"menu",30)
+	if not router.ownership.pop(modal):
+		quit(1)
+		return
+	var release: Dictionary = router.route(_touch(1,Vector2(1,1),false),"",40)
+	if release["events"].size() != 1 or release["events"][0]["kind"] != "cancel" or release["events"][0]["owner"] != "menu":
+		quit(1)
+		return
+	for size: Vector2 in [Vector2(360,780),Vector2(780,360)]:
+		var rect: Rect2 = Safe.safe_rect(size,Vector4(12,20,8,10))
+		if rect.position != Vector2(12,20) or rect.size != size-Vector2(20,30):
+			quit(1)
+			return
+	# The only authoritative action occurs before visual playback.
+	var authoritative: Dictionary = {"revision":1,"amount":7}
+	var committed: Dictionary = authoritative.duplicate()
+	var entries: Array[Dictionary] = [{"kind":"motion","duration":1.0},{"kind":"result","duration":0.2,"payload":committed.duplicate()}]
+	queue.enqueue(entries)
+	queue.advance(0.2)
+	queue.set_speed(0)
+	queue.advance(10)
+	var skipped: Dictionary = queue.advance(0,8,true)
+	if skipped["status"] != "complete" or authoritative != committed:
+		quit(1)
+		return
+	camera.free()
+	print("DEVTOOLS_PLAYER_PRESENTATION_OK modal=verified camera=verified orientations=2")
+	quit(0)
