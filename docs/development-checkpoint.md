@@ -17,3 +17,5 @@
 - Added dependency-free bilateral offer lifecycle with private participant views, expiration, explicit acceptance/settlement separation, checkpoint and optional ledger adapter test. Verify Toolkit.
 
 - Added dependency-free finite terrain drainage kernel, strict downhill flow, basin IDs, sink totals and stream threshold; 30 seeded brute path oracles. Verify Toolkit.
+
+- Added independent outlet priority-flood depression filling, flat-safe escape forest and minimax relaxation oracle; no implicit dependency on drainage or terrain. Verify Toolkit.
