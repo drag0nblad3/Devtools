@@ -24,3 +24,5 @@
 - Added overlapping exemplar pattern synthesis using shared constraint solver and independent organic cellular layout with explicit connectivity repair. Fixed portfolio example dedup excluding seed metadata and pipeline callback dependency isolation. Verify Toolkit.
 
 - Added exact weighted integer budget allocation via BigInt completion-count dynamic programming, small exhaustive oracle and explicit work/memory limits. Verify Toolkit.
+
+- Added typed parametric generation with independent named choices/ranges, affine dependencies, validated overrides and bounded JSON templates; 50 mesh recipe seeds x 3 LOD topology checks using existing geometry engine. Verify Toolkit.
