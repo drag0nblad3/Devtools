@@ -2,6 +2,23 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop creature, competition and editor pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| creature body plan | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/creature-body-plan.mjs` |
+| skin deformation | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/skin-deformation.mjs` |
+| gait cycle | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/gait-cycle.mjs` |
+| mesh deformation audit | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/mesh-deformation-audit.mjs` |
+| graph edit transactions | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/graph-edit-transactions.mjs` |
+| terrain brush | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/terrain-brush.mjs` |
+| competitive policy search | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/competitive-policy-search.mjs` |
+| character history | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/character-history.mjs` |
+| asset topology audit | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/asset-topology-audit.mjs` |
+| audio loop crossfade | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/audio-loop-crossfade.mjs` |
+| procedural sound variants | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/procedural-sound-variants.mjs` |
+| pcm wave export | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/pcm-wave-export.mjs` |
+
 ## Workshop character and campaign pipelines
 
 | Goal | Documentation | Main entry |

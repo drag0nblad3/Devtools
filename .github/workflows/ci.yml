@@ -27,6 +27,11 @@ jobs:
           test -s /tmp/devtools-workshop-character/character.gltf
           test -s /tmp/devtools-workshop-character/character.bin
           test -s /tmp/devtools-workshop-character/character.png
+          node examples/export-workshop-creature.mjs /tmp/devtools-workshop-creature
+          test -s /tmp/devtools-workshop-creature/creature.gltf
+          test -s /tmp/devtools-workshop-creature/creature.bin
+          test -s /tmp/devtools-workshop-creature/variant-0.wav
+          test -s /tmp/devtools-workshop-creature/variant-3.wav
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike
