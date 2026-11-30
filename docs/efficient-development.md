@@ -16,3 +16,7 @@ Commands:
     node bin/workflow.mjs changes examples/changes.json
 
 The inventory is a simple heuristic, not semantic indexing or a tokenizer. It scans bounded text source files and reports filenames/line numbers only; filename filters are not a security boundary. Use trusted local checkouts, avoid sensitive roots, and inspect files before sharing. Task costs are caller estimates (not measured tokens), selection is greedy, and change rules are advisory. Use full suite before release.
+
+## Revisioned code index
+
+Use [development-index](development-index.md) for persistent symbol-aware context, reverse dependencies, documentation review, duplicate candidates and targeted-test planning. The earlier context.mjs remains a lightweight fallback for arbitrary non-Git folders. Record actual revision and dirty flag; refresh after changing source. Select narrow definitions from the resulting paths and line numbers. Full tests still required before validated merges.

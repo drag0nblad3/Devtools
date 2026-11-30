@@ -21,6 +21,10 @@ jobs:
       - name: Check bounded developer utilities
         run: |
           node bin/context.mjs . "routing movement cache" 6000 > /tmp/context.json
+          node bin/development-index.mjs build . /tmp/devtools-development-index.json
+          node bin/development-index.mjs query /tmp/devtools-development-index.json "utility network power capacity industrial investment" 6000 > /tmp/devtools-development-context.json
+          node bin/development-index.mjs impact /tmp/devtools-development-index.json '["lib/utility-network.mjs","lib/actor-agenda.mjs"]' > /tmp/devtools-development-impact.json
+          node -e 'const q=require("/tmp/devtools-development-context.json"),r=require("/tmp/devtools-development-impact.json");if(JSON.stringify(q).length>6000||!r.tests.includes("tests/utility-development-kernels.test.mjs"))process.exit(1);console.log(JSON.stringify({contextFiles:q.files.length,impactTests:r.tests.length,fullRegression:r.fullRegressionRequired}))'
           node bin/workflow.mjs tasks examples/tasks.json
           node bin/workflow.mjs changes examples/changes.json
           printf 'start\nERROR: fixture\nexit 1\n' > /tmp/fixture.log

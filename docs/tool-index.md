@@ -180,6 +180,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 
 ## Adoption, validation and diagnostics
 
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Revisioned symbol metadata, dependency impact and bounded context | [development-index](development-index.md) | `lib/development-index.mjs`; `bin/development-index.mjs` |
+
+
 Practical recipes: [agents](integration-agents.md), [navigation](integration-navigation.md), [threaded simulation](integration-runtime.md), [validation](integration-validation.md).
 
 | Goal | Documentation | Main entry |

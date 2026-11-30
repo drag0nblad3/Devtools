@@ -155,6 +155,7 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/utility-billing.mjs":[],
   "lib/enterprise-performance.mjs":[],
   "lib/labor-mobility.mjs":[],
+  "lib/development-index.mjs":[],
   "lib/distance-field.mjs":[],
   "lib/cell-boundaries.mjs":[],
   "lib/grid-regions.mjs":[],
