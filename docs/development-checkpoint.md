@@ -18,3 +18,5 @@
 - Added command-level deterministic gameplay regression with generated/scripted commands, separate selection RNG, illegal-action invariants, repeated restore and first divergence. Verify CI.
 
 - Hardened nested content reference checks and expired action RNG receipts. Added portable effect collections with ordered modifiers, explicit stacking/lifetimes, trigger descriptors and checkpoint validation. Verify CI.
+
+- Added native Variant action session with exact RNG, conservative undo, stale preview rejection, candidate validation and restore. Native save lifecycle passed both workflows at 45f8e7c8cfbca5edd1b3f927417f8cbfcf9196aa. Verify latest CI.
