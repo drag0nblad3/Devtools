@@ -63,3 +63,7 @@ Player-facing scene integration: [input, modal ownership, camera and visual play
 For reusable inventory recipes, progression, contextual objectives, topology, asset requests, audio voice arbitration and debug inspection, use [content and runtime services integration](integration-content-services.md).
 
 For procedural content generation, choose from the [procedural generation workflow and tool matrix](procedural-generation.md).
+
+## Adopt individual modules, not entire profiles by default
+
+Profiles are convenience starting points, not required frameworks. For a single tool, pass its entry file to the existing bundle planner and inspect the exact transitive file list. Pure kernels accept explicit data and RNG where appropriate; native helpers do not depend on a global scene, autoload, central controller or asset catalog. Shared primitive entry points `lib/random.mjs`, `lib/state-fingerprint.mjs` and `lib/checkpoint-format.mjs` avoid pulling the full simulation runner into new leaf tools. Existing imports from simulation/checkpoint remain compatible. Use separate adapters for perception, proposal, transaction, rendering and persistence; never infer successful execution from a proposal. Modularity tests pin exact dependency closures for selected leaf tools, and stage a minimal bundle to exercise actual imports. Dynamic dependencies still require explicit review.
