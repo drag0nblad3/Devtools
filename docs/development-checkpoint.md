@@ -25,3 +25,5 @@
 - Added exact integral capacitated matching with residual rerouting, min-cut shortfall certificate and explicit budget. Exhaustive tiny oracle. Verify Toolkit.
 
 - Added cross-language two-floor opening + staircase physical integration (portable/native partition parity, clear with opening and blocked without), and actual gallery CLI smoke. Verify CI.
+
+- Added integrated semantic/ecology authoring pipeline fixture, ten seeds, conserved ledger transfers and explicitly scoped individual observations. Verify Toolkit.

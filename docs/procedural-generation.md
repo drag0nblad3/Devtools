@@ -54,3 +54,5 @@ No multiplayer, localization or accessibility-specific implementation. No genera
 - Optional dirty propagation and bounded GenerationCache reduce repeated constraint work and stage regeneration. Preserve explicit versioning and compare against the full solver; measured counts in constraint-content.md.
 - Layered layout and ramp geometry are complementary: reserve explicit connections, realize a slope-limited deck only with chosen endpoints, cut actual openings and verify headroom/landing/traversal before claiming a complete multilevel layout.
 - Modular attachments plan typed socket alignment and conservative overlap/cost checks; native modular_realization builds parent-local pivots from a validated manifest. Add actual assets and consumer-specific animation/physics separately.
+
+For an end-to-end non-spatial/semantic example, see [semantic ecology authoring fixture](semantic-ecology-example.md): environment fields, stock allocation, individual parameters, ties, conserved resource transfer, private observation projections and objective dependencies.
