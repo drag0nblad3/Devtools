@@ -22,3 +22,13 @@ All nine worker configurations exactly matched serial results. Four workers appr
 ## Batch dispatch comparison
 
 Run `godot --headless --path godot-lab -s check_worker_dispatch_benchmark.gd` to compare 128 small jobs (32 values each) submitted separately versus atomically as one batch, with one and four workers. Five measured repeats after warmup, alternating order. Dispatch time includes snapshot creation/copy and enqueue; barrier additionally includes mapping IDs, worker processing and result collection. Serial oracle checks every returned array outside the timed scope. Both modes use the same persistent pool for each worker count; timing is informational, with no fixed speed threshold. This measures the many-small-jobs case, not the cost of a full simulation phase.
+
+
+Verified dispatch comparison at 4ecd782c66bda3fa24922c0199f6a36a1a875c97, median microseconds:
+
+| Workers | Separate dispatch | Batch dispatch | Separate barrier | Batch barrier |
+|---:|---:|---:|---:|---:|
+| 1 | 1234 | 87 | 1863 | 1894 |
+| 4 | 1491 | 115 | 2100 | 2497 |
+
+Atomic batch submission greatly reduced caller submission latency; complete barrier latency did not improve in this fixture. Prefer atomic batches for predictable acceptance and reduced main-thread submission stalls, not a blanket throughput claim. All outputs matched.

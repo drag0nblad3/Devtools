@@ -13,7 +13,7 @@ Prefer one authoritative implementation per responsibility. Portable JS modules 
 | Independent agents | local_agent.gd + agent_clock.gd | Individual learning/needs add feedback, not a second command system |
 | Explicit team assignment | group_assignment.gd | Only where a central coordinator is modeled |
 | Local competition | resource_leases.gd | Quantity exchange uses separate ledger; possession is not implied |
-| Dense diffusion | scalar_field.gd | sparse_field.gd when most cells empty; benchmark crossover |
+| Environmental transport | scalar_field.gd for dense symmetric transport | active_field.gd for finite sparse activity; sparse_field.gd for huge sparse worlds; measure crossover |
 | Dirty IDs | change-journal.mjs | state-delta.mjs for transaction history; numeric-patches.mjs for numeric snapshots |
 | Runtime state | entity_table.gd | position_snapshots.gd for presentation; not a full ECS |
 | Optional refresh throttling | simulation_detail.gd | agent_clock.gd for due-time scheduling; never skip mandatory rules |
@@ -45,3 +45,5 @@ For native Godot diffusion choose using [native field crossover](native-field-be
 - Keep the simpler backend available for rollback and compare exact oracle results before switching. No automatic runtime backend choice is made by DevTools.
 
 For finite mostly empty or moderately active grids, compare the [packed active-cell field](active-field.md) against dense and dictionary sparse backends. It allocates fixed grid storage, processes active sources, and budgets old-buffer cleanup; it is not a replacement for enormous sparse domains.
+
+The verified [three-way field benchmark](native-field-benchmark.md) shows packed active wins low-to-moderate density in the tested finite domains, while dense wins high occupancy. Use explicit [checkpoint conversion](field-checkpoint.md) only at a completed boundary. Worker batch submission reduces caller overhead but not necessarily total barrier latency.

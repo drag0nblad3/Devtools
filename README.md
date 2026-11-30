@@ -11,6 +11,7 @@ Reusable game-development tooling: Node.js reference algorithms, Godot 4.5 runti
 | Adopt modules into an existing game | [Practical integration guide](docs/integration-guide.md), [executable profiles](docs/adoption-profiles.md) |
 | Efficient AI-assisted development | [Efficient development](docs/efficient-development.md) |
 | Validate graphics and performance | [3D workflow](docs/3d-workflow.md), [performance lab](docs/performance-lab.md) |
+| Review future toolkit priorities | [Broader roadmap](docs/roadmap.md) |
 | Continue toolkit development | [Current checkpoint](docs/development-checkpoint.md) |
 
 ## Quick start

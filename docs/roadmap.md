@@ -1,0 +1,41 @@
+# Broader reusable game-development roadmap
+
+Planning review after the simulation/performance foundation. This is a proposal, not completed functionality or an audit of current consumer repositories. The existing tool index already covers navigation, local autonomous agents, physical approximations, environmental transport, scheduling, resource accounting, procedural meshes/terrain/architecture, sound generation, animation/IK, visual effects, safe layout, reproducibility, and adoption. Avoid rebuilding those or wrapping Godot built-ins merely for uniformity.
+
+## Priority A: foundations almost every game needs
+
+| Tool family | Useful first deliverable | Acceptance evidence |
+|---|---|---|
+| Save lifecycle | versioned world manifest, component IDs, ordered migrations, atomic temporary-file replacement and verified backup recovery; exact integer preservation and object-disabled decode | old saves migrate, corrupted/truncated saves recover, failed save leaves prior valid copy; no hidden game-state changes |
+| Gameplay transactions and effect rules | validate/preview/commit commands, explicit RNG receipts, ordered modifiers, durations, stacking policies, triggers and reversible actions when no hidden information was revealed | same action preview and execution legality; stable ordering; no duplicated trigger execution; undo cannot rewind revealed randomness/information |
+| Content registry and validation | stable content IDs, typed JSON/Resource schemas, reference graph, duplicate/missing references, migration aliases and concise validation reports | malformed records fail before runtime; rename/migration preserves IDs; no game-specific rules hardcoded |
+| Input and selection | gesture arbitration (tap/drag/pinch/long press), modal ownership, Android back, safe-area layout integration, keyboard/gamepad focus and rebindable actions | replay synthetic input sequences; no tap-through; cancellation on interruption; portrait and landscape tests |
+| Camera and presentation | orbit/pan/zoom/focus, bounds, occlusion handling, smooth transitions, action playback queue, skip/speed controls and presentation-only effects | fixed simulation outcome independent of camera/animation speed; interrupted transition safe; touch and controller support |
+| Game-level regression harness | deterministic scripted input/actions, screenshots, save-load roundtrip, rule invariants, headless random scenario generation and compact failure traces | failing seeds reproduced exactly; no swallowed script errors; visual tolerance documented; device results distinct from headless |
+
+## Priority B: high-value gameplay and production tools
+
+- Inventory, equipment and crafting: generic slot/tag constraints, stack limits, recipes and atomic multi-resource transformations, building on the resource ledger rather than making a second economy.
+- Progression and loot: weighted sampling, rarity pools, reward budgets, prerequisites, unlock graphs, branching objectives and balance reports; explicit seeds and constraints, no automatic monetization or difficulty manipulation.
+- Procedural level/encounter generation: constraint-based room/graph layouts, connectivity/reachability, spawn spacing, solvability checks, seed-based scenario editing and content budgets. Compose existing geometry/terrain and navigation instead of replacing them.
+- Runtime asset lifecycle: priority prefetch, cancellation, bounded cache, loading screen/progress, warmup and fallback, with main-thread resource creation where required. Use native Godot loader features; do not duplicate its resource cache blindly.
+- Audio/presentation orchestration: voice limiting/priorities, spatial audio, music transitions, ducking, visual event routing, damage-number batching, haptic patterns and accessibility options. Compose existing audio/effect generators and pools.
+- Localization and UI content: missing translation keys, pluralization/format placeholders, font/glyph coverage, pseudo-localization and overflow tests. Prefer engine localization API.
+- Debugging and designer inspection: generic in-game inspector for selected entities, permitted agent knowledge, goals/receipts, profiler timelines, field overlays, path visualization, seed controls and reproducible scenario export. Debug only, privileged information never fed to policies or enabled in release by default.
+
+## Priority C: only with a demonstrated consumer need
+
+- Multiplayer/reconnection, replication or rollback netcode (requires game-specific authority, protocol/versioning and latency constraints).
+- Full quest/narrative editors, dialogue tooling, mod loading/sandboxing, cloud synchronization or platform service integration. Start with data validation and local assets; don't prematurely build a full platform.
+- Specialized fluid/rigid-body solvers, advanced graphics pipelines, full ECS or editor replacement: use engine systems until real workload evidence shows the need.
+- Release automation and build/signing checks: explicit approval, no secrets in repo or logs, never auto-release.
+
+## Suggested next sequence
+
+1. Harden game-level save/load, migrations and regression harness as complementary foundations.
+2. Add content validation and gameplay transaction/effect primitives, keeping rule authority in the consumer.
+3. Add portable mobile input/modal ownership and camera/action presentation controls with a small standalone scene fixture.
+4. Then inventory/progression/procedural scenario tooling and asset lifecycle.
+5. Adopt a narrow module in an explicitly approved real consumer, run its own tests, compare baseline and candidate, and record the lessons. Do not treat synthetic benchmarks as device evidence.
+
+Recommended scope: small independent modules with stable IDs, bounded work, documented units, explicit error receipts, no mandatory autoload, and verified clean staged adoption. No automatic installation, game-specific policy or duplicated engine authority. Prioritize by frequency of use, existing coverage, implementation risk and measured integration benefit. Keep existing simulation toolkit consolidated and maintained rather than endlessly growing the algorithm catalog.
