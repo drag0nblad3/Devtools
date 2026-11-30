@@ -56,9 +56,11 @@ func _initialize() -> void:
 	var manifest := Manifest.new()
 	var definitions: Array[Dictionary] = [{"id":"session","version":1,"validate":_valid_component}]
 	if a == null or b == null or not manifest.configure("foundation-fixture",definitions):
+		push_error("foundation fixture configure failed")
 		quit(1)
 		return
 	if a.commit({"kind":"grant"})["status"] != "committed" or a.commit({"kind":"advance"})["status"] != "committed" or a.view()["amount"] != 2:
+		push_error("foundation fixture initial actions failed")
 		quit(1)
 		return
 	var path: String = "user://foundation-fixture-"+str(OS.get_process_id())+"-"+str(Time.get_ticks_usec())+".bin"
@@ -70,6 +72,7 @@ func _initialize() -> void:
 		for kind: String in ["advance","sample","grant","advance","advance","sample"]:
 			var command: Dictionary = {"kind":kind}
 			if a.commit(command) != b.commit(command) or a.checkpoint() != b.checkpoint():
+				push_error("foundation fixture restored continuation diverged at "+kind)
 				ok = false
 				break
 	ok = ok and a.undo()["status"] == "unavailable" and a.view()["effects"]["effects"].is_empty()

@@ -31,5 +31,5 @@ try{
  const logPath=join(temp,"engine.log");writeFileSync(logPath,log);
  const ok=result.status===0&&!result.error&&!result.signal&&log.includes(marker)&&!/(?:SCRIPT ERROR|Parse Error|^ERROR:)/m.test(log);
  console.log(JSON.stringify({ok,profile,files:pack.files,bytes:pack.bytes,marker,log:logPath,staging:project,failure:result.error?.message??result.signal??null},null,2));
- if(!ok)process.exitCode=1;
+ if(!ok){console.error(log.slice(-8000));process.exitCode=1}
 }catch(e){console.error(e.message);process.exitCode=1}
