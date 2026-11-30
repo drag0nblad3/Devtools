@@ -23,3 +23,5 @@
 - Extracted stable RNG, canonical state fingerprint and checkpoint envelope into independent leaf primitives; preserved original simulation/checkpoint exports, changed generation seeds and social memory to minimal imports. Added isolated bundle dependency contracts and compatibility tests. Verify Toolkit.
 
 - Added dependency-free directed flow accumulation with optional retention, cycle rejection, conservation receipts and optional depression-fill composition test. Verify Toolkit.
+
+- Added independent thermal erosion grid relaxation with conservative simultaneous transfer, explicit bedrock and iteration budget. Verify Toolkit.
