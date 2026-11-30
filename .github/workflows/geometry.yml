@@ -361,6 +361,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_social_memory.gd 2>&1 | tee /tmp/social-memory.log
           grep -q DEVTOOLS_SOCIAL_MEMORY_OK /tmp/social-memory.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/social-memory.log; then exit 1; fi
+      - name: Check independent packed flow accumulation
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_flow_accumulation.gd 2>&1 | tee /tmp/flow-accumulation.log
+          grep -q DEVTOOLS_FLOW_ACCUMULATION_OK /tmp/flow-accumulation.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/flow-accumulation.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

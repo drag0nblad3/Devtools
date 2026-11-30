@@ -137,7 +137,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Finite terrain drainage and watershed accumulation | [drainage](drainage.md) | `lib/drainage.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Conservative thermal erosion | [thermal-erosion](thermal-erosion.md) | `lib/thermal-erosion.mjs` |
-| Directed flow accumulation | [flow-accumulation](flow-accumulation.md) | `lib/flow-accumulation.mjs` |
+| Directed flow accumulation | [flow-accumulation](flow-accumulation.md) | `lib/flow-accumulation.mjs`; `runtime/flow_accumulation.gd` |
 | Explicit floor openings and landing audits | [floor-openings](floor-openings.md) | `lib/floor-openings.mjs` |
 | Stair geometry and sampled headroom audits | [stair-geometry](stair-geometry.md) | `runtime/stair_geometry.gd`; `runtime/connector_clearance.gd` |
 | Straight inclined connector geometry | [ramp-geometry](ramp-geometry.md) | `runtime/ramp_geometry.gd` |
