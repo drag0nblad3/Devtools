@@ -15,3 +15,5 @@
 - Added native presentation gain model with equal-power crossfades, independent overlapping duck tokens, continuous envelopes and stale transition receipts. Verify CI.
 
 - Added layered procedural room layouts with independently seeded planes, aligned unique connector reservations and directed reachability audit. 20 three-layer seed fixtures; physical connectors remain consumer work. Verify CI.
+
+- Added native straight inclined deck with exact top endpoints, max-slope check and aligned mesh/static collision; native ray fixture and procedural adoption profile. No automated floor cuts or traversability claim. Verify CI.

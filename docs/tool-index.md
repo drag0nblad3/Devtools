@@ -122,6 +122,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Versioned multi-stage generation and integrated example | [generation-pipeline](generation-pipeline.md) | `lib/generation-pipeline.mjs`; `bin/procedural-example.mjs` |
 | Occupancy partition and native physical layout | [occupancy-geometry](occupancy-geometry.md) | `lib/occupancy-regions.mjs`; `runtime/occupancy_geometry.gd` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
+| Straight inclined connector geometry | [ramp-geometry](ramp-geometry.md) | `runtime/ramp_geometry.gd` |
 | Layered layouts and aligned connector reservations | [layered-layout](layered-layout.md) | `lib/layered-layout.mjs` |
 | Room realization and stateful solvability audits | [room-realization](room-realization.md) | `lib/room-realization.mjs`; `lib/state-reachability.mjs` |
 | Hierarchical content grammar and curated portfolios | [content-grammar](content-grammar.md) | `lib/content-grammar.mjs`; `lib/content-portfolio.mjs` |

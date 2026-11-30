@@ -5,7 +5,7 @@ import {spawnSync} from "node:child_process";
 import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
- "procedural-generation":[["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_occupancy_geometry.gd","DEVTOOLS_OCCUPANCY_GEOMETRY_OK"]],
+ "procedural-generation":[["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_occupancy_geometry.gd","DEVTOOLS_OCCUPANCY_GEOMETRY_OK"],["check_ramp_geometry.gd","DEVTOOLS_RAMP_GEOMETRY_OK"]],
  "content-progression":[["check_recipe_book.gd","DEVTOOLS_RECIPE_BOOK_OK"],["check_equipment_slots.gd","DEVTOOLS_EQUIPMENT_SLOTS_OK"],["check_progression_rewards.gd","DEVTOOLS_PROGRESSION_REWARDS_OK"],["check_objective_tracker.gd","DEVTOOLS_OBJECTIVE_TRACKER_OK"],["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_content_transaction.gd","DEVTOOLS_CONTENT_TRANSACTION_OK"]],
  "runtime-services":[["check_asset_requests.gd","DEVTOOLS_ASSET_REQUESTS_OK"],["check_asset_handoff.gd","DEVTOOLS_ASSET_HANDOFF_OK"],["check_audio_voices.gd","DEVTOOLS_AUDIO_VOICES_OK"],["check_audio_mix.gd","DEVTOOLS_AUDIO_MIX_OK"],["check_debug_inspector.gd","DEVTOOLS_DEBUG_INSPECTOR_OK"]],
  "player-presentation":["check_player_presentation.gd","DEVTOOLS_PLAYER_PRESENTATION_OK"],
