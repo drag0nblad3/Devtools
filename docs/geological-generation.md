@@ -29,7 +29,7 @@ automatically coupled to plateFields or geologicalStep.
 
 Epoch selection accepts pure step and measure callbacks, checks the initial
 state and configured intervals, retains detached snapshots, and stops on a
-weighted target or budget. Scores are not universal measures of interestingness.
+weighted target or budget. Optional required:true criteria must also lie within their target ranges; snapshots with fewer missing required criteria rank first. Scores are not universal measures of interestingness.
 The selector returns top epochs rather than a diversity archive; use existing
 content-portfolio tooling for diversity across seeds or histories. At most
 retain snapshots plus transient work are needed; caller budgets actual state
