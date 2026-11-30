@@ -10,6 +10,10 @@ import {updateLocalBeliefs} from '../lib/local-belief-updates.mjs';
 import {chooseAffiliations} from '../lib/tradition-affiliation.mjs';
 import {holdCommunityPractices} from '../lib/community-practices.mjs';
 import {branchTraditions} from '../lib/tradition-branches.mjs';
+import {runExperiments} from '../lib/experimental-discovery.mjs';
+import {formEnterprises} from '../lib/enterprise-formation.mjs';
+import {financialPositions} from '../lib/financial-position.mjs';
+import {receiveAndForward} from '../lib/message-inbox.mjs';
 test('research consumes work and stock; prerequisites do not unlock in the same step',()=>{
  const projects=[{id:'a',tech:'smelting',units:2,progress:0,hours:2,requires:[],materials:[{id:'ore',quantity:1}]},{id:'b',tech:'steel',units:1,progress:0,hours:1,requires:['smelting'],materials:[]}];
  const r=advanceResearch({known:[],projects,inventory:[{id:'ore',quantity:2}],hours:5});
@@ -73,4 +77,24 @@ test('a financed research project creates knowledge that travels locally before 
  const a=advanceMessages({...opts,tick:0,messages:[{id:'design',from:'lab',to:'mill',topic:'pump',payload:'design',units:1,expires:5}]});
  const b=advanceMessages({...opts,tick:2,messages:a.pending});assert.equal(b.delivered[0].topic,'pump');
  const installed=adoptTechnology({known:b.delivered.map(m=>m.topic),assets:[{id:'mill',tech:[]}],orders:[{id:'i',asset:'mill',tech:'pump',hours:2,materials:[{id:'metal',quantity:1}]}],inventory:[{id:'metal',quantity:1}],hours:2});assert.equal(installed.receipts[0].status,'installed');
+});
+
+test('experiments spend resources even on failure and stop on discovery',()=>{
+ const opts={known:[],experiments:[{id:'a',tech:'bad',requires:[],trials:2,hours:1,chance:0,materials:[{id:'ore',quantity:1}]},{id:'b',tech:'good',requires:[],trials:4,hours:1,chance:1,materials:[{id:'ore',quantity:1}]}],inventory:[{id:'ore',quantity:5}],hours:5,seed:17,sessionId:'day1'};
+ const r=runExperiments(opts);assert.deepEqual(r,runExperiments(opts));assert.deepEqual(r.known,['good']);assert.deepEqual(r.receipts.map(x=>x.trials),[2,1]);assert.equal(r.inventory[0].quantity,2);
+});
+test('business formation conserves cash and capital goods, respecting owner consent',()=>{
+ const owners=[{id:'a',cash:10,reserve:4,goods:[{id:'tool',quantity:2}]},{id:'b',cash:5,goods:[]}];
+ const r=formEnterprises({owners,businesses:[],proposals:[{id:'p',business:'shop',kind:'forge',minimumCash:5,contributions:[{owner:'a',cash:5,shares:5,goods:[{id:'tool',quantity:2}],consents:true},{owner:'b',cash:1,shares:1,goods:[],consents:true}]}]});
+ assert.equal(r.founded[0].cash,6);assert.equal(r.owners.reduce((s,o)=>s+o.cash,0)+r.founded[0].cash,15);assert.equal(r.owners[0].goods[0].quantity,0);assert.equal(r.founded[0].goods[0].quantity,2);
+});
+test('financial positions balance receivables and debts without duplicating cash',()=>{
+ const r=financialPositions({accounts:[{id:'a',cash:50},{id:'b',cash:50}],loans:[{id:'l',lender:'a',borrower:'b',principal:50,interest:2}],valuations:[{id:'shop',owner:'b',value:20}]});
+ assert.equal(r[0].netWorth,102);assert.equal(r[1].netWorth,18);assert.equal(r.reduce((s,a)=>s+a.netWorth,0),120);
+});
+test('local inbox deduplicates origin across multiple paths and bounds forwarding hops',()=>{
+ const m={id:'hop1',originId:'root',from:'a',to:'b',topic:'idea',payload:'design',expires:8,hops:2,units:1};
+ const r=receiveAndForward({agent:'b',inbox:[],delivered:[m,{...m,id:'hop2',from:'c'}],neighbors:['a','c','d'],tick:2});
+ assert.equal(r.accepted.length,1);assert.equal(r.duplicate,1);assert.deepEqual(r.forwards.map(x=>[x.to,x.hops]),[['c',1],['d',1]]);
+ const next=receiveAndForward({agent:'b',inbox:r.inbox,delivered:[m],neighbors:['a','c','d'],tick:3});assert.equal(next.duplicate,1);assert.equal(next.forwards.length,0);
 });
