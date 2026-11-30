@@ -72,6 +72,9 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/virtual-list.log; then exit 1; fi
           godot --headless --path godot-lab -s check_slot_drop.gd 2>&1 | tee /tmp/slot-drop.log
           grep -q DEVTOOLS_SLOT_DROP_OK /tmp/slot-drop.log
+          godot --headless --path godot-lab -s check_property_inspector.gd 2>&1 | tee /tmp/property-inspector.log
+          grep -q DEVTOOLS_PROPERTY_INSPECTOR_OK /tmp/property-inspector.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/property-inspector.log; then exit 1; fi
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/slot-drop.log; then exit 1; fi
           grep -q DEVTOOLS_UI_OK /tmp/ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ui.log; then exit 1; fi
