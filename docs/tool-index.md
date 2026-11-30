@@ -2,6 +2,84 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Utility development and regional agents
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Multi-hop shared utility dispatch | [utility-development](utility-development.md) | `lib/utility-network.mjs` |
+| Sustained outages and service restoration | [utility-development](utility-development.md) | `lib/utility-outages.mjs` |
+| Discounted investment scenarios and liquidity | [utility-development](utility-development.md) | `lib/investment-scenarios.mjs` |
+| Locally informed occupational choices | [utility-development](utility-development.md) | `lib/occupational-choice.mjs` |
+| Persistent finite-resource apprenticeships | [utility-development](utility-development.md) | `lib/apprenticeship-contracts.mjs` |
+| Revisioned local subscriptions | [utility-development](utility-development.md) | `lib/local-observation-index.mjs` |
+| Atomic entity-local revisioned transactions | [utility-development](utility-development.md) | `lib/revisioned-entities.mjs` |
+| Funded infrastructure project escrow | [utility-development](utility-development.md) | `lib/public-project-finance.mjs` |
+| Actual service billing and arrears | [utility-development](utility-development.md) | `lib/utility-billing.mjs` |
+| Observed enterprise performance | [utility-development](utility-development.md) | `lib/enterprise-performance.mjs` |
+| Voluntary household labor relocation | [utility-development](utility-development.md) | `lib/labor-mobility.mjs` |
+
+## Industrial decisions and sparse scheduling
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Industrial stage throughput and bottlenecks | [industrial-decisions](industrial-decisions.md) | `lib/industrial-throughput.mjs` |
+| Counterfactual investment output | [industrial-decisions](industrial-decisions.md) | `lib/industrial-counterfactual.mjs` |
+| Fuel-limited energy generation | [industrial-decisions](industrial-decisions.md) | `lib/fuel-conversion.mjs` |
+| Integer energy storage losses | [industrial-decisions](industrial-decisions.md) | `lib/energy-storage.mjs` |
+| Revisioned bilateral purchase negotiation | [industrial-decisions](industrial-decisions.md) | `lib/purchase-negotiation.mjs` |
+| Carrier fee escrow | [industrial-decisions](industrial-decisions.md) | `lib/carrier-settlement.mjs` |
+| Household skilled time allocation | [industrial-decisions](industrial-decisions.md) | `lib/household-time-budget.mjs` |
+| Sparse actor wake agenda | [industrial-decisions](industrial-decisions.md) | `lib/actor-agenda.mjs` |
+| Round-trip fleet capacity envelope | [industrial-decisions](industrial-decisions.md) | `lib/fleet-throughput.mjs` |
+| Household wealth diagnostics | [industrial-decisions](industrial-decisions.md) | `lib/household-wealth.mjs` |
+| Shared service work gating | [industrial-decisions](industrial-decisions.md) | `lib/service-work-gating.mjs` |
+
+## Industrial logistics and capital
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Escrow-backed physical delivery | [industrial-logistics](industrial-logistics.md) | `lib/delivery-contracts.mjs` |
+| Condition and technology-limited machinery | [industrial-logistics](industrial-logistics.md) | `lib/machine-capacity.mjs` |
+| Local capital investment proposals | [industrial-logistics](industrial-logistics.md) | `lib/capital-expansion.mjs` |
+| Incoming warehouse volume allocation | [industrial-logistics](industrial-logistics.md) | `lib/warehouse-capacity.mjs` |
+| Machine/labor/material planning | [industrial-logistics](industrial-logistics.md) | `lib/industrial-work-planning.mjs` |
+| Exact resource custody reconciliation | [industrial-logistics](industrial-logistics.md) | `lib/inventory-reconciliation.mjs` |
+| Seeded cargo loss | [industrial-logistics](industrial-logistics.md) | `lib/delivery-risk.mjs` |
+| Bounded local actor wakes | [industrial-logistics](industrial-logistics.md) | `lib/event-wake-planning.mjs` |
+| Persistent warehouse commitments | [industrial-logistics](industrial-logistics.md) | `lib/storage-commitments.mjs` |
+| Interrupted production and recovery | [industrial-logistics](industrial-logistics.md) | `lib/production-interruptions.mjs` |
+| Completed capital commissioning | [industrial-logistics](industrial-logistics.md) | `lib/project-commissioning.mjs` |
+
+## Local economy and production integration
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Bilateral local market clearing | [local-economy](local-economy.md) | `lib/local-market-clearing.mjs` |
+| Persistent production and station occupancy | [local-economy](local-economy.md) | `lib/production-jobs.mjs` |
+| Authorized business liquidation | [local-economy](local-economy.md) | `lib/business-liquidation.mjs` |
+| Progressive marginal tax assessment | [local-economy](local-economy.md) | `lib/tax-assessment.mjs` |
+| Voluntary housing occupancy | [local-economy](local-economy.md) | `lib/housing-allocation.mjs` |
+| Weighted collective decisions | [local-economy](local-economy.md) | `lib/collective-decisions.mjs` |
+| Upstream input bill forecast | [local-economy](local-economy.md) | `lib/production-input-forecast.mjs` |
+| Bounded historical statistics | [local-economy](local-economy.md) | `lib/historical-aggregates.mjs` |
+| Funded owner dividends | [local-economy](local-economy.md) | `lib/dividend-distribution.mjs` |
+| Cashflow reconciliation | [local-economy](local-economy.md) | `lib/cashflow-history.mjs` |
+
+## Regional history and development
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Parcel ownership and leases | [regional-history](regional-history.md) | `lib/land-tenure.mjs` |
+| Authorized parcel development reservations | [regional-history](regional-history.md) | `lib/parcel-development.mjs` |
+| Institution founding and dissolution | [regional-history](regional-history.md) | `lib/institution-charters.mjs` |
+| Observed agreement compliance | [regional-history](regional-history.md) | `lib/agreement-compliance.mjs` |
+| Priority credit network clearing | [regional-history](regional-history.md) | `lib/credit-clearing.mjs` |
+| Causal historical event records | [regional-history](regional-history.md) | `lib/historical-records.mjs` |
+| Resource-limited archive upkeep | [regional-history](regional-history.md) | `lib/archive-preservation.mjs` |
+| Local cultural divergence | [regional-history](regional-history.md) | `lib/cultural-divergence.mjs` |
+| Renewable stock regeneration and harvest | [regional-history](regional-history.md) | `lib/renewable-harvest.mjs` |
+| Private opportunity estimates | [regional-history](regional-history.md) | `lib/local-opportunity-memory.mjs` |
+
 ## Generational development and institutions
 
 | Goal | Documentation | Main entry |
@@ -101,6 +179,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Weighted revision-aware LRU | [cross-suite-kernels](cross-suite-kernels.md) | `lib/revision-cache.mjs` |
 
 ## Adoption, validation and diagnostics
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Revisioned symbol metadata, dependency impact and bounded context | [development-index](development-index.md) | `lib/development-index.mjs`; `bin/development-index.mjs` |
+
 
 Practical recipes: [agents](integration-agents.md), [navigation](integration-navigation.md), [threaded simulation](integration-runtime.md), [validation](integration-validation.md).
 
