@@ -1,0 +1,7 @@
+# Native orbit camera model
+
+orbit_camera.gd is a Y-up perspective orbit/pan/zoom/focus model with bounds, pitch and distance limits, shortest yaw arc, conservative sphere framing using vertical FOV (radians) and viewport aspect, and critically damped spring smoothing. Coordinates are world units; pan input is ground-plane world displacement, not pixels. The caller converts gestures and controller axes using its chosen sensitivity and viewport scale. configure establishes initial pose, focus_on/orbit/pan/zoom/frame_box set desired state, advance(dt seconds) smooths; snap interrupts smoothing. frame_box returns false if the fit exceeds max distance (still requests clamped fit). Bounds constrain focus, not the camera itself. Use pose() to get unconstrained desired ray from focus to position, then query actual world collision (e.g. spring arm or physics query) and pass safe clearance to pose/apply_to. Clearance constrains rendered distance only, not target zoom. If no positive clearance exists, consumer must decide whether to hide obstructing geometry or use a different view. No collision query, input capture, game rule, camera shake, orthographic fitting or scene ownership here.
+
+Test verifies shortest yaw wrap, smoothing subdivision, focus bounds, external clearance and narrow-aspect framing. It does not verify touch ergonomics or live scene occlusion.
+
+    godot --headless --path godot-lab -s check_orbit_camera.gd
