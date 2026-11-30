@@ -54,6 +54,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Deterministic gameplay command regression | [gameplay-regression](gameplay-regression.md) | `lib/gameplay-regression.mjs` |
 | Typed content registry and reference audit | [content-registry](content-registry.md) | `lib/content-registry.mjs` |
 | Authoritative action transactions and safe undo | [action-session](action-session.md) | `lib/action-session.mjs` |
 | Native game save lifecycle | [native-save-lifecycle](native-save-lifecycle.md) | `runtime/save_manifest.gd`; `runtime/save_file.gd` |

@@ -14,3 +14,5 @@
 - Added portable authoritative action session, pure legality previews, revision/hash checks, atomic candidate/RNG commit, explicit information/randomness undo barriers and checkpoint replay. Verify CI.
 
 - Added typed game-agnostic content registry, atomic replacement, stable IDs, one-hop aliases, bounded diagnostics and reference audit. Verify CI.
+
+- Added command-level deterministic gameplay regression with generated/scripted commands, separate selection RNG, illegal-action invariants, repeated restore and first divergence. Verify CI.
