@@ -67,3 +67,13 @@ For procedural content generation, choose from the [procedural generation workfl
 ## Adopt individual modules, not entire profiles by default
 
 Profiles are convenience starting points, not required frameworks. For a single tool, pass its entry file to the existing bundle planner and inspect the exact transitive file list. Pure kernels accept explicit data and RNG where appropriate; native helpers do not depend on a global scene, autoload, central controller or asset catalog. Shared primitive entry points `lib/random.mjs`, `lib/state-fingerprint.mjs` and `lib/checkpoint-format.mjs` avoid pulling the full simulation runner into new leaf tools. Existing imports from simulation/checkpoint remain compatible. Use separate adapters for perception, proposal, transaction, rendering and persistence; never infer successful execution from a proposal. Modularity tests pin exact dependency closures for selected leaf tools, and stage a minimal bundle to exercise actual imports. Dynamic dependencies still require explicit review.
+
+### Examples of single-purpose adoption
+
+    node bin/tool-bundle.mjs . - godot-lab/runtime/social_memory.gd
+    node bin/tool-bundle.mjs . - lib/claim-verification.mjs
+    node bin/tool-bundle.mjs . - lib/population-process.mjs
+    node bin/tool-bundle.mjs . - lib/depression-fill.mjs lib/flow-accumulation.mjs
+    node bin/tool-bundle.mjs . - godot-lab/runtime/flow_accumulation.gd
+
+Each listed leaf has no local imports. Claim verification emits an explicit receipt, which an optional adapter can pass to trust memory; social memory does not need the tracker. Terrain stages exchange plain height/receiver/flow arrays; no common terrain manager is required. Tests assert exact local dependency closures and run selected portable leaves from separate verified one-file packs. Use the native profile smoke for engine fixtures, and maintain caller-owned rule and lifecycle decisions.

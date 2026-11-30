@@ -7,3 +7,5 @@
 - Extracted canonical fingerprint, portable Random and checkpoint envelope into independent primitives; old exports remain identical. Minimal dependency closure and isolated staged pack tests passed at 26182e46fe7c8e668dc338ca031217250d4be236. All 487 Toolkit tests passed at 5f4cc060329df7774d774371b41cf81ffe6d41de; native consolidated CI still running when checked. Latest revision must be verified before edits.
 - Next: native population and offer adapters if useful, explicit delayed report verification and larger independent ecology composition; benchmark actual workloads, independent architecture/settlement generation, regional constraints, procedural visual review and selective adoption. Avoid duplication; inspect actual branch head before each batch because concurrent work may advance it.
 - History: development-history.md; individual adoption: integration-guide.md; tools: tool-index.md.
+
+- Extended exact dependency closure tests for the new leaf kernels and native flow; independently staged one-file portable execution fixtures and documented single-module adoption. Verify Toolkit.

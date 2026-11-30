@@ -18,6 +18,10 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/depression-fill.mjs":[],
   "lib/flow-accumulation.mjs":[],
   "lib/thermal-erosion.mjs":[],
+  "lib/claim-verification.mjs":[],
+  "godot-lab/runtime/flow_accumulation.gd":[],
+  "lib/flow-accumulation.mjs":[],
+  "lib/thermal-erosion.mjs":[],
   "lib/weighted-tree.mjs":[],
   "godot-lab/runtime/social_memory.gd":[],
   "lib/social-memory.mjs":["lib/checkpoint-format.mjs","lib/state-fingerprint.mjs"],
@@ -37,5 +41,21 @@ test("social memory and population kernel run in a minimal isolated staged pack"
   const {Random:StagedRandom}=await import(pathToFileURL(join(dest,"lib/random.mjs")).href);
   const m=new SocialMemory();assert.equal(m.verify("a","x",1,0,2).trust,.75);
   assert.equal(populationStep({groups:[{id:"a",count:1,capacity:2,births:1}],transitions:[]},new StagedRandom(1)).after,2)
+ }finally{rmSync(temp,{recursive:true,force:true})}
+});
+
+test("independent terrain and verification leaf bundles run without the toolkit checkout",async()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-leaves-"));
+ try{
+  const cases=[
+   ["lib/flow-accumulation.mjs",m=>assert.equal(m.accumulateFlow({receiver:[1,-1]}).totalHeld,2)],
+   ["lib/thermal-erosion.mjs",m=>assert.deepEqual(m.thermalErosion({width:2,height:1,elevation:[3,1],talus:0,rate:.5}).elevation,[2,2])],
+   ["lib/claim-verification.mjs",m=>{const x=new m.ClaimVerification();const a=x.track({sender:"p",claim:"a",context:"c",key:"k",value:1,observedAt:0});assert.equal(x.resolve(a.token,1).status,"verified")}]
+  ];
+  for(const [i,[entry,verify]] of cases.entries()){
+   const dest=join(temp,String(i)),plan=planToolBundle(root,[entry]);
+   assert.equal(plan.files.length,1);createPack(root,plan.recipe,dest);assert.equal(verifyPack(dest).files,1);
+   verify(await import(pathToFileURL(join(dest,entry)).href))
+  }
  }finally{rmSync(temp,{recursive:true,force:true})}
 });
