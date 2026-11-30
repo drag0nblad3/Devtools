@@ -127,6 +127,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Occupancy partition and native physical layout | [occupancy-geometry](occupancy-geometry.md) | `lib/occupancy-regions.mjs`; `runtime/occupancy_geometry.gd` |
 | Habitat suitability and shared-capacity allocation | [habitat-allocation](habitat-allocation.md) | `lib/habitat-allocation.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
+| Explicit floor openings and landing audits | [floor-openings](floor-openings.md) | `lib/floor-openings.mjs` |
 | Stair geometry and sampled headroom audits | [stair-geometry](stair-geometry.md) | `runtime/stair_geometry.gd`; `runtime/connector_clearance.gd` |
 | Straight inclined connector geometry | [ramp-geometry](ramp-geometry.md) | `runtime/ramp_geometry.gd` |
 | Layered layouts and aligned connector reservations | [layered-layout](layered-layout.md) | `lib/layered-layout.mjs` |

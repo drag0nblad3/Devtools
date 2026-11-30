@@ -15,3 +15,5 @@
 - Added seeded habitat and resource initialization with environmental suitability, shared site capacity and explicit shortfalls; no implied ecology dynamics. Verify CI.
 
 - Added native straight stair geometry, bounded rise/tread/step checks, sampled real support and capsule headroom checks, standalone fixture. Verify CI.
+
+- Added exact slab opening union cuts, footprint support and connected landing audits, merged region output with atomic failure. Verify Toolkit.
