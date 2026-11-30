@@ -114,6 +114,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Exemplar pattern synthesis and organic layouts | [pattern-organic](pattern-organic.md) | `lib/pattern-synthesis.mjs`; `lib/organic-layout.mjs` |
 | Versioned multi-stage generation and integrated example | [generation-pipeline](generation-pipeline.md) | `lib/generation-pipeline.mjs`; `bin/procedural-example.mjs` |
 | Occupancy partition and native physical layout | [occupancy-geometry](occupancy-geometry.md) | `lib/occupancy-regions.mjs`; `runtime/occupancy_geometry.gd` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |

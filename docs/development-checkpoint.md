@@ -20,3 +20,5 @@
 - Added exact labelled occupancy rectangle partition, boundary walls, native detached box geometry and optional static collision. Real native raycast fixture, no visual quality claim. Verify CI.
 
 - Added versioned dependency-driven content pipeline with independent stage seeds, stage validation, hashes/receipts, output byte cap, and integrated procedural content portfolio example/CLI. Verify Toolkit.
+
+- Added overlapping exemplar pattern synthesis using shared constraint solver and independent organic cellular layout with explicit connectivity repair. Fixed portfolio example dedup excluding seed metadata and pipeline callback dependency isolation. Verify Toolkit.

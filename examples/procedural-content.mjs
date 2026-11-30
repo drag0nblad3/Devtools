@@ -43,7 +43,7 @@ export const pipeline=new GenerationPipeline("abstract-content",1,[
 ]);
 export function contentBatch(seed,attempts=24){
  return curateContent({
-  generate:child=>{const r=pipeline.run(child,{});return r.status==="complete"?complete({seed:child,...r.content}):{status:r.status+":"+r.stage}},
+  generate:child=>{const r=pipeline.run(child,{});return r.status==="complete"?complete(r.content):{status:r.status+":"+r.stage}},
   evaluate:c=>({valid:c.layout.audit.ok&&c.solvability.status==="reachable",score:c.solvability.witness.length,bin:Math.min(5,Math.floor(c.solvability.witness.length/3))+":"+c.records.children[0].node.variant})
  },{seed,attempts,capacity:8})
 }

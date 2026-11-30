@@ -10,5 +10,5 @@ test("stage independence, validation, provenance and explicit output budget",()=
 });
 test("integrated procedural packs and reproducible curated portfolio",()=>{
  const a=contentBatch(17,24);assert.deepEqual(a,contentBatch(17,24));assert.ok(a.valid>=8);assert.ok(a.selected.length>=2);
- for(const c of a.selected){const r=pipeline.run(c.seed,{});assert.equal(r.status,"complete");assert.deepEqual(c.content,{seed:c.seed,...r.content});assert.ok(r.content.layout.audit.ok);assert.equal(r.content.solvability.status,"reachable")}
+ for(const c of a.selected){const r=pipeline.run(c.seed,{});assert.equal(r.status,"complete");assert.deepEqual(c.content,r.content);assert.ok(r.content.layout.audit.ok);assert.equal(r.content.solvability.status,"reachable")}
 });
