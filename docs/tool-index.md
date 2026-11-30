@@ -2,6 +2,31 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Game development workshop
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| dice distributions | [game-development-workshop](game-development-workshop.md) | `lib/dice-distributions.mjs` |
+| weighted card draw | [game-development-workshop](game-development-workshop.md) | `lib/weighted-card-draw.mjs` |
+| playtest matchups | [game-development-workshop](game-development-workshop.md) | `lib/playtest-matchups.mjs` |
+| resource loop audit | [game-development-workshop](game-development-workshop.md) | `lib/resource-loop-audit.mjs` |
+| paired sensitivity | [game-development-workshop](game-development-workshop.md) | `lib/paired-sensitivity.mjs` |
+| card zones | [game-development-workshop](game-development-workshop.md) | `lib/card-zones.mjs` |
+| trigger resolution | [game-development-workshop](game-development-workshop.md) | `lib/trigger-resolution.mjs` |
+| phase turn order | [game-development-workshop](game-development-workshop.md) | `lib/phase-turn-order.mjs` |
+| texture atlas layout | [game-development-workshop](game-development-workshop.md) | `lib/texture-atlas-layout.mjs` |
+| bone retarget map | [game-development-workshop](game-development-workshop.md) | `lib/bone-retarget-map.mjs` |
+| pixel regression | [game-development-workshop](game-development-workshop.md) | `lib/pixel-regression.mjs` |
+| save mutation fixtures | [game-development-workshop](game-development-workshop.md) | `lib/save-mutation-fixtures.mjs` |
+| adaptive panel layout | [game-development-workshop](game-development-workshop.md) | `lib/adaptive-panel-layout.mjs` |
+| virtual list window | [game-development-workshop](game-development-workshop.md) | `lib/virtual-list-window.mjs` |
+| mystery evidence | [game-development-workshop](game-development-workshop.md) | `lib/mystery-evidence.mjs` |
+| dialogue graph audit | [game-development-workshop](game-development-workshop.md) | `lib/dialogue-graph-audit.mjs` |
+| encounter budget | [game-development-workshop](game-development-workshop.md) | `lib/encounter-budget.mjs` |
+| adaptive audio plan | [game-development-workshop](game-development-workshop.md) | `lib/adaptive-audio-plan.mjs` |
+| inspector fields | [game-development-workshop](game-development-workshop.md) | `lib/inspector-fields.mjs` |
+| mechanic portfolio | [game-development-workshop](game-development-workshop.md) | `lib/mechanic-portfolio.mjs` |
+
 ## Utility development and regional agents
 
 | Goal | Documentation | Main entry |
