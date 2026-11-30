@@ -23,3 +23,5 @@
 - Added offline HTML content gallery with exact grid/RGB previews, safe labels, bounded output and example portfolio/material CLI. Verify Toolkit.
 
 - Added exact integral capacitated matching with residual rerouting, min-cut shortfall certificate and explicit budget. Exhaustive tiny oracle. Verify Toolkit.
+
+- Added cross-language two-floor opening + staircase physical integration (portable/native partition parity, clear with opening and blocked without), and actual gallery CLI smoke. Verify CI.

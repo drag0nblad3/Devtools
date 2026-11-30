@@ -347,6 +347,14 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_stair_geometry.gd 2>&1 | tee /tmp/stair-geometry.log
           grep -q DEVTOOLS_STAIR_GEOMETRY_OK /tmp/stair-geometry.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/stair-geometry.log; then exit 1; fi
+      - name: Check generated floor opening and stair integration
+        run: |
+          set -o pipefail
+          temp="$(mktemp -d)"
+          node examples/connector-layout.mjs "$temp/connector.json"
+          timeout 30s godot --headless --path godot-lab -s check_connector_layout.gd -- "$temp/connector.json" 2>&1 | tee /tmp/connector-layout.log
+          grep -q DEVTOOLS_CONNECTOR_LAYOUT_OK /tmp/connector-layout.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/connector-layout.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
