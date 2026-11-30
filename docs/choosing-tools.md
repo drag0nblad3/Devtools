@@ -31,3 +31,5 @@ Prefer one authoritative implementation per responsibility. Portable JS modules 
 - Versioned component checkpoints are not full saves. Align receipts and authoritative state at a boundary; Variant preserves int64 RNG unlike generic JSON.
 - Independent seeded streams; JS and Godot streams are not assumed identical.
 - Compare matched workloads and include allocation/queue overhead. Measure target-device p95/p99 before claiming speedups.
+
+Use [algorithm crossover comparisons](algorithm-comparison.md) before selecting dense/sparse fields or persistent/full-sweep collision candidates. Never assume a sparse representation is faster for a dense workload.
