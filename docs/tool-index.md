@@ -4,6 +4,8 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 
 ## Adoption, validation and diagnostics
 
+Practical recipes: [agents](integration-agents.md), [navigation](integration-navigation.md), [threaded simulation](integration-runtime.md), [validation](integration-validation.md).
+
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Executable adoption profiles | [adoption-profiles](adoption-profiles.md) | `bin/adopt.mjs`; `lib/adoption-profiles.mjs` |

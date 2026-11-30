@@ -44,3 +44,10 @@ Inspect actual game before adopting. Existing rules/units are authority. Browser
 ## Acceptance checklist
 
 Compare old/new results with identical seeds and inputs. Test unreachable, budget, invalid, stale, cancellation, duplicate IDs and restart. Check for privileged knowledge leaks. Validate deterministic publication regardless of worker completion order. Restore pending actions together with external execution state or save at a safe boundary. Test clean consumer checkout. Compare same device, scenario, renderer, viewport and quality; don't equate headless timings or counts with Android frame time.
+
+## Concrete adapter recipes
+
+- [Individual simulation and local knowledge](integration-agents.md): bounded planning, actual action receipts, learning and needs.
+- [Tactical navigation and movement](integration-navigation.md): grid vs layered graphs, sliced searches and revision-safe speculation.
+- [Threaded simulation and rendering](integration-runtime.md): publication barriers, pure kernels and stable IDs.
+- [Validation and integration evidence](integration-validation.md): project-specific acceptance criteria, profiling and rollback considerations.

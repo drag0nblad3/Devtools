@@ -9,3 +9,5 @@
 - Read [history](development-history.md) only for past decisions. Archive superseded notes rather than expanding this file indefinitely.
 
 - Added seven executable profiles, native/reference/both modes, plan/lock integration and documentation/index checks. Verify full CI. Next native event/resource persistence and benchmark tooling.
+
+- Added four practical subsystem adapter guides, preserving concurrent README/index/profile work. Next: native ledger and restore coverage; verify CI.
