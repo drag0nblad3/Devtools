@@ -85,3 +85,15 @@ physical excavation, gameplay, native rendering, and resource visibility.
 
 All thirteen modules are standalone portable JS leaves without dependencies.
 The examples compose them explicitly; no native or consumer changes.
+
+## Local solid realization and resource lifecycle
+
+- `geological-solids.mjs`: surface plus capsule cavities, vein and intrusion material overrides. Negative distance is solid. Distance is a CSG proxy, not exact Euclidean distance to arbitrary terrain. Feature overlap chooses deepest material capsule with stable ID tie-break; no mesh generation.
+- `geological-voxels.mjs`: bounded packed samples at global integer lattice coordinates. Material IDs are local to each chunk; compare catalog strings across chunks. Pure shared samplers guarantee overlap agreement.
+- `resource-prospecting.mjs`: distance-attenuated noisy resource signals, without deposit identities. Caller controls observation IDs, radius and access; no persistent knowledge or false positives.
+- `resource-depletion.mjs`: immutable stock update with ordered extraction receipts and partial fulfillment. Request IDs are unique within a batch, not across batches; caller persists receipts for replay protection.
+
+These four tools have no imports. A consumer can use the feature index to select
+nearby capsules, sample the same global field in adjoining chunks, and separately
+maintain extraction state. Excavation geometry and stock are not automatically
+synchronized; mesh realization remains a next step.
