@@ -12,6 +12,7 @@ import {mineralizeFractures} from '../lib/mineral-veins.mjs';
 import {transportPlacer} from '../lib/placer-transport.mjs';
 import {classifyLithology} from '../lib/lithology-rules.mjs';
 import {dissolveKarst} from '../lib/karst-dissolution.mjs';
+import {transportCrust} from '../lib/crust-transport.mjs';
 import {drainage} from '../lib/drainage.mjs';
 
 const near=(a,b,e=1e-8)=>assert.ok(Math.abs(a-b)<=e, a+' != '+b);
@@ -122,4 +123,12 @@ test('both geological backends feed shared metrics, lithology, mineral and drain
   const source=new Float64Array(n);for(const p of deposits.deposits)source[Number(p.site)]+=p.quantity;
   const placer=transportPlacer({receiver:d.receiver,source,capture:new Float64Array(n).fill(.1)});assert.equal(placer.status,'complete');near(placer.residual,0);
  }
+});
+
+test('crust remap accounts for every old and new parcel',()=>{
+ const options={width:4,height:1,owner:[0,0,1,1],continental:[1,1,0,0],age:[2,3,4,5],density:[2.7,2.7,3.1,3.1],velocities:[{id:0,vx:1,vy:0},{id:1,vx:-1,vy:0}]};
+ const out=transportCrust(options);assert.deepEqual([...out.source],[-1,0,1,-1]);assert.deepEqual(out.lost,[2,3]);assert.equal(out.retained+out.lost.length+out.exported.length,4);assert.equal(out.retained+out.created.length,4);
+ assert.deepEqual([...out.owner],[-1,0,0,-1]);
+ const fixed=transportCrust({...options,dt:0});assert.deepEqual([...fixed.source],[0,1,2,3]);assert.equal(fixed.created.length,0);
+ const wrap=transportCrust({...options,wrapX:true,velocities:[{id:0,vx:-1,vy:0},{id:1,vx:-1,vy:0}]});assert.deepEqual([...wrap.source],[1,2,3,0]);
 });
