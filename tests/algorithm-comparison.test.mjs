@@ -11,3 +11,11 @@ test("persistent candidates match sweep across small and large motions",()=>{
  assert.equal(a.sweep.hash,a.persistent.hash);assert.equal(b.sweep.hash,b.persistent.hash);
  assert.equal(a.persistent.reindexed,100);assert.ok(b.persistent.reindexed>a.persistent.reindexed);
 });
+
+test("scaled domain maintains exact pairs and reports workload identity",()=>{
+ const r=compareBroadphase({count:1500,ticks:4,updates:100,domain:69,motion:.05,repeats:1});
+ assert.equal(r.count,1500);assert.equal(r.domain,69);assert.equal(r.sweep.hash,r.persistent.hash);
+ assert.equal(r.persistent.reindexed,1500);
+ assert.ok(r.persistent.pairChecks<r.sweep.pairChecks);
+ assert.throws(()=>compareBroadphase({domain:0}));
+});

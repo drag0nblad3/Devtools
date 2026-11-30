@@ -33,9 +33,9 @@ export function compareFields({side=128,sources=1,steps=12,seed=19,repeats=3}={}
  if(maxError>1e-10||Math.abs(a.metrics.mass-sources)>1e-7||Math.abs(b.metrics.mass-sources)>1e-7||a.metrics.active!==b.metrics.active)throw Error("field oracle mismatch");
  return {case:"field",side,sources,steps,seed,maxError,dense:samples(dense,repeats),sparse:samples(sparse,repeats)}
 }
-export function compareBroadphase({count=300,ticks=30,updates=20,motion=.25,seed=73,repeats=3}={}){
- if(!integer(count,1,5000)||!integer(ticks,1,100)||!integer(updates,1,count)||!Number.isFinite(motion)||motion<0||motion>20||!integer(repeats,1,20)||count*ticks>200000)throw Error("invalid collision workload");
- const rng=new Random(seed),initial=Array.from({length:count},(_,i)=>({id:String(i),min:Array.from({length:3},()=>rng.int(40)-20)})),moves=[];
+export function compareBroadphase({count=300,ticks=30,updates=20,motion=.25,domain=40,seed=73,repeats=3}={}){
+ if(!integer(count,1,5000)||!integer(ticks,1,100)||!integer(updates,1,count)||!Number.isFinite(motion)||motion<0||motion>20||!integer(domain,4,10000)||!integer(repeats,1,20)||count*ticks>200000)throw Error("invalid collision workload");
+ const rng=new Random(seed),initial=Array.from({length:count},(_,i)=>({id:String(i),min:Array.from({length:3},()=>rng.int(domain)-Math.floor(domain/2))})),moves=[];
  for(let t=0;t<ticks;t++)moves.push(Array.from({length:updates},()=>({i:rng.int(count),delta:Array.from({length:3},()=>(rng.int(3)-1)*motion)})));
  const box=(id,min)=>({id,min,max:min.map(v=>v+2)});
  const run=persistent=>{
@@ -52,5 +52,5 @@ export function compareBroadphase({count=300,ticks=30,updates=20,motion=.25,seed
  };
  const sweep=samples(()=>run(false),repeats),persistent=samples(()=>run(true),repeats);
  if(sweep.hash!==persistent.hash||sweep.hits!==persistent.hits)throw Error("broadphase oracle mismatch");
- return {case:"broadphase",count,ticks,updates,motion,seed,sweep,persistent}
+ return {case:"broadphase",count,ticks,updates,motion,domain,seed,sweep,persistent}
 }

@@ -7,3 +7,5 @@
 - Latest change 9541f76bab5b7d8be7fb2b17e522f802d5b42947 caches persistent forward adjacency ordering and avoids edge detach/re-add for unchanged neighborhoods. New ordered-prefix tests; full CI and updated crossover report pending at checkpoint creation.
 - Next: verify latest CI; evaluate optimized broadphase on larger workloads, native dense/sparse crossover, reduce unnecessary scheduler/worker overhead based on measured evidence, improve consumer adoption with actual approved consumer tests. Don't claim device timings from CI. No consumer modifications, builds or releases; PR open.
 - Detailed history: development-history.md. Keep this checkpoint concise.
+
+- Verified 2e932d9417d7bb2bb54d836ca52c3f495b65b2fe both workflows passed. Optimized small-case collision crossover is mixed (persistent 5.94 vs sweep 6.95 ms at .25 movement, slower in other three; shared CI variability). Added 1500/5000-object controlled-density comparisons and CI artifact. Verify latest CI.
