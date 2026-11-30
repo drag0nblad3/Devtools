@@ -168,6 +168,9 @@ jobs:
           godot --headless --path godot-lab -s check_resource_ledger.gd 2>&1 | tee /tmp/resource-ledger.log
           grep -q DEVTOOLS_RESOURCE_LEDGER_OK /tmp/resource-ledger.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/resource-ledger.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_event_checkpoint.gd 2>&1 | tee /tmp/event-checkpoint.log
+          grep -q DEVTOOLS_EVENT_CHECKPOINT_OK /tmp/event-checkpoint.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/event-checkpoint.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

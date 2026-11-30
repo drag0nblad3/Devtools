@@ -108,3 +108,40 @@ func drain(tick: int, budget: int = 100) -> Dictionary:
 	while events.size() < budget and not _heap.is_empty() and _heap[0]["due"] <= tick:
 		events.append(_remove(0))
 	return {"status":"pending" if next_due() >= 0 and next_due() <= tick else "complete","events":events,"next_due":next_due(),"remaining":_heap.size()}
+
+## Detached Variant snapshot; includes overdue events after a partial drain.
+func checkpoint() -> Dictionary:
+	var events: Array[Dictionary] = _heap.duplicate(true)
+	events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a["id"] < b["id"])
+	return {"version":1,"capacity":_capacity,"now":_now,"serial":_serial,"events":events}
+
+func restore_checkpoint(data: Dictionary) -> bool:
+	var capacity: Variant = data.get("capacity")
+	var tick: Variant = data.get("now")
+	var serial: Variant = data.get("serial")
+	var events: Variant = data.get("events")
+	if data.get("version") != 1 or not capacity is int or capacity < 1 or capacity > 100000 or not tick is int or tick < 0 or not serial is int or serial < 0 or serial > 9223372036854775806 or not events is Array or events.size() > capacity:
+		return false
+	var candidate: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for e: Variant in events:
+		if not e is Dictionary:
+			return false
+		var id: Variant = e.get("id")
+		var kind: Variant = e.get("kind")
+		var due: Variant = e.get("due")
+		var priority: Variant = e.get("priority")
+		var payload: Variant = e.get("payload")
+		if not id is int or id < 1 or id > serial or seen.has(id) or not kind is String or kind.is_empty() or kind.length() > 160 or not due is int or due < 0 or not priority is int or not payload is Dictionary or not _valid_payload(payload):
+			return false
+		seen[id] = true
+		candidate.append({"id":id,"kind":kind,"due":due,"priority":priority,"payload":payload.duplicate()})
+	# All validation before replacement; heap shape is reconstructed from ordered keys.
+	_heap.clear()
+	_indices.clear()
+	_capacity = capacity
+	_now = tick
+	_serial = serial
+	for e: Dictionary in candidate:
+		_push(e)
+	return true

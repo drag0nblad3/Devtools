@@ -100,3 +100,52 @@ func inspect(resource: String) -> Dictionary:
 	if not _by_resource.has(resource):
 		return {"status":"free"}
 	return {"status":"reserved","lease":_leases[_by_resource[resource]].duplicate(true)}
+
+## Expiry agenda and resource ownership are restored as one component.
+func checkpoint() -> Dictionary:
+	var leases: Array[Dictionary] = []
+	for l: Dictionary in _leases.values():
+		leases.append(l.duplicate(true))
+	leases.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a["token"] < b["token"])
+	return {"version":1,"capacity":_capacity,"max_resources":_max_resources,"agenda":_agenda.checkpoint(),"leases":leases}
+
+func restore_checkpoint(data: Dictionary) -> bool:
+	var cap: Variant = data.get("capacity")
+	var maximum: Variant = data.get("max_resources")
+	var agenda_data: Variant = data.get("agenda")
+	var rows: Variant = data.get("leases")
+	if data.get("version") != 1 or not cap is int or cap < 1 or cap > 100000 or not maximum is int or maximum < 1 or maximum > 256 or cap*maximum > 2000000 or not agenda_data is Dictionary or agenda_data.get("capacity") != cap or not rows is Array or rows.size() > cap:
+		return false
+	var candidate := Agenda.new(cap)
+	if not candidate.restore_checkpoint(agenda_data) or candidate.count() != rows.size():
+		return false
+	var expiry: Dictionary = {}
+	for e: Dictionary in agenda_data["events"]:
+		if e["kind"] != "expire" or e["priority"] != 0 or not e["payload"].is_empty():
+			return false
+		expiry[e["id"]] = e["due"]
+	var leases: Dictionary = {}
+	var resources: Dictionary = {}
+	for l: Variant in rows:
+		if not l is Dictionary:
+			return false
+		var token: Variant = l.get("token")
+		var owner: Variant = l.get("owner")
+		var ids: Variant = l.get("resources")
+		var expires: Variant = l.get("expires")
+		if not token is int or not expiry.has(token) or leases.has(token) or not owner is String or not _label(owner) or not ids is Array or ids.is_empty() or ids.size() > maximum or not expires is int or expires != expiry[token]:
+			return false
+		var checked: Array[String] = []
+		for id: Variant in ids:
+			if not id is String or not _label(id) or resources.has(id):
+				return false
+			resources[id] = token
+			checked.append(id)
+		checked.sort()
+		leases[token] = {"token":token,"owner":owner,"resources":checked,"expires":expires}
+	_capacity = cap
+	_max_resources = maximum
+	_agenda = candidate
+	_leases = leases
+	_by_resource = resources
+	return true
