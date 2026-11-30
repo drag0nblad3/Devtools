@@ -6,4 +6,4 @@ storeSave/loadSave use a bounded local JSON file and .bak. Single writer, privat
 
     node --test tests/save-lifecycle.test.mjs
 
-Native Godot file lifecycle will use Variant data and object-disabled decoding rather than trying to serialize native component snapshots through JSON.
+For Godot-native Variant state and exact int64, see [native save lifecycle](native-save-lifecycle.md).

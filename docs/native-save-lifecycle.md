@@ -1,0 +1,7 @@
+# Native game save lifecycle
+
+runtime/save_manifest.gd: configure game ID and component definitions (id, version, validate Callable, optional required and migrations Dictionary from integer version to Callable). capture(components,sequence) returns a Variant data envelope containing SHA-256 of exact body bytes. prepare validates integrity, schema, migrations and required components, returns detached current component values and normalized packet. No objects are decoded; object/callable/signal/RID values rejected in nested payloads, traversal bounded. Component validation remains responsible for specific types and numeric constraints (including packed math data). Native int64 values remain exact. Trusted pure callbacks; no automatic live-world mutation.
+
+runtime/save_file.gd: store_slot/load_slot with primary and .bak, same-directory temporary write and rename, monotonic sequence, verified backup fallback, explicit statuses. Caller owns a dedicated trusted local slot path and reserved suffixes. Single writer, no lock, cloud, authentication or guaranteed power-loss durability: Godot FileAccess.flush and filesystem rename behavior are platform dependent. If rename fails, old primary remains; temporary files may remain and are overwritten by the next attempt. Backup recovery is read-only. Use a fresh candidate world before publication, and don't treat an empty component checkpoint as valid if its schema rejects it.
+
+    godot --headless --path godot-lab -s check_save_lifecycle.gd

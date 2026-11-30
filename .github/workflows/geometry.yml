@@ -201,6 +201,12 @@ jobs:
           godot --headless --path godot-lab -s check_field_checkpoint.gd 2>&1 | tee /tmp/field-checkpoint.log
           grep -q DEVTOOLS_FIELD_CHECKPOINT_OK /tmp/field-checkpoint.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/field-checkpoint.log; then exit 1; fi
+      - name: Check native game save lifecycle
+        run: |
+          set -o pipefail
+          godot --headless --path godot-lab -s check_save_lifecycle.gd 2>&1 | tee /tmp/save-lifecycle.log
+          grep -q DEVTOOLS_SAVE_LIFECYCLE_OK /tmp/save-lifecycle.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/save-lifecycle.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
