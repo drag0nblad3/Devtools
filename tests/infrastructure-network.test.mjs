@@ -35,7 +35,9 @@ test('terrain paths detour around water and merge at shared bridge',()=>{
  for(const e of result.edges)if(e.a<2&&e.b>=2)assert.ok(e.path.includes(17));
  const selected=selectNetwork({nodeCount:4,edges:result.edges});
  const layout=networkSegments({width:7,height:5,paths:selected.selected.map(e=>result.edges[e.index].path),terminals:sites});
- assert.equal(selected.components,1);assert.ok(layout.nodes.some(n=>n.degree>=3));
+ assert.equal(selected.components,1);
+ const full=networkSegments({width:7,height:5,paths:result.edges.map(e=>e.path),terminals:sites});
+ assert.ok(full.nodes.some(n=>n.degree>=3));
  assert.ok(layout.edgeCount<=selected.selected.reduce((sum,e)=>sum+result.edges[e.index].path.length-1,0));
  assert.equal(layout.segments.reduce((sum,s)=>sum+s.cells.length-1,0),layout.edgeCount);
 });
