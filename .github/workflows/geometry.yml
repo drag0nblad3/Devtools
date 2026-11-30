@@ -309,6 +309,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_procedural_pack.gd -- "$temp/portfolio.json" 2>&1 | tee /tmp/procedural-pack.log
           grep -q DEVTOOLS_PROCEDURAL_PACK_OK /tmp/procedural-pack.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/procedural-pack.log; then exit 1; fi
+      - name: Check asset group handoff
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_asset_handoff.gd 2>&1 | tee /tmp/asset-handoff.log
+          grep -q DEVTOOLS_ASSET_HANDOFF_OK /tmp/asset-handoff.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/asset-handoff.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
