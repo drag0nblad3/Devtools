@@ -52,6 +52,8 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 ## Gameplay foundations
 
+Practical recipe: [gameplay integration](integration-gameplay.md).
+
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Deterministic gameplay command regression | [gameplay-regression](gameplay-regression.md) | `lib/gameplay-regression.mjs` |

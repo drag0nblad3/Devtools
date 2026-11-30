@@ -5,6 +5,7 @@ import {spawnSync} from "node:child_process";
 import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
+ "gameplay-foundations":["check_gameplay_foundations.gd","DEVTOOLS_GAMEPLAY_FOUNDATIONS_OK"],
  "physical-world":["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],
  "crowd-presentation":["check_crowd_profile.gd","DEVTOOLS_CROWD_PROFILE_OK"],
  "runtime-diagnostics":["check_span_profiler.gd","DEVTOOLS_SPAN_PROFILER_OK"],

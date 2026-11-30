@@ -47,6 +47,8 @@ Compare old/new results with identical seeds and inputs. Test unreachable, budge
 
 ## Concrete adapter recipes
 
+- [Game-level rules, saves and content](integration-gameplay.md): transactions, effects, migrations and command regression.
+
 - [Individual simulation and local knowledge](integration-agents.md): bounded planning, actual action receipts, learning and needs.
 - [Tactical navigation and movement](integration-navigation.md): grid vs layered graphs, sliced searches and revision-safe speculation.
 - [Threaded simulation and rendering](integration-runtime.md): publication barriers, pure kernels and stable IDs.

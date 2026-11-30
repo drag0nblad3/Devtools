@@ -13,3 +13,5 @@ Suggested starting profiles: tactical-navigation for Frostgame, physical-world f
     node --test tests/adoption-profiles.test.mjs tests/documentation-index.test.mjs
 
 See [standalone adoption smoke tests](adoption-smoke.md) for native execution outside the toolkit lab.
+
+For reusable save, command and effect systems start with `gameplay-foundations`; portable reference mode also includes content schema validation and gameplay regression. See [gameplay adapter guide](integration-gameplay.md).

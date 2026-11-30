@@ -9,9 +9,12 @@ The profile planner verifies dependency closure and pack integrity. This command
     node bin/adoption-smoke.mjs . physical-world
     node bin/adoption-smoke.mjs . crowd-presentation
     node bin/adoption-smoke.mjs . runtime-diagnostics
+    node bin/adoption-smoke.mjs . gameplay-foundations
 
 Optional last argument selects the Godot executable. No consumer checkout is read or modified. Temporary project and engine log paths are reported; delete them when finished. A 120-second process timeout, exit status, marker and script errors are checked. Linux user directories are isolated. Run only trusted toolkit code. The pack is verified before adding project and fixture files; the resulting project is no longer a pristine pack.
 
 The local-ecology fixture demonstrates private knowledge, bounded scheduling, real reservation conflicts, conservative resource transfers, needs and action receipts. Three agents across four ticks should produce four transfers, four conflicts and four unknown-target decisions while conserving four units. Ledger and lease restore are checked. This is a synthetic example, not a game or a fairness claim.
 
-CI stages all seven native profiles independently, including physical-world, crowd-presentation and runtime-diagnostics. The physical-world fixture checks collapse/index handoff and timing; it preloads physics queries but does not replace actual scene physics tests. Crowd fixture validates script composition and static mesh grouping, not renderer performance. These tests demonstrate standalone dependency closure, not compatibility with a particular consumer. See [integration guide](integration-guide.md) and [adoption profiles](adoption-profiles.md).
+CI stages all eight native profiles independently, including physical-world, crowd-presentation and runtime-diagnostics. The physical-world fixture checks collapse/index handoff and timing; it preloads physics queries but does not replace actual scene physics tests. Crowd fixture validates script composition and static mesh grouping, not renderer performance. These tests demonstrate standalone dependency closure, not compatibility with a particular consumer. See [integration guide](integration-guide.md) and [adoption profiles](adoption-profiles.md).
+
+Gameplay foundations stages native save, action and effect modules; validates a completed-state save and exact continuation after restoration in a fresh minimal project.

@@ -24,3 +24,5 @@
 - Hardened both save adapters to distinguish intact incompatible envelopes from corruption, prevent destructive downgrade and preserve newer valid backup. Verify new tests.
 
 - Added native effect scopes with ordered stat modifiers, explicit stack policy, timed expiration, trigger descriptors and exact compatibility checkpoints. Verify CI; next standalone gameplay foundation profile.
+
+- Added eighth adoption profile gameplay-foundations, composed native action/effect/save fixture, standalone staging and integration guide. Verify latest full CI.
