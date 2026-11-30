@@ -157,6 +157,19 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Exact compatible supply-demand capacity matching | [capacity-matching](capacity-matching.md) | `lib/capacity-matching.mjs` |
 | Habitat suitability and shared-capacity allocation | [habitat-allocation](habitat-allocation.md) | `lib/habitat-allocation.mjs`; `lib/weighted-tree.mjs` |
 | Outlet-based depression filling and flat-safe escape forest | [depression-fill](depression-fill.md) | `lib/depression-fill.mjs` |
+| Fast seamless geological noise | [geological-generation](geological-generation.md) | `lib/geology-noise.mjs` |
+| Seeded tectonic plates and boundary stresses | [geological-generation](geological-generation.md) | `lib/tectonic-plates.mjs` |
+| Geological elevation and strain evolution | [geological-generation](geological-generation.md) | `lib/geological-evolution.mjs` |
+| Explicit crust parcel remapping | [geological-generation](geological-generation.md) | `lib/crust-transport.mjs` |
+| Geological epoch selection and metrics | [geological-generation](geological-generation.md) | `lib/geological-epochs.mjs` |
+| Stratigraphic column events | [geological-generation](geological-generation.md) | `lib/stratigraphic-column.mjs` |
+| Folds, fault offsets and intrusions | [geological-generation](geological-generation.md) | `lib/structural-geology.mjs` |
+| Seeded branching fractures | [geological-generation](geological-generation.md) | `lib/fracture-growth.mjs` |
+| Lithology classification | [geological-generation](geological-generation.md) | `lib/lithology-rules.mjs` |
+| Conditional mineral formation | [geological-generation](geological-generation.md) | `lib/mineral-formation.mjs` |
+| Mineral vein allocation | [geological-generation](geological-generation.md) | `lib/mineral-veins.mjs` |
+| Conserved placer transport | [geological-generation](geological-generation.md) | `lib/placer-transport.mjs` |
+| Soluble rock dissolution | [geological-generation](geological-generation.md) | `lib/karst-dissolution.mjs` |
 | Finite terrain drainage and watershed accumulation | [drainage](drainage.md) | `lib/drainage.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Conservative thermal erosion | [thermal-erosion](thermal-erosion.md) | `lib/thermal-erosion.mjs` |
