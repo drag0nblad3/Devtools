@@ -11,6 +11,10 @@ var _cancelled: Dictionary = {}
 var _revision: int = 0
 var _serial: int = 0
 var _capacity: int = 0
+var _worker_count: int = 0
+var _wake_pending: int = 0
+var _wake_peak: int = 0
+var _empty_wakes: int = 0
 var _stopping: bool = false
 var _kernel: Callable
 
@@ -19,6 +23,10 @@ func start(kernel: Callable, workers: int = 2, capacity: int = 16) -> bool:
 		return false
 	_kernel = kernel
 	_capacity = capacity
+	_worker_count = workers
+	_wake_pending = 0
+	_wake_peak = 0
+	_empty_wakes = 0
 	_stopping = false
 	for i: int in range(workers):
 		var thread := Thread.new()
@@ -50,9 +58,20 @@ func submit(input: PackedFloat64Array, revision: int, priority: int = 0) -> int:
 	_serial += 1
 	var id: int = _serial
 	_pending.append({"id":id,"revision":revision,"priority":priority,"input":input.duplicate()})
+	_signal_locked()
 	_mutex.unlock()
-	_wake.post()
 	return id
+
+## At most one outstanding wake per available worker, even if pending jobs
+## are repeatedly cancelled or discarded. Caller holds the mutex.
+func _signal_locked() -> void:
+	if _stopping:
+		return
+	var target: int = mini(_pending.size(),_worker_count-_active.size())
+	while _wake_pending < target:
+		_wake_pending += 1
+		_wake_peak = maxi(_wake_peak,_wake_pending)
+		_wake.post()
 
 func cancel(id: int) -> bool:
 	_mutex.lock()
@@ -87,7 +106,7 @@ func drain(max_results: int = 256) -> Array[Dictionary]:
 
 func stats() -> Dictionary:
 	_mutex.lock()
-	var result: Dictionary = {"pending":_pending.size(),"active":_active.size(),"completed":_completed.size(),"revision":_revision}
+	var result: Dictionary = {"pending":_pending.size(),"active":_active.size(),"completed":_completed.size(),"revision":_revision,"wake_pending":_wake_pending,"wake_peak":_wake_peak,"empty_wakes":_empty_wakes}
 	_mutex.unlock()
 	return result
 
@@ -98,7 +117,9 @@ func _run() -> void:
 		if _stopping:
 			_mutex.unlock()
 			return
+		_wake_pending -= 1
 		if _pending.is_empty():
+			_empty_wakes += 1
 			_mutex.unlock()
 			continue
 		var best: int = 0
@@ -123,6 +144,7 @@ func _run() -> void:
 		if not _stopping and not _cancelled.has(id) and job["revision"] == _revision:
 			_completed.append({"id":id,"revision":job["revision"],"status":"complete" if valid else "failed","output":result if valid else PackedFloat64Array()})
 		_cancelled.erase(id)
+		_signal_locked()
 		_mutex.unlock()
 
 func shutdown() -> void:
@@ -136,5 +158,7 @@ func shutdown() -> void:
 	for thread: Thread in _threads:
 		thread.wait_to_finish()
 	_threads.clear()
+	_worker_count = 0
+	_wake_pending = 0
 	_wake = Semaphore.new()
 	_kernel = Callable()

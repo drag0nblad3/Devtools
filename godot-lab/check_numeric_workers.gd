@@ -46,5 +46,41 @@ func _run() -> void:
 		push_error("numeric worker capacity regression")
 		quit(1)
 		return
-	print("DEVTOOLS_NUMERIC_WORKERS_OK results=",received.size())
+	# Rapid obsolete work must not accumulate an unbounded semaphore backlog.
+	if not pool.start(_kernel,2,8):
+		quit(1)
+		return
+	var storm_ok: bool = true
+	var accepted: int = 0
+	for i: int in range(2,5002):
+		pool.set_revision(i)
+		var job: int = pool.submit(PackedFloat64Array([2.0]),i)
+		if job >= 0:
+			accepted += 1
+			if not pool.cancel(job):
+				storm_ok = false
+				break
+		var stats: Dictionary = pool.stats()
+		if stats["wake_pending"] < 0 or stats["wake_pending"] > 2 or stats["wake_peak"] > 2 or stats["pending"]+stats["active"]+stats["completed"] > 8:
+			storm_ok = false
+			break
+	pool.set_revision(5002)
+	var final_id: int = pool.submit(PackedFloat64Array([4.0]),5002)
+	var final_ok: bool = false
+	deadline = Time.get_ticks_msec()+10000
+	while not final_ok and Time.get_ticks_msec() < deadline and storm_ok:
+		for result: Dictionary in pool.drain():
+			if result["id"] != final_id or result["revision"] != 5002 or result["status"] != "complete" or result["output"] != PackedFloat64Array([16.0]):
+				storm_ok = false
+				break
+			final_ok = true
+		if not final_ok:
+			await create_timer(0.001).timeout
+	var peak: int = pool.stats()["wake_peak"]
+	pool.shutdown()
+	if not storm_ok or not final_ok or accepted < 1 or final_id < 0:
+		push_error("worker cancellation storm or wake accounting regression")
+		quit(1)
+		return
+	print("DEVTOOLS_NUMERIC_WORKERS_OK results=",received.size()," cancelled_attempts=5000 accepted=",accepted," peak_wakes=",peak)
 	quit(0)

@@ -8,3 +8,5 @@ parallelMap runs trusted local Node modules with default task(input) exports on 
     godot --headless --path godot-lab -s check_numeric_workers.gd
 
 Run the [native worker crossover benchmark](native-worker-benchmark.md) to compare barrier latency with serial execution at varying batch sizes before adopting threading.
+
+The numeric pool now coalesces semaphore signals: outstanding work notifications are bounded by available workers, not the number of discarded jobs. Completion wakes another worker if queued work remains. `stats()` includes `wake_pending`, `wake_peak` and `empty_wakes`. Cancellation and revision changes can still leave a bounded number of empty wakeups, and active work is not interrupted. A 5,000-iteration cancellation/revision stress fixture checks notification bounds and successful subsequent work. This is an operation-bound improvement, not a demonstrated device latency gain.
