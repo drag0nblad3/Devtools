@@ -13,3 +13,5 @@
 - Added dependency-free native social memory counterpart and standalone adoption smoke; binary restore and invalid receipt tests. Verify Godot CI.
 
 - Added independent discrete grouped population transition kernel (no imports), explicit births/deaths/transfers, conservative admission and capacity/accounting tests. Verify Toolkit.
+
+- Added dependency-free bilateral offer lifecycle with private participant views, expiration, explicit acceptance/settlement separation, checkpoint and optional ledger adapter test. Verify Toolkit.
