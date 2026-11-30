@@ -8,6 +8,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Debug-only batched diagnostic overlay | [debug-overlay](debug-overlay.md) | `runtime/debug_overlay.gd` |
 | Debug-only designer inspection boundary | [debug-inspector](debug-inspector.md) | `runtime/debug_inspector.gd` |
 | Project-neutral scene regression | [scene-regression](scene-regression.md) | `bin/scene-regression.mjs`; `lib/scene-regression.mjs` |
 | Standalone Godot adoption checks | [adoption-smoke](adoption-smoke.md) | `bin/adoption-smoke.mjs`; `godot-lab/check_ecology_adapter.gd` |

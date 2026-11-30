@@ -327,6 +327,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_ramp_geometry.gd 2>&1 | tee /tmp/ramp-geometry.log
           grep -q DEVTOOLS_RAMP_GEOMETRY_OK /tmp/ramp-geometry.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ramp-geometry.log; then exit 1; fi
+      - name: Check debug overlay geometry
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_debug_overlay.gd 2>&1 | tee /tmp/debug-overlay.log
+          grep -q DEVTOOLS_DEBUG_OVERLAY_OK /tmp/debug-overlay.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-overlay.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
