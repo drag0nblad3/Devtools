@@ -2,6 +2,22 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Cross-suite independent kernels
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Conservative groundwater exchange | [cross-suite-kernels](cross-suite-kernels.md) | `lib/groundwater-exchange.mjs` |
+| Native material-grouped voxel mesh and collision | [cross-suite-kernels](cross-suite-kernels.md) | `runtime/voxel_realization.gd` |
+| Chunk-aware block surface extraction | [cross-suite-kernels](cross-suite-kernels.md) | `lib/voxel-surface.mjs` |
+| Competing trophic biomass transfer | [cross-suite-kernels](cross-suite-kernels.md) | `lib/trophic-transfer.mjs` |
+| Dirty chunk invalidation with halo | [cross-suite-kernels](cross-suite-kernels.md) | `lib/dirty-chunks.mjs` |
+| Subjective value of information | [cross-suite-kernels](cross-suite-kernels.md) | `lib/information-value.mjs` |
+| Continuous translating AABB collision | [cross-suite-kernels](cross-suite-kernels.md) | `lib/swept-box.mjs` |
+| Opening-stock production chains | [cross-suite-kernels](cross-suite-kernels.md) | `lib/production-tick.mjs` |
+| Connected seeded interior partition | [cross-suite-kernels](cross-suite-kernels.md) | `lib/interior-partition.mjs` |
+| Conservative frustum bounds | [cross-suite-kernels](cross-suite-kernels.md) | `lib/visibility-bounds.mjs` |
+| Weighted revision-aware LRU | [cross-suite-kernels](cross-suite-kernels.md) | `lib/revision-cache.mjs` |
+
 ## Adoption, validation and diagnostics
 
 Practical recipes: [agents](integration-agents.md), [navigation](integration-navigation.md), [threaded simulation](integration-runtime.md), [validation](integration-validation.md).
@@ -157,6 +173,23 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Exact compatible supply-demand capacity matching | [capacity-matching](capacity-matching.md) | `lib/capacity-matching.mjs` |
 | Habitat suitability and shared-capacity allocation | [habitat-allocation](habitat-allocation.md) | `lib/habitat-allocation.mjs`; `lib/weighted-tree.mjs` |
 | Outlet-based depression filling and flat-safe escape forest | [depression-fill](depression-fill.md) | `lib/depression-fill.mjs` |
+| Fast seamless geological noise | [geological-generation](geological-generation.md) | `lib/geology-noise.mjs` |
+| Seeded tectonic plates and boundary stresses | [geological-generation](geological-generation.md) | `lib/tectonic-plates.mjs` |
+| Geological elevation and strain evolution | [geological-generation](geological-generation.md) | `lib/geological-evolution.mjs` |
+| Explicit crust parcel remapping | [geological-generation](geological-generation.md) | `lib/crust-transport.mjs` |
+| Geological epoch selection and metrics | [geological-generation](geological-generation.md) | `lib/geological-epochs.mjs` |
+| Stratigraphic column events | [geological-generation](geological-generation.md) | `lib/stratigraphic-column.mjs` |
+| Folds, fault offsets and intrusions | [geological-generation](geological-generation.md) | `lib/structural-geology.mjs` |
+| Seeded branching fractures | [geological-generation](geological-generation.md) | `lib/fracture-growth.mjs` |
+| Lithology classification | [geological-generation](geological-generation.md) | `lib/lithology-rules.mjs` |
+| Conditional mineral formation | [geological-generation](geological-generation.md) | `lib/mineral-formation.mjs` |
+| Mineral vein allocation | [geological-generation](geological-generation.md) | `lib/mineral-veins.mjs` |
+| Conserved placer transport | [geological-generation](geological-generation.md) | `lib/placer-transport.mjs` |
+| Soluble rock dissolution | [geological-generation](geological-generation.md) | `lib/karst-dissolution.mjs` |
+| geological-solids | [geological-generation](geological-generation.md) | `lib/geological-solids.mjs` |
+| geological-voxels | [geological-generation](geological-generation.md) | `lib/geological-voxels.mjs` |
+| resource-prospecting | [geological-generation](geological-generation.md) | `lib/resource-prospecting.mjs` |
+| resource-depletion | [geological-generation](geological-generation.md) | `lib/resource-depletion.mjs` |
 | Finite terrain drainage and watershed accumulation | [drainage](drainage.md) | `lib/drainage.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Conservative thermal erosion | [thermal-erosion](thermal-erosion.md) | `lib/thermal-erosion.mjs` |
