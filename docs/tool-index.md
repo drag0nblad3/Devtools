@@ -29,6 +29,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Persistent collision candidates | persistent-broadphase.md | lib/persistent-broadphase.mjs |
 | Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
 | Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
+| Material mobility and fatigue | material-fatigue.md | lib/granular-lattice.mjs; lib/fatigue.mjs |
 | Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs; runtime/local_steering.gd |
 | Granular/crowd contact proxies | local-contacts.md | lib/local-contacts.mjs; examples/emergent-workload.mjs |
 | Delayed commands and frictional impulses | event-agenda-contact.md | lib/event-agenda.mjs; lib/contact-impulse.mjs |

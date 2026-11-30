@@ -300,3 +300,7 @@ Iterative memory sequence/selector trees with explicit external action receipts.
 ## Persistent collision candidates
 
 Incremental fat-bound broadphase with conservative adjacency and exact AABB filtering. See [persistent broadphase](docs/persistent-broadphase.md).
+
+## Material mobility and fatigue
+
+Per-material discrete fall/slide mobility and persistent load-ratio damage tracking. See [material fatigue](docs/material-fatigue.md).
