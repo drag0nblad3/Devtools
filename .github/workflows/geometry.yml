@@ -302,6 +302,14 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_debug_inspector.gd 2>&1 | tee /tmp/debug-inspector.log
           grep -q DEVTOOLS_DEBUG_INSPECTOR_OK /tmp/debug-inspector.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-inspector.log; then exit 1; fi
+      - name: Check generated voxel mesh and collision
+        run: |
+          set -o pipefail
+          temp="$(mktemp -d)"
+          node examples/voxel-surface.mjs "$temp/voxel.json"
+          timeout 30s godot --headless --path godot-lab -s check_voxel_realization.gd -- "$temp/voxel.json" 2>&1 | tee /tmp/voxel-realization.log
+          grep -q DEVTOOLS_VOXEL_REALIZATION_OK /tmp/voxel-realization.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/voxel-realization.log; then exit 1; fi
       - name: Check native occupancy geometry
         run: |
           set -o pipefail
