@@ -7,6 +7,7 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Conservative groundwater exchange | [cross-suite-kernels](cross-suite-kernels.md) | `lib/groundwater-exchange.mjs` |
+| Native material-grouped voxel mesh and collision | [cross-suite-kernels](cross-suite-kernels.md) | `runtime/voxel_realization.gd` |
 | Chunk-aware block surface extraction | [cross-suite-kernels](cross-suite-kernels.md) | `lib/voxel-surface.mjs` |
 | Competing trophic biomass transfer | [cross-suite-kernels](cross-suite-kernels.md) | `lib/trophic-transfer.mjs` |
 | Dirty chunk invalidation with halo | [cross-suite-kernels](cross-suite-kernels.md) | `lib/dirty-chunks.mjs` |
