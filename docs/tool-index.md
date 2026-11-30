@@ -50,6 +50,12 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Subjective evidence and risk-aware decisions | [uncertain-decision](uncertain-decision.md) | `lib/uncertain-decision.mjs` |
 | AI utility and planning | [decision](decision.md); [native-physics-ai](native-physics-ai.md); [policy-comparison](policy-comparison.md) | `lib/decision.mjs`; `runtime/utility_ai.gd`; `lib/policy-compare.mjs` |
 
+## Gameplay foundations
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Game save manifest, migration and backup recovery | [save-lifecycle](save-lifecycle.md) | `lib/save-manifest.mjs`; `lib/save-file.mjs` |
+
 ## Simulation runtime and data
 
 | Goal | Documentation | Main entry |

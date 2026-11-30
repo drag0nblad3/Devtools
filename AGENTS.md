@@ -14,3 +14,5 @@
 - Start with docs/tool-index.md to select only relevant tool documentation. Keep game-specific rules in the consumer adapter; use reproducible seeds and invariants for simulations.
 
 - For adoption read docs/integration-guide.md and docs/choosing-tools.md. Keep README/checkpoint concise, archive superseded notes. Prefer one authoritative implementation per responsibility; retain reference oracles.
+
+- Current roadmap explicitly excludes multiplayer, localization and accessibility-specific tooling. Keep remaining foundations game-agnostic, optional and consumer-rule-driven; do not implement excluded areas unless scope changes.

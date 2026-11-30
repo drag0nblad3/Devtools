@@ -19,16 +19,18 @@ Planning review after the simulation/performance foundation. This is a proposal,
 - Progression and loot: weighted sampling, rarity pools, reward budgets, prerequisites, unlock graphs, branching objectives and balance reports; explicit seeds and constraints, no automatic monetization or difficulty manipulation.
 - Procedural level/encounter generation: constraint-based room/graph layouts, connectivity/reachability, spawn spacing, solvability checks, seed-based scenario editing and content budgets. Compose existing geometry/terrain and navigation instead of replacing them.
 - Runtime asset lifecycle: priority prefetch, cancellation, bounded cache, loading screen/progress, warmup and fallback, with main-thread resource creation where required. Use native Godot loader features; do not duplicate its resource cache blindly.
-- Audio/presentation orchestration: voice limiting/priorities, spatial audio, music transitions, ducking, visual event routing, damage-number batching, haptic patterns and accessibility options. Compose existing audio/effect generators and pools.
-- Localization and UI content: missing translation keys, pluralization/format placeholders, font/glyph coverage, pseudo-localization and overflow tests. Prefer engine localization API.
+- Audio/presentation orchestration: voice limiting/priorities, spatial audio, music transitions, ducking, visual event routing, damage-number batching, haptic patterns. Compose existing audio/effect generators and pools.
 - Debugging and designer inspection: generic in-game inspector for selected entities, permitted agent knowledge, goals/receipts, profiler timelines, field overlays, path visualization, seed controls and reproducible scenario export. Debug only, privileged information never fed to policies or enabled in release by default.
 
 ## Priority C: only with a demonstrated consumer need
 
-- Multiplayer/reconnection, replication or rollback netcode (requires game-specific authority, protocol/versioning and latency constraints).
 - Full quest/narrative editors, dialogue tooling, mod loading/sandboxing, cloud synchronization or platform service integration. Start with data validation and local assets; don't prematurely build a full platform.
 - Specialized fluid/rigid-body solvers, advanced graphics pipelines, full ECS or editor replacement: use engine systems until real workload evidence shows the need.
 - Release automation and build/signing checks: explicit approval, no secrets in repo or logs, never auto-release.
+
+## No current plans to implement
+
+Multiplayer (including replication, rollback and reconnect), localization, and accessibility-specific systems are explicitly outside the current roadmap. Do not add these unless the user changes scope. Ordinary responsive touch controls, safe layout, and robust modal handling remain in scope.
 
 ## Suggested next sequence
 
