@@ -71,3 +71,5 @@ Stage: broadphase head 41d26684f56d762e9a8b52ebf379e6c24d8b8924 passed both CI w
 Stage: added native individual contextual reward learning, independent RNG, bounded memory and exact Variant restore; 100-decision replay and receipt checks. Verify final full CI including native behavior and subjective decisions. Next profiling, cross-project adoption, stress workloads and consolidation. No consumer changes.
 
 Stage: continued from actual head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 including previous five physics/AI commits. Added atomic expiring resource leases and native exclusive span profiling, tests and docs. Verify latest CI. Next local coordination workload and compatibility audits. No consumer changes.
+
+Stage: prior head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 toolkit passed but native behavior-tree fixture failed due to Tree shadowing built-in class; rename test constant here. Added 1000-agent local reservation/resource/learning integration fixture, 20000 decisions, conservation and deterministic replay. Verify latest full CI. No consumer changes.

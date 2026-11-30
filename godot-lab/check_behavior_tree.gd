@@ -1,5 +1,5 @@
 extends SceneTree
-const Tree = preload("res://runtime/behavior_tree.gd")
+const Behavior = preload("res://runtime/behavior_tree.gd")
 
 func _next(tree: RefCounted, condition: Callable, budget: int = 1) -> Dictionary:
 	while true:
@@ -11,7 +11,7 @@ func _next(tree: RefCounted, condition: Callable, budget: int = 1) -> Dictionary
 	return {}
 
 func _initialize() -> void:
-	var t := Tree.new()
+	var t := Behavior.new()
 	var nodes: Array[Dictionary] = [
 		{"id":"root","type":"selector","children":["escape","work"]},
 		{"id":"escape","type":"sequence","children":["danger","run"]},

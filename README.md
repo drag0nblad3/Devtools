@@ -316,3 +316,7 @@ Native private reward learning with checkpointed estimates and action receipts. 
 ## Local resource reservations and native profiling
 
 Atomic expiring reservations, owner-checked receipts and native nested exclusive-time profiling. See [leases and profiling](docs/leases-profiling.md).
+
+## Local resource access integration fixture
+
+Thousand-agent local competition using expiring claims, private learning, conserved resource transfers and bounded diagnostics. See [local exchange](docs/local-exchange.md).

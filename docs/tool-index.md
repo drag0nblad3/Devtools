@@ -17,6 +17,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Composed native simulation pipeline | runtime-pipeline.md | godot-lab/check_runtime_pipeline.gd |
 | General background workers | general-workers.md | runtime/numeric_worker_pool.gd; lib/parallel-map.mjs |
 | Background routes | background-jobs.md | runtime/route_worker.gd |
+| Local resource access stress test | local-exchange.md | examples/local-exchange.mjs |
 | Local reservations and native exclusive timing | leases-profiling.md | lib/resource-leases.mjs; runtime/span_profiler.gd |
 | Parameter tuning and nested profiling | tuning-profiling.md | lib/parameter-tuning.mjs; lib/span-profiler.mjs |
 | Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
