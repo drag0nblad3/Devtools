@@ -12,6 +12,19 @@ test("legacy primitive exports remain identical, no forked implementation",()=>{
 });
 test("selected leaf tools have explicit minimal dependency closures",()=>{
  const contracts={
+  "lib/geology-noise.mjs":[],
+  "lib/tectonic-plates.mjs":[],
+  "lib/geological-evolution.mjs":[],
+  "lib/crust-transport.mjs":[],
+  "lib/geological-epochs.mjs":[],
+  "lib/stratigraphic-column.mjs":[],
+  "lib/structural-geology.mjs":[],
+  "lib/fracture-growth.mjs":[],
+  "lib/lithology-rules.mjs":[],
+  "lib/mineral-formation.mjs":[],
+  "lib/mineral-veins.mjs":[],
+  "lib/placer-transport.mjs":[],
+  "lib/karst-dissolution.mjs":[],
   "lib/distance-field.mjs":[],
   "lib/cell-boundaries.mjs":[],
   "lib/grid-regions.mjs":[],
