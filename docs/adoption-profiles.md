@@ -11,3 +11,5 @@ Native includes only Godot scripts; reference includes portable Node modules; bo
 Suggested starting profiles: tactical-navigation for Frostgame, physical-world for BtechMobile, threaded-simulation/crowd-presentation for Sporelike, local-ecology for Antfarm. These are recommendations, not verified game integrations. Select one narrow profile first, inspect the actual consumer, and omit modules not required. Combine profiles only by explicitly reviewing union roots with the lower-level bundle planner.
 
     node --test tests/adoption-profiles.test.mjs tests/documentation-index.test.mjs
+
+See [standalone adoption smoke tests](adoption-smoke.md) for native execution outside the toolkit lab.

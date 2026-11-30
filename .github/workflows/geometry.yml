@@ -171,6 +171,8 @@ jobs:
           godot --headless --path godot-lab -s check_event_checkpoint.gd 2>&1 | tee /tmp/event-checkpoint.log
           grep -q DEVTOOLS_EVENT_CHECKPOINT_OK /tmp/event-checkpoint.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/event-checkpoint.log; then exit 1; fi
+          node bin/adoption-smoke.mjs . local-ecology
+          node bin/adoption-smoke.mjs . threaded-simulation
       - name: Render turntable
         run: |
           set -o pipefail

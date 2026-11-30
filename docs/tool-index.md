@@ -8,6 +8,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Standalone Godot adoption checks | [adoption-smoke](adoption-smoke.md) | `bin/adoption-smoke.mjs`; `godot-lab/check_ecology_adapter.gd` |
 | Executable adoption profiles | [adoption-profiles](adoption-profiles.md) | `bin/adopt.mjs`; `lib/adoption-profiles.mjs` |
 | Scoped context, logs, task plan | [efficient-development](efficient-development.md) | `bin/context.mjs`; `bin/workflow.mjs` |
 | Local reservations and native exclusive timing | [leases-profiling](leases-profiling.md) | `lib/resource-leases.mjs`; `runtime/span_profiler.gd` |

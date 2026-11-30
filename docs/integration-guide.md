@@ -51,3 +51,7 @@ Compare old/new results with identical seeds and inputs. Test unreachable, budge
 - [Tactical navigation and movement](integration-navigation.md): grid vs layered graphs, sliced searches and revision-safe speculation.
 - [Threaded simulation and rendering](integration-runtime.md): publication barriers, pure kernels and stable IDs.
 - [Validation and integration evidence](integration-validation.md): project-specific acceptance criteria, profiling and rollback considerations.
+
+## Validate the staged runtime independently
+
+Run [standalone adoption smoke tests](adoption-smoke.md) before writing a consumer adapter. These execute selected profiles in a clean temporary Godot project rather than relying on other lab files. Still run consumer-specific tests.

@@ -1,0 +1,14 @@
+# Standalone adoption smoke tests
+
+The profile planner verifies dependency closure and pack integrity. This command executes a native fixture in a fresh minimal Godot project containing only the profile runtime scripts and a known test adapter:
+
+    node bin/adoption-smoke.mjs . local-ecology
+    node bin/adoption-smoke.mjs . threaded-simulation
+    node bin/adoption-smoke.mjs . independent-agents
+    node bin/adoption-smoke.mjs . tactical-navigation
+
+Optional last argument selects the Godot executable. No consumer checkout is read or modified. Temporary project and engine log paths are reported; delete them when finished. A 120-second process timeout, exit status, marker and script errors are checked. Linux user directories are isolated. Run only trusted toolkit code. The pack is verified before adding project and fixture files; the resulting project is no longer a pristine pack.
+
+The local-ecology fixture demonstrates private knowledge, bounded scheduling, real reservation conflicts, conservative resource transfers, needs and action receipts. Three agents across four ticks should produce four transfers, four conflicts and four unknown-target decisions while conserving four units. Ledger and lease restore are checked. This is a synthetic example, not a game or a fairness claim.
+
+CI stages local-ecology and threaded-simulation independently. These tests demonstrate standalone dependency closure, not compatibility with a particular consumer. See [integration guide](integration-guide.md) and [adoption profiles](adoption-profiles.md).

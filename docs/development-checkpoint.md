@@ -17,3 +17,5 @@
 - Native agenda and lease checkpoint/restore added, preserving overdue events, stable IDs, resource ownership and exact expiry replay. Adoption profile head 87574d848f8f7b5c6b77752f8fd626d800f22a55 passed both CI workflows. Verify final native ledger/restore CI. Next benchmark runner and executable adapter validation.
 
 - Added common benchmark runner and three existing workload adapters, deterministic validation, raw timings and regression-compatible reports. Verify CI. Next actual device benchmarks and consumer integration tests.
+
+- Added standalone profile execution and local ecology adapter; CI stages local-ecology and threaded-simulation in fresh projects. Verify final CI; no consumer changes.
