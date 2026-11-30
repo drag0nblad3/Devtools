@@ -2,6 +2,25 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Technology, culture, finance and communication
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Persistent local research | [technology-culture-finance](technology-culture-finance.md) | `lib/research-progress.mjs` |
+| Resource-limited seeded experiments | [technology-culture-finance](technology-culture-finance.md) | `lib/experimental-discovery.mjs` |
+| Technology installation | [technology-culture-finance](technology-culture-finance.md) | `lib/technology-adoption.mjs` |
+| Business expansion and distress | [technology-culture-finance](technology-culture-finance.md) | `lib/enterprise-lifecycle.mjs` |
+| Joint enterprise capitalization | [technology-culture-finance](technology-culture-finance.md) | `lib/enterprise-formation.mjs` |
+| Voluntary household transitions | [technology-culture-finance](technology-culture-finance.md) | `lib/household-transitions.mjs` |
+| Funded bilateral credit and repayment | [technology-culture-finance](technology-culture-finance.md) | `lib/credit-contracts.mjs` |
+| Explicit balance-sheet positions | [technology-culture-finance](technology-culture-finance.md) | `lib/financial-position.mjs` |
+| Delayed local messages | [technology-culture-finance](technology-culture-finance.md) | `lib/local-message-network.mjs` |
+| Origin-deduplicated message forwarding | [technology-culture-finance](technology-culture-finance.md) | `lib/message-inbox.mjs` |
+| Private trust-weighted beliefs | [technology-culture-finance](technology-culture-finance.md) | `lib/local-belief-updates.mjs` |
+| Voluntary cultural or religious affiliation | [technology-culture-finance](technology-culture-finance.md) | `lib/tradition-affiliation.mjs` |
+| Resource-limited community practices | [technology-culture-finance](technology-culture-finance.md) | `lib/community-practices.mjs` |
+| Tradition branching and ancestry | [technology-culture-finance](technology-culture-finance.md) | `lib/tradition-branches.mjs` |
+
 ## Decentralized development
 
 | Goal | Documentation | Main entry |
