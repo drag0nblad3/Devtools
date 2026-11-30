@@ -148,6 +148,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Seeded connected scenario topology and spacing | [scenario-topology](scenario-topology.md) | `lib/scenario-topology.mjs`; `runtime/scenario_topology.gd` |
 | World chunk streaming and generation seeds | [chunk-stream](chunk-stream.md) | `lib/chunk-stream.mjs` |
 | Terrain and architecture | [terrain](terrain.md); [districts](districts.md) | `bin/terrain.mjs`; `bin/district.mjs` |
+| Coordinated procedural material families and wear | [material-family](material-family.md) | `lib/material-family.mjs` |
 | Material maps | [materials](materials.md) | `bin/textures.mjs` |
 | Rendering and instancing | [performance-lab](performance-lab.md); [instancing](instancing.md) | `godot-lab/scene_probe.gd`; `runtime/static_instances.gd` |
 | LOD and IK | [runtime](runtime.md) | `runtime/assembly_lod.gd`; `runtime/motion_math.gd` |

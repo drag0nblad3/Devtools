@@ -17,3 +17,5 @@
 - Added native straight stair geometry, bounded rise/tread/step checks, sampled real support and capsule headroom checks, standalone fixture. Verify CI.
 
 - Added exact slab opening union cuts, footprint support and connected landing audits, merged region output with atomic failure. Verify Toolkit.
+
+- Added coordinated material families reusing existing periodic texture maps, palette anchors, named variation, explicit periodic wear masks and roughness/metallic overlays. Verify Toolkit.
