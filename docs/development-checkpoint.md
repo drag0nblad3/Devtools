@@ -23,3 +23,5 @@
 - Added larger native ecology fixture (120 individuals, 720 decisions, finite stock, conservative sparse transport and full midpoint component replay). Verify CI. Standalone profile smoke complements this fixture. No consumer changes.
 
 - Verified ccf86862004b2927edf71b0c0c32d41e494e2267 both workflows passed; native ecology 720 decisions, 142 transfers, 578 conflicts, exact checkpoint replay; standalone ecology/threaded smoke passed. Added field density and moving collision comparison runner with independent oracle and raw repeated timings. Verify latest CI.
+
+- Expanded standalone smoke runner and CI to all seven native profiles; added physical-world/crowd composition fixtures. Verify latest CI; no consumer changes.

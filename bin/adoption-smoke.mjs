@@ -2,9 +2,12 @@ import {mkdtempSync,writeFileSync,copyFileSync,mkdirSync,realpathSync} from "nod
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawnSync} from "node:child_process";
-import {planProfile} from "../lib/adoption-profiles.mjs";
+import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
+ "physical-world":["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],
+ "crowd-presentation":["check_crowd_profile.gd","DEVTOOLS_CROWD_PROFILE_OK"],
+ "runtime-diagnostics":["check_span_profiler.gd","DEVTOOLS_SPAN_PROFILER_OK"],
  "local-ecology":["check_ecology_adapter.gd","DEVTOOLS_ECOLOGY_ADAPTER_OK"],
  "threaded-simulation":["check_runtime_pipeline.gd","DEVTOOLS_RUNTIME_PIPELINE_OK"],
  "independent-agents":["check_local_agent.gd","DEVTOOLS_LOCAL_AGENT_OK"],
@@ -12,7 +15,8 @@ const fixtures={
 };
 try{
  const [rootArg,profile,exe="godot",...extra]=process.argv.slice(2);
- if(!rootArg||!Object.hasOwn(fixtures,profile)||extra.length)throw Error("Usage: adoption-smoke.mjs DEVTOOLS_ROOT local-ecology|threaded-simulation|independent-agents|tactical-navigation [GODOT]");
+ if(!rootArg||!Object.hasOwn(fixtures,profile)||extra.length)throw Error("Usage: adoption-smoke.mjs DEVTOOLS_ROOT PROFILE [GODOT]");
+ if(listProfiles().some(p=>!Object.hasOwn(fixtures,p.id)))throw Error("profile missing smoke fixture");
  const root=realpathSync(rootArg),temp=mkdtempSync(join(tmpdir(),"devtools-adoption-")),project=join(temp,"project");
  const plan=planProfile(root,profile),pack=createPack(root,plan.recipe,project);
  verifyPack(project);
