@@ -170,6 +170,10 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Mineral vein allocation | [geological-generation](geological-generation.md) | `lib/mineral-veins.mjs` |
 | Conserved placer transport | [geological-generation](geological-generation.md) | `lib/placer-transport.mjs` |
 | Soluble rock dissolution | [geological-generation](geological-generation.md) | `lib/karst-dissolution.mjs` |
+| geological-solids | [geological-generation](geological-generation.md) | `lib/geological-solids.mjs` |
+| geological-voxels | [geological-generation](geological-generation.md) | `lib/geological-voxels.mjs` |
+| resource-prospecting | [geological-generation](geological-generation.md) | `lib/resource-prospecting.mjs` |
+| resource-depletion | [geological-generation](geological-generation.md) | `lib/resource-depletion.mjs` |
 | Finite terrain drainage and watershed accumulation | [drainage](drainage.md) | `lib/drainage.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
 | Conservative thermal erosion | [thermal-erosion](thermal-erosion.md) | `lib/thermal-erosion.mjs` |
