@@ -13,3 +13,5 @@
 - Added bounded procedural objective network generator with monotonic capabilities, mandatory tasks, costs, task-count constraints, seeded search and sufficient DAG receipt. Verify CI.
 
 - Added seeded habitat and resource initialization with environmental suitability, shared site capacity and explicit shortfalls; no implied ecology dynamics. Verify CI.
+
+- Added native straight stair geometry, bounded rise/tread/step checks, sampled real support and capsule headroom checks, standalone fixture. Verify CI.

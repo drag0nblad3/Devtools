@@ -341,6 +341,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_modular_realization.gd -- "$temp/modules.json" 2>&1 | tee /tmp/modular-realization.log
           grep -q DEVTOOLS_MODULAR_REALIZATION_OK /tmp/modular-realization.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/modular-realization.log; then exit 1; fi
+      - name: Check stair geometry and clearance
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_stair_geometry.gd 2>&1 | tee /tmp/stair-geometry.log
+          grep -q DEVTOOLS_STAIR_GEOMETRY_OK /tmp/stair-geometry.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/stair-geometry.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
