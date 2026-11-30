@@ -5,3 +5,5 @@ EffectSet manages one consumer-defined collection (an entity, area, item or othe
 evaluate(stat,base) applies modifiers in ascending priority, application token, and definition index order; operations add, multiply, set, min (upper bound), max (lower bound). Consumer defines the intended algebra through priorities. Nonfinite result fails. triggers(event) returns ordered descriptors only; consumer owns event deduplication, recursion budget, condition checks and actual action execution. This does not automatically run triggers or grant effects. Use separate scopes and integrate with ActionSession at a consumer transaction boundary if desired. Checkpoints verify definition hash, exact active instances, time/order and capacity. Full scans are intended for small bounded collections. No network, UI or hidden game-specific policy.
 
     node --test tests/effect-set.test.mjs
+
+Godot consumers: see [native effect set](native-effect-set.md).

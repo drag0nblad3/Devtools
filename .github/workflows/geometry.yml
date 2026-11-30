@@ -213,6 +213,12 @@ jobs:
           godot --headless --path godot-lab -s check_action_session.gd 2>&1 | tee /tmp/action-session.log
           grep -q DEVTOOLS_ACTION_SESSION_OK /tmp/action-session.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/action-session.log; then exit 1; fi
+      - name: Check native effect scopes
+        run: |
+          set -o pipefail
+          godot --headless --path godot-lab -s check_effect_set.gd 2>&1 | tee /tmp/effect-set.log
+          grep -q DEVTOOLS_EFFECT_SET_OK /tmp/effect-set.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/effect-set.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
