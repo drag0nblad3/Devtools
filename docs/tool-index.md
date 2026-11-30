@@ -123,6 +123,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Typed parametric asset and data recipes | [parametric-content](parametric-content.md) | `lib/parametric-content.mjs`; `examples/parametric-mesh.mjs` |
 | Exact numeric budget allocation | [budget-allocation](budget-allocation.md) | `lib/budget-allocation.mjs` |
 | Exemplar pattern synthesis and organic layouts | [pattern-organic](pattern-organic.md) | `lib/pattern-synthesis.mjs`; `lib/organic-layout.mjs` |
+| Offline generated content comparison gallery | [content-gallery](content-gallery.md) | `lib/content-gallery.mjs`; `bin/procedural-gallery.mjs` |
 | Versioned multi-stage generation and integrated example | [generation-pipeline](generation-pipeline.md) | `lib/generation-pipeline.mjs`; `bin/procedural-example.mjs` |
 | Occupancy partition and native physical layout | [occupancy-geometry](occupancy-geometry.md) | `lib/occupancy-regions.mjs`; `runtime/occupancy_geometry.gd` |
 | Habitat suitability and shared-capacity allocation | [habitat-allocation](habitat-allocation.md) | `lib/habitat-allocation.mjs` |
