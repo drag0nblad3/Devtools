@@ -2,6 +2,21 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Regional history and development
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Parcel ownership and leases | [regional-history](regional-history.md) | `lib/land-tenure.mjs` |
+| Authorized parcel development reservations | [regional-history](regional-history.md) | `lib/parcel-development.mjs` |
+| Institution founding and dissolution | [regional-history](regional-history.md) | `lib/institution-charters.mjs` |
+| Observed agreement compliance | [regional-history](regional-history.md) | `lib/agreement-compliance.mjs` |
+| Priority credit network clearing | [regional-history](regional-history.md) | `lib/credit-clearing.mjs` |
+| Causal historical event records | [regional-history](regional-history.md) | `lib/historical-records.mjs` |
+| Resource-limited archive upkeep | [regional-history](regional-history.md) | `lib/archive-preservation.mjs` |
+| Local cultural divergence | [regional-history](regional-history.md) | `lib/cultural-divergence.mjs` |
+| Renewable stock regeneration and harvest | [regional-history](regional-history.md) | `lib/renewable-harvest.mjs` |
+| Private opportunity estimates | [regional-history](regional-history.md) | `lib/local-opportunity-memory.mjs` |
+
 ## Generational development and institutions
 
 | Goal | Documentation | Main entry |
