@@ -13,6 +13,12 @@ jobs:
         with:
           node-version: '22'
       - run: node --test
+      - name: Generate workshop geometry and original audio
+        run: |
+          node examples/workshop-assets.mjs /tmp/devtools-workshop-assets
+          test -s /tmp/devtools-workshop-assets/limb.obj
+          test -s /tmp/devtools-workshop-assets/original.wav
+          test -s /tmp/devtools-workshop-assets/skin.json
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike

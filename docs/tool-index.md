@@ -2,6 +2,27 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop integrated pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| mechanic candidates | [workshop-pipelines](workshop-pipelines.md) | `lib/mechanic-candidates.mjs` |
+| strategy tournament | [workshop-pipelines](workshop-pipelines.md) | `lib/strategy-tournament.mjs` |
+| difficulty profile | [workshop-pipelines](workshop-pipelines.md) | `lib/difficulty-profile.mjs` |
+| ability commitments | [workshop-pipelines](workshop-pipelines.md) | `lib/ability-commitments.mjs` |
+| damage resolution | [workshop-pipelines](workshop-pipelines.md) | `lib/damage-resolution.mjs` |
+| finite rule audit | [workshop-pipelines](workshop-pipelines.md) | `lib/finite-rule-audit.mjs` |
+| limb mesh | [workshop-pipelines](workshop-pipelines.md) | `lib/limb-mesh.mjs` |
+| skin influences | [workshop-pipelines](workshop-pipelines.md) | `lib/skin-influences.mjs` |
+| retarget translations | [workshop-pipelines](workshop-pipelines.md) | `lib/retarget-translations.mjs` |
+| narrative facts | [workshop-pipelines](workshop-pipelines.md) | `lib/narrative-facts.mjs` |
+| editor history | [workshop-pipelines](workshop-pipelines.md) | `lib/editor-history.mjs` |
+| grid hit routing | [workshop-pipelines](workshop-pipelines.md) | `lib/grid-hit-routing.mjs` |
+| procedural note plan | [workshop-pipelines](workshop-pipelines.md) | `lib/procedural-note-plan.mjs` |
+| note synthesis | [workshop-pipelines](workshop-pipelines.md) | `lib/note-synthesis.mjs` |
+| mesh obj export | [workshop-pipelines](workshop-pipelines.md) | `lib/mesh-obj-export.mjs` |
+| Native virtualized row control | [workshop-pipelines](workshop-pipelines.md) | `runtime/virtual_list_view.gd` |
+
 ## Game development workshop
 
 | Goal | Documentation | Main entry |
