@@ -60,6 +60,7 @@ func _run() -> void:
 			failure = "revision failure"
 			break
 		var submitted: Dictionary = {}
+		var inputs: Array[PackedFloat64Array] = []
 		for base: int in range(0,COUNT,GROUP):
 			var input := PackedFloat64Array()
 			input.resize(GROUP*2)
@@ -67,13 +68,13 @@ func _run() -> void:
 				var id: int = all_ids[base+j]
 				input[j*2] = table.value(id,"x")
 				input[j*2+1] = table.value(id,"vx")
-			var job: int = pool.submit(input,revision)
-			if job < 0:
-				failure = "submission failure"
-				break
-			submitted[job] = base
-		if not failure.is_empty():
+			inputs.append(input)
+		var ids: PackedInt64Array = pool.submit_batch(inputs,revision)
+		if ids.size() != inputs.size():
+			failure = "atomic submission failure"
 			break
+		for i: int in range(ids.size()):
+			submitted[ids[i]] = i*GROUP
 		var next := PackedFloat64Array()
 		next.resize(COUNT)
 		var deadline: int = Time.get_ticks_msec()+10000

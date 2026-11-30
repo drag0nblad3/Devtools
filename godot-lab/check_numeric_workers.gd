@@ -82,5 +82,38 @@ func _run() -> void:
 		push_error("worker cancellation storm or wake accounting regression")
 		quit(1)
 		return
-	print("DEVTOOLS_NUMERIC_WORKERS_OK results=",received.size()," cancelled_attempts=5000 accepted=",accepted," peak_wakes=",peak)
+	# All-or-none batch, stable ID ordering, snapshot isolation, capacity and stale revision.
+	if not pool.start(_kernel,2,4):
+		quit(1)
+		return
+	var batch: Array[PackedFloat64Array] = [PackedFloat64Array([1.0]),PackedFloat64Array([2.0]),PackedFloat64Array([3.0]),PackedFloat64Array([4.0])]
+	var wrong: PackedInt64Array = pool.submit_batch(batch,5001)
+	var malformed: PackedInt64Array = pool.submit_batch(batch,5002,PackedInt32Array([1]))
+	var accepted_ids: PackedInt64Array = pool.submit_batch(batch,5002,PackedInt32Array([0,2,1,0]))
+	var rejected_ids: PackedInt64Array = pool.submit_batch(batch,5002)
+	var batch_ok: bool = wrong.is_empty() and malformed.is_empty() and accepted_ids.size() == 4 and rejected_ids.is_empty()
+	var expected: Dictionary = {}
+	if batch_ok:
+		for i: int in range(4):
+			expected[accepted_ids[i]] = float((i+1)*(i+1))
+			if i > 0 and accepted_ids[i] != accepted_ids[i-1]+1:
+				batch_ok = false
+			batch[i].fill(99.0)
+	var actual: Dictionary = {}
+	deadline = Time.get_ticks_msec()+10000
+	while batch_ok and actual.size() < expected.size() and Time.get_ticks_msec() < deadline:
+		for result: Dictionary in pool.drain(2):
+			var id: int = result["id"]
+			if not expected.has(id) or actual.has(id) or result["status"] != "complete" or result["revision"] != 5002 or result["output"] != PackedFloat64Array([expected[id]]):
+				batch_ok = false
+				break
+			actual[id] = true
+		if actual.size() < expected.size():
+			await create_timer(0.001).timeout
+	pool.shutdown()
+	if not batch_ok or actual.size() != 4:
+		push_error("numeric worker batch atomicity or snapshot isolation failed")
+		quit(1)
+		return
+	print("DEVTOOLS_NUMERIC_WORKERS_OK results=",received.size()," cancelled_attempts=5000 accepted=",accepted," peak_wakes=",peak," batch=verified")
 	quit(0)

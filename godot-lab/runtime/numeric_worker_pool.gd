@@ -62,6 +62,36 @@ func submit(input: PackedFloat64Array, revision: int, priority: int = 0) -> int:
 	_mutex.unlock()
 	return id
 
+## Submit an entire independent phase or none of it. Input snapshots are
+## detached before acquiring the queue lock. Aggregate batch cap limits staging.
+func submit_batch(inputs: Array[PackedFloat64Array], revision: int, priorities: PackedInt32Array = PackedInt32Array()) -> PackedInt64Array:
+	var ids := PackedInt64Array()
+	if _threads.is_empty() or inputs.is_empty() or inputs.size() > _capacity or (not priorities.is_empty() and priorities.size() != inputs.size()):
+		return ids
+	var total: int = 0
+	for i: int in range(inputs.size()):
+		total += inputs[i].size()
+		if total > 2000000 or (not priorities.is_empty() and (priorities[i] < -1000000 or priorities[i] > 1000000)):
+			return ids
+	# Main-thread API; callers must not mutate inputs concurrently.
+	var copies: Array[PackedFloat64Array] = []
+	for input: PackedFloat64Array in inputs:
+		copies.append(input.duplicate())
+	_mutex.lock()
+	var count: int = copies.size()
+	if _stopping or revision != _revision or count > _capacity-_pending.size()-_completed.size()-_active.size() or _serial > 9223372036854775806-count:
+		_mutex.unlock()
+		return ids
+	ids.resize(count)
+	for i: int in range(count):
+		_serial += 1
+		ids[i] = _serial
+		var priority: int = 0 if priorities.is_empty() else priorities[i]
+		_pending.append({"id":_serial,"revision":revision,"priority":priority,"input":copies[i]})
+	_signal_locked()
+	_mutex.unlock()
+	return ids
+
 ## At most one outstanding wake per available worker, even if pending jobs
 ## are repeatedly cancelled or discarded. Caller holds the mutex.
 func _signal_locked() -> void:
@@ -100,7 +130,10 @@ func drain(max_results: int = 256) -> Array[Dictionary]:
 	var n: int = mini(max_results,_completed.size())
 	for i: int in range(n):
 		out.append(_completed[i])
-	_completed = _completed.slice(n)
+	if n == _completed.size():
+		_completed.clear()
+	elif n > 0:
+		_completed = _completed.slice(n)
 	_mutex.unlock()
 	return out
 
