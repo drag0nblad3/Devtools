@@ -21,3 +21,5 @@
 - Added independent outlet priority-flood depression filling, flat-safe escape forest and minimax relaxation oracle; no implicit dependency on drainage or terrain. Verify Toolkit.
 
 - Extracted stable RNG, canonical state fingerprint and checkpoint envelope into independent leaf primitives; preserved original simulation/checkpoint exports, changed generation seeds and social memory to minimal imports. Added isolated bundle dependency contracts and compatibility tests. Verify Toolkit.
+
+- Added dependency-free directed flow accumulation with optional retention, cycle rejection, conservation receipts and optional depression-fill composition test. Verify Toolkit.

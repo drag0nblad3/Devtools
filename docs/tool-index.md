@@ -135,6 +135,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Outlet-based depression filling and flat-safe escape forest | [depression-fill](depression-fill.md) | `lib/depression-fill.mjs` |
 | Finite terrain drainage and watershed accumulation | [drainage](drainage.md) | `lib/drainage.mjs` |
 | World fields and constrained object placement | [procedural-fields](procedural-fields.md) | `lib/procedural-fields.mjs`; `lib/content-placement.mjs` |
+| Directed flow accumulation | [flow-accumulation](flow-accumulation.md) | `lib/flow-accumulation.mjs` |
 | Explicit floor openings and landing audits | [floor-openings](floor-openings.md) | `lib/floor-openings.mjs` |
 | Stair geometry and sampled headroom audits | [stair-geometry](stair-geometry.md) | `runtime/stair_geometry.gd`; `runtime/connector_clearance.gd` |
 | Straight inclined connector geometry | [ramp-geometry](ramp-geometry.md) | `runtime/ramp_geometry.gd` |
