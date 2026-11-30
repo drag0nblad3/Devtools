@@ -1,0 +1,14 @@
+import {mkdirSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {generateWorkshopCreature} from "./workshop-creature.mjs";
+import {synthesizeSoundVariants} from "../lib/procedural-sound-variants.mjs";
+import {encodePCM16Wave} from "../lib/pcm-wave-export.mjs";
+const dir=process.argv[2];if(!dir)throw Error("Usage: export-workshop-creature.mjs NEW_DIRECTORY");
+const result=generateWorkshopCreature();if(!result.summary.topologyOk||result.summary.failedPoses)throw Error("creature validation failed");
+const audio=synthesizeSoundVariants({seed:17,count:4,duration:.25,noiseMix:.65});
+mkdirSync(dir);
+writeFileSync(join(dir,"creature.gltf"),JSON.stringify(result.rig.gltf),{flag:"wx"});
+writeFileSync(join(dir,"creature.bin"),result.rig.binary,{flag:"wx"});
+writeFileSync(join(dir,"manifest.json"),JSON.stringify({summary:result.summary,gait:result.gait,deformation:result.deformation}),{flag:"wx"});
+for(const v of audio.variants)writeFileSync(join(dir,v.id+".wav"),encodePCM16Wave(v),{flag:"wx"});
+console.log(JSON.stringify({...result.summary,audioVariants:audio.variants.length,audioSamples:audio.samples}));
