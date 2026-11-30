@@ -2,6 +2,26 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Generational development and institutions
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Individual life stages and identities | [generational-institutions](generational-institutions.md) | `lib/life-course.mjs` |
+| Cleared estate allocation | [generational-institutions](generational-institutions.md) | `lib/estate-distribution.mjs` |
+| Bilateral ownership share exchange | [generational-institutions](generational-institutions.md) | `lib/ownership-exchange.mjs` |
+| Scheduled installments and arrears | [generational-institutions](generational-institutions.md) | `lib/scheduled-obligations.mjs` |
+| Authorized debt and collateral resolution | [generational-institutions](generational-institutions.md) | `lib/debt-resolution.mjs` |
+| Institutional cash/material reservations | [generational-institutions](generational-institutions.md) | `lib/institution-budgets.mjs` |
+| Role succession | [generational-institutions](generational-institutions.md) | `lib/role-succession.mjs` |
+| Recurring event windows | [generational-institutions](generational-institutions.md) | `lib/recurring-calendar.mjs` |
+| Overlapping group memberships | [generational-institutions](generational-institutions.md) | `lib/plural-affiliations.mjs` |
+| Knowledge decay and preservation | [generational-institutions](generational-institutions.md) | `lib/knowledge-retention.mjs` |
+| Compatible technology design candidates | [generational-institutions](generational-institutions.md) | `lib/design-combinations.mjs` |
+| Restricted purpose donations | [generational-institutions](generational-institutions.md) | `lib/patronage-funding.mjs` |
+| Voluntary pilgrimage proposals | [generational-institutions](generational-institutions.md) | `lib/pilgrimage-planning.mjs` |
+| Procedural fictional traditions | [generational-institutions](generational-institutions.md) | `lib/procedural-traditions.mjs` |
+| Directed encounter relationships | [generational-institutions](generational-institutions.md) | `lib/relationship-history.mjs` |
+
 ## Technology, culture, finance and communication
 
 | Goal | Documentation | Main entry |
