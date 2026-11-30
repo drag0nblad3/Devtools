@@ -121,6 +121,13 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Sparse geometric network candidates | [world-networks](world-networks.md) | `lib/spatial-candidates.mjs` |
+| Reuse-priced corridor growth | [world-networks](world-networks.md) | `lib/corridor-growth.mjs` |
+| Capacity and congestion demand assignment | [world-networks](world-networks.md) | `lib/network-demand.mjs` |
+| Road-aware connected settlement growth | [world-networks](world-networks.md) | `lib/settlement-growth.mjs` |
+| River reaches and confluences | [world-networks](world-networks.md) | `lib/stream-network.mjs` |
+| Bridge/tunnel crossing candidates | [world-networks](world-networks.md) | `lib/crossing-candidates.mjs` |
+| Elevated route ribbon meshes | [world-networks](world-networks.md) | `lib/route-ribbon.mjs` |
 | Terrain-aware infrastructure routing | [infrastructure-network](infrastructure-network.md) | `lib/terrain-network.mjs` |
 | Budgeted backbone and shortcut selection | [infrastructure-network](infrastructure-network.md) | `lib/network-backbone.mjs` |
 | Network centerlines, junctions and crossing audits | [infrastructure-network](infrastructure-network.md) | `lib/network-segments.mjs` |
