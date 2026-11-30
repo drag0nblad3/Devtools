@@ -9,3 +9,5 @@
 - History: development-history.md; broader scope: roadmap.md.
 
 - Verified 620fee5855205c40604862b825e77531f5a036e7 both workflows passed. Added native/portable modal ownership and gesture arbitration with generation cancellation and touch regression. Verify CI.
+
+- Added portable/native presentation-only queue with bounded start/finish receipts, speed/pause/skip/cancel, no gameplay callbacks. Verify CI.

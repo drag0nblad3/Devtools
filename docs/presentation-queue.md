@@ -1,0 +1,6 @@
+# Action presentation queue
+
+Native presentation_queue.gd and portable presentation-queue.mjs queue visual event descriptors with durations in seconds. Enqueue atomically, stable IDs, bounded pending capacity; advance by caller wall-clock delta times speed (0 pauses positive-duration events), returning start/finish receipts, progress, completed count and unused scaled time. Zero-duration items still emit receipts. Completion budget bounds a drain; caller may retain unused scaled time and convert consistently when resuming, or deliberately discard it for presentation. Skip emits explicit skipped start/finish receipts; cancel returns all remaining IDs and clears the queue, so caller cancels active tweens/effects. No callbacks, simulation ticks, rule actions, hidden information revelation, automatic scene edits or save state. Caller supplies already committed, permitted presentation data; never commit an action upon a visual finish. Durations and ordering are game-defined. Payloads must be trusted JSON/native data-only values. Use spring_motion for interpolation and effect_pool for visuals, not another rule system.
+
+    node --test tests/presentation-queue.test.mjs
+    godot --headless --path godot-lab -s check_presentation_queue.gd

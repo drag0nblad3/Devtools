@@ -229,6 +229,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_input_ownership.gd 2>&1 | tee /tmp/input-ownership.log
           grep -q DEVTOOLS_INPUT_OWNERSHIP_OK /tmp/input-ownership.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/input-ownership.log; then exit 1; fi
+      - name: Check action presentation queue
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_presentation_queue.gd 2>&1 | tee /tmp/presentation-queue.log
+          grep -q DEVTOOLS_PRESENTATION_QUEUE_OK /tmp/presentation-queue.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/presentation-queue.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
