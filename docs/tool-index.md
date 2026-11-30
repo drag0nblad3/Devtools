@@ -12,6 +12,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Scoped context, logs, task plan | [efficient-development](efficient-development.md) | `bin/context.mjs`; `bin/workflow.mjs` |
 | Local reservations and native exclusive timing | [leases-profiling](leases-profiling.md) | `lib/resource-leases.mjs`; `runtime/span_profiler.gd` |
 | Parameter tuning and nested profiling | [tuning-profiling](tuning-profiling.md) | `lib/parameter-tuning.mjs`; `lib/span-profiler.mjs` |
+| Repeatable benchmark runner | [benchmark-suite](benchmark-suite.md) | `bin/benchmark.mjs`; `lib/benchmark-suite.mjs` |
 | Performance budgets | [regression](regression.md) | `bin/regression.mjs`; `bin/routing-gate.mjs` |
 | Causal simulation diagnostics | [event-trace](event-trace.md) | `lib/event-trace.mjs` |
 | Replay divergence and tool adoption locks | [replay-tool-lock](replay-tool-lock.md) | `lib/replay-diff.mjs`; `bin/tool-lock.mjs` |

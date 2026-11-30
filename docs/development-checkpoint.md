@@ -15,3 +15,5 @@
 - Added native bounded integer resource ledger, atomic transactions, overflow guard and Variant restore. Local-ecology adoption profile now includes native ledger. Verify CI; next event/lease restore.
 
 - Native agenda and lease checkpoint/restore added, preserving overdue events, stable IDs, resource ownership and exact expiry replay. Adoption profile head 87574d848f8f7b5c6b77752f8fd626d800f22a55 passed both CI workflows. Verify final native ledger/restore CI. Next benchmark runner and executable adapter validation.
+
+- Added common benchmark runner and three existing workload adapters, deterministic validation, raw timings and regression-compatible reports. Verify CI. Next actual device benchmarks and consumer integration tests.

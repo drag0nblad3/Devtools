@@ -8,3 +8,5 @@ Compare equivalent reports with explicit case, workload, engine and configuratio
 The routing gate checks exact route cost and reproducible node expansion counts, cache hits and spatial candidates, not elapsed time. It uses synthetic fixtures with intentionally known expectations. Do not relax a threshold without investigating and documenting why. Timing budgets should be measured on representative hardware, not enforced from shared-runner wall-clock noise. Profile full scenarios separately; microbenchmarks are not a substitute for user experience.
 
 Rules example: [{"metric":"expanded","relative":0.05,"direction":"lower"},{"metric":"cost","direction":"equal","absolute":0.000001}]. Timing rules may use kind:"timing". No automatic baseline updates.
+
+Use the [repeatable benchmark runner](benchmark-suite.md) to generate compatible synthetic workload reports with warmups and deterministic hash validation.
