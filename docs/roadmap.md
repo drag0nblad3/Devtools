@@ -20,6 +20,7 @@ Planning review after the simulation/performance foundation. This is a proposal,
 - Procedural level/encounter generation: constraint-based room/graph layouts, connectivity/reachability, spawn spacing, solvability checks, seed-based scenario editing and content budgets. Compose existing geometry/terrain and navigation instead of replacing them.
 - Runtime asset lifecycle: priority prefetch, cancellation, bounded cache, loading screen/progress, warmup and fallback, with main-thread resource creation where required. Use native Godot loader features; do not duplicate its resource cache blindly.
 - Audio/presentation orchestration: voice limiting/priorities, spatial audio, music transitions, ducking, visual event routing, damage-number batching, haptic patterns. Compose existing audio/effect generators and pools.
+- Contextual tutorials: declarative objectives, observable event predicates, completion receipts, dismiss/replay and optional guidance; no hardcoded mechanics or automatic game-rule changes.
 - Debugging and designer inspection: generic in-game inspector for selected entities, permitted agent knowledge, goals/receipts, profiler timelines, field overlays, path visualization, seed controls and reproducible scenario export. Debug only, privileged information never fed to policies or enabled in release by default.
 
 ## Priority C: only with a demonstrated consumer need
@@ -41,3 +42,7 @@ Multiplayer (including replication, rollback and reconnect), localization, and a
 5. Adopt a narrow module in an explicitly approved real consumer, run its own tests, compare baseline and candidate, and record the lessons. Do not treat synthetic benchmarks as device evidence.
 
 Recommended scope: small independent modules with stable IDs, bounded work, documented units, explicit error receipts, no mandatory autoload, and verified clean staged adoption. No automatic installation, game-specific policy or duplicated engine authority. Prioritize by frequency of use, existing coverage, implementation risk and measured integration benefit. Keep existing simulation toolkit consolidated and maintained rather than endlessly growing the algorithm catalog.
+
+## Implementation progress
+
+The first gameplay foundation stage now includes native and portable save lifecycle, action transactions and effects; portable content registry/CLI and deterministic command regression; standalone gameplay-foundations profile and adapter guide. Latest standalone smoke and Toolkit passed at 1f9cde81c81ab7b98e56d1f88a2959f4b810ce65; full native validation pending at time of writing. These are reusable primitives, not a complete gameplay engine or a replacement for consumer rules. Next priority is mobile input/modal ownership and camera/action presentation, then broader scene-level testing. Remaining items above are planned, not implemented by this stage.
