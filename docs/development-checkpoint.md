@@ -18,3 +18,5 @@
 - Added named world-space noise channels and region classification reusing terrain noise; finite tagged site placement with footprint spatial hash, quotas, costs, obstacles, bounded checks. Verify Toolkit.
 
 - Added exact labelled occupancy rectangle partition, boundary walls, native detached box geometry and optional static collision. Real native raycast fixture, no visual quality claim. Verify CI.
+
+- Added versioned dependency-driven content pipeline with independent stage seeds, stage validation, hashes/receipts, output byte cap, and integrated procedural content portfolio example/CLI. Verify Toolkit.
