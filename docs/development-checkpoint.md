@@ -11,3 +11,5 @@
 - Verified 412ef8d672e5389ae222b93a3be6fba2e4b31afa both workflows, including cross-language pack and twelve profiles. Added opt-in dirty constraint propagation with full-sweep oracle and measured compatibility check fixture. Verify CI.
 
 - Added generation-safe native asset group handoff with required/optional assets, bounded fallback, cancellation and stale suppression, real resource fixture and runtime-services profile. Verify CI.
+
+- Added native presentation gain model with equal-power crossfades, independent overlapping duck tokens, continuous envelopes and stale transition receipts. Verify CI.

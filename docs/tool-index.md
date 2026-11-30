@@ -144,6 +144,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | LOD and IK | [runtime](runtime.md) | `runtime/assembly_lod.gd`; `runtime/motion_math.gd` |
 | Animation and feet | [animation](animation.md); [gait](gait.md) | `bin/animation.mjs`; `runtime/gait_planner.gd` |
 | Visual effects | [effects](effects.md) | `runtime/effect_pool.gd`; `runtime/spring_motion.gd` |
+| Audio crossfades and layered ducking | [audio-mix](audio-mix.md) | `runtime/audio_mix.gd` |
 | Bounded audio voice admission and priorities | [audio-voices](audio-voices.md) | `runtime/audio_voices.gd` |
 | Sound effects and ambience | [audio](audio.md); [ambient](ambient.md) | `bin/audio.mjs`; `bin/ambient.mjs` |
 | Native input routing and scene presentation | [integration-presentation](integration-presentation.md) | `runtime/input_router.gd`; `godot-lab/check_player_presentation.gd` |

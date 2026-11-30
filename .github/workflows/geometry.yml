@@ -315,6 +315,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_asset_handoff.gd 2>&1 | tee /tmp/asset-handoff.log
           grep -q DEVTOOLS_ASSET_HANDOFF_OK /tmp/asset-handoff.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/asset-handoff.log; then exit 1; fi
+      - name: Check audio transition and ducking
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_audio_mix.gd 2>&1 | tee /tmp/audio-mix.log
+          grep -q DEVTOOLS_AUDIO_MIX_OK /tmp/audio-mix.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/audio-mix.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
