@@ -53,6 +53,18 @@ func _run() -> void:
 	if release["events"].size() != 1 or release["events"][0]["kind"] != "cancel" or release["events"][0]["owner"] != "menu":
 		quit(1)
 		return
+	# An unexpected owner/hit-test change during a press must not leave a hold
+	# pending or produce an accidental tap on the next input.
+	router.route(_touch(2,Vector2.ONE,true),"",50)
+	var wrong: Dictionary = router.route(_touch(2,Vector2.ONE,false),"foreign",60)
+	if wrong["events"].size() != 1 or wrong["events"][0]["kind"] != "cancel" or not router.advance(1000).is_empty():
+		quit(1)
+		return
+	router.route(_touch(3,Vector2.ONE,true),"",1010)
+	var fresh: Dictionary = router.route(_touch(3,Vector2.ONE,false),"",1020)
+	if fresh["events"].size() != 1 or fresh["events"][0]["kind"] != "tap":
+		quit(1)
+		return
 	for size: Vector2 in [Vector2(360,780),Vector2(780,360)]:
 		var rect: Rect2 = Safe.safe_rect(size,Vector4(12,20,8,10))
 		if rect.position != Vector2(12,20) or rect.size != size-Vector2(20,30):

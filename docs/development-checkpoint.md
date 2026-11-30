@@ -15,3 +15,5 @@
 - Added native bounded Y-up orbit camera, spring smoothing, perspective framing and external collision clearance. Verify native CI.
 
 - Added native input event router, standalone player-presentation profile (ninth), actual Camera3D fixture, synthetic touch, modal, orientation and playback integration guide. Verify CI.
+
+- Hardened unexpected owner changes during active touch/mouse sequences; scene fixture checks no stuck hold and fresh tap after cancel. Native integration validation pending.

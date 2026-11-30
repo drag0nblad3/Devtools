@@ -71,14 +71,20 @@ func route(event: InputEvent, owner: String, now: float, logical_scale: Vector2 
 			if accept:
 				_tag(out,gestures.down(touch.index,touch.position*logical_scale,now))
 		else:
-			if _touches.get(touch.index,false) and allowed:
-				_tag(out,gestures.up(touch.index,touch.position*logical_scale,now))
+			if _touches.get(touch.index,false):
+				if allowed:
+					_tag(out,gestures.up(touch.index,touch.position*logical_scale,now))
+				else:
+					out.append_array(cancel(now))
 			_touches.erase(touch.index)
 		return {"handled":true,"events":out}
 	if event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
-		if _touches.get(drag.index,false) and allowed:
-			_tag(out,gestures.move(drag.index,drag.position*logical_scale,now))
+		if _touches.get(drag.index,false):
+			if allowed:
+				_tag(out,gestures.move(drag.index,drag.position*logical_scale,now))
+			else:
+				out.append_array(cancel(now))
 		return {"handled":true,"events":out}
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
@@ -86,12 +92,17 @@ func route(event: InputEvent, owner: String, now: float, logical_scale: Vector2 
 				_mouse = true
 				_tag(out,gestures.down(-1,event.position*logical_scale,now))
 		else:
-			if _mouse and allowed:
-				_tag(out,gestures.up(-1,event.position*logical_scale,now))
+			if _mouse:
+				if allowed:
+					_tag(out,gestures.up(-1,event.position*logical_scale,now))
+				else:
+					out.append_array(cancel(now))
 			_mouse = false
 		return {"handled":true,"events":out}
 	if event is InputEventMouseMotion and _mouse:
 		if allowed:
 			_tag(out,gestures.move(-1,event.position*logical_scale,now))
+		else:
+			out.append_array(cancel(now))
 		return {"handled":true,"events":out}
 	return {"handled":false,"events":out}

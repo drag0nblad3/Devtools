@@ -12,3 +12,5 @@ Use logical viewport coordinates consistently (scale input if necessary), and ap
 Commit rules first, then enqueue permitted presentation receipts. Queue finishes or skips must not commit new game actions or reveal hidden data. Clear queue and active tweens on scene exit. Consumer controls blocking/allowing additional commands during playback.
 
 The headless standalone scene fixture instantiates Camera3D, routes synthetic native events, verifies modal change cancellation and release suppression, validates logical portrait/landscape insets and exercises pause/skip with unchanged authoritative state. It does not prove OS touch delivery, real GUI hit testing, device notch mappings, visual quality or actual physics occlusion; test on a device and real scenes before adoption.
+
+Unexpected owner changes within an unchanged modal generation cancel accepted pointer sequences on move/release rather than leave a pending hold. Caller still owns actual GUI event routing; the adapter consumes pointer events it receives, including rejected ones.
