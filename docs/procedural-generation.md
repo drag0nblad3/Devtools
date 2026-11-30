@@ -48,3 +48,9 @@ Reference mode provides the portable offline authoring/generation libraries; exa
 - Device and consumer-specific profiling only after explicit adoption approval.
 
 No multiplayer, localization or accessibility-specific implementation. No generated proprietary content, game-specific rules or automatic game changes.
+
+## Continuation additions
+
+- Optional dirty propagation and bounded GenerationCache reduce repeated constraint work and stage regeneration. Preserve explicit versioning and compare against the full solver; measured counts in constraint-content.md.
+- Layered layout and ramp geometry are complementary: reserve explicit connections, realize a slope-limited deck only with chosen endpoints, cut actual openings and verify headroom/landing/traversal before claiming a complete multilevel layout.
+- Modular attachments plan typed socket alignment and conservative overlap/cost checks; native modular_realization builds parent-local pivots from a validated manifest. Add actual assets and consumer-specific animation/physics separately.

@@ -7,3 +7,5 @@ solveContent(spec,{seed,maxWork,maxNodes}) accepts value definitions (id, intege
 Tests include seeded adjacency/quota/cost combinations and an exhaustive tiny-instance oracle. Use consumer validation after generation; a feasible assignment is not necessarily fun or balanced.
 
 Optional propagation:"dirty" uses an incident-constraint worklist instead of repeated whole-problem sweeps. Both modes implement the same fixed-point domain reductions and weighted branching; full remains the default for reproducible existing workloads. A 240-variable local-chain fixture compares exact assignment and counted checks, and mixed cyclic/scoped problems compare both modes over 48 seeds. Work count is not wall-clock performance; global limits can still trigger wide rescans.
+
+Measured CI operation counts for the fixed 240-variable chain workload (seed 8): full sweep 505,976 compatibility checks; dirty worklist 3,660 checks, same assignment and 241 search nodes. More than 100x fewer counted checks for this deliberately local workload, not a general timing claim. Global constraints and small problems may show different crossover. Preserve the full solver as a reference.

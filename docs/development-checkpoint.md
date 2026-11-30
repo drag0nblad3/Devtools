@@ -1,29 +1,9 @@
 # Current development checkpoint
 
-- Branch devtools/runtime-planning, PR #3; main baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd. User requested substantially deeper general procedural content generation. Keep modules game-agnostic and optional. No multiplayer, localization or accessibility-specific tooling. No consumer changes/builds/releases or merge.
-- Verified both workflows at 86c49ca02d87267499f6374a19cddc6be8ef61fa (content/runtime services, eleven profiles, multi-component rollback). Verified both at 079fffaa6522215e34b38dadee97adf158b0cf9c (all individual procedural modules including parametric meshes).
-- Added independent addressed seeds, exact finite-domain constraints with quotas/costs, rotated socket tiles, overlapping exemplar patterns, hierarchical grammars, exact weighted integer budget allocation, typed parametric recipes, candidate portfolio curation and versioned generation pipeline. Spatial tools: room/corridor realization and footprint audits, generic rule-state reachability, organic layouts, named continuous environmental fields, tagged footprint placement, exact occupancy partitions and native static box geometry.
-- Evidence: exhaustive small constraint/budget oracles; 100 realized room seeds, 50 organic seeds, 50 parametric mesh recipes x 3 LODs, deterministic portfolio replay and real native floor/wall raycast. No claim of visual quality, device timing, universal balance, or arbitrary game solvability.
-- Added twelfth procedural-generation profile and cross-language exported portfolio-to-Godot parity/collision fixture. First packaging failed because the tool-bundle planner disallows example/CLI paths. Fixed by retaining library/runtime roots only at ab08c2ef5296e377e467cd6241dc5aa287088aa9; examples/CLI remain checkout tools. Both workflows pending at checkpoint creation. Verify actual latest head before further work.
-- Next: resolve final integration tests, benchmark and improve scalable constraint propagation, then deepen multi-level and organic spatial layouts, constructive modular assets, semantic trait/mission graphs, procedural ecosystem distributions, incremental regeneration/cache and visual review. Continue earlier roadmap: asset scene handoff, audio transitions/ducking, visual designer inspection, integrated consumer testing only with approval.
-- History: development-history.md; selection and usage: procedural-generation.md; broader scope: roadmap.md.
-
-- Verified 412ef8d672e5389ae222b93a3be6fba2e4b31afa both workflows, including cross-language pack and twelve profiles. Added opt-in dirty constraint propagation with full-sweep oracle and measured compatibility check fixture. Verify CI.
-
-- Added generation-safe native asset group handoff with required/optional assets, bounded fallback, cancellation and stale suppression, real resource fixture and runtime-services profile. Verify CI.
-
-- Added native presentation gain model with equal-power crossfades, independent overlapping duck tokens, continuous envelopes and stale transition receipts. Verify CI.
-
-- Added layered procedural room layouts with independently seeded planes, aligned unique connector reservations and directed reachability audit. 20 three-layer seed fixtures; physical connectors remain consumer work. Verify CI.
-
-- Added native straight inclined deck with exact top endpoints, max-slope check and aligned mesh/static collision; native ray fixture and procedural adoption profile. No automated floor cuts or traversability claim. Verify CI.
-
-- Added debug-only explicit batched line/point overlay with bounded validated snapshots, stale revision rejection and native mesh fixture. Runtime-services profile includes it; no full inspector UI or visual-quality claim. Verify CI.
-
-- Added bounded in-memory GenerationCache for explicit pipeline stage reuse with version/config/seed/dependency input keys, detached revalidation, selective invalidation and parity tests. Verify CI.
-
-- Added 3D typed socket attachment assembly planner, explicit parent-first requests, quarter twists, deterministic candidate selection, budget and conservative collision checks. Verify Toolkit.
-
-- Fixed native debug overlay fixture failure: ImmediateMesh does not expose surface_get_array_len; track submitted vertex count and inspect actual surface count. Verify CI.
-
-- Added native parent-local modular pivot realization with explicit rigid-frame validation, standalone fixture and cross-language generated manifest integration. Verify CI.
+- Branch devtools/runtime-planning, PR #3; main baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd. User wants overall continued development and deeper procedural content generation. Keep tools optional, game-agnostic and consumer-rule-driven. No multiplayer, localization, accessibility-specific tooling, consumer modifications, builds/releases or merge.
+- Verified both workflows at 412ef8d672e5389ae222b93a3be6fba2e4b31afa (all twelve profiles and cross-language procedural pack). Verified both at debc4722da9bfb9b05332f25bb710401930dd35f (dirty constraint worklist, asset handoff, audio mix, layered layout, ramp geometry).
+- Constraint worklist opt-in preserves original full-sweep default. At e71e899ec485fd5fcb49d5df497d1399ef31a54d, exact assignment parity, 240-variable chain workload 505976 -> 3660 compatibility checks, 241 nodes, 48 mixed scoped/cyclic seed comparisons, all 448 Toolkit tests passed. This is operation count, not elapsed time or mobile speed.
+- New runtime services: generation-safe asset group handoff with required/optional/fallback semantics and stale drain; audio equal-power crossfade/duck tokens. Both full CI passed. Debug overlay batches explicit permitted line/point snapshots, disabled release; initial native error was nonexistent ImmediateMesh.surface_get_array_len, fixed at 616fc8347e2284c96e4210c3df42dac96c14599a (Toolkit passed, final native pending).
+- Procedural additions: 20 three-layer seeded layouts and aligned connector reservations (not physical openings), native straight slope-limited deck (real raycasts passed), selective pipeline LRU cache and typed modular socket assembly (Toolkit passed). Native modular pivot realization + cross-language hierarchy fixture at 0ff3b241c4f7195d0474cd51e454d823672d6233; latest full CI pending. Twelve profiles remain; procedural and runtime-services expanded.
+- Next verify actual head and latest native/portable CI; deepen layered geometry with explicit landing/opening/headroom audit, semantic dependency/mission and ecology generation, procedural materials, visual galleries and actual designer inspection UI. Explore real integrated use only with consumer approval. Avoid unmeasured optimizations and unnecessary engine duplication.
+- History: development-history.md; procedural guide: procedural-generation.md; runtime guide: integration-content-services.md.
