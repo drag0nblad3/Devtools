@@ -32,3 +32,20 @@ test("capacity and incomplete pair query never silently publish invalid updates"
  const q=new PersistentBroadphase();for(const id of ["a","b","c"])q.put(id,[0,0,0],[1,1,1]);
  assert.equal(q.pairs({maxChecks:1}).status,"budget");
 });
+
+test("cached forward ordering survives reindex, neighbor changes, removal and budget truncation",()=>{
+ const p=new PersistentBroadphase({margin:0,cellSize:2});
+ for(const id of ["z","c","a","b"])assert.equal(p.put(id,[0,0,0],[1,1,1]).status,"updated");
+ const all=[["a","b"],["a","c"],["a","z"],["b","c"],["b","z"],["c","z"]];
+ assert.deepEqual(p.pairs().pairs,all);
+ assert.deepEqual(p.pairs({maxChecks:3}).pairs,all.slice(0,3));
+ assert.deepEqual(p.pairs({maxPairs:2}).pairs,all.slice(0,2));
+ p.put("c",[.25,0,0],[1.25,1,1]);
+ assert.deepEqual(p.pairs().pairs,all);
+ p.put("b",[10,0,0],[11,1,1]);
+ assert.deepEqual(p.pairs().pairs,[["a","c"],["a","z"],["c","z"]]);
+ p.remove("a");p.put("aa",[0,0,0],[1,1,1]);
+ assert.deepEqual(p.pairs().pairs,[["aa","c"],["aa","z"],["c","z"]]);
+ p.put("b",[0,0,0],[1,1,1]);
+ assert.deepEqual(p.pairs().pairs,[["aa","b"],["aa","c"],["aa","z"],["b","c"],["b","z"],["c","z"]]);
+});

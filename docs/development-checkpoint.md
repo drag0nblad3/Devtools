@@ -31,3 +31,5 @@
 - Added CI crossover report (eight cases, five repetitions, raw artifact plus compact log). Correctness required; no timing gates. Verify CI including all seven standalone profiles and clock restoration.
 
 - All seven standalone adoption profiles passed both CI workflows at 3dad506313e7b68ef10185a9a58104a928661a1d. Added native serial/1/2/4-worker crossover fixture, nine cases, exact output parity, raw timing logs/artifact. Verify newest full CI. Timing informational only.
+
+- CI crossover at 865cd7ad7487ecdec1a0ea85013ac9510177f5c9 passed: sparse won at 1 source only, persistent broadphase slower than sweep at all 4 motion settings despite fewer checks. Optimized persistent forward adjacency ordering and unchanged neighbor reuse; tests preserve exact ordered budget prefix. Remeasure latest CI; do not claim speedup across different runners.
