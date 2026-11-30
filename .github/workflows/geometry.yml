@@ -162,6 +162,9 @@ jobs:
           godot --headless --path godot-lab -s check_needs.gd 2>&1 | tee /tmp/needs.log
           grep -q DEVTOOLS_NEEDS_OK /tmp/needs.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/needs.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_event_leases.gd 2>&1 | tee /tmp/event-leases.log
+          grep -q DEVTOOLS_EVENT_LEASES_OK /tmp/event-leases.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/event-leases.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

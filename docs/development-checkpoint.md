@@ -77,3 +77,5 @@ Stage: prior head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 toolkit passed but na
 Stage: native individual continuous need meters and checkpoint/atomic update test added. Verify full CI including behavior-tree fixture fix, resource claims and native profiler. Next compatibility audits and developer diagnostics. No consumer changes.
 
 Stage: added sampled replay divergence, bounded path diff, read-only source/consumer lock audit, tests and CLI. Toolkit head 87ef3e65da92c628a54f19b41979cf30fa9b949b passed. Verify newest full CI. No consumer changes.
+
+Stage: corrected tree fixture head 87ef3e65da92c628a54f19b41979cf30fa9b949b and native needs head 5fa2cac9083b5721d5c9e541604dc88b188c7ab5 passed both CI workflows, including native profiler and individual learning. Added native indexed event agenda and exclusive local resource leases with bounded expiry and native tests. Verify latest full CI including diagnostics/locks. No consumer changes. Next: library consolidation, native resource ledger, benchmark runner and targeted adoption guides.

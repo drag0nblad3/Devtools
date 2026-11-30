@@ -328,3 +328,7 @@ Godot continuous meters, urgency hysteresis, atomic endpoint effects and Variant
 ## Reproducibility and tool adoption diagnostics
 
 First replay divergence, bounded state comparisons and revision-pinned read-only dependency locks. See [replay and tool locks](docs/replay-tool-lock.md).
+
+## Native delayed events and local reservations
+
+Indexed native event queue and atomic exclusive resource claims with bounded expiry. See [native event leases](docs/native-event-leases.md).
