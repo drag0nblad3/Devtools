@@ -19,3 +19,5 @@
 - Hardened unexpected owner changes during active touch/mouse sequences; scene fixture checks no stuck hold and fresh tap after cancel. Native integration validation pending.
 
 - Added manifest-driven project-neutral scene regression CLI, strict native error checking, isolated Linux user directories and failure log retention. Example executes four native presentation scripts. Verify CI.
+
+- Added camera clearance helper using existing physics sphere cast; real obstacle, exclusion and initial-overlap tests in standalone presentation fixture. No automatic camera collision policy. Verify CI.

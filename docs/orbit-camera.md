@@ -5,3 +5,5 @@ orbit_camera.gd is a Y-up perspective orbit/pan/zoom/focus model with bounds, pi
 Test verifies shortest yaw wrap, smoothing subdivision, focus bounds, external clearance and narrow-aspect framing. It does not verify touch ergonomics or live scene occlusion.
 
     godot --headless --path godot-lab -s check_orbit_camera.gd
+
+Optional collision_pose(space,radius,padding,mask,exclude) reuses physics_queries.gd sphere_cast. Call on the main thread during synchronized physics; returns clear/blocked with pose and clearance, or overlap/invalid without a pose. It retracts along the desired ray and does not alter zoom. Consumer chooses mask, exclusions and sphere radius (near-plane protection depends on projection); no automatic obstacle fading or smoothing of the obstruction response. Actual obstacle, exclusion and starting-overlap checks run in the player-presentation fixture.

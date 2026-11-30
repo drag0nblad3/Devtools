@@ -1,6 +1,7 @@
 extends RefCounted
 ## World-space Y-up camera target. Scene collision remains caller authority.
 const Spring = preload("res://runtime/spring_motion.gd")
+const Queries = preload("res://runtime/physics_queries.gd")
 var _bounds: AABB
 var _minimum: float = 1.0
 var _maximum: float = 100.0
@@ -112,3 +113,19 @@ func apply_to(camera: Camera3D, clearance: float = -1.0) -> bool:
 	camera.global_position = p["position"]
 	camera.look_at(p["focus"],Vector3.UP)
 	return true
+
+## Run from synchronized main-thread physics. No camera movement on overlap.
+func collision_pose(space: PhysicsDirectSpaceState3D, radius: float = 0.2, padding: float = 0.05, mask: int = 1, exclude: Array[RID] = []) -> Dictionary:
+	var desired: Dictionary = pose()
+	if desired.is_empty() or not is_finite(padding) or padding < 0.0:
+		return {"status":"invalid"}
+	var motion: Vector3 = desired["position"]-desired["focus"]
+	var hit: Dictionary = Queries.sphere_cast(space,desired["focus"],motion,radius,mask,exclude)
+	if hit["status"] == "invalid" or hit["status"] == "overlap":
+		return {"status":hit["status"]}
+	var clearance: float = desired["distance"]
+	if hit["status"] == "blocked":
+		clearance = clearance*float(hit["safe_fraction"])-padding
+	if clearance <= 0.001:
+		return {"status":"overlap"}
+	return {"status":hit["status"],"pose":pose(clearance),"clearance":clearance}

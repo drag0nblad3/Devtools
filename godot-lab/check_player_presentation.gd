@@ -17,6 +17,17 @@ func _drag(index: int, position: Vector2) -> InputEventScreenDrag:
 	e.position = position
 	return e
 
+func _box(parent: Node3D, at: Vector3, size: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+	parent.add_child(body)
+	body.position = at
+	return body
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -82,6 +93,26 @@ func _run() -> void:
 	if skipped["status"] != "complete" or authoritative != committed:
 		quit(1)
 		return
+	# Check actual obstruction using the same physics query already used by
+	# movement tools. Collision does not change requested camera zoom.
+	var world := Node3D.new()
+	root.add_child(world)
+	camera_model.configure(bounds,Vector3.ZERO,0.0,0.0,10.0,1.0,20.0,-0.1,1.5)
+	var obstacle := _box(world,Vector3(0,0,5),Vector3(2,2,1))
+	await physics_frame
+	await physics_frame
+	var space := world.get_world_3d().direct_space_state
+	var blocked: Dictionary = camera_model.collision_pose(space,0.2,0.05)
+	var excluded: Array[RID] = [obstacle.get_rid()]
+	var clear: Dictionary = camera_model.collision_pose(space,0.2,0.05,1,excluded)
+	camera_model.focus_on(Vector3(0,0,5))
+	camera_model.snap()
+	var overlap: Dictionary = camera_model.collision_pose(space,0.2,0.05)
+	world.free()
 	camera.free()
-	print("DEVTOOLS_PLAYER_PRESENTATION_OK modal=verified camera=verified orientations=2")
+	if blocked["status"] != "blocked" or absf(blocked["clearance"]-4.25) > 0.15 or blocked["pose"]["desired_distance"] != 10.0 or clear["status"] != "clear" or clear["clearance"] != 10.0 or overlap["status"] != "overlap":
+		push_error("camera collision clearance mismatch")
+		quit(1)
+		return
+	print("DEVTOOLS_PLAYER_PRESENTATION_OK modal=verified camera=verified orientations=2 collision=verified")
 	quit(0)
