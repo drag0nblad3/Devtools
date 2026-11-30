@@ -1,5 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
+import {classifyVisibility} from "../lib/visibility-bounds.mjs";
+import {RevisionCache} from "../lib/revision-cache.mjs";
 import {voxelSurface} from "../lib/voxel-surface.mjs";
 import {groundwaterStep} from "../lib/groundwater-exchange.mjs";
 import {trophicStep} from "../lib/trophic-transfer.mjs";
@@ -74,4 +76,25 @@ test("geological solids can feed chunk meshes and excavation invalidation",()=>{
  const mesh=voxelSurface({origin:[0,0,0],size:[4,4,4],sample});
  assert.equal(mesh.status,"complete");assert.ok(mesh.quads>16);
  assert.equal(dirtyChunks({changes:[[[1,1,1],[2,1,1]]],chunkSize:2,halo:1}).chunks.length,8);
+});
+
+test("frustum bounds agree with corner oracle and leave pending objects unclassified",()=>{
+ const planes=[{normal:[1,1,0],offset:0},{normal:[-1,0,0],offset:3},{normal:[0,-1,0],offset:2}];
+ const objects=Array.from({length:100},(_,i)=>({id:String(i),min:[i%10-5,Math.floor(i/10)-5,0],max:[i%10-4,Math.floor(i/10)-4,1]}));
+ const r=classifyVisibility({planes,objects});
+ for(const o of objects){
+  const corners=[];for(const x of [o.min[0],o.max[0]])for(const y of [o.min[1],o.max[1]])for(const z of [o.min[2],o.max[2]])corners.push([x,y,z]);
+  const side=(p,c)=>p.normal.reduce((s,v,k)=>s+v*c[k],p.offset);
+  const outside=planes.some(p=>corners.every(c=>side(p,c)<0)),inside=planes.every(p=>corners.every(c=>side(p,c)>=0));
+  assert.equal(r.outside.includes(o.id),outside);assert.equal(r.inside.includes(o.id),inside);
+ }
+ const stopped=classifyVisibility({planes,objects,maxChecks:0});assert.equal(stopped.pending.length,100);assert.equal(stopped.visible.length,0);
+});
+test("weighted LRU refuses stale revisions and reports evictions for caller disposal",()=>{
+ const c=new RevisionCache({capacity:5});
+ c.put("a","1","old",2);c.put("b","1","b",2);assert.equal(c.get("a","2").hit,false);assert.equal(c.get("a","1").value,"old");
+ const r=c.put("c","1","c",3);assert.deepEqual(r.evicted.map(x=>x.key),["b"]);assert.equal(c.used,5);
+ assert.equal(c.put("a","2","huge",6).stored,false);assert.equal(c.get("a","1").hit,true);
+ assert.equal(c.put("a","2","new",2).evicted[0].value,"old");assert.equal(c.get("a","1").hit,false);
+ assert.equal(c.invalidate("a").value,"new");assert.equal(c.used,3);
 });
