@@ -27,3 +27,5 @@
 - Added cross-language two-floor opening + staircase physical integration (portable/native partition parity, clear with opening and blocked without), and actual gallery CLI smoke. Verify CI.
 
 - Added integrated semantic/ecology authoring pipeline fixture, ten seeds, conserved ledger transfers and explicitly scoped individual observations. Verify Toolkit.
+
+- Added mutable integer weighted Fenwick index and opt-in indexed habitat selection; exact linear-draw parity and eight seeded 400-site/600-unit operation-count fixtures. Verify Toolkit.
