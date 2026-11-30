@@ -11,3 +11,5 @@
 - Verified 6e81f1d5df4352d8fa3f6eb3aeced9e1c8afcb5a full CI passed. Added native/portable atomic recipe execution using existing ledger, gross ingredient and output capacity checks. Verify CI.
 
 - Added portable/native unique-instance loadout with tag constraints, atomic swaps, revisions and restore. Consumer owns actual inventory ownership. Verify CI.
+
+- Added native/portable prerequisite DAGs and bounded seeded reward selection; no automatic currency/XP/grants. Verify CI.

@@ -256,6 +256,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_equipment_slots.gd 2>&1 | tee /tmp/equipment-slots.log
           grep -q DEVTOOLS_EQUIPMENT_SLOTS_OK /tmp/equipment-slots.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/equipment-slots.log; then exit 1; fi
+      - name: Check progression and reward pools
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_progression_rewards.gd 2>&1 | tee /tmp/progression-rewards.log
+          grep -q DEVTOOLS_PROGRESSION_REWARDS_OK /tmp/progression-rewards.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/progression-rewards.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
