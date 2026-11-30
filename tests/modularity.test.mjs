@@ -1,0 +1,61 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {fileURLToPath,pathToFileURL} from "node:url";import {mkdtempSync,rmSync} from "node:fs";import {join} from "node:path";import {tmpdir} from "node:os";
+import {planToolBundle} from "../lib/tool-bundle.mjs";import {createPack,verifyPack} from "../lib/pack.mjs";
+import {Random as OldRandom,fingerprint as oldFingerprint} from "../lib/simulation.mjs";import {Random} from "../lib/random.mjs";import {fingerprint} from "../lib/state-fingerprint.mjs";
+import {sealCheckpoint as oldSeal,openCheckpoint as oldOpen} from "../lib/checkpoint.mjs";import {sealCheckpoint,openCheckpoint} from "../lib/checkpoint-format.mjs";
+const root=fileURLToPath(new URL("../",import.meta.url));
+test("legacy primitive exports remain identical, no forked implementation",()=>{
+ assert.equal(OldRandom,Random);assert.equal(oldFingerprint,fingerprint);assert.equal(oldSeal,sealCheckpoint);assert.equal(oldOpen,openCheckpoint);
+ const rng=new Random(1);assert.equal(rng.nextUint(),1015568748);
+ assert.equal(fingerprint({b:2,a:1}),fingerprint({a:1,b:2}));
+ assert.deepEqual(openCheckpoint(oldSeal("x",1,{a:3}),"x",1),{a:3})
+});
+test("selected leaf tools have explicit minimal dependency closures",()=>{
+ const contracts={
+  "lib/population-process.mjs":[],
+  "lib/local-offers.mjs":[],
+  "lib/drainage.mjs":[],
+  "lib/depression-fill.mjs":[],
+  "lib/flow-accumulation.mjs":[],
+  "lib/thermal-erosion.mjs":[],
+  "lib/claim-verification.mjs":[],
+  "godot-lab/runtime/flow_accumulation.gd":[],
+  "lib/flow-accumulation.mjs":[],
+  "lib/thermal-erosion.mjs":[],
+  "lib/weighted-tree.mjs":[],
+  "godot-lab/runtime/social_memory.gd":[],
+  "lib/social-memory.mjs":["lib/checkpoint-format.mjs","lib/state-fingerprint.mjs"],
+  "lib/generation-seeds.mjs":["lib/random.mjs","lib/state-fingerprint.mjs"]
+ };
+ for(const [entry,deps] of Object.entries(contracts)){
+  const plan=planToolBundle(root,[entry]);assert.deepEqual(plan.files.map(x=>x.source).sort(),[entry,...deps].sort(),entry);assert.deepEqual(plan.external,[],entry)
+ }
+});
+test("social memory and population kernel run in a minimal isolated staged pack",async()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-modular-")),dest=join(temp,"bundle");
+ try{
+  const plan=planToolBundle(root,["lib/social-memory.mjs","lib/population-process.mjs","lib/random.mjs"]);
+  assert.equal(plan.files.length,5);createPack(root,plan.recipe,dest);assert.equal(verifyPack(dest).files,5);
+  const {SocialMemory}=await import(pathToFileURL(join(dest,"lib/social-memory.mjs")).href);
+  const {populationStep}=await import(pathToFileURL(join(dest,"lib/population-process.mjs")).href);
+  const {Random:StagedRandom}=await import(pathToFileURL(join(dest,"lib/random.mjs")).href);
+  const m=new SocialMemory();assert.equal(m.verify("a","x",1,0,2).trust,.75);
+  assert.equal(populationStep({groups:[{id:"a",count:1,capacity:2,births:1}],transitions:[]},new StagedRandom(1)).after,2)
+ }finally{rmSync(temp,{recursive:true,force:true})}
+});
+
+test("independent terrain and verification leaf bundles run without the toolkit checkout",async()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-leaves-"));
+ try{
+  const cases=[
+   ["lib/flow-accumulation.mjs",m=>assert.equal(m.accumulateFlow({receiver:[1,-1]}).totalHeld,2)],
+   ["lib/thermal-erosion.mjs",m=>assert.deepEqual(m.thermalErosion({width:2,height:1,elevation:[3,1],talus:0,rate:.5}).elevation,[2,2])],
+   ["lib/claim-verification.mjs",m=>{const x=new m.ClaimVerification();const a=x.track({sender:"p",claim:"a",context:"c",key:"k",value:1,observedAt:0});assert.equal(x.resolve(a.token,1).status,"verified")}]
+  ];
+  for(const [i,[entry,verify]] of cases.entries()){
+   const dest=join(temp,String(i)),plan=planToolBundle(root,[entry]);
+   assert.equal(plan.files.length,1);createPack(root,plan.recipe,dest);assert.equal(verifyPack(dest).files,1);
+   verify(await import(pathToFileURL(join(dest,entry)).href))
+  }
+ }finally{rmSync(temp,{recursive:true,force:true})}
+});

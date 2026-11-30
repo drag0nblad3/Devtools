@@ -1,0 +1,7 @@
+# Exemplar-based and organic procedural layouts
+
+learnPatterns extracts overlapping square patterns (2–4 symbols per side) from a provided categorical example, optionally wraps example edges and augments by quarter turns. Catalog counts bias search order. synthesizePatterns assigns overlapping windows via the exact content solver; compatibility enforces equality of shared symbols and pins constrain all windows covering a fixed output cell. Output windows all belong to the learned catalog, but global structure or connectivity is not guaranteed. Caps: 256 patterns and 512 window anchors. No image learning, neural inference or uniform sample guarantee. Contradictions and exhausted work are explicit. Use consumer-owned example symbols; no copyrighted assets included.
+
+organicLayout provides a separate cellular-automata binary floor generator with seeded density, neighbor thresholds, iteration count, minimum island area, and explicit preserve/largest/connect connectivity policy. Borders stay closed. Connect joins island representatives by Manhattan tunnels; largest discards all but the largest retained component. No optimal tunneling, erosion, dynamic fluid, guarantee of footprint clearance or aesthetic assessment. Empty and component-budget outcomes are explicit. Use occupancy regions for floor/wall boxes and independent traversal validation for actual movement.
+
+Tests check learned local patterns and pinned contradictions, plus 50 organic seeds for connected layouts, closed boundaries and reproducibility.

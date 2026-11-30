@@ -1,0 +1,7 @@
+# Bounded memory behavior trees
+
+BehaviorTree is a portable, declarative tree with sequence, selector, condition and action nodes. Each node has a unique ID; the constructor rejects cycles, shared children, missing or unreachable nodes. Traversal is iterative and bounded by explicit work units (node visits and result propagation). Conditions must return booleans and use permitted local observations. Action leaves return unique proposals and wait for an external execution receipt; success/failure is never inferred. A failed child causes selector fallback or sequence failure as appropriate. Terminal results remain stable until reset. Cancel a pending receipt with its token to restart and reject stale acknowledgements.
+
+This is a **memory** tree, not a reactive behavior tree: previously passed conditions are not automatically rechecked while an action is outstanding. Consumer must cancel or otherwise handle interrupted actions, revalidate actual legality and choose when to restart. There are no automatic parallel nodes, arbitrary callbacks in tree data, scene mutations, timers, or serialization of runtime traversal state. A condition callback must be trusted, bounded and side-effect-free. Use the existing state machine for explicit state transitions or LocalAgent for fact planning; a behavior tree can implement an individual policy without exposing global knowledge.
+
+    node --test tests/behavior-tree.test.mjs

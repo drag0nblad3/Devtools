@@ -1,0 +1,5 @@
+# Modular socket tile layouts
+
+solveTiles wraps the exact bounded content solver with 2D orthogonal adjacency, clockwise tile rotations, directional sockets, optional symmetric explicit socket compatibility pairs (otherwise equality), holes, boundary socket, fixed base/rotation pins and global/scoped quotas/costs. Output uses stable integer cell IDs, base tile ID, quarter-turn and rotated sockets; geometry and collision belong to consumer. Rotations are distinct candidates even if sockets are symmetric; account for orientation count in weights if desired. No implicit semantics for sockets (e.g. open/wall); matching alone does not ensure connectivity. Grid capped at 512 cells and 256 variants; decompose larger content into regions with agreed boundary sockets. Shared relation arrays compiled once per solver call. Work/node exhaustion returns no claimed solution. This is constraint-based modular generation, not an overlapping-example WFC implementation.
+
+Tests validate pins, holes, boundaries, rotations, quotas and every adjacency in seeded layouts. Use topology/reachability or realized geometry validation for connectivity. 

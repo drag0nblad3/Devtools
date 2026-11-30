@@ -1,0 +1,35 @@
+[
+  {
+    "type": "material",
+    "fields": {
+      "mass": {
+        "type": "number",
+        "min": 0
+      },
+      "tags": {
+        "type": "list",
+        "items": {
+          "type": "id"
+        },
+        "required": false
+      }
+    }
+  },
+  {
+    "type": "transformation",
+    "fields": {
+      "inputs": {
+        "type": "refs",
+        "target": "material"
+      },
+      "output": {
+        "type": "ref",
+        "target": "material"
+      },
+      "cost": {
+        "type": "integer",
+        "min": 1
+      }
+    }
+  }
+]

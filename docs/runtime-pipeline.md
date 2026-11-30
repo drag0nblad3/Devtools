@@ -1,0 +1,7 @@
+# End-to-end native simulation pipeline fixture
+
+check_runtime_pipeline.gd composes the existing native AgentClock, EntityTable, NumericWorkerPool and PositionSnapshots. The headless fixture creates 1,000 numeric entities, staggers 250 local decision callbacks per tick, partitions a simple integration kernel into four independent jobs across three persistent threads, and gathers all results before publication. Every result is checked against the serial analytic oracle at each of 12 ticks. Results are written to stable indices regardless of thread completion order, committed in a revision-checked atomic batch, then published as a complete presentation snapshot. Interpolation is checked against the expected half-tick location. Expected totals: 48 worker jobs, 12,000 integrated entity steps and 3,000 callbacks.
+
+This demonstrates composition, not an actual game or physically accurate simulation. The test waits at a phase barrier for correctness; a real renderer should continue displaying the last published snapshot while a worker phase is pending, and must keep scene changes on its main thread. Job kernels must be pure, bounded and free of shared mutable state. Real game actions, collision authority, AI knowledge filtering, stale result policy and fixed-step timing are owned by the consumer. Measure frame-time impact with an actual workload and target device. No speedup claimed.
+
+    godot --headless --path godot-lab -s check_runtime_pipeline.gd

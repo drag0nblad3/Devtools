@@ -1,0 +1,5 @@
+# Composed semantic and ecology authoring fixture
+
+examples/semantic-ecology.mjs connects independent versioned generation stages: world fields, shared-capacity initial stocks, parametric individual attributes, constrained directional ties, exact compatible resource allocations and an atomic conserved ledger transfer, per-individual observation projections, and a capability-dependent objective network. Ten deterministic seed tests validate all stage outputs, conservation of 48 stock units, individual allocations, incident-only relationship observations, objective order and pipeline replay.
+
+This is a synthetic offline content fixture, not a biological ecosystem or live autonomous-agent simulation. The complete pack is designer/authority data. Consumers should send only the explicit permitted observation projection to each agent (and apply normal perception/delivery rules); do not copy the full tie graph or ledger into their policy inputs. Parameters and relationships have no inferred game effects. Real ecology/agent dynamics, actual task legality and scenario balance must be validated by consumers using existing simulation tools.

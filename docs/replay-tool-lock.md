@@ -1,0 +1,9 @@
+# Reproducibility and adoption diagnostics
+
+firstReplayDivergence compares strictly increasing step/hash samples, reporting the first sampled divergence, misaligned steps or unequal trace lengths without implying the intervening ticks were identical. inspectReplayState validates JSON using the existing fingerprint and provides bounded path-level differences, with RFC 6901 path escaping and distinction between absent and null. Traversal limits return budget; no equality claim from incomplete comparisons. Default output omits leaf values; opt-in scalar previews truncate strings but may still contain sensitive data. Keep diagnostics local and restrict snapshots to relevant state. diffState itself assumes trusted JSON; use inspectReplayState for validation. Fingerprint validation and immediate key enumeration still scan data, not a guaranteed time budget. No arbitrary game source or private saves are copied into DevTools.
+
+tool-lock creates an integrity-checked manifest of the selected tool dependency closure (paths, hashes, byte lengths, external imports and caller-supplied full commit SHA). Audit reports revision mismatch, source dependency/byte changes and optional destination differences. It is read-only and never overwrites a consumer. The revision label is provided by the caller: verify it against git before creating or auditing a lock. Literal dependency scanning remains heuristic; supply additional roots for dynamic references. Missing referenced source files may cause an explicit error rather than a report. Hashes detect drift, not malicious re-signing. Destination comparison covers the current closure, not obsolete unrelated files; remove old files only after consumer review.
+
+    node bin/tool-lock.mjs create . FULL_COMMIT_SHA lib/local-agent.mjs > /tmp/devtools-lock.json
+    node bin/tool-lock.mjs audit . FULL_COMMIT_SHA /tmp/devtools-lock.json ../SomeGame
+    node --test tests/replay-diff.test.mjs tests/tool-lock.test.mjs

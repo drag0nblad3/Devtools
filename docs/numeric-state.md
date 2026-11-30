@@ -1,0 +1,8 @@
+# Numeric patches and presentation snapshots
+
+numericPatch compares equal-length finite Float64 buffers, encoding adjacent changed runs as Uint32 starts/lengths and Float64 values, with base/target revisions. Signed zero is preserved. applyNumericPatch validates every run and value before writing, rejects stale bases, and handles aliased input values. It is lossless and structured-clone compatible, not a network serialization or compressed save format. Comparing scans the whole buffer; consumers that already track dirty IDs should use ChangeJournal instead. The 100,000-value regression changes four values: packed delta arrays use 56 bytes versus 800,000 bytes for the full numeric array, excluding metadata, temporary allocations and transport overhead. Dense edits can be larger than a full copy; select snapshot fallback based on actual payload size or run limit. No authentication or concurrency control beyond revisions.
+
+runtime/position_snapshots.gd bridges two complete, monotonic simulation tick snapshots to presentation. Match stable positive IDs, not row indices; interpolate positions by explicit clamped alpha, show spawned entities immediately and omit removed entities. Invalid or duplicate IDs reject the entire publication. Does not interpolate rotation, extrapolate, create nodes, apply physics, or define real-time scheduling; the consumer owns fixed-step timing, teleport handling and rendering. Publish on main thread from a completed authoritative tick, not partially calculated worker state. Clear on timeline reset.
+
+    node --test tests/numeric-patches.test.mjs
+    godot --headless --path godot-lab -s check_position_snapshots.gd

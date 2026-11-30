@@ -1,192 +1,38 @@
-# Devtools
+# DevTools
 
-Reusable, agent-first Godot 4.5 tooling for Android-oriented 3D games. The first adapters support Frostgame, BtechMobile and Sporelike. No game code, assets, signing credentials or rulebook text is bundled.
+Reusable game-development tooling: Node.js reference algorithms, Godot 4.5 runtime components, asset generation and validation. Designed for Android-oriented 3D games and independent simulation agents. No consumer game code, proprietary assets, rulebook text or signing credentials are bundled.
+
+## Start here
+
+| Goal | Guide |
+|---|---|
+| Find a reusable module | [Grouped tool index](docs/tool-index.md) |
+| Choose between overlapping algorithms | [Choosing tools](docs/choosing-tools.md) |
+| Adopt modules into an existing game | [Practical integration guide](docs/integration-guide.md), [executable profiles](docs/adoption-profiles.md) |
+| Efficient AI-assisted development | [Efficient development](docs/efficient-development.md) |
+| Validate graphics and performance | [3D workflow](docs/3d-workflow.md), [performance lab](docs/performance-lab.md) |
+| Review future toolkit priorities | [Broader roadmap](docs/roadmap.md) |
+| Continue toolkit development | [Current checkpoint](docs/development-checkpoint.md) |
 
 ## Quick start
 
-Requires Node.js 20+; validation also requires the project's supported Godot executable. Run from the toolkit checkout (or use an absolute path to the CLI).
+Requires Node.js 20+ and Godot 4.5-compatible executable for native validation. Run from a trusted toolkit checkout:
 
+    node --test
     node bin/devtools.mjs plan Frostgame
     node bin/devtools.mjs check ../Frostgame
     node bin/devtools.mjs check ../BtechMobile
     node bin/devtools.mjs check ../Sporelike-
-    node --test
 
-The check command imports classes, runs available project-specific tests and smoke runs, fails on engine/script errors even with exit 0, and saves full logs in a temporary directory. Sporelike must complete three generation markers. Stops after first failure; no APK export, push, or release. Import writes the project's Godot cache. Linux saves/configs are isolated in temporary XDG directories; on Windows/macOS use a disposable test environment, since user data is not isolated there. Use only trusted checkouts: running a game executes its code. Specify an alternate Godot executable as the second argument if needed.
+The consumer check imports classes, runs known tests and smoke checks, saves full logs in a temporary directory and stops on first failure including script errors with exit 0. It executes trusted game code and writes the Godot import cache. Linux user data is isolated using temporary XDG directories; use a disposable environment on other platforms. No APK export, push or release. Specify another Godot executable as the second argument if needed. Existing check adapters cover the three named projects; other games need their own documented tests.
 
-## 3D measurements
+## Architecture
 
-The CLI consumes existing game reports rather than changing their graphics or rule engines.
+- Portable algorithms: `lib/`, Node.js ES modules and deterministic reference implementations. Some use Node-specific APIs and cannot run directly in browsers or Godot.
+- Native runtime: `godot-lab/runtime/`, explicit Godot scripts selected individually, no global autoload or required addon.
+- Developer utilities: `bin/`, local inspection, validation and asset generation.
+- Evidence: `tests/`, `godot-lab/check_*.gd`, `examples/` and GitHub Actions.
 
-    node bin/devtools.mjs render render.log
-    node bin/devtools.mjs compare-render before.log after.log "treasure_skirmish / balanced / 1280x720"
-    node bin/devtools.mjs voxels voxels.log
+Adopt only the modules that solve a measured problem. Keep game rules, physics authority, perception permissions, scheduling policy, save format and UI in the consumer. Pin a toolkit revision; use the [bundle planner](docs/tool-bundle.md) and [tool lock](docs/replay-tool-lock.md) to review dependencies and detect drift. No implicit installation or overwrite. Operation counts and synthetic workloads are not device frame timings. Agent policies receive their own observations and authorized messages only.
 
-See [3D workflow](docs/3d-workflow.md) for how to capture logs. Render comparisons require one row per log, matching graphics mode, and an explicit case label. Ensure scenario, camera, resolution, seed, renderer and device match; the label does not prove this. Primitive counts from the existing report are rounded to thousands. Xvfb wall time and draw counts are not Android device frame-time measurements. Voxel count is not triangle count or combat damage.
-
-## Geometry construction and batch assets
-
-    node bin/geometry.mjs batch examples/geometry.json ./generated-demo
-
-Generate original closed meshes, seeded variants and discrete LODs from tapered, offset, twisted superellipse rings. Export OBJ plus an inspection manifest. See [geometry workflow](docs/geometry.md) and the independent Godot import fixture.
-
-## Curved geometry and articulated models
-
-    node bin/assembly.mjs examples/assembly.json godot-lab/assemblies
-
-Combine arbitrary-axis sweep and ring meshes with named parent/child pivots, visual offsets, material roles and LODs. See [assemblies and turntable workflow](docs/assemblies.md) for Godot validation and captures.
-
-## Procedural environments and static batching
-
-    node bin/district.mjs gatehouse 7 godot-lab/districts/gatehouse
-
-Generate concave extrusions, archways, stairs, wall openings, roofed structures and deterministic scatter. Export individual and material/chunk-batched meshes with matching triangle counts and bounds. See [district workflow](docs/districts.md).
-
-## Real-renderer inspection and performance
-
-The district lab captures before/after screenshots, contact sheets, rendering monitors and frame-time percentiles with a fixed reference camera. Use [performance lab](docs/performance-lab.md) for repeatable measurements and visual parity checks.
-
-## Runtime building blocks
-
-Screen-space LOD hysteresis, in-place articulated mesh switching, two-bone IK, gait trajectories and compressed scene baking. See [runtime primitives](docs/runtime.md) for integration constraints and Godot tests.
-
-## Repeated scenery and adaptive quality
-
-Chunk static repeated geometry into MultiMesh instances and recommend visual quality tiers based on sustained frame pressure. See [instancing and adaptive quality](docs/instancing.md).
-
-## Feature-constrained simplification
-
-Offline quadric-cost edge collapse for closed untextured triangle meshes, with sharp-edge protection, displacement bounds and topology checks. See [simplification](docs/simplification.md).
-
-## Procedural material maps
-
-Generate original tileable albedo, normal, ORM and height PNGs for six material families. See [materials](docs/materials.md).
-
-## Seam-consistent terrain and scatter
-
-Generate deterministic heightfield chunks with world UVs, matching edge normals and slope-filtered cross-chunk scatter. See [terrain](docs/terrain.md).
-
-## Portable asset gallery
-
-Check generated mesh and texture imports and render material swatches, terrain/scatter, and simplification comparisons. See [portable gallery](docs/portable-gallery.md).
-
-## Procedural audio
-
-Generate original layered, seeded PCM16 sound effects and inspect duration, peak and RMS metrics. See [audio](docs/audio.md).
-
-## Verified portable packs
-
-Create explicitly allowlisted, reproducible asset bundles and verify SHA-256 integrity before importing. See [asset packs](docs/asset-packs.md).
-
-## Portable animation clips
-
-Validated quaternion tracks, looping and blend sampling, event marker windows and a Godot Animation adapter. See [animation](docs/animation.md).
-
-## Responsive UI auditing
-
-Apply explicit safe-area insets, audit touch targets and overlaps, and capture portrait/landscape/tablet/desktop fixtures. See [UI audit](docs/ui-audit.md).
-
-## Pathfinding and routing
-
-Deterministic weighted grids, A*/Dijkstra, resumable search, coarse corridor refinement and multi-goal flow fields. See [pathfinding](docs/pathfinding.md) and `node bin/pathbench.mjs`.
-
-## Spatial queries and native Godot routing
-
-Spatial hash, bounded LRU, cooperative scheduler and native weighted A* with work slicing. See [spatial tools](docs/spatial.md).
-
-## Efficient coding and planning
-
-Bounded source inventory, compact failure logs, dependency-aware work planning, change-based test suggestions and checkpoint convention. See [efficient development](docs/efficient-development.md).
-
-## Repeated queries and low-noise profiling
-
-Revision-bound route service, component rejection, route/flow caches and native Godot aggregate hotspot timing. See [optimization](docs/optimization.md).
-
-## Incremental generation
-
-Content-addressed, integrity-checked asset cache with explicit generator dependencies. See [incremental assets](docs/incremental-assets.md).
-
-## Branching assets and UV projection
-
-Generate seeded recursive organic or structural branch meshes with hierarchy metadata, tips and repeat UVs. See [branching](docs/branching.md).
-
-## Pooled effects and spring motion
-
-Bounded deterministic MultiMesh bursts and exact critically damped scalar/vector spring helpers. See [effects](docs/effects.md).
-
-## Background routing
-
-Persistent native Godot worker, bounded queues, snapshot isolation and revision-based invalidation. See [background jobs](docs/background-jobs.md).
-
-## Layered graph and portal routing
-
-Exact directed 3D graph routes and cached region-local paths through explicit portals. See [graph routing](docs/graph-routing.md).
-
-## Performance regression gates
-
-Compare equivalent benchmark reports with explicit metric budgets and correctness guards. See [regression](docs/regression.md).
-
-## Native directed graphs
-
-Godot sliced graph A* for layered surfaces and arbitrary explicit directed edges. See [native graph](docs/native-graph.md).
-
-## Visual locomotion
-
-World-space foot locking, bounded swing scheduling and terrain-target IK integration. See [gait](docs/gait.md).
-
-## Deterministic simulation and replay
-
-Seeded trial orchestration, state fingerprints, replay divergence checks and compact batch statistics. See [simulation](docs/simulation.md).
-
-## Seamless ambience
-
-Original periodic wind, water and machinery loops with WAV export and Godot loop adapter. See [ambient](docs/ambient.md).
-
-## Physical simulation reference
-
-Analytic trajectories, continuous sphere sweeps, impulses, plane bounces and fixed-step scheduling. See [physics](docs/physics.md).
-
-## AI decision making
-
-Explainable utility policies, controlled seeded variation, exact fact planning and bounded forward lookahead. See [decision](docs/decision.md).
-
-## Native physics queries and utility AI
-
-Ground and swept-sphere queries against real physics shapes; native explainable utility policy with bounded choice variation. See [native physics and AI](docs/native-physics-ai.md).
-
-## Comparative AI and physics validation
-
-Paired-seed AI comparisons, explicit failed-trial reporting and native rigid-body smoke testing. See [policy comparison](docs/policy-comparison.md).
-
-## Structural and constraint simulation
-
-Directed support cascades, compliant point-particle constraints and bounded AABB broadphase. See [advanced physics](docs/advanced-physics.md).
-
-## Coordinated AI
-
-Optimal task allocation with idle options, bounded observation memory and approximate threat influence. See [coordination](docs/coordination.md).
-
-## Shared native navigation snapshots
-
-Reuse validated CSR adjacency across directed graph searches and background jobs. See [shared graph](docs/shared-graph.md).
-
-## Parallel playtests
-
-Independent Node worker threads, deterministic trial ordering and serial-equivalent aggregation. See [parallel simulation](docs/parallel-simulation.md).
-
-## Native advanced simulation
-
-Packed-array support cascades and coordinated task assignment, with headless Godot tests. See [native simulation](docs/native-advanced-sim.md).
-
-## Agent use
-
-Read AGENTS.md and [the quick tool index](docs/tool-index.md), then the relevant skill; avoid loading all docs. Reference this toolkit by a pinned revision from a game project; the first release does not require installing a Godot addon. Keep local game-specific adapters separate. No changes are made to consumer repositories by installing this toolkit.
-
-## Roadmap
-
-1. Cross-project check runner and existing 3D metrics ingestion (this change).
-2. Shared real-renderer scene probe with frame-time percentiles, node/mesh/material inventory, bounding boxes and explicit per-platform budgets.
-3. Deterministic mesh/LOD, scene baking and MultiMesh tooling, with round-trip geometry and pivot checks.
-4. Camera and mobile safe-area test harness, screenshot/contact sheets and visual regressions.
-5. Procedural prop, terrain and articulated model libraries with game adapters.
-6. Benchmark baselines, batch model review and opt-in CI integration.
+Detailed module docs remain indexed. Read [AGENTS.md](AGENTS.md) before contributing. Historical stage notes: [development history](docs/development-history.md); the original chronological README is available in Git history.

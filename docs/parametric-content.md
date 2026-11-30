@@ -1,0 +1,7 @@
+# Typed parametric recipe generation
+
+sampleParameters accepts named weighted JSON choices, stepped integer ranges, finite uniform numeric ranges and derived affine sums of other numeric parameters (optional clamp). Dependencies are sorted and checked for missing IDs/cycles. Named RNG streams are independent of definition order or unrelated added parameters. Explicit overrides must satisfy the original sampled domain; derived parameters cannot be overridden. No arbitrary expression evaluator, hidden retries, or automatic rule interpretation.
+
+instantiateTemplate replaces exact {"$parameter":"name"} nodes with detached typed values, including lists and records. No string interpolation or execution. Inserted data is copied literally, not recursively interpreted as new placeholders. Depth and node caps limit expansion; trusted JSON input only. Combine with budget allocation and constraint assignments by using their output as explicit parameters or overrides. Consumer validates the resulting record using ContentRegistry or a specific validator.
+
+examples/parametric-mesh.mjs demonstrates correlated dimensions and shape variation in an original ring-mesh recipe, using existing buildMesh/inspect for three LODs. Tests generate 50 recipes, each with three checked meshes (150 variants/LODs), verify deterministic repeated output and mesh topology/triangle budgets by inspection. No visual-quality, animation, texture, or target-device claim. For actual visual review use the existing render lab and consumer material/asset workflow.
