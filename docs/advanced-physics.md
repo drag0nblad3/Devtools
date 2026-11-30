@@ -7,3 +7,5 @@ particle-constraints.mjs is a small XPBD distance-constraint solver for point pa
 broadphase.mjs emits possible 3D AABB overlaps using sweep-and-prune, with explicit candidate and pair limits. Swept AABBs conservatively include linear translation; narrow phase must resolve actual geometry and time of impact. Partial budget output is not a complete collision set. Worst-case cost is quadratic for dense overlapping X intervals. This is an offline/portable reference, not a replacement for Godot physics.
 
     node --test tests/advanced-physics.test.mjs
+
+Sweep keeps X as its default axis and historical pair order. Optional `axis: 0|1|2` selects a fixed axis; `axis: "auto"` uses a linear spread/mean projected width heuristic with stable X/Y/Z ties. Exact pair membership is unchanged, but order, candidate count and budget-limited prefix can differ across axes. The auto heuristic is not an optimal-axis proof; for known scene geometry choose explicitly. The active list is compacted in place to avoid per-box filtering allocation. A narrow 1,000-box line fixture requires 999 checks along its length versus 499,500 along X, with identical pairs. Counts are not elapsed time.

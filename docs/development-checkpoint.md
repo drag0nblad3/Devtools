@@ -13,3 +13,5 @@
 - Added native dense/sparse field crossover: eight workload cases, three repeats, per-cell oracle, mass and work counters, CI artifacts. Verify latest engine run.
 
 - Numeric worker pool coalesces outstanding semaphore notifications by available workers, preventing cancellation/revision storms from accumulating unbounded wake debt; native 5000-iteration stress fixture, final valid job and peak wake count. Verify full CI and worker benchmark parity.
+
+- Scale crossover toolkit passed: 5000 objects small motion 209.38 ms sweep vs 96.21 ms persistent (11.36M vs 154620 pair checks plus 17990 update checks); large motion 258.14 vs 210.58 ms. Added optional auto/explicit sweep axis and in-place compaction, exact parity/default ordered-prefix regression. Verify latest CI.
