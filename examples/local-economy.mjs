@@ -13,8 +13,8 @@ import {accumulateHistory} from "../lib/historical-aggregates.mjs";
 // Small deterministic household/firm economy. Two districts have separate
 // posted prices and observed contacts. Labor and grain constrain delayed output.
 // Cash conservation is exact; recipe conversion and consumption are explicit.
-export function simulateLocalEconomy({weeks=260,connected=true,seed=17}={}){
- if(!Number.isSafeInteger(weeks)||weeks<1||weeks>2000||typeof connected!=="boolean"||!Number.isSafeInteger(seed))throw Error("invalid local economy");
+export function simulateLocalEconomy({weeks=260,connected=true,dividends=true,seed=17}={}){
+ if(!Number.isSafeInteger(weeks)||weeks<1||weeks>2000||typeof connected!=="boolean"||typeof dividends!=="boolean"||!Number.isSafeInteger(seed))throw Error("invalid local economy");
  let rng=seed>>>0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
  let accounts=[],districts=[],households=[];
  for(let d=0;d<2;d++){
@@ -26,12 +26,12 @@ export function simulateLocalEconomy({weeks=260,connected=true,seed=17}={}){
  const account=id=>accounts.find(a=>a.id===id),quantity=(a,id)=>a.goods.find(g=>g.id===id)?.quantity??0;
  const goods=(id)=>accounts.reduce((s,a)=>s+quantity(a,id),0);
  const initial={cash:accounts.reduce((s,a)=>s+a.cash,0),grain:goods("grain"),food:goods("food")};
- const sums={grainHarvest:0,grainUsed:0,foodProduced:0,foodConsumed:0,wages:0,taxes:0,aid:0,traded:0,unmet:0,starts:0};
+ const sums={grainHarvest:0,grainUsed:0,foodProduced:0,foodConsumed:0,wages:0,taxes:0,aid:0,dividends:0,traded:0,unmet:0,starts:0};
  let buckets=[],timeline=[];
  function applyCash(result){for(const a of result.accounts)account(a.id).cash=a.cash}
  for(let week=1;week<=weeks;week++){
   // Explicit exogenous renewable grain source; constrained local harvest shock.
-  for(const d of districts){const a=account(d.mill),harvest=Math.floor((week>=40&&week<50&&d.id==="d0"?3:12)*(.8+.4*random()));a.goods.find(g=>g.id==="grain").quantity+=harvest;sums.grainHarvest+=harvest;
+  for(const d of districts){const a=account(d.mill),harvest=Math.min(Math.max(0,24-quantity(a,"grain")),Math.floor((week>=40&&week<60&&d.id==="d0"?1:12)*(.8+.4*random())));a.goods.find(g=>g.id==="grain").quantity+=harvest;sums.grainHarvest+=harvest;
    // Complete earlier jobs before new labor decisions. Stations finishing
    // this tick remain unavailable until the next dispatch tick.
    const old=d.jobs;const done=advanceProductionJobs({inventory:a.goods,jobs:old,orders:[],stations:[{id:"mill",hours:6}],tick:week});a.goods=done.inventory;d.jobs=done.jobs;
@@ -70,6 +70,9 @@ export function simulateLocalEconomy({weeks=260,connected=true,seed=17}={}){
    for(const d of visible)contacts.push({buyer:h.id,seller:d.mill});
   }
   const market=clearLocalMarket({accounts,orders,contacts});accounts=market.accounts;sums.traded+=market.receipts.reduce((s,r)=>s+r.quantity,0);
+  // Explicit equal local household ownership; firms distribute only excess
+  // cash beyond working capital, keeping wage funding available.
+  if(dividends){const obligations=[];for(const d of districts){const owners=households.filter(h=>h.district===d.id),amount=Math.floor(Math.max(0,account(d.mill).cash-80)/owners.length);for(const h of owners)obligations.push({id:d.mill+":"+h.id,from:d.mill,to:h.id,amount})}const result=settleTreasury({accounts,obligations});applyCash(result);sums.dividends+=result.receipts.reduce((s,r)=>s+r.paid,0)}
   for(const d of districts){
    const localOrders=orders.filter(o=>o.kind==="buy"&&households.find(h=>h.id===o.actor).district===d.id);
    const requested=localOrders.reduce((s,o)=>s+o.quantity,0),sold=market.receipts.filter(r=>localOrders.some(o=>o.id===r.buy)).reduce((s,r)=>s+r.quantity,0);
@@ -81,6 +84,6 @@ export function simulateLocalEconomy({weeks=260,connected=true,seed=17}={}){
   timeline.push(sample);buckets=accumulateHistory({buckets,width:13,samples:[{id:"coverage",tick:week,value:sample.coverage},{id:"food",tick:week,value:sample.food}]}).buckets;
  }
  const cash=accounts.reduce((s,a)=>s+a.cash,0);
- return {seed,weeks,connected,timeline,buckets,summary:{...sums,cash,food:goods("food"),grain:goods("grain"),cashResidual:initial.cash-cash,grainResidual:initial.grain+sums.grainHarvest-sums.grainUsed-goods("grain"),foodResidual:initial.food+sums.foodProduced-sums.foodConsumed-goods("food"),meanCoverage:timeline.reduce((s,t)=>s+t.coverage,0)/weeks}};
+ return {seed,weeks,connected,dividends,timeline,buckets,summary:{...sums,cash,food:goods("food"),grain:goods("grain"),cashResidual:initial.cash-cash,grainResidual:initial.grain+sums.grainHarvest-sums.grainUsed-goods("grain"),foodResidual:initial.food+sums.foodProduced-sums.foodConsumed-goods("food"),meanCoverage:timeline.reduce((s,t)=>s+t.coverage,0)/weeks}};
 }
-if(process.argv[2]&&process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result={connected:simulateLocalEconomy(),isolated:simulateLocalEconomy({connected:false})};writeFileSync(process.argv[2],JSON.stringify(result,null,2));console.log(JSON.stringify({connected:result.connected.summary,isolated:result.isolated.summary}));}
+if(process.argv[2]&&process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result={connected:simulateLocalEconomy(),isolated:simulateLocalEconomy({connected:false}),retainedProfits:simulateLocalEconomy({dividends:false})};writeFileSync(process.argv[2],JSON.stringify(result,null,2));console.log(JSON.stringify({connected:result.connected.summary,isolated:result.isolated.summary,retainedProfits:result.retainedProfits.summary}));}
