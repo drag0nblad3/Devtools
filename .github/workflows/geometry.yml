@@ -209,6 +209,13 @@ jobs:
           godot --headless --path godot-lab -s check_field_checkpoint.gd 2>&1 | tee /tmp/field-checkpoint.log
           grep -q DEVTOOLS_FIELD_CHECKPOINT_OK /tmp/field-checkpoint.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/field-checkpoint.log; then exit 1; fi
+      - name: Check generated route surfaces and collision
+        run: |
+          set -o pipefail
+          node examples/route-surfaces.mjs godot-lab/route-surfaces.json
+          godot --headless --path godot-lab -s check_route_surface.gd 2>&1 | tee /tmp/route-surface.log
+          grep -q DEVTOOLS_ROUTE_SURFACE_OK /tmp/route-surface.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/route-surface.log; then exit 1; fi
       - name: Check native game save lifecycle
         run: |
           set -o pipefail
