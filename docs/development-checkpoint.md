@@ -7,3 +7,5 @@
 - At 1f9cde81c81ab7b98e56d1f88a2959f4b810ce65 Toolkit passed, standalone gameplay foundation step passed; full native workflow still running. Verify final CI before further changes/merge.
 - Next: portable/native gesture arbitration and modal ownership, camera/action playback controls, scene-level regression. Then inventory/equipment/crafting, progression/rewards, procedural scenarios, asset lifecycle, designer inspection, audio and contextual tutorials. Keep native and portable implementations optional and preserve engine authority. Add real consumer tests only with approval.
 - History: development-history.md; broader scope: roadmap.md.
+
+- Verified 620fee5855205c40604862b825e77531f5a036e7 both workflows passed. Added native/portable modal ownership and gesture arbitration with generation cancellation and touch regression. Verify CI.

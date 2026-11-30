@@ -119,6 +119,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Animation and feet | [animation](animation.md); [gait](gait.md) | `bin/animation.mjs`; `runtime/gait_planner.gd` |
 | Visual effects | [effects](effects.md) | `runtime/effect_pool.gd`; `runtime/spring_motion.gd` |
 | Sound effects and ambience | [audio](audio.md); [ambient](ambient.md) | `bin/audio.mjs`; `bin/ambient.mjs` |
+| Gesture arbitration and modal input ownership | [input-ownership](input-ownership.md) | `lib/input-ownership.mjs`; `runtime/input_ownership.gd`; `runtime/gesture_tracker.gd` |
 | Responsive UI | [ui-audit](ui-audit.md) | `runtime/ui_audit.gd`; `runtime/safe_layout.gd` |
 | Verified asset bundles | [asset-packs](asset-packs.md) | `bin/pack.mjs` |
 

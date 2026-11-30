@@ -1,0 +1,8 @@
+# Input ownership and gestures
+
+Portable input-ownership.mjs and native input_ownership.gd / gesture_tracker.gd are pure routing state, not a replacement for Godot Control or InputMap. Push a modal with close/consume/delegate back policy, pop only its token at top, route input exclusively to current owner (null JS, empty string native means world). Generation changes on stack mutation. Before accepting input, sync the tracker to the current generation; this cancels in-progress gestures and prevents releases leaking through a newly opened/closed modal. Caller must route all pointer events through this ownership gate, cancel on focus loss/orientation change, and avoid passing unmatched release events to underlying controls. Back returns receipts; caller performs UI changes.
+
+Tracker accepts down/move/up with stable pointer ID, logical pixel position, monotonic milliseconds; advance emits hold after threshold; cancel clears state. Tap, drag, hold, two-pointer pinch/rotation and centroid pan are exclusive, pinch release suppresses the remaining pointer until release. Slop and hold threshold configurable. Third pointer ignored; caller must not generate a new down for it without fresh physical press. No inertia, UI hit testing, device pixels conversion, multitouch more than two or automatic engine event consumption. Use safe_layout.gd for logical insets. Controller/keyboard use InputMap and same ownership gate. These are game-neutral primitives; actual mobile touch testing remains necessary.
+
+    node --test tests/input-ownership.test.mjs
+    godot --headless --path godot-lab -s check_input_ownership.gd
