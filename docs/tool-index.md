@@ -49,6 +49,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Bilateral offers and explicit settlement receipts | [local-offers](local-offers.md) | `lib/local-offers.mjs` |
 | Private contextual social reliability | [social-memory](social-memory.md) | `lib/social-memory.mjs`; `runtime/social_memory.gd` |
 | Individual learning and exploration | [learning-memory](learning-memory.md) | `lib/individual-learning.mjs`; `lib/spatial-memory.mjs` |
+| Private claim verification receipts | [claim-verification](claim-verification.md) | `lib/claim-verification.mjs` |
 | Individual perception and communication | [local-perception](local-perception.md) | `lib/perception.mjs`; `runtime/local_sensor.gd` |
 | Native agent persistence | [native-checkpoints](native-checkpoints.md) | `runtime/local_agent.gd` |
 | Decentralized individual agents | [local-agents](local-agents.md); [native-local-agents](native-local-agents.md) | `lib/local-agent.mjs`; `runtime/local_agent.gd`; `runtime/fact_planner.gd` |

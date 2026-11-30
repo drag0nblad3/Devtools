@@ -25,3 +25,5 @@
 - Added dependency-free directed flow accumulation with optional retention, cycle rejection, conservation receipts and optional depression-fill composition test. Verify Toolkit.
 
 - Added independent thermal erosion grid relaxation with conservative simultaneous transfer, explicit bedrock and iteration budget. Verify Toolkit.
+
+- Added dependency-free private claim verification tracker with bounded tombstones, replay/conflict handling, explicit one-use verification receipt and optional trust-memory composition. Verify Toolkit.
