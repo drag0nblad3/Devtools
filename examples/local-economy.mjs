@@ -8,6 +8,7 @@ import {advanceProductionJobs} from "../lib/production-jobs.mjs";
 import {adjustLocalPrices} from "../lib/local-price-adjustment.mjs";
 import {assessTaxes} from "../lib/tax-assessment.mjs";
 import {consumeEssentials} from "../lib/essential-consumption.mjs";
+import {distributeDividends} from "../lib/dividend-distribution.mjs";
 import {accumulateHistory} from "../lib/historical-aggregates.mjs";
 
 // Small deterministic household/firm economy. Two districts have separate
@@ -72,7 +73,7 @@ export function simulateLocalEconomy({weeks=260,connected=true,dividends=true,se
   const market=clearLocalMarket({accounts,orders,contacts});accounts=market.accounts;sums.traded+=market.receipts.reduce((s,r)=>s+r.quantity,0);
   // Explicit equal local household ownership; firms distribute only excess
   // cash beyond working capital, keeping wage funding available.
-  if(dividends){const obligations=[];for(const d of districts){const owners=households.filter(h=>h.district===d.id),amount=Math.floor(Math.max(0,account(d.mill).cash-80)/owners.length);for(const h of owners)obligations.push({id:d.mill+":"+h.id,from:d.mill,to:h.id,amount})}const result=settleTreasury({accounts,obligations});applyCash(result);sums.dividends+=result.receipts.reduce((s,r)=>s+r.paid,0)}
+  if(dividends){const holdings=households.map(h=>({firm:districts.find(d=>d.id===h.district).mill,owner:h.id,shares:1})),orders=districts.map(d=>{const count=holdings.filter(h=>h.firm===d.mill).length;return {id:d.mill,firm:d.mill,amount:Math.floor(Math.max(0,account(d.mill).cash-80)/count)*count,approved:true}});const result=distributeDividends({accounts,holdings,orders});applyCash(result);sums.dividends+=result.receipts.reduce((s,r)=>s+r.paid,0)}
   for(const d of districts){
    const localOrders=orders.filter(o=>o.kind==="buy"&&households.find(h=>h.id===o.actor).district===d.id);
    const requested=localOrders.reduce((s,o)=>s+o.quantity,0),sold=market.receipts.filter(r=>localOrders.some(o=>o.id===r.buy)).reduce((s,r)=>s+r.quantity,0);
