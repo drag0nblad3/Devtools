@@ -10,6 +10,33 @@ func _step(context: Dictionary) -> Dictionary:
 func _bad(_context: Dictionary) -> Dictionary:
 	return {"delay":0}
 
+func _resolve(_id: String) -> Callable:
+	return _step
+
+func _check_restore() -> bool:
+	var a := Clock.new(8)
+	for id: String in ["a","b","c","d"]:
+		if not a.add(id,0,4,_step):
+			return false
+	var first: Dictionary = a.run(2,1)
+	if first["records"][0]["id"] != "a" or not first["due_remaining"]:
+		return false
+	var saved: Dictionary = a.checkpoint()
+	var b := Clock.new(1)
+	if not b.restore_checkpoint(bytes_to_var(var_to_bytes(saved)),_resolve) or b.checkpoint() != saved:
+		return false
+	var bad: Dictionary = saved.duplicate(true)
+	bad["entries"][1]["order"] = bad["entries"][0]["order"]
+	if b.restore_checkpoint(bad,_resolve) or b.checkpoint() != saved:
+		return false
+	var invalid: Callable = func(_id: String) -> Callable: return Callable()
+	if b.restore_checkpoint(saved,invalid) or b.checkpoint() != saved:
+		return false
+	for t: int in range(2,20):
+		if a.run(t,2) != b.run(t,2) or a.checkpoint() != b.checkpoint():
+			return false
+	return true
+
 func _initialize() -> void:
 	var clock := Clock.new(1002)
 	for i: int in range(1000):
@@ -39,5 +66,9 @@ func _initialize() -> void:
 		push_error("clock wake or invalid callback failed")
 		quit(1)
 		return
-	print("DEVTOOLS_AGENT_CLOCK_OK visits=",visits," agents=",_counts.size())
+	if not _check_restore():
+		push_error("clock checkpoint replay failed")
+		quit(1)
+		return
+	print("DEVTOOLS_AGENT_CLOCK_OK visits=",visits," agents=1000 checkpoint=verified")
 	quit(0)

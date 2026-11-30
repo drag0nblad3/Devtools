@@ -56,7 +56,7 @@ func _remove(e: Dictionary) -> void:
 	e["index"] = -1
 
 func add(id: String, due: int, interval: int, step: Callable) -> bool:
-	if _running or id.is_empty() or _jobs.has(id) or _jobs.size() >= _capacity or due < _now or interval < 1 or not step.is_valid():
+	if _running or id.is_empty() or _jobs.has(id) or _jobs.size() >= _capacity or due < _now or interval < 1 or _serial >= 9223372036854775806 or not step.is_valid():
 		return false
 	_serial += 1
 	var e: Dictionary = {"id":id,"due":due,"interval":interval,"step":step,"order":_serial,"index":-1}
@@ -105,6 +105,8 @@ func run(now: int, budget: int = 100) -> Dictionary:
 			if valid:
 				delay = raw_delay
 				done = raw_done
+		if valid and not done and _serial >= 9223372036854775806:
+			valid = false
 		if not valid or done:
 			_jobs.erase(id)
 		else:
@@ -115,3 +117,56 @@ func run(now: int, budget: int = 100) -> Dictionary:
 		records.append({"id":id,"due":due,"late_by":now-due,"status":("failed" if not valid else ("done" if done else "ran"))})
 	_running = false
 	return {"status":"complete","records":records,"pending":_jobs.size(),"due_remaining":not _heap.is_empty() and _heap[0]["due"] <= now,"next_due":null if _heap.is_empty() else _heap[0]["due"]}
+
+## Data only; caller resolves stable IDs to trusted callbacks on restore.
+func checkpoint() -> Dictionary:
+	if _running:
+		return {}
+	var entries: Array[Dictionary] = []
+	for e: Dictionary in _jobs.values():
+		entries.append({"id":e["id"],"due":e["due"],"interval":e["interval"],"order":e["order"]})
+	entries.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a["order"] < b["order"])
+	return {"version":1,"capacity":_capacity,"now":_now,"serial":_serial,"entries":entries}
+
+func restore_checkpoint(data: Dictionary, resolve: Callable) -> bool:
+	if _running or not resolve.is_valid():
+		return false
+	var capacity: Variant = data.get("capacity")
+	var tick: Variant = data.get("now")
+	var serial: Variant = data.get("serial")
+	var entries: Variant = data.get("entries")
+	if data.get("version") != 1 or not capacity is int or capacity < 1 or capacity > 100000 or not tick is int or tick < 0 or not serial is int or serial < 0 or serial > 9223372036854775806 or not entries is Array or entries.size() > capacity:
+		return false
+	var candidate: Array[Dictionary] = []
+	var ids: Dictionary = {}
+	var orders: Dictionary = {}
+	for e: Variant in entries:
+		if not e is Dictionary:
+			return false
+		var id: Variant = e.get("id")
+		var due: Variant = e.get("due")
+		var interval: Variant = e.get("interval")
+		var order: Variant = e.get("order")
+		if not id is String or id.is_empty() or ids.has(id) or not due is int or due < 0 or not interval is int or interval < 1 or not order is int or order < 1 or order > serial or orders.has(order):
+			return false
+		ids[id] = true
+		orders[order] = true
+		candidate.append({"id":id,"due":due,"interval":interval,"order":order,"index":-1})
+	# Resolve only after validating all data. Block scheduler mutations during resolver calls.
+	_running = true
+	for e: Dictionary in candidate:
+		var callback: Variant = resolve.call(e["id"])
+		if not callback is Callable or not callback.is_valid():
+			_running = false
+			return false
+		e["step"] = callback
+	_running = false
+	_heap.clear()
+	_jobs.clear()
+	_capacity = capacity
+	_now = tick
+	_serial = serial
+	for e: Dictionary in candidate:
+		_jobs[e["id"]] = e
+		_push(e)
+	return true
