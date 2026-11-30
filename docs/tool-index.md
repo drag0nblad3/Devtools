@@ -2,6 +2,28 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Societal lifecycle and logistics
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Usage and weather deterioration | [societal-lifecycle](societal-lifecycle.md) | `lib/asset-deterioration.mjs` |
+| Atomic repairs and upgrades | [societal-lifecycle](societal-lifecycle.md) | `lib/maintenance-work.mjs` |
+| Maintenance project priority | [societal-lifecycle](societal-lifecycle.md) | `lib/maintenance-priority.mjs` |
+| Embodied material salvage | [societal-lifecycle](societal-lifecycle.md) | `lib/salvage-materials.mjs` |
+| Inventory replenishment and reserves | [societal-lifecycle](societal-lifecycle.md) | `lib/stock-replenishment.mjs` |
+| Capacity-limited material dispatch | [societal-lifecycle](societal-lifecycle.md) | `lib/supply-dispatch.mjs` |
+| Delayed freight and losses | [societal-lifecycle](societal-lifecycle.md) | `lib/freight-transit.mjs` |
+| Dependent service availability | [societal-lifecycle](societal-lifecycle.md) | `lib/service-dependencies.mjs` |
+| Skill-compatible labor allocation | [societal-lifecycle](societal-lifecycle.md) | `lib/workforce-allocation.mjs` |
+| Per-capita essential consumption | [societal-lifecycle](societal-lifecycle.md) | `lib/essential-consumption.mjs` |
+| Demographic change and housing | [societal-lifecycle](societal-lifecycle.md) | `lib/settlement-demography.mjs` |
+| Voluntary migration and vacancies | [societal-lifecycle](societal-lifecycle.md) | `lib/settlement-migration.mjs` |
+| Staged construction projects | [societal-lifecycle](societal-lifecycle.md) | `lib/construction-projects.mjs` |
+| Condition-dependent transport capacity | [societal-lifecycle](societal-lifecycle.md) | `lib/infrastructure-condition.mjs` |
+| Education and skill cohorts | [societal-lifecycle](societal-lifecycle.md) | `lib/skill-cohorts.mjs` |
+| Queued freight per route leg | [societal-lifecycle](societal-lifecycle.md) | `lib/freight-network.mjs` |
+| Material bill and shortage forecast | [societal-lifecycle](societal-lifecycle.md) | `lib/material-bills.mjs` |
+
 ## Cross-suite independent kernels
 
 | Goal | Documentation | Main entry |
