@@ -1,7 +1,62 @@
 extends SceneTree
 const Field = preload("res://runtime/scalar_field.gd")
 
+# Direct coordinate-based oracle, deliberately independent of packed edge masks.
+func _oracle() -> bool:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 183
+	for shape: Vector3i in [Vector3i(1,1,1),Vector3i(1,5,2),Vector3i(6,1,3),Vector3i(4,5,1),Vector3i(5,4,3)]:
+		var blocked: Array[Vector3i] = []
+		var current: Dictionary = {}
+		for z: int in range(shape.z):
+			for y: int in range(shape.y):
+				for x: int in range(shape.x):
+					var p := Vector3i(x,y,z)
+					if rng.randi_range(0,4) == 0:
+						blocked.append(p)
+					else:
+						current[p] = float(rng.randi_range(0,8))*0.125
+		var f := Field.new()
+		if not f.configure(shape,blocked):
+			return false
+		for p: Vector3i in current:
+			if not f.deposit(p,current[p]):
+				return false
+		var directions: Array[Vector3i] = [Vector3i(1,0,0),Vector3i(-1,0,0),Vector3i(0,1,0),Vector3i(0,-1,0),Vector3i(0,0,1),Vector3i(0,0,-1)]
+		for coeff: Vector3 in [Vector3.ZERO,Vector3(0.125,0.0,0.0625),Vector3(0.08,0.12,0.1),Vector3(0,0.25,0)]:
+			var next: Dictionary = {}
+			for p: Vector3i in current:
+				var incoming: float = 0.0
+				var outgoing: float = 0.0
+				for k: int in range(6):
+					var n: Vector3i = p+directions[k]
+					if current.has(n):
+						var a: float = coeff[k/2]
+						incoming += float(current[n])*a
+						outgoing += a
+				next[p] = (incoming+float(current[p])*maxf(0.0,1.0-outgoing))*0.875
+			if not f.begin_step(coeff,0.125):
+				return false
+			while true:
+				var r: Dictionary = f.advance(7)
+				if r["status"] == "complete":
+					break
+				if r["status"] != "pending":
+					return false
+			for p: Vector3i in next:
+				if f.sample(p) != next[p]:
+					push_error("dense connectivity/weight oracle mismatch at "+str(p))
+					return false
+			for p: Vector3i in blocked:
+				if f.sample(p) != 0.0:
+					return false
+			current = next
+	return true
+
 func _initialize() -> void:
+	if not _oracle():
+		quit(1)
+		return
 	var f := Field.new()
 	var blocked: Array[Vector3i] = [Vector3i(2,0,0),Vector3i(2,1,0),Vector3i(2,0,1),Vector3i(2,1,1)]
 	if not f.configure(Vector3i(4,2,2),blocked) or not f.deposit(Vector3i.ZERO,10.0):

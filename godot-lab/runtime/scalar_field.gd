@@ -7,6 +7,8 @@ var _solid := PackedByteArray()
 var _edges := PackedByteArray()
 var _cursor: int = -1
 var _coefficients: Vector3
+var _retained := PackedFloat64Array()
+var _enabled_mask: int = 0
 var _decay: float = 0.0
 
 func configure(shape: Vector3i, blocked: Array[Vector3i] = []) -> bool:
@@ -36,10 +38,13 @@ func configure(shape: Vector3i, blocked: Array[Vector3i] = []) -> bool:
 					continue
 				if x + 1 < shape.x and _solid[i + 1] == 0:
 					_edges[i] |= 1
+					_edges[i+1] |= 2
 				if y + 1 < shape.y and _solid[i + shape.x] == 0:
-					_edges[i] |= 2
-				if z + 1 < shape.z and _solid[i + plane] == 0:
 					_edges[i] |= 4
+					_edges[i+shape.x] |= 8
+				if z + 1 < shape.z and _solid[i + plane] == 0:
+					_edges[i] |= 16
+					_edges[i+plane] |= 32
 	return true
 
 func _index(p: Vector3i) -> int:
@@ -79,6 +84,24 @@ func begin_step(coefficients: Vector3, decay: float = 0.0) -> bool:
 	if _data.is_empty() or _cursor >= 0 or not coefficients.is_finite() or coefficients.x < 0.0 or coefficients.y < 0.0 or coefficients.z < 0.0 or 2.0 * (coefficients.x + coefficients.y + coefficients.z) > 1.0 or not is_finite(decay) or decay < 0.0 or decay > 1.0:
 		return false
 	_coefficients = coefficients
+	_enabled_mask = (3 if coefficients.x > 0.0 else 0) | (12 if coefficients.y > 0.0 else 0) | (48 if coefficients.z > 0.0 else 0)
+	# Only 64 possible neighbor masks. Preserve the original summation order.
+	_retained.resize(64)
+	for mask: int in range(64):
+		var outgoing: float = 0.0
+		if (mask & 1) != 0:
+			outgoing += coefficients.x
+		if (mask & 2) != 0:
+			outgoing += coefficients.x
+		if (mask & 4) != 0:
+			outgoing += coefficients.y
+		if (mask & 8) != 0:
+			outgoing += coefficients.y
+		if (mask & 16) != 0:
+			outgoing += coefficients.z
+		if (mask & 32) != 0:
+			outgoing += coefficients.z
+		_retained[mask] = maxf(0.0,1.0-outgoing)
 	_decay = decay
 	_cursor = 0
 	return true
@@ -102,26 +125,20 @@ func advance(budget: int) -> Dictionary:
 			_next[i] = 0.0
 			continue
 		var incoming: float = 0.0
-		var outgoing: float = 0.0
-		if (_edges[i] & 1) != 0:
-			incoming += _data[i + 1] * a.x
-			outgoing += a.x
-		if i % w > 0 and (_edges[i - 1] & 1) != 0:
-			incoming += _data[i - 1] * a.x
-			outgoing += a.x
-		if (_edges[i] & 2) != 0:
-			incoming += _data[i + w] * a.y
-			outgoing += a.y
-		if i >= w and (_edges[i - w] & 2) != 0:
-			incoming += _data[i - w] * a.y
-			outgoing += a.y
-		if (_edges[i] & 4) != 0:
-			incoming += _data[i + plane] * a.z
-			outgoing += a.z
-		if i >= plane and (_edges[i - plane] & 4) != 0:
-			incoming += _data[i - plane] * a.z
-			outgoing += a.z
-		var value: float = (incoming + _data[i] * maxf(0.0, 1.0 - outgoing)) * (1.0 - _decay)
+		var mask: int = _edges[i] & _enabled_mask
+		if (mask & 1) != 0:
+			incoming += _data[i+1]*a.x
+		if (mask & 2) != 0:
+			incoming += _data[i-1]*a.x
+		if (mask & 4) != 0:
+			incoming += _data[i+w]*a.y
+		if (mask & 8) != 0:
+			incoming += _data[i-w]*a.y
+		if (mask & 16) != 0:
+			incoming += _data[i+plane]*a.z
+		if (mask & 32) != 0:
+			incoming += _data[i-plane]*a.z
+		var value: float = (incoming+_data[i]*_retained[mask])*(1.0-_decay)
 		if not is_finite(value):
 			_cursor = -1
 			return {"status":"overflow","used":i - (end - used) + 1}
