@@ -75,3 +75,5 @@ Stage: continued from actual head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 inclu
 Stage: prior head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 toolkit passed but native behavior-tree fixture failed due to Tree shadowing built-in class; rename test constant here. Added 1000-agent local reservation/resource/learning integration fixture, 20000 decisions, conservation and deterministic replay. Verify latest full CI. No consumer changes.
 
 Stage: native individual continuous need meters and checkpoint/atomic update test added. Verify full CI including behavior-tree fixture fix, resource claims and native profiler. Next compatibility audits and developer diagnostics. No consumer changes.
+
+Stage: added sampled replay divergence, bounded path diff, read-only source/consumer lock audit, tests and CLI. Toolkit head 87ef3e65da92c628a54f19b41979cf30fa9b949b passed. Verify newest full CI. No consumer changes.

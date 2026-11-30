@@ -63,6 +63,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Visual effects | effects.md | runtime/effect_pool.gd; runtime/spring_motion.gd |
 | Sound effects and ambience | audio.md; ambient.md | bin/audio.mjs; bin/ambient.mjs |
 | Responsive UI | ui-audit.md | runtime/ui_audit.gd; runtime/safe_layout.gd |
+| Replay divergence and tool adoption locks | replay-tool-lock.md | lib/replay-diff.mjs; bin/tool-lock.mjs |
 | Cross-project runtime dependency and drift checks | tool-bundle.md | bin/tool-bundle.mjs; lib/tool-bundle.mjs |
 | Verified asset bundles | asset-packs.md | bin/pack.mjs |
 

@@ -324,3 +324,7 @@ Thousand-agent local competition using expiring claims, private learning, conser
 ## Native individual needs
 
 Godot continuous meters, urgency hysteresis, atomic endpoint effects and Variant restore. See [native needs](docs/native-needs.md).
+
+## Reproducibility and tool adoption diagnostics
+
+First replay divergence, bounded state comparisons and revision-pinned read-only dependency locks. See [replay and tool locks](docs/replay-tool-lock.md).
