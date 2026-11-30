@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "input",
+      "script": "check_input_ownership.gd",
+      "marker": "DEVTOOLS_INPUT_OWNERSHIP_OK"
+    },
+    {
+      "id": "playback",
+      "script": "check_presentation_queue.gd",
+      "marker": "DEVTOOLS_PRESENTATION_QUEUE_OK"
+    },
+    {
+      "id": "camera",
+      "script": "check_orbit_camera.gd",
+      "marker": "DEVTOOLS_ORBIT_CAMERA_OK"
+    },
+    {
+      "id": "composition",
+      "script": "check_player_presentation.gd",
+      "marker": "DEVTOOLS_PLAYER_PRESENTATION_OK"
+    }
+  ]
+}

@@ -17,3 +17,5 @@
 - Added native input event router, standalone player-presentation profile (ninth), actual Camera3D fixture, synthetic touch, modal, orientation and playback integration guide. Verify CI.
 
 - Hardened unexpected owner changes during active touch/mouse sequences; scene fixture checks no stuck hold and fresh tap after cancel. Native integration validation pending.
+
+- Added manifest-driven project-neutral scene regression CLI, strict native error checking, isolated Linux user directories and failure log retention. Example executes four native presentation scripts. Verify CI.

@@ -8,6 +8,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Project-neutral scene regression | [scene-regression](scene-regression.md) | `bin/scene-regression.mjs`; `lib/scene-regression.mjs` |
 | Standalone Godot adoption checks | [adoption-smoke](adoption-smoke.md) | `bin/adoption-smoke.mjs`; `godot-lab/check_ecology_adapter.gd` |
 | Executable adoption profiles | [adoption-profiles](adoption-profiles.md) | `bin/adopt.mjs`; `lib/adoption-profiles.mjs` |
 | Scoped context, logs, task plan | [efficient-development](efficient-development.md) | `bin/context.mjs`; `bin/workflow.mjs` |
