@@ -59,3 +59,5 @@ Compare old/new results with identical seeds and inputs. Test unreachable, budge
 Run [standalone adoption smoke tests](adoption-smoke.md) before writing a consumer adapter. These execute selected profiles in a clean temporary Godot project rather than relying on other lab files. Still run consumer-specific tests.
 
 Player-facing scene integration: [input, modal ownership, camera and visual playback](integration-presentation.md); [project-neutral scene regression](scene-regression.md).
+
+For reusable inventory recipes, progression, contextual objectives, topology, asset requests, audio voice arbitration and debug inspection, use [content and runtime services integration](integration-content-services.md).

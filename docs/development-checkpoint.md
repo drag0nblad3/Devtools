@@ -23,3 +23,5 @@
 - Added bounded native audio voice admission, group caps, priority steals, protected voices and expiry receipts. Actual playback and buses remain consumer engine responsibilities. Verify CI.
 
 - Added opt-in debug-build-only designer inspection boundary, detached bounded receipts and explicit providers; no global reflection/UI or privileged policy access. Verify CI.
+
+- Added content-progression and runtime-services native adoption profiles (eleven total); multi-fixture isolated smoke runner and integration guide. Latest native and clean profile CI pending.

@@ -183,6 +183,8 @@ jobs:
           node bin/adoption-smoke.mjs . physical-world
           node bin/adoption-smoke.mjs . crowd-presentation
           node bin/adoption-smoke.mjs . runtime-diagnostics
+          node bin/adoption-smoke.mjs . content-progression
+          node bin/adoption-smoke.mjs . runtime-services
           godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
           grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-ecology.log; then exit 1; fi

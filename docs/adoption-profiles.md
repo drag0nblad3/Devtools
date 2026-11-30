@@ -17,3 +17,5 @@ See [standalone adoption smoke tests](adoption-smoke.md) for native execution ou
 For reusable save, command and effect systems start with `gameplay-foundations`; portable reference mode also includes content schema validation and gameplay regression. See [gameplay adapter guide](integration-gameplay.md).
 
 For touch/modal routing, camera and playback, see the [player-presentation profile guide](integration-presentation.md).
+
+For content-driven mechanics, `content-progression` includes recipes, equipment slots, prerequisite and reward tools, contextual objectives and scenario graphs. `runtime-services` is native-only (reference mode intentionally has no portable roots); use native mode for asset requests, audio admission and debug inspection. See [content and runtime services integration](integration-content-services.md).

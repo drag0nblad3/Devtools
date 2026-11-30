@@ -5,6 +5,8 @@ import {spawnSync} from "node:child_process";
 import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
+ "content-progression":[["check_recipe_book.gd","DEVTOOLS_RECIPE_BOOK_OK"],["check_equipment_slots.gd","DEVTOOLS_EQUIPMENT_SLOTS_OK"],["check_progression_rewards.gd","DEVTOOLS_PROGRESSION_REWARDS_OK"],["check_objective_tracker.gd","DEVTOOLS_OBJECTIVE_TRACKER_OK"],["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"]],
+ "runtime-services":[["check_asset_requests.gd","DEVTOOLS_ASSET_REQUESTS_OK"],["check_audio_voices.gd","DEVTOOLS_AUDIO_VOICES_OK"],["check_debug_inspector.gd","DEVTOOLS_DEBUG_INSPECTOR_OK"]],
  "player-presentation":["check_player_presentation.gd","DEVTOOLS_PLAYER_PRESENTATION_OK"],
  "gameplay-foundations":["check_gameplay_foundations.gd","DEVTOOLS_GAMEPLAY_FOUNDATIONS_OK"],
  "physical-world":["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],
@@ -22,15 +24,22 @@ try{
  const root=realpathSync(rootArg),temp=mkdtempSync(join(tmpdir(),"devtools-adoption-")),project=join(temp,"project");
  const plan=planProfile(root,profile),pack=createPack(root,plan.recipe,project);
  verifyPack(project);
- const [script,marker]=fixtures[profile];
+ const cases=Array.isArray(fixtures[profile][0])?fixtures[profile]:[fixtures[profile]];
  writeFileSync(join(project,"project.godot"),'config_version=5\n[application]\nconfig/name="DevTools adoption fixture"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n',{flag:"wx"});
- copyFileSync(join(root,"godot-lab",script),join(project,script));
- const env={...process.env};
- if(process.platform==="linux")for(const k of ["XDG_DATA_HOME","XDG_CONFIG_HOME","XDG_CACHE_HOME"]){env[k]=join(temp,k);mkdirSync(env[k])}
- const result=spawnSync(exe,["--headless","--path",project,"-s",script],{cwd:project,env,encoding:"utf8",timeout:120000,maxBuffer:16*1024*1024,windowsHide:true});
- const log=(result.stdout??"")+"\n"+(result.stderr??"");
- const logPath=join(temp,"engine.log");writeFileSync(logPath,log);
- const ok=result.status===0&&!result.error&&!result.signal&&log.includes(marker)&&!/(?:SCRIPT ERROR|Parse Error|^ERROR:)/m.test(log);
- console.log(JSON.stringify({ok,profile,files:pack.files,bytes:pack.bytes,marker,log:logPath,staging:project,failure:result.error?.message??result.signal??null},null,2));
- if(!ok){console.error(log.slice(-8000));process.exitCode=1}
+ const results=[];
+ for(const [script,marker] of cases){
+  copyFileSync(join(root,"godot-lab",script),join(project,script));
+  const env={...process.env};
+  const work=join(temp,script);mkdirSync(work);
+  if(process.platform==="linux")for(const k of ["XDG_DATA_HOME","XDG_CONFIG_HOME","XDG_CACHE_HOME"]){env[k]=join(work,k);mkdirSync(env[k])}
+  const result=spawnSync(exe,["--headless","--path",project,"-s",script],{cwd:project,env,encoding:"utf8",timeout:120000,maxBuffer:16*1024*1024,windowsHide:true});
+  const log=(result.stdout??"")+"\n"+(result.stderr??"");
+  const logPath=join(work,"engine.log");writeFileSync(logPath,log);
+  const ok=result.status===0&&!result.error&&!result.signal&&log.includes(marker)&&!/(?:SCRIPT ERROR|Parse Error|^ERROR:)/m.test(log);
+  results.push({ok,script,marker,log:logPath,failure:result.error?.message??result.signal??null});
+  if(!ok)console.error(log.slice(-8000))
+ }
+ const ok=results.every(r=>r.ok);
+ console.log(JSON.stringify({ok,profile,files:pack.files,bytes:pack.bytes,marker:results.length===1?results[0].marker:null,log:results.length===1?results[0].log:null,staging:project,cases:results},null,2));
+ if(!ok)process.exitCode=1
 }catch(e){console.error(e.message);process.exitCode=1}
