@@ -6,6 +6,7 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Executable adoption profiles | [adoption-profiles](adoption-profiles.md) | `bin/adopt.mjs`; `lib/adoption-profiles.mjs` |
 | Scoped context, logs, task plan | [efficient-development](efficient-development.md) | `bin/context.mjs`; `bin/workflow.mjs` |
 | Local reservations and native exclusive timing | [leases-profiling](leases-profiling.md) | `lib/resource-leases.mjs`; `runtime/span_profiler.gd` |
 | Parameter tuning and nested profiling | [tuning-profiling](tuning-profiling.md) | `lib/parameter-tuning.mjs`; `lib/span-profiler.mjs` |

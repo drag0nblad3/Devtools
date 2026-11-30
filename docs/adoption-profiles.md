@@ -1,0 +1,13 @@
+# Executable adoption profiles
+
+Start with a small capability instead of importing all DevTools. These presets are maintained entry points, not mandatory dependencies or game-specific implementations.
+
+    node bin/adopt.mjs list
+    node bin/adopt.mjs plan . tactical-navigation native ../SomeGame "$(git rev-parse HEAD)"
+    node bin/adopt.mjs plan . local-ecology both - "$(git rev-parse HEAD)" > /tmp/devtools-plan.json
+
+Native includes only Godot scripts; reference includes portable Node modules; both includes both. The planner resolves transitive local literal dependencies, reports missing/different/identical destination files, supplies a pack recipe and optionally produces a lock with a caller-verified commit SHA. No install or modification of consumer. Review external imports, dynamic references, paths and acceptance checks. Use pack for staging as described in integration-guide.md. The test resolves every profile against actual source and verifies one staged native bundle.
+
+Suggested starting profiles: tactical-navigation for Frostgame, physical-world for BtechMobile, threaded-simulation/crowd-presentation for Sporelike, local-ecology for Antfarm. These are recommendations, not verified game integrations. Select one narrow profile first, inspect the actual consumer, and omit modules not required. Combine profiles only by explicitly reviewing union roots with the lower-level bundle planner.
+
+    node --test tests/adoption-profiles.test.mjs tests/documentation-index.test.mjs

@@ -20,6 +20,10 @@ Example from a pinned toolkit checkout (new staging directory):
 
 After explicit integration, audit destination against the same checkout/lock. Hashes detect bytes and revision drift, not behavioral compatibility.
 
+## Faster starting point
+
+Use [executable adoption profiles](adoption-profiles.md) to generate a reviewed dependency plan and lock in one command. Profiles are optional and never install automatically.
+
 ## Runtime phase pattern
 
 At a fixed simulation tick: expire due events and reservations; collect permitted observations; run due individual decisions; validate/execute proposals; integrate physics/resources; finish bounded jobs; publish completed revision; render last completed state with interpolation. Phases may span frames but mandatory state cannot be silently skipped. Workers use detached data or immutable graph snapshots; scene changes stay on main thread. Collect by stable IDs, not completion order; cancel stale work. See [native pipeline](runtime-pipeline.md).

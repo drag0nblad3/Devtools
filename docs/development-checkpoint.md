@@ -7,3 +7,5 @@
 - Next: executable adoption profiles, native resource ledger and persistence, benchmark runner. Verify head/CI. No consumer changes/builds/releases.
 - Evidence: native sparse field 670 active visits vs 10 million dense visits in synthetic workload; 500 exact dynamic portal routes vs Dijkstra; 1,000-agent local exchange verified 20,000 decisions and conservation; threaded pipeline serial parity. Counts, not mobile timing.
 - Read [history](development-history.md) only for past decisions. Archive superseded notes rather than expanding this file indefinitely.
+
+- Added seven executable profiles, native/reference/both modes, plan/lock integration and documentation/index checks. Verify full CI. Next native event/resource persistence and benchmark tooling.
