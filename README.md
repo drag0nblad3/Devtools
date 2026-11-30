@@ -320,3 +320,7 @@ Atomic expiring reservations, owner-checked receipts and native nested exclusive
 ## Local resource access integration fixture
 
 Thousand-agent local competition using expiring claims, private learning, conserved resource transfers and bounded diagnostics. See [local exchange](docs/local-exchange.md).
+
+## Native individual needs
+
+Godot continuous meters, urgency hysteresis, atomic endpoint effects and Variant restore. See [native needs](docs/native-needs.md).

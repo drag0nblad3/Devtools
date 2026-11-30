@@ -159,6 +159,9 @@ jobs:
           godot --headless --path godot-lab -s check_span_profiler.gd 2>&1 | tee /tmp/span-profiler.log
           grep -q DEVTOOLS_SPAN_PROFILER_OK /tmp/span-profiler.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/span-profiler.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_needs.gd 2>&1 | tee /tmp/needs.log
+          grep -q DEVTOOLS_NEEDS_OK /tmp/needs.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/needs.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

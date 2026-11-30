@@ -40,6 +40,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |
 | Native sparse environmental transport | native-sparse-field.md | runtime/sparse_field.gd |
 | Large sparse environmental transport | sparse-field.md | lib/sparse-field.mjs |
+| Native individual needs | native-needs.md | runtime/needs.gd |
 | Resource exchange, needs, weighted budgets | resources-budgets.md | lib/resource-ledger.mjs; lib/needs.mjs; lib/work-budget.mjs |
 | Optional simulation detail | simulation-detail.md | lib/simulation-detail.mjs; runtime/simulation_detail.gd |
 | Native population scheduling | native-agent-clock.md | runtime/agent_clock.gd; examples/scale-scheduler.mjs |

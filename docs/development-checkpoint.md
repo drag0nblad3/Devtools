@@ -73,3 +73,5 @@ Stage: added native individual contextual reward learning, independent RNG, boun
 Stage: continued from actual head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 including previous five physics/AI commits. Added atomic expiring resource leases and native exclusive span profiling, tests and docs. Verify latest CI. Next local coordination workload and compatibility audits. No consumer changes.
 
 Stage: prior head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 toolkit passed but native behavior-tree fixture failed due to Tree shadowing built-in class; rename test constant here. Added 1000-agent local reservation/resource/learning integration fixture, 20000 decisions, conservation and deterministic replay. Verify latest full CI. No consumer changes.
+
+Stage: native individual continuous need meters and checkpoint/atomic update test added. Verify full CI including behavior-tree fixture fix, resource claims and native profiler. Next compatibility audits and developer diagnostics. No consumer changes.
