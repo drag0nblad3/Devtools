@@ -1,0 +1,8 @@
+# Local reservations and native exclusive profiling
+
+ResourceLeases is an authoritative exclusive resource reservation registry, not a central agent assignment system. Agents request only known resources through the consumer adapter. Multiple resource IDs can be claimed atomically with a positive tick TTL; conflicts reveal no owner in the claim receipt. Owner/token checked renewal and release, monotonic tokens, bounded indexed expiry, detached inspections and versioned checkpoints. Expiry is inclusive at the due tick; call advance(now,budget) until complete before claims, renewals, releases or inspections. An expiry_pending result never implies free occupancy. Caller owns actual occupancy, permissions, distance, action legality, communication and rollback of external actions; leases do not reserve ledger quantities or guarantee physical access. Do not expose registry inspection or checkpoints to agents without explicit observation rules.
+
+runtime/span_profiler.gd provides nested native timing spans with exclusive attribution, bounded recent sample rings and overflow group aggregation (empty label). Use one instance per thread; explicit timestamps in microseconds or monotonic Time.get_ticks_usec, never mix clock sources. Reports require all spans closed; recent percentiles cover only retained samples. Not an asynchronous tracer, frame budget controller or automatic profiler; instrumentation overhead and uninstrumented time remain. No timing values influence authoritative state.
+
+    node --test tests/resource-leases.test.mjs
+    godot --headless --path godot-lab -s check_span_profiler.gd

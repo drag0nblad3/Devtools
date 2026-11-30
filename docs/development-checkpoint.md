@@ -69,3 +69,5 @@ Stage: native bounded iterative behavior trees with fallback, receipt validation
 Stage: broadphase head 41d26684f56d762e9a8b52ebf379e6c24d8b8924 passed both CI workflows. Added subjective hypothesis evidence, explicit forgetting, bounded probability outcomes and lower-tail risk ranking. Verify latest full CI. Next native individual learning, stress tests and diagnostics. No consumer changes.
 
 Stage: added native individual contextual reward learning, independent RNG, bounded memory and exact Variant restore; 100-decision replay and receipt checks. Verify final full CI including native behavior and subjective decisions. Next profiling, cross-project adoption, stress workloads and consolidation. No consumer changes.
+
+Stage: continued from actual head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 including previous five physics/AI commits. Added atomic expiring resource leases and native exclusive span profiling, tests and docs. Verify latest CI. Next local coordination workload and compatibility audits. No consumer changes.
