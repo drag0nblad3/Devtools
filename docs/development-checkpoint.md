@@ -1,81 +1,9 @@
-# Development checkpoint
+# Current development checkpoint
 
-Foundation PR #1 and physics/AI optimization PR #2 merged to main; latest merged baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd. User priorities: physics, AI and optimization, especially autonomous agents using individual knowledge, not an omniscient force commander. Current PR #3 branch devtools/runtime-planning. Verify head and CI before further changes. No consumer changes or builds.
-
-Verified through deebbbfb0ca2e58fadbc6b0da11abcd19ec9002b: both CI suites passed. Added native reverse multi-goal fields, portable expectiminimax, native sliced beam planning, physical traversal probe, portable LocalAgent with private beliefs and explicit reports. Subsequent additions native sliced fact planner and local agent, local sensors and delayed report queue; verify newest CI. Prior benchmarks: shared CSR 6096 -> 254 indexed edges across 24 equal routes; portal cache 183800 -> 10560 expansions, exact costs; 512 parallel trial parity (tiny workload slower). See docs/tool-index.md and relevant docs rather than all files.
-
-Next high value: local agent sensory event adapters and per-agent scheduling, uncertainty-aware opponent response models, bounded plan workspace reuse and native portal caches, physics-aware local movement validation and terrain contact. Keep individual AI state private by design; never default to global knowledge or perfect coordination. Consumer owns authority, perception rules, collision masks, communication and action legality. Use paired seeds and deterministic tests. No graphics/audio/UI work unless requested.
-
-Stage: latest previous head e5d0e996bbb1cf49a4e6706c267f26dd61beb86d passed both workflows. Added portable indexed agent clock, spatial local signals and conservative scalar fields plus tests; verify CI at new head. Next: local collision/contact and benchmark at hundreds of independently scheduled agents. No consumer changes.
-
-Stage: added 3D contact solver, deterministic 300-agent fixture and regression tests. Prior stage head dddfbdce2309e4cf4f29e21e7da5b5b6b0814b73. Check full CI before merge. Next: optimized native equivalents and physically integrated sensor/decision scheduling.
-
-Stage: first emergent batch dddfbdce2309e4cf4f29e21e7da5b5b6b0814b73 passed both CI workflows. Added sliced native diffusion, atomic publication and headless check, corrected workload explicit legal goal. Verify new full CI.
-
-Latest prior head cffe1230d2eb15885cffec93af08b4825497b258 passed both CI workflows. Added private sparse observed-cell route/frontier memory and contextual bandit learning with reward receipts, tests and docs. Verify CI; next local steering and granular movement.
-
-Stage: added local velocity sampling with closest-approach prediction and material-conserving 2D/3D granular lattice with excavation, seeded settling, and tests. Prior head 92d69d87e9332366ef00a7d455ccfdf89d14484c. Verify CI. Next: native local steering and budget-aware runtime work.
-
-Stage: private learning/map head 92d69d87e9332366ef00a7d455ccfdf89d14484c passed both workflows. Native local steering plus bounded causal event journal added, with Godot and Node checks. Verify newest CI. No game changes.
-
-Stage: local motion/material head 53231a7377c010306da12a0d1de27bb9f4f2b0e3 passed both workflows. Added sparse atomic transport with active-cell budgets, dynamic walls and drift; dense parity and million-cell work count tests. Verify newest CI, especially native steering. Next: save/restore and native high-population scheduling; improve granular physical fidelity. No consumer changes.
-
-Latest previous head 8f3e2cefdd1d372dfe903346cf8e243cf93e440e passed both CI workflows. Added versioned checkpoint envelope, incremental deterministic session, scheduler/granular/learner save-restore and exact replay tests. Verify CI; next resource transactions and work scheduling. No consumer changes.
-
-Stage: added atomic integer resource transactions, independent needs with hysteresis, weighted work grants and opt-in adaptive budget feedback, tests and docs. Prior head 5a75b4a36191d354e604b075f6ca98c3a28a3658. Next: native scheduler and scaling fixture. Verify both CI suites.
-
-Stage: checkpoint head 5a75b4a36191d354e604b075f6ca98c3a28a3658 passed both workflows. Added native due-time heap, 1000-agent cadence/work fairness fixture and headless test; verify latest full CI. No game changes.
-
-Stage: resource/needs/budget head 7a60981a8f7fe0f27268062c41e666a1c9a3bec1 passed both workflows. Added serializable delayed event heap and deterministic Coulomb-limited translational contact response. Verify CI including native agent clock. No consumer changes. Next: richer state deltas, native physics integration, runtime profiling and optimization.
-
-Stage: native scheduling head a1160c6cf05cbb53e96b6bcbe56328d7deb7c9ec passed both workflows, including 1000-agent cadence. Expanded portable checkpoints to LocalAgent beliefs/plans/receipts/RNG, SpatialMemory and SparseField with restoration parity tests. Latest event/impulse and checkpoint additions require final CI. No consumer games/builds.
-
-Latest previous head 1f8ee07316dcc9d52027955a607f7cd85fda2025 passed both CI workflows. Added atomic revisioned state deltas and packed numeric entity storage with bounded revision-aware queries. Verify CI; next 3D index and reusable behavior execution. No consumer changes.
-
-Stage: added dynamic moving AABB spatial index, sphere queries, segment slab, 1500-object brute-force oracle and receipt-based finite-state machine with checkpoint parity. Prior head c7794ee76b2ed7e77e0aac038c860907e616d21e. Verify CI. Next native moving index and dependency jobs.
-
-Stage: state/entity head c7794ee76b2ed7e77e0aac038c860907e616d21e passed both CI workflows. Native point spatial hash and dependency DAG jobs added with exhaustive oracle and failure propagation tests. Verify newest CI. Next general world chunk streaming and test instrumentation.
-
-Stage: portable moving index/behavior head 2e7aa0893fda7a55bd4b53a808df98f2ba9fad3b passed both CI workflows. Added bounded chunk residency planner, generation seed derivation, hysteresis and cancellation-safe load tokens. Verify CI including native spatial point fixture. Next profiling, automated tuning and native packed state tools. No consumer changes.
-
-Stage: native spatial/dependency head 27b55771ed40f0ca10c56e5625843787b065118e passed both CI workflows. Added explicit parameter candidate evaluation with paired train/disjoint holdout, constraints and trial cap; nested inclusive/exclusive profiling with bounded recent samples. Latest world streaming and tuning/profiling require final CI. Next: native packed entities, actual worker pipelines, compatibility and integration tools. No consumer changes.
-
-Previous head 1568db34f4054f02118f914f5ebef069fd290399 passed both workflows. Added native packed numeric table, batch writes, 10000-entity fixture and portable coalescing dirty journal. Verify CI; next reusable native worker execution. No consumer changes.
-
-Stage: added reusable native numeric worker pool, stale/cancelled result suppression and bounded drain; dynamic Node parallel map with trusted local modules, timeout cleanup and task failure isolation. Verify CI including native entity head 537e3f8d841ca747ce920e4d850e6fbc8aad719c. Next integration inventory and reusable incremental simulation buffers.
-
-Stage: native entity head 537e3f8d841ca747ce920e4d850e6fbc8aad719c passed both CI workflows. Added read-only runtime dependency closure, hashes, target drift and pack recipe planner; tests actual AI and worker dependencies. Native worker head 35e40b70b2c5878c997247e70f492f3a5f70a59e toolkit passed, Godot pending at last check. Verify latest CI. No consumer changes.
-
-Stage: worker head 35e40b70b2c5878c997247e70f492f3a5f70a59e passed both workflows. Added lossless typed numeric run patches, atomic revision validation, and native stable-ID position snapshots/interpolation. Verify latest full CI including bundle planner. Next: reusable native integration demo, scheduling/profiling improvements and stronger workload tests. No consumer changes.
-
-Stage: bundle head 12a84e87722ff64e8feda1f9972a45fb1a3832f3 passed both CI workflows. Added integrated native pipeline fixture combining 1000 entities, staggered agent clock, 3 threads, stable barrier publication and presentation interpolation, compared against serial oracle. Hardened numeric patch metadata aliasing and full-width snapshot tick accessor. Verify newest full CI. Next: native local-agent save/restore and field transport, real performance profiling and cross-consumer adoption. No consumer changes.
-
-Previous head 854a5a4399d4394be5cf05240d34aa461eb70a5b passed both workflows including threaded pipeline. Added native LocalAgent checkpoint and validated restore at planning boundary, exact Variant RNG and pending receipt tests. Verify latest CI. Next sparse native field and simulation detail. No consumer changes.
-
-Stage: native sparse environmental transport, dynamic barriers, validated checkpoint and dense oracle added. Verify CI including native agent persistence. Next simulation detail and incremental routes. No consumer changes.
-
-Stage: optional simulation-detail selection (JS and Godot), staggered refresh, hysteresis, critical wake and 1200-entity native check added. Verify CI. Never skip authoritative physics or rules by camera distance. Next incremental route invalidation. No consumer changes.
-
-Stage: native persistence d3f891f56bbe5020f7e353d50286caca9e5a6453 and sparse transport 8df64b2ad1612aaa0e16c35a718ef1b9de5a7f1d passed both workflows. Added atomic fixed-topology cost updates to exact portal router, selective regional cache invalidation, 500-route Dijkstra oracle. Verify latest detail and route CI. Next hierarchical behavior and performance instrumentation. No consumer changes.
-
-Stage: added portable iterative memory behavior trees, bounded traversal, action receipts, cancellation and 5000-node deep-tree fixture. Verify full latest CI including detail and dynamic portal updates. Next native behavior execution, profiling and real consumer adoption. No consumer changes.
-
-Previous head dd76a5b5d1affacb65d8236e1abb7043147c6310 passed both workflows. Added persistent fat AABB adjacency and exact overlap filtering, bounded pair capacity and moving sweep oracle. Verify CI. Next material properties and native behavior trees. No consumer changes.
-
-Stage: granular material mobility and persistent load-ratio fatigue/repair with atomic batches and checkpoint tests. Verify CI including persistent broadphase. No engineering claims or consumer changes.
-
-Stage: native bounded iterative behavior trees with fallback, receipt validation, cancellation and deep-tree test. Verify CI. Next uncertainty and individual behavioral adaptation. No consumer changes.
-
-Stage: broadphase head 41d26684f56d762e9a8b52ebf379e6c24d8b8924 passed both CI workflows. Added subjective hypothesis evidence, explicit forgetting, bounded probability outcomes and lower-tail risk ranking. Verify latest full CI. Next native individual learning, stress tests and diagnostics. No consumer changes.
-
-Stage: added native individual contextual reward learning, independent RNG, bounded memory and exact Variant restore; 100-decision replay and receipt checks. Verify final full CI including native behavior and subjective decisions. Next profiling, cross-project adoption, stress workloads and consolidation. No consumer changes.
-
-Stage: continued from actual head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 including previous five physics/AI commits. Added atomic expiring resource leases and native exclusive span profiling, tests and docs. Verify latest CI. Next local coordination workload and compatibility audits. No consumer changes.
-
-Stage: prior head 4f29b0e5652d43949d8dc78f3aa0ee68747ccc72 toolkit passed but native behavior-tree fixture failed due to Tree shadowing built-in class; rename test constant here. Added 1000-agent local reservation/resource/learning integration fixture, 20000 decisions, conservation and deterministic replay. Verify latest full CI. No consumer changes.
-
-Stage: native individual continuous need meters and checkpoint/atomic update test added. Verify full CI including behavior-tree fixture fix, resource claims and native profiler. Next compatibility audits and developer diagnostics. No consumer changes.
-
-Stage: added sampled replay divergence, bounded path diff, read-only source/consumer lock audit, tests and CLI. Toolkit head 87ef3e65da92c628a54f19b41979cf30fa9b949b passed. Verify newest full CI. No consumer changes.
-
-Stage: corrected tree fixture head 87ef3e65da92c628a54f19b41979cf30fa9b949b and native needs head 5fa2cac9083b5721d5c9e541604dc88b188c7ab5 passed both CI workflows, including native profiler and individual learning. Added native indexed event agenda and exclusive local resource leases with bounded expiry and native tests. Verify latest full CI including diagnostics/locks. No consumer changes. Next: library consolidation, native resource ledger, benchmark runner and targeted adoption guides.
+- Branch devtools/runtime-planning, PR #3. Main baseline 5b9bf1de3a7d99bd2929fcbe5633eacc4d3266cd (PRs #1 and #2 merged).
+- Verified input 35b464c29eca37fbc87aaca76aba3aa838aaa750: both CI workflows passed.
+- Priorities: reusable physics, AI, optimization, individual autonomous knowledge; now consolidation and practical adoption.
+- This stage: concise README, grouped linked index, decision matrix, integration guide, preserved historical checkpoint.
+- Next: executable adoption profiles, native resource ledger and persistence, benchmark runner. Verify head/CI. No consumer changes/builds/releases.
+- Evidence: native sparse field 670 active visits vs 10 million dense visits in synthetic workload; 500 exact dynamic portal routes vs Dijkstra; 1,000-agent local exchange verified 20,000 decisions and conservation; threaded pipeline serial parity. Counts, not mobile timing.
+- Read [history](development-history.md) only for past decisions. Archive superseded notes rather than expanding this file indefinitely.

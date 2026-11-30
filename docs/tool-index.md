@@ -1,73 +1,98 @@
-# Agent quick index
+# Tool index
 
-Read AGENTS.md and consumer constraints first. Use only the section needed for the current task.
+Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
-| Goal | Start here | Main entry |
+## Adoption, validation and diagnostics
+
+| Goal | Documentation | Main entry |
 |---|---|---|
-| Scoped context, logs, task plan | efficient-development.md | bin/context.mjs; bin/workflow.mjs |
-| Asset generation cache | incremental-assets.md | bin/asset-cache.mjs |
-| Grid route, flow, corridors | pathfinding.md | lib/pathfinding.mjs; runtime/grid_route.gd |
-| Native moving points and dependency jobs | native-spatial-jobs.md | runtime/spatial_points.gd; lib/dependency-jobs.mjs |
-| Bounded behavior trees | behavior-tree.md; native-behavior-tree.md | lib/behavior-tree.mjs; runtime/behavior_tree.gd |
-| Moving 3D objects and explicit behavior states | spatial-behavior.md | lib/spatial-3d.mjs; lib/behavior-machine.mjs |
-| Repeated routes, spatial query, timing | optimization.md; spatial.md | lib/route-service.mjs; lib/spatial.mjs; runtime/hotspot_probe.gd |
-| Layered routes, portals and incremental cost updates | graph-routing.md; native-graph.md | lib/graph-route.mjs; runtime/graph_route.gd |
-| Native shared-goal routes | goal-fields.md | runtime/goal_field.gd |
-| Shared native navigation | shared-graph.md | runtime/graph_snapshot.gd; runtime/graph_route.gd |
-| Composed native simulation pipeline | runtime-pipeline.md | godot-lab/check_runtime_pipeline.gd |
-| General background workers | general-workers.md | runtime/numeric_worker_pool.gd; lib/parallel-map.mjs |
-| Background routes | background-jobs.md | runtime/route_worker.gd |
-| Local resource access stress test | local-exchange.md | examples/local-exchange.mjs |
-| Native delayed events and reservations | native-event-leases.md | runtime/event_agenda.gd; runtime/resource_leases.gd |
-| Local reservations and native exclusive timing | leases-profiling.md | lib/resource-leases.mjs; runtime/span_profiler.gd |
-| Parameter tuning and nested profiling | tuning-profiling.md | lib/parameter-tuning.mjs; lib/span-profiler.mjs |
-| Performance budgets | regression.md | bin/regression.mjs; bin/routing-gate.mjs |
-| Parallel playtests | parallel-simulation.md | lib/parallel-simulation.mjs |
-| Causal simulation diagnostics | event-trace.md | lib/event-trace.mjs |
-| Numeric deltas and presentation interpolation | numeric-state.md | lib/numeric-patches.mjs; runtime/position_snapshots.gd |
-| Native packed entities and dirty tracking | native-entities.md | runtime/entity_table.gd; lib/change-journal.mjs |
-| Incremental state and packed entities | state-entity.md | lib/state-delta.mjs; lib/entity-table.mjs |
-| Versioned simulation checkpoints | checkpoint.md | lib/checkpoint.mjs |
-| Deterministic playtests | simulation.md | lib/simulation.mjs |
-| Persistent collision candidates | persistent-broadphase.md | lib/persistent-broadphase.mjs |
-| Structural supports, constraints, broadphase | advanced-physics.md; native-advanced-sim.md | lib/structure.mjs; lib/particle-constraints.mjs; lib/broadphase.mjs; runtime/support_cascade.gd |
-| Physics-aware candidate traversal | traversal-probe.md | runtime/traversal_probe.gd |
-| Material mobility and fatigue | material-fatigue.md | lib/granular-lattice.mjs; lib/fatigue.mjs |
-| Local steering and discrete granular transport | local-motion-material.md | lib/local-steering.mjs; lib/granular-lattice.mjs; runtime/local_steering.gd |
-| Granular/crowd contact proxies | local-contacts.md | lib/local-contacts.mjs; examples/emergent-workload.mjs |
-| Delayed commands and frictional impulses | event-agenda-contact.md | lib/event-agenda.mjs; lib/contact-impulse.mjs |
-| Physical predictions and collision | physics.md; native-physics-ai.md | lib/physics.mjs; runtime/physics_queries.gd |
-| Group coordination and belief memory | coordination.md; native-advanced-sim.md | lib/coordination.mjs; runtime/group_assignment.gd |
-| Tactical lookahead and opponent/chance models | tactical-planning.md | lib/adversarial.mjs; runtime/beam_planner.gd |
-| Native sparse environmental transport | native-sparse-field.md | runtime/sparse_field.gd |
-| Large sparse environmental transport | sparse-field.md | lib/sparse-field.mjs |
-| Native individual needs | native-needs.md | runtime/needs.gd |
-| Resource exchange, needs, weighted budgets | resources-budgets.md | lib/resource-ledger.mjs; lib/needs.mjs; lib/work-budget.mjs |
-| Optional simulation detail | simulation-detail.md | lib/simulation-detail.mjs; runtime/simulation_detail.gd |
-| Native population scheduling | native-agent-clock.md | runtime/agent_clock.gd; examples/scale-scheduler.mjs |
-| Agent cadence, local events, environmental fields | emergent-systems.md | lib/agent-clock.mjs; lib/local-signals.mjs; lib/scalar-field.mjs; runtime/scalar_field.gd |
-| Native individual reward learning | native-individual-learning.md | runtime/individual_learning.gd |
-| Individual learning and exploration | learning-memory.md | lib/individual-learning.mjs; lib/spatial-memory.mjs |
-| Individual perception and communication | local-perception.md | lib/perception.mjs; runtime/local_sensor.gd |
-| Native agent persistence | native-checkpoints.md | runtime/local_agent.gd |
-| Decentralized individual agents | local-agents.md; native-local-agents.md | lib/local-agent.mjs; runtime/local_agent.gd; runtime/fact_planner.gd |
-| Subjective evidence and risk-aware decisions | uncertain-decision.md | lib/uncertain-decision.mjs |
-| AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
-| Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
-| Mesh reduction | simplification.md | bin/simplify.mjs |
-| World chunk streaming and generation seeds | chunk-stream.md | lib/chunk-stream.mjs |
-| Terrain and architecture | terrain.md; districts.md | bin/terrain.mjs; bin/district.mjs |
-| Material maps | materials.md | bin/textures.mjs |
-| Rendering and instancing | performance-lab.md; instancing.md | godot-lab/scene_probe.gd; runtime/static_instances.gd |
-| LOD and IK | runtime.md | runtime/assembly_lod.gd; runtime/motion_math.gd |
-| Animation and feet | animation.md; gait.md | bin/animation.mjs; runtime/gait_planner.gd |
-| Visual effects | effects.md | runtime/effect_pool.gd; runtime/spring_motion.gd |
-| Sound effects and ambience | audio.md; ambient.md | bin/audio.mjs; bin/ambient.mjs |
-| Responsive UI | ui-audit.md | runtime/ui_audit.gd; runtime/safe_layout.gd |
-| Replay divergence and tool adoption locks | replay-tool-lock.md | lib/replay-diff.mjs; bin/tool-lock.mjs |
-| Cross-project runtime dependency and drift checks | tool-bundle.md | bin/tool-bundle.mjs; lib/tool-bundle.mjs |
-| Verified asset bundles | asset-packs.md | bin/pack.mjs |
+| Scoped context, logs, task plan | [efficient-development](efficient-development.md) | `bin/context.mjs`; `bin/workflow.mjs` |
+| Local reservations and native exclusive timing | [leases-profiling](leases-profiling.md) | `lib/resource-leases.mjs`; `runtime/span_profiler.gd` |
+| Parameter tuning and nested profiling | [tuning-profiling](tuning-profiling.md) | `lib/parameter-tuning.mjs`; `lib/span-profiler.mjs` |
+| Performance budgets | [regression](regression.md) | `bin/regression.mjs`; `bin/routing-gate.mjs` |
+| Causal simulation diagnostics | [event-trace](event-trace.md) | `lib/event-trace.mjs` |
+| Replay divergence and tool adoption locks | [replay-tool-lock](replay-tool-lock.md) | `lib/replay-diff.mjs`; `bin/tool-lock.mjs` |
+| Cross-project runtime dependency and drift checks | [tool-bundle](tool-bundle.md) | `bin/tool-bundle.mjs`; `lib/tool-bundle.mjs` |
 
-All runtime paths are under godot-lab/runtime/. Verify availability at a pinned revision; these are reusable components, not automatically installed plugins. Read the linked docs for limitations before adopting.
+## Navigation and spatial queries
 
-For continuation, read development-checkpoint.md and verify its revision against current CI.
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Grid route, flow, corridors | [pathfinding](pathfinding.md) | `lib/pathfinding.mjs`; `runtime/grid_route.gd` |
+| Native moving points and dependency jobs | [native-spatial-jobs](native-spatial-jobs.md) | `runtime/spatial_points.gd`; `lib/dependency-jobs.mjs` |
+| Repeated routes, spatial query, timing | [optimization](optimization.md); [spatial](spatial.md) | `lib/route-service.mjs`; `lib/spatial.mjs`; `runtime/hotspot_probe.gd` |
+| Layered routes, portals and incremental cost updates | [graph-routing](graph-routing.md); [native-graph](native-graph.md) | `lib/graph-route.mjs`; `runtime/graph_route.gd` |
+| Native shared-goal routes | [goal-fields](goal-fields.md) | `runtime/goal_field.gd` |
+| Shared native navigation | [shared-graph](shared-graph.md) | `runtime/graph_snapshot.gd`; `runtime/graph_route.gd` |
+| Background routes | [background-jobs](background-jobs.md) | `runtime/route_worker.gd` |
+| Physics-aware candidate traversal | [traversal-probe](traversal-probe.md) | `runtime/traversal_probe.gd` |
+
+## Autonomous agents and decisions
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Bounded behavior trees | [behavior-tree](behavior-tree.md); [native-behavior-tree](native-behavior-tree.md) | `lib/behavior-tree.mjs`; `runtime/behavior_tree.gd` |
+| Moving 3D objects and explicit behavior states | [spatial-behavior](spatial-behavior.md) | `lib/spatial-3d.mjs`; `lib/behavior-machine.mjs` |
+| Group coordination and belief memory | [coordination](coordination.md); [native-advanced-sim](native-advanced-sim.md) | `lib/coordination.mjs`; `runtime/group_assignment.gd` |
+| Tactical lookahead and opponent/chance models | [tactical-planning](tactical-planning.md) | `lib/adversarial.mjs`; `runtime/beam_planner.gd` |
+| Native individual needs | [native-needs](native-needs.md) | `runtime/needs.gd` |
+| Native individual reward learning | [native-individual-learning](native-individual-learning.md) | `runtime/individual_learning.gd` |
+| Individual learning and exploration | [learning-memory](learning-memory.md) | `lib/individual-learning.mjs`; `lib/spatial-memory.mjs` |
+| Individual perception and communication | [local-perception](local-perception.md) | `lib/perception.mjs`; `runtime/local_sensor.gd` |
+| Native agent persistence | [native-checkpoints](native-checkpoints.md) | `runtime/local_agent.gd` |
+| Decentralized individual agents | [local-agents](local-agents.md); [native-local-agents](native-local-agents.md) | `lib/local-agent.mjs`; `runtime/local_agent.gd`; `runtime/fact_planner.gd` |
+| Subjective evidence and risk-aware decisions | [uncertain-decision](uncertain-decision.md) | `lib/uncertain-decision.mjs` |
+| AI utility and planning | [decision](decision.md); [native-physics-ai](native-physics-ai.md); [policy-comparison](policy-comparison.md) | `lib/decision.mjs`; `runtime/utility_ai.gd`; `lib/policy-compare.mjs` |
+
+## Simulation runtime and data
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Composed native simulation pipeline | [runtime-pipeline](runtime-pipeline.md) | `godot-lab/check_runtime_pipeline.gd` |
+| General background workers | [general-workers](general-workers.md) | `runtime/numeric_worker_pool.gd`; `lib/parallel-map.mjs` |
+| Local resource access stress test | [local-exchange](local-exchange.md) | `examples/local-exchange.mjs` |
+| Native delayed events and reservations | [native-event-leases](native-event-leases.md) | `runtime/event_agenda.gd`; `runtime/resource_leases.gd` |
+| Parallel playtests | [parallel-simulation](parallel-simulation.md) | `lib/parallel-simulation.mjs` |
+| Numeric deltas and presentation interpolation | [numeric-state](numeric-state.md) | `lib/numeric-patches.mjs`; `runtime/position_snapshots.gd` |
+| Native packed entities and dirty tracking | [native-entities](native-entities.md) | `runtime/entity_table.gd`; `lib/change-journal.mjs` |
+| Incremental state and packed entities | [state-entity](state-entity.md) | `lib/state-delta.mjs`; `lib/entity-table.mjs` |
+| Versioned simulation checkpoints | [checkpoint](checkpoint.md) | `lib/checkpoint.mjs` |
+| Deterministic playtests | [simulation](simulation.md) | `lib/simulation.mjs` |
+| Native sparse environmental transport | [native-sparse-field](native-sparse-field.md) | `runtime/sparse_field.gd` |
+| Large sparse environmental transport | [sparse-field](sparse-field.md) | `lib/sparse-field.mjs` |
+| Resource exchange, needs, weighted budgets | [resources-budgets](resources-budgets.md) | `lib/resource-ledger.mjs`; `lib/needs.mjs`; `lib/work-budget.mjs` |
+| Optional simulation detail | [simulation-detail](simulation-detail.md) | `lib/simulation-detail.mjs`; `runtime/simulation_detail.gd` |
+| Native population scheduling | [native-agent-clock](native-agent-clock.md) | `runtime/agent_clock.gd`; `examples/scale-scheduler.mjs` |
+| Agent cadence, local events, environmental fields | [emergent-systems](emergent-systems.md) | `lib/agent-clock.mjs`; `lib/local-signals.mjs`; `lib/scalar-field.mjs`; `runtime/scalar_field.gd` |
+
+## Physics and materials
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Persistent collision candidates | [persistent-broadphase](persistent-broadphase.md) | `lib/persistent-broadphase.mjs` |
+| Structural supports, constraints, broadphase | [advanced-physics](advanced-physics.md); [native-advanced-sim](native-advanced-sim.md) | `lib/structure.mjs`; `lib/particle-constraints.mjs`; `lib/broadphase.mjs`; `runtime/support_cascade.gd` |
+| Material mobility and fatigue | [material-fatigue](material-fatigue.md) | `lib/granular-lattice.mjs`; `lib/fatigue.mjs` |
+| Local steering and discrete granular transport | [local-motion-material](local-motion-material.md) | `lib/local-steering.mjs`; `lib/granular-lattice.mjs`; `runtime/local_steering.gd` |
+| Granular/crowd contact proxies | [local-contacts](local-contacts.md) | `lib/local-contacts.mjs`; `examples/emergent-workload.mjs` |
+| Delayed commands and frictional impulses | [event-agenda-contact](event-agenda-contact.md) | `lib/event-agenda.mjs`; `lib/contact-impulse.mjs` |
+| Physical predictions and collision | [physics](physics.md); [native-physics-ai](native-physics-ai.md) | `lib/physics.mjs`; `runtime/physics_queries.gd` |
+
+## Graphics, assets and presentation
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Asset generation cache | [incremental-assets](incremental-assets.md) | `bin/asset-cache.mjs` |
+| Geometry, assemblies, branches | [geometry](geometry.md); [assemblies](assemblies.md); [branching](branching.md) | `bin/geometry.mjs`; `bin/assembly.mjs`; `bin/branching.mjs` |
+| Mesh reduction | [simplification](simplification.md) | `bin/simplify.mjs` |
+| World chunk streaming and generation seeds | [chunk-stream](chunk-stream.md) | `lib/chunk-stream.mjs` |
+| Terrain and architecture | [terrain](terrain.md); [districts](districts.md) | `bin/terrain.mjs`; `bin/district.mjs` |
+| Material maps | [materials](materials.md) | `bin/textures.mjs` |
+| Rendering and instancing | [performance-lab](performance-lab.md); [instancing](instancing.md) | `godot-lab/scene_probe.gd`; `runtime/static_instances.gd` |
+| LOD and IK | [runtime](runtime.md) | `runtime/assembly_lod.gd`; `runtime/motion_math.gd` |
+| Animation and feet | [animation](animation.md); [gait](gait.md) | `bin/animation.mjs`; `runtime/gait_planner.gd` |
+| Visual effects | [effects](effects.md) | `runtime/effect_pool.gd`; `runtime/spring_motion.gd` |
+| Sound effects and ambience | [audio](audio.md); [ambient](ambient.md) | `bin/audio.mjs`; `bin/ambient.mjs` |
+| Responsive UI | [ui-audit](ui-audit.md) | `runtime/ui_audit.gd`; `runtime/safe_layout.gd` |
+| Verified asset bundles | [asset-packs](asset-packs.md) | `bin/pack.mjs` |
+
+Continue development from the [current checkpoint](development-checkpoint.md) after verifying head and CI.

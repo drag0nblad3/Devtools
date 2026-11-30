@@ -12,3 +12,5 @@
 - For nontrivial work use skills/efficient-development/SKILL.md; preserve concise revision-bound checkpoints, inspect scoped context, benchmark first, and summarize failures rather than replaying full logs.
 
 - Start with docs/tool-index.md to select only relevant tool documentation. Keep game-specific rules in the consumer adapter; use reproducible seeds and invariants for simulations.
+
+- For adoption read docs/integration-guide.md and docs/choosing-tools.md. Keep README/checkpoint concise, archive superseded notes. Prefer one authoritative implementation per responsibility; retain reference oracles.
