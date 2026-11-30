@@ -66,6 +66,7 @@ jobs:
           grep -q DEVTOOLS_ANIMATION_OK /tmp/animation.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/animation.log; then exit 1; fi
           godot --headless --path godot-lab -s check_ui.gd 2>&1 | tee /tmp/ui.log
+          godot --headless --path godot-lab -s check_virtual_list.gd 2>&1 | tee /tmp/virtual-list.log
           grep -q DEVTOOLS_UI_OK /tmp/ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/ui.log; then exit 1; fi
           godot --headless --path godot-lab -s check_routing.gd 2>&1 | tee /tmp/routing.log
