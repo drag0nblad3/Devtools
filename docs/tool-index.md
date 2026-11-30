@@ -117,6 +117,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Procedural objective dependency networks | [objective-network](objective-network.md) | `lib/objective-network.mjs` |
 | Constrained semantic relationship networks | [semantic-network](semantic-network.md) | `lib/semantic-network.mjs` |
 | Typed 3D modular attachment assembly | [modular-attachments](modular-attachments.md) | `lib/modular-attachments.mjs`; `runtime/modular_realization.gd` |
 | Typed parametric asset and data recipes | [parametric-content](parametric-content.md) | `lib/parametric-content.mjs`; `examples/parametric-mesh.mjs` |
