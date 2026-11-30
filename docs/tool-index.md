@@ -112,6 +112,7 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Native runtime asset request coordination | [asset-requests](asset-requests.md) | `runtime/asset_requests.gd` |
 | Asset generation cache | [incremental-assets](incremental-assets.md) | `bin/asset-cache.mjs` |
 | Geometry, assemblies, branches | [geometry](geometry.md); [assemblies](assemblies.md); [branching](branching.md) | `bin/geometry.mjs`; `bin/assembly.mjs`; `bin/branching.mjs` |
 | Mesh reduction | [simplification](simplification.md) | `bin/simplify.mjs` |

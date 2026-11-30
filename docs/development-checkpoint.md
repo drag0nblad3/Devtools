@@ -15,3 +15,5 @@
 - Added native/portable prerequisite DAGs and bounded seeded reward selection; no automatic currency/XP/grants. Verify CI.
 
 - Added native/portable seeded connected scenario topology, optional loops, graph validation, BFS distance and bounded greedy spacing. 100-seed tests. Verify CI.
+
+- Added native bounded asset request coordinator using Godot threaded ResourceLoader, priorities, cancellation, progress, retained-resource cache and actual resource fixture. Verify CI.

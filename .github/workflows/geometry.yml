@@ -268,6 +268,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_scenario_topology.gd 2>&1 | tee /tmp/scenario-topology.log
           grep -q DEVTOOLS_SCENARIO_TOPOLOGY_OK /tmp/scenario-topology.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/scenario-topology.log; then exit 1; fi
+      - name: Check native asset requests
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_asset_requests.gd 2>&1 | tee /tmp/asset-requests.log
+          grep -q DEVTOOLS_ASSET_REQUESTS_OK /tmp/asset-requests.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/asset-requests.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail
