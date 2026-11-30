@@ -333,6 +333,14 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_debug_overlay.gd 2>&1 | tee /tmp/debug-overlay.log
           grep -q DEVTOOLS_DEBUG_OVERLAY_OK /tmp/debug-overlay.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-overlay.log; then exit 1; fi
+      - name: Check generated modular pivot hierarchy
+        run: |
+          set -o pipefail
+          temp="$(mktemp -d)"
+          node examples/modular-assembly.mjs "$temp/modules.json"
+          timeout 30s godot --headless --path godot-lab -s check_modular_realization.gd -- "$temp/modules.json" 2>&1 | tee /tmp/modular-realization.log
+          grep -q DEVTOOLS_MODULAR_REALIZATION_OK /tmp/modular-realization.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/modular-realization.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

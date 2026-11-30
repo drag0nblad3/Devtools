@@ -25,3 +25,5 @@
 - Added 3D typed socket attachment assembly planner, explicit parent-first requests, quarter twists, deterministic candidate selection, budget and conservative collision checks. Verify Toolkit.
 
 - Fixed native debug overlay fixture failure: ImmediateMesh does not expose surface_get_array_len; track submitted vertex count and inspect actual surface count. Verify CI.
+
+- Added native parent-local modular pivot realization with explicit rigid-frame validation, standalone fixture and cross-language generated manifest integration. Verify CI.
