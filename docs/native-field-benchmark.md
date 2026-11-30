@@ -24,3 +24,21 @@ Godot 4.5.1 shared Linux runner, revision 6aebcbef0ea07026c1d8b13b83ef3009295216
 All eight cases had zero maximum per-cell difference and conserved mass. This confirms workload-dependent crossover and that JS timings are not transferable. The dense implementation was subsequently optimized with full connectivity masks and cached retained coefficients; these values are the pre-optimization baseline, not the new timings. Shared-runner comparisons are indicative only.
 
 The packed-active backend is finite and preallocates roughly 25 bytes per cell plus active lists; see [active field](active-field.md). The three-way same-run comparison supersedes cross-run timing extrapolation. Earlier two-way baselines remain useful historical evidence.
+
+
+## Optimized two-way reference (before packed active)
+
+Verified revision deeee2feb622b5e71e3c8f0c372f3dac32ca4eca, both workflows passed. Shared CI median milliseconds, twelve transport steps:
+
+| Grid | Sources | Dense | Sparse |
+|---|---:|---:|---:|
+| 128x128 | 1 | 65.678 | 3.868 |
+| 128x128 | 16 | 70.704 | 58.249 |
+| 128x128 | 256 | 72.475 | 389.978 |
+| 128x128 | 4096 | 68.223 | 618.478 |
+| 512x512 | 1 | 1098.992 | 3.929 |
+| 512x512 | 16 | 1116.453 | 60.719 |
+| 512x512 | 256 | 1090.765 | 942.721 |
+| 512x512 | 4096 | 1110.896 | 6809.252 |
+
+All eight cases zero maximum error and conserved mass. The different shared-runner measurements are indicative, not a controlled before/after speedup. Use the current same-run three-backend benchmark to assess actual selection.
