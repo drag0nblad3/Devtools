@@ -35,3 +35,11 @@ Prefer one authoritative implementation per responsibility. Portable JS modules 
 Use [algorithm crossover comparisons](algorithm-comparison.md) before selecting dense/sparse fields or persistent/full-sweep collision candidates. Never assume a sparse representation is faster for a dense workload.
 
 For native Godot diffusion choose using [native field crossover](native-field-benchmark.md); JS crossover is not a substitute.
+
+
+## Measured starting points (not universal defaults)
+
+- For portable collision candidates, begin with sweep-and-prune; opt into the best known sweep axis for long narrow maps, or test the automatic heuristic. Persistent fat bounds become attractive with thousands of objects and small motion. In one shared-runner 5,000-object benchmark they took 96 ms vs 209 ms for the older sweep; the 300-object case usually favored the sweep. Measure your actual geometry, update fraction and query cadence.
+- For native fields, choose dense when activity covers much of a bounded region. On the pre-optimization native 512x512 fixture, a single source took 4.2 ms sparse vs 1249 ms dense over 12 steps; 4096 sources took 7188 ms sparse vs 1266 ms dense. JS crossover differs substantially. Do not equate source count with steady-state active fraction, or extrapolate to mobile.
+- For background work, distinguish throughput, barrier latency and rendering responsiveness. One worker may preserve main-thread responsiveness without reducing total latency. Pure numerical batches benefited from multiple workers in the native benchmark; scene operations remain main-thread only.
+- Keep the simpler backend available for rollback and compare exact oracle results before switching. No automatic runtime backend choice is made by DevTools.
