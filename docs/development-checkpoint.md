@@ -19,3 +19,5 @@
 - Added native straight inclined deck with exact top endpoints, max-slope check and aligned mesh/static collision; native ray fixture and procedural adoption profile. No automated floor cuts or traversability claim. Verify CI.
 
 - Added debug-only explicit batched line/point overlay with bounded validated snapshots, stale revision rejection and native mesh fixture. Runtime-services profile includes it; no full inspector UI or visual-quality claim. Verify CI.
+
+- Added bounded in-memory GenerationCache for explicit pipeline stage reuse with version/config/seed/dependency input keys, detached revalidation, selective invalidation and parity tests. Verify CI.
