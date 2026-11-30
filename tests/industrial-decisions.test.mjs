@@ -34,7 +34,7 @@ test("battery charge and discharge conserve energy including rounding losses",()
 test("negotiation enforces counterparty and revision, never duplicate acceptance",()=>{
  const a=negotiatePurchases({tick:0,actions:[{id:"o",kind:"offer",negotiation:"n",actor:"b",buyer:"b",seller:"s",good:"ore",quantity:5,price:2,expires:5}]});
  const b=negotiatePurchases({tick:1,negotiations:a.negotiations,actions:[{id:"c",kind:"counter",negotiation:"n",actor:"s",expectedRevision:0,quantity:4,price:3,expires:5},{id:"stale",kind:"accept",negotiation:"n",actor:"b",expectedRevision:0},{id:"yes",kind:"accept",negotiation:"n",actor:"b",expectedRevision:1},{id:"again",kind:"accept",negotiation:"n",actor:"b",expectedRevision:2}]});
- assert.deepEqual(b.receipts.map(x=>x.status),["countered","stale","accepted","accepted"]);assert.equal(b.accepted.length,1);assert.equal(b.accepted[0].quantity,4);
+ assert.deepEqual(b.receipts.map(x=>x.status),["countered","stale","accepted","already_accepted"]);assert.equal(b.accepted.length,1);assert.equal(b.accepted[0].quantity,4);
 });
 test("carrier escrow pays or refunds exactly once",()=>{
  const a=settleCarrierFees({accounts:[{id:"b",cash:10,reserve:2},{id:"c",cash:0}],actions:[{id:"h",kind:"hold",fee:"f",payer:"b",carrier:"c",amount:6,approved:true}]});assert.equal(a.accounts[0].cash+a.fees[0].escrow,10);
