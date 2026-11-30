@@ -19,3 +19,5 @@
 - Added native bounded asset request coordinator using Godot threaded ResourceLoader, priorities, cancellation, progress, retained-resource cache and actual resource fixture. Verify CI.
 
 - Added native/portable contextual objectives with observed event predicates, sequence deduplication, optional skip/dismiss/restart and checkpoint closure. Verify CI.
+
+- Added bounded native audio voice admission, group caps, priority steals, protected voices and expiry receipts. Actual playback and buses remain consumer engine responsibilities. Verify CI.
