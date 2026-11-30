@@ -1,0 +1,7 @@
+# Subjective evidence and downside-aware decisions
+
+HypothesisBelief stores one individual's finite categorical prior. Explicit likelihoods from observations update probabilities using normalized log weights; reliability softens likelihoods toward uninformative evidence. Impossible evidence returns an explicit status and leaves state unchanged. Zero-probability hypotheses cannot recover by ordinary Bayesian updates; optional explicit forgetting mixes toward a supplied prior. Checkpoint preserves probability values/order/revision. Evidence independence and model quality are the consumer's responsibility; repeated correlated reports are not automatically independent evidence. No hidden-state access, automatic sensor likelihoods or population-wide sharing.
+
+rankUncertainActions accepts explicit legal actions with finite subjective outcome distributions, ranks by expected utility blended with mean utility in the worst probability tail (lower-tail CVaR), and optionally filters actions with any positive-probability outcome below a hard minimum utility. Risk and tail parameters are consumer-controlled; no claim of optimal real-world behavior. Unknown outcomes must be represented by the caller. This complements utility ranking and local agent beliefs; it does not execute actions or make perfect-play decisions. Use different risk settings for individual variation and validate with seeded trials.
+
+    node --test tests/uncertain-decision.test.mjs

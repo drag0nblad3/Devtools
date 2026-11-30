@@ -65,3 +65,5 @@ Previous head dd76a5b5d1affacb65d8236e1abb7043147c6310 passed both workflows. Ad
 Stage: granular material mobility and persistent load-ratio fatigue/repair with atomic batches and checkpoint tests. Verify CI including persistent broadphase. No engineering claims or consumer changes.
 
 Stage: native bounded iterative behavior trees with fallback, receipt validation, cancellation and deep-tree test. Verify CI. Next uncertainty and individual behavioral adaptation. No consumer changes.
+
+Stage: broadphase head 41d26684f56d762e9a8b52ebf379e6c24d8b8924 passed both CI workflows. Added subjective hypothesis evidence, explicit forgetting, bounded probability outcomes and lower-tail risk ranking. Verify latest full CI. Next native individual learning, stress tests and diagnostics. No consumer changes.

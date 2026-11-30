@@ -306,3 +306,7 @@ Incremental fat-bound broadphase with conservative adjacency and exact AABB filt
 Per-material discrete fall/slide mobility and persistent load-ratio damage tracking. See [material fatigue](docs/material-fatigue.md).
 
 Native Godot memory behavior trees now support bounded iterative traversal and external action receipts. See [native behavior trees](docs/native-behavior-tree.md).
+
+## Subjective uncertainty and risk
+
+Per-individual hypothesis probabilities, explicit evidence and downside-aware utility ranking. See [uncertain decisions](docs/uncertain-decision.md).

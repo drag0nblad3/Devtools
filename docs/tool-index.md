@@ -46,6 +46,7 @@ Read AGENTS.md and consumer constraints first. Use only the section needed for t
 | Individual perception and communication | local-perception.md | lib/perception.mjs; runtime/local_sensor.gd |
 | Native agent persistence | native-checkpoints.md | runtime/local_agent.gd |
 | Decentralized individual agents | local-agents.md; native-local-agents.md | lib/local-agent.mjs; runtime/local_agent.gd; runtime/fact_planner.gd |
+| Subjective evidence and risk-aware decisions | uncertain-decision.md | lib/uncertain-decision.mjs |
 | AI utility and planning | decision.md; native-physics-ai.md; policy-comparison.md | lib/decision.mjs; runtime/utility_ai.gd; lib/policy-compare.mjs |
 | Geometry, assemblies, branches | geometry.md; assemblies.md; branching.md | bin/geometry.mjs; bin/assembly.mjs; bin/branching.mjs |
 | Mesh reduction | simplification.md | bin/simplify.mjs |
