@@ -195,6 +195,12 @@ jobs:
         with:
           name: native-worker-benchmark
           path: /tmp/worker-benchmark.log
+      - name: Check field backend conversion
+        run: |
+          set -o pipefail
+          godot --headless --path godot-lab -s check_field_checkpoint.gd 2>&1 | tee /tmp/field-checkpoint.log
+          grep -q DEVTOOLS_FIELD_CHECKPOINT_OK /tmp/field-checkpoint.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/field-checkpoint.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

@@ -7,3 +7,5 @@
 - Fixed workflow insertion error at 9e4e2d3e8e20637b96017f419829b8265bfec412, native CI queued at creation of this checkpoint; Toolkit passed through 8a2d9db00180ce85a9e58e5c784629b8e3fdcc92. Added targeted shell-step placement guard and recorded optimized two-way reference.
 - Next: verify corrected full native CI and three-way/dispatch results; resolve failures before expanding backend integration. Consider explicit state conversion only if benchmark justifies the packed backend; no automatic switching. Actual approved consumer workload profiling remains needed. No consumer changes, builds, releases or merge.
 - History: development-history.md.
+
+- Verified 4ecd782c66bda3fa24922c0199f6a36a1a875c97 both workflows passed; all three backends exact in eight cases and worker batch validated. Added explicit field conversion using existing validators. Verify CI.
