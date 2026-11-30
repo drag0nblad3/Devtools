@@ -195,6 +195,9 @@ jobs:
         with:
           name: native-worker-benchmark
           path: /tmp/worker-benchmark.log
+          godot --headless --path godot-lab -s check_active_field.gd 2>&1 | tee /tmp/active-field.log
+          grep -q DEVTOOLS_ACTIVE_FIELD_OK /tmp/active-field.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/active-field.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail
