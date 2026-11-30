@@ -23,3 +23,5 @@
 - Added bounded in-memory GenerationCache for explicit pipeline stage reuse with version/config/seed/dependency input keys, detached revalidation, selective invalidation and parity tests. Verify CI.
 
 - Added 3D typed socket attachment assembly planner, explicit parent-first requests, quarter twists, deterministic candidate selection, budget and conservative collision checks. Verify Toolkit.
+
+- Fixed native debug overlay fixture failure: ImmediateMesh does not expose surface_get_array_len; track submitted vertex count and inspect actual surface count. Verify CI.

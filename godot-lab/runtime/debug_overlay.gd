@@ -8,6 +8,7 @@ var _material := StandardMaterial3D.new()
 var _max_segments: int = 4096
 var _max_points: int = 4096
 var _revision: int = -1
+var _vertices: int = 0
 
 func _init() -> void:
 	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -59,6 +60,7 @@ func publish(revision: int,segments: Array[Dictionary],points: Array[Dictionary]
 			return {"status":"invalid","revision":_revision}
 	# All validation precedes mutation. One line surface, no node per item.
 	_mesh.clear_surfaces()
+	_vertices = 0
 	if not segments.is_empty() or not points.is_empty():
 		_mesh.surface_begin(Mesh.PRIMITIVE_LINES,_material)
 		for s: Dictionary in segments:
@@ -69,6 +71,7 @@ func publish(revision: int,segments: Array[Dictionary],points: Array[Dictionary]
 			for axis: Vector3 in [Vector3.RIGHT,Vector3.UP,Vector3.BACK]:
 				_line(at-axis*r,at+axis*r,p.get("color",Color.WHITE))
 		_mesh.surface_end()
+		_vertices = segments.size()*2+points.size()*6
 	_revision = revision
 	return {"status":"published","revision":revision,"segments":segments.size(),"points":points.size(),"vertices":segments.size()*2+points.size()*6}
 
@@ -79,10 +82,11 @@ func _line(a: Vector3,b: Vector3,color: Color) -> void:
 
 func clear() -> void:
 	_mesh.clear_surfaces()
+	_vertices = 0
 	# Retain revision: delayed older snapshots cannot resurrect the overlay.
 
 func inspect() -> Dictionary:
-	return {"enabled":_enabled,"revision":_revision,"surfaces":_mesh.get_surface_count(),"vertices":_mesh.surface_get_array_len(0) if _mesh.get_surface_count() > 0 else 0}
+	return {"enabled":_enabled,"revision":_revision,"surfaces":_mesh.get_surface_count(),"vertices":_vertices}
 
 ## Converts an explicitly provided path to line records. No route search.
 static func path(points: PackedVector3Array,color: Color = Color.WHITE,max_segments: int = 4096) -> Array[Dictionary]:
