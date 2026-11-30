@@ -33,3 +33,5 @@ Prefer one authoritative implementation per responsibility. Portable JS modules 
 - Compare matched workloads and include allocation/queue overhead. Measure target-device p95/p99 before claiming speedups.
 
 Use [algorithm crossover comparisons](algorithm-comparison.md) before selecting dense/sparse fields or persistent/full-sweep collision candidates. Never assume a sparse representation is faster for a dense workload.
+
+For native Godot diffusion choose using [native field crossover](native-field-benchmark.md); JS crossover is not a substitute.

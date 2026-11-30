@@ -9,3 +9,5 @@
 - Detailed history: development-history.md. Keep this checkpoint concise.
 
 - Verified 2e932d9417d7bb2bb54d836ca52c3f495b65b2fe both workflows passed. Optimized small-case collision crossover is mixed (persistent 5.94 vs sweep 6.95 ms at .25 movement, slower in other three; shared CI variability). Added 1500/5000-object controlled-density comparisons and CI artifact. Verify latest CI.
+
+- Added native dense/sparse field crossover: eight workload cases, three repeats, per-cell oracle, mass and work counters, CI artifacts. Verify latest engine run.

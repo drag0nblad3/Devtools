@@ -184,6 +184,13 @@ jobs:
           godot --headless --path godot-lab -s check_worker_benchmark.gd 2>&1 | tee /tmp/worker-benchmark.log
           grep -q 'DEVTOOLS_WORKER_BENCH_OK cases=9' /tmp/worker-benchmark.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/worker-benchmark.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_field_benchmark.gd 2>&1 | tee /tmp/field-benchmark.log
+          grep -q 'DEVTOOLS_FIELD_BENCH_OK cases=8' /tmp/field-benchmark.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/field-benchmark.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-field-benchmark
+          path: /tmp/field-benchmark.log
       - uses: actions/upload-artifact@v4
         with:
           name: native-worker-benchmark

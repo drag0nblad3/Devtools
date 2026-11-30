@@ -66,6 +66,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Incremental state and packed entities | [state-entity](state-entity.md) | `lib/state-delta.mjs`; `lib/entity-table.mjs` |
 | Versioned simulation checkpoints | [checkpoint](checkpoint.md) | `lib/checkpoint.mjs` |
 | Deterministic playtests | [simulation](simulation.md) | `lib/simulation.mjs` |
+| Native field crossover benchmark | [native-field-benchmark](native-field-benchmark.md) | `godot-lab/check_field_benchmark.gd` |
 | Native sparse environmental transport | [native-sparse-field](native-sparse-field.md) | `runtime/sparse_field.gd` |
 | Large sparse environmental transport | [sparse-field](sparse-field.md) | `lib/sparse-field.mjs` |
 | Native resource transactions | [native-resource-ledger](native-resource-ledger.md) | `runtime/resource_ledger.gd` |
