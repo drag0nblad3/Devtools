@@ -355,6 +355,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_connector_layout.gd -- "$temp/connector.json" 2>&1 | tee /tmp/connector-layout.log
           grep -q DEVTOOLS_CONNECTOR_LAYOUT_OK /tmp/connector-layout.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/connector-layout.log; then exit 1; fi
+      - name: Check private social memory
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_social_memory.gd 2>&1 | tee /tmp/social-memory.log
+          grep -q DEVTOOLS_SOCIAL_MEMORY_OK /tmp/social-memory.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/social-memory.log; then exit 1; fi
       - name: Check packed active field
         run: |
           set -o pipefail

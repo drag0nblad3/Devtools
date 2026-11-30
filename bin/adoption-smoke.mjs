@@ -15,7 +15,7 @@ const fixtures={
  "runtime-diagnostics":["check_span_profiler.gd","DEVTOOLS_SPAN_PROFILER_OK"],
  "local-ecology":["check_ecology_adapter.gd","DEVTOOLS_ECOLOGY_ADAPTER_OK"],
  "threaded-simulation":["check_runtime_pipeline.gd","DEVTOOLS_RUNTIME_PIPELINE_OK"],
- "independent-agents":["check_local_agent.gd","DEVTOOLS_LOCAL_AGENT_OK"],
+ "independent-agents":[["check_local_agent.gd","DEVTOOLS_LOCAL_AGENT_OK"],["check_social_memory.gd","DEVTOOLS_SOCIAL_MEMORY_OK"]],
  "tactical-navigation":["check_worker.gd","DEVTOOLS_WORKER_OK"]
 };
 try{
