@@ -22,3 +22,5 @@
 - Added versioned dependency-driven content pipeline with independent stage seeds, stage validation, hashes/receipts, output byte cap, and integrated procedural content portfolio example/CLI. Verify Toolkit.
 
 - Added overlapping exemplar pattern synthesis using shared constraint solver and independent organic cellular layout with explicit connectivity repair. Fixed portfolio example dedup excluding seed metadata and pipeline callback dependency isolation. Verify Toolkit.
+
+- Added exact weighted integer budget allocation via BigInt completion-count dynamic programming, small exhaustive oracle and explicit work/memory limits. Verify Toolkit.
