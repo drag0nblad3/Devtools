@@ -18,3 +18,10 @@ test("invalid replacement is atomic and diagnostics bounded",()=>{
  assert.equal(a.replace(groups,{aliases:[{type:"material",from:"m",to:"m"}]}).status,"invalid");
  assert.equal(a.replace(groups).status,"invalid");assert.deepEqual(a.snapshot(),before);
 });
+
+test("nested list references are audited instead of silently accepted",()=>{
+ const a=new ContentRegistry([{type:"item",fields:{}},{type:"group",fields:{lists:{type:"list",items:{type:"refs",target:"item"}}}}]);
+ const g=[{type:"item",records:[{id:"m"}]},{type:"group",records:[{id:"g",lists:[["missing"]]}]}];
+ assert.equal(a.replace(g).status,"invalid");g[1].records[0].lists=[["m"]];assert.equal(a.replace(g).status,"published");
+ assert.equal(a.references("group","g")[0].resolved,"m");
+});

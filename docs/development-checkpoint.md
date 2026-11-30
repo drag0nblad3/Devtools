@@ -16,3 +16,5 @@
 - Added typed game-agnostic content registry, atomic replacement, stable IDs, one-hop aliases, bounded diagnostics and reference audit. Verify CI.
 
 - Added command-level deterministic gameplay regression with generated/scripted commands, separate selection RNG, illegal-action invariants, repeated restore and first divergence. Verify CI.
+
+- Hardened nested content reference checks and expired action RNG receipts. Added portable effect collections with ordered modifiers, explicit stacking/lifetimes, trigger descriptors and checkpoint validation. Verify CI.

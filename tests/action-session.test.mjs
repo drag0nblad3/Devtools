@@ -31,3 +31,8 @@ test("failed stochastic execution preserves exact state and RNG",()=>{
  assert.deepEqual(a.commit({kind:"draw"}),b.commit({kind:"draw"}));assert.deepEqual(a.checkpoint(),b.checkpoint());
  assert.equal(a.commit({kind:"unknown"}).status,"illegal");
 });
+
+test("retained RNG receipt cannot mutate published state after execution",()=>{
+ let retained;const a=new ActionSession({...adapter,apply:(s,c,r)=>{retained=r;return adapter.apply(s,c,r)}},{value:5});
+ a.commit({kind:"draw"});const before=a.checkpoint();assert.throws(()=>retained.int(6),/expired/);assert.deepEqual(a.checkpoint(),before);
+});
