@@ -20,3 +20,5 @@ AssetRequests coordinates the engine threaded resource loader. Request canonical
 ## Validation
 
 Each profile stages only its dependencies and executes multiple native contract fixtures. It is not a consumer audit, complete inventory system, scenario generator with game rules, audio mixer, designer UI, or device performance benchmark. Keep consumer-specific mechanics and rendering in the consumer. Multiplayer, localization and accessibility-specific tooling remain excluded.
+
+The content profile includes an executable native multi-component transaction fixture: craft, pay, unlock, equip and select a reward on detached candidate state; deliberately abort after random selection and verify that no candidate or RNG state is published, then compare a valid action with an untouched session. This synthetic composition demonstrates an atomic boundary, not a consumer game rule system.

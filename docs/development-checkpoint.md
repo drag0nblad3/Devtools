@@ -25,3 +25,5 @@
 - Added opt-in debug-build-only designer inspection boundary, detached bounded receipts and explicit providers; no global reflection/UI or privileged policy access. Verify CI.
 
 - Added content-progression and runtime-services native adoption profiles (eleven total); multi-fixture isolated smoke runner and integration guide. Latest native and clean profile CI pending.
+
+- Added standalone native content transaction composition using ActionSession candidates (ledger recipe, unlock/payment, loadout and seeded reward); verifies failed late command rolls back state and RNG, then exact successful replay. Verify CI.
