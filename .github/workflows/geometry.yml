@@ -220,7 +220,7 @@ jobs:
       - name: Check native effect scopes
         run: |
           set -o pipefail
-          godot --headless --path godot-lab -s check_effect_set.gd 2>&1 | tee /tmp/effect-set.log
+          timeout 30s godot --headless --path godot-lab -s check_effect_set.gd 2>&1 | tee /tmp/effect-set.log
           grep -q DEVTOOLS_EFFECT_SET_OK /tmp/effect-set.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/effect-set.log; then exit 1; fi
       - name: Check packed active field

@@ -72,7 +72,9 @@ func apply(definition: String, duration: int = -1, source: String = "") -> Dicti
 			return {"status":"refreshed","effect":e.duplicate()}
 		if d["policy"] == "stack" and existing.size() >= d["max_stacks"]:
 			return {"status":"stack_limit"}
-	var replaced: Array[int] = existing if d["policy"] == "replace" else []
+	var replaced: Array[int] = []
+	if d["policy"] == "replace":
+		replaced.assign(existing)
 	if _effects.size()-replaced.size() >= _capacity:
 		return {"status":"capacity"}
 	if _serial >= 9223372036854775806:

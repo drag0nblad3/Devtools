@@ -30,3 +30,5 @@
 - Added standalone content-check CLI, generic schema/records fixture and regression; verifies content pre-import without modifying files.
 
 - Standalone gameplay foundation profile failed at 3611a076d4a723d3c42155606d598ecbdd364bc9 without printed native log. Added bounded failure log excerpt and early standalone step; diagnose and correct before declaring full CI green.
+
+- Standalone failure identified typed empty array assignment in EffectSet.apply at line 75. Replaced ternary with explicit typed array and assign; native effect check now has timeout. Revalidate.
