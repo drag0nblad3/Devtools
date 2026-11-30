@@ -16,3 +16,5 @@
 - For adoption read docs/integration-guide.md and docs/choosing-tools.md. Keep README/checkpoint concise, archive superseded notes. Prefer one authoritative implementation per responsibility; retain reference oracles.
 
 - Current roadmap explicitly excludes multiplayer, localization and accessibility-specific tooling. Keep remaining foundations game-agnostic, optional and consumer-rule-driven; do not implement excluded areas unless scope changes.
+
+- Keep tools modular: narrow public interfaces, explicit inputs/outputs and ownership, no implicit global state or mandatory monolithic framework. Prefer independent modules, minimal dependency closure, optional composition examples and separate adoption roots; document dependency and lifecycle contracts.

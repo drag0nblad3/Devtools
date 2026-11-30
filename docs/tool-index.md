@@ -46,6 +46,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Tactical lookahead and opponent/chance models | [tactical-planning](tactical-planning.md) | `lib/adversarial.mjs`; `runtime/beam_planner.gd` |
 | Native individual needs | [native-needs](native-needs.md) | `runtime/needs.gd` |
 | Native individual reward learning | [native-individual-learning](native-individual-learning.md) | `runtime/individual_learning.gd` |
+| Private contextual social reliability | [social-memory](social-memory.md) | `lib/social-memory.mjs` |
 | Individual learning and exploration | [learning-memory](learning-memory.md) | `lib/individual-learning.mjs`; `lib/spatial-memory.mjs` |
 | Individual perception and communication | [local-perception](local-perception.md) | `lib/perception.mjs`; `runtime/local_sensor.gd` |
 | Native agent persistence | [native-checkpoints](native-checkpoints.md) | `runtime/local_agent.gd` |
