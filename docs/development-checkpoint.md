@@ -28,3 +28,5 @@
 - Added typed parametric generation with independent named choices/ranges, affine dependencies, validated overrides and bounded JSON templates; 50 mesh recipe seeds x 3 LOD topology checks using existing geometry engine. Verify Toolkit.
 
 - Added twelfth adoption profile procedural-generation, algorithm selection and integration guide, native standalone fixtures plus exported curated pack to Godot parity/raycast test. Verify latest CI.
+
+- Initial new profile failed bundle validation because examples/ and CLI roots are outside allowed library/runtime dependency paths. Removed example/CLI roots; keep CLI and examples runnable from DevTools checkout. Verify both workflows.
