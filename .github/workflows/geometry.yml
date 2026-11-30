@@ -150,6 +150,9 @@ jobs:
           godot --headless --path godot-lab -s check_simulation_detail.gd 2>&1 | tee /tmp/simulation-detail.log
           grep -q DEVTOOLS_SIMULATION_DETAIL_OK /tmp/simulation-detail.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/simulation-detail.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_behavior_tree.gd 2>&1 | tee /tmp/behavior-tree.log
+          grep -q DEVTOOLS_BEHAVIOR_TREE_OK /tmp/behavior-tree.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/behavior-tree.log; then exit 1; fi
       - name: Render turntable
         run: |
           set -o pipefail

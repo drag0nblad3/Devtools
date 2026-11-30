@@ -63,3 +63,5 @@ Stage: added portable iterative memory behavior trees, bounded traversal, action
 Previous head dd76a5b5d1affacb65d8236e1abb7043147c6310 passed both workflows. Added persistent fat AABB adjacency and exact overlap filtering, bounded pair capacity and moving sweep oracle. Verify CI. Next material properties and native behavior trees. No consumer changes.
 
 Stage: granular material mobility and persistent load-ratio fatigue/repair with atomic batches and checkpoint tests. Verify CI including persistent broadphase. No engineering claims or consumer changes.
+
+Stage: native bounded iterative behavior trees with fallback, receipt validation, cancellation and deep-tree test. Verify CI. Next uncertainty and individual behavioral adaptation. No consumer changes.

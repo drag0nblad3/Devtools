@@ -304,3 +304,5 @@ Incremental fat-bound broadphase with conservative adjacency and exact AABB filt
 ## Material mobility and fatigue
 
 Per-material discrete fall/slide mobility and persistent load-ratio damage tracking. See [material fatigue](docs/material-fatigue.md).
+
+Native Godot memory behavior trees now support bounded iterative traversal and external action receipts. See [native behavior trees](docs/native-behavior-tree.md).
