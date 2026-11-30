@@ -121,6 +121,12 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 
 | Goal | Documentation | Main entry |
 |---|---|---|
+| Terrain-aware infrastructure routing | [infrastructure-network](infrastructure-network.md) | `lib/terrain-network.mjs` |
+| Budgeted backbone and shortcut selection | [infrastructure-network](infrastructure-network.md) | `lib/network-backbone.mjs` |
+| Network centerlines, junctions and crossing audits | [infrastructure-network](infrastructure-network.md) | `lib/network-segments.mjs` |
+| Exact cell-center clearance | [spatial-authoring](spatial-authoring.md) | `lib/distance-field.mjs` |
+| Raster outlines and holes | [spatial-authoring](spatial-authoring.md) | `lib/cell-boundaries.mjs` |
+| Categorical connected regions and shared borders | [spatial-authoring](spatial-authoring.md) | `lib/grid-regions.mjs` |
 | Composed semantic ecology authoring fixture | [semantic-ecology-example](semantic-ecology-example.md) | `examples/semantic-ecology.mjs` |
 | Procedural objective dependency networks | [objective-network](objective-network.md) | `lib/objective-network.mjs` |
 | Constrained semantic relationship networks | [semantic-network](semantic-network.md) | `lib/semantic-network.mjs` |
