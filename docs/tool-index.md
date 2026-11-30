@@ -2,6 +2,66 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Generational development and institutions
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Individual life stages and identities | [generational-institutions](generational-institutions.md) | `lib/life-course.mjs` |
+| Cleared estate allocation | [generational-institutions](generational-institutions.md) | `lib/estate-distribution.mjs` |
+| Bilateral ownership share exchange | [generational-institutions](generational-institutions.md) | `lib/ownership-exchange.mjs` |
+| Scheduled installments and arrears | [generational-institutions](generational-institutions.md) | `lib/scheduled-obligations.mjs` |
+| Authorized debt and collateral resolution | [generational-institutions](generational-institutions.md) | `lib/debt-resolution.mjs` |
+| Institutional cash/material reservations | [generational-institutions](generational-institutions.md) | `lib/institution-budgets.mjs` |
+| Role succession | [generational-institutions](generational-institutions.md) | `lib/role-succession.mjs` |
+| Recurring event windows | [generational-institutions](generational-institutions.md) | `lib/recurring-calendar.mjs` |
+| Overlapping group memberships | [generational-institutions](generational-institutions.md) | `lib/plural-affiliations.mjs` |
+| Knowledge decay and preservation | [generational-institutions](generational-institutions.md) | `lib/knowledge-retention.mjs` |
+| Compatible technology design candidates | [generational-institutions](generational-institutions.md) | `lib/design-combinations.mjs` |
+| Restricted purpose donations | [generational-institutions](generational-institutions.md) | `lib/patronage-funding.mjs` |
+| Voluntary pilgrimage proposals | [generational-institutions](generational-institutions.md) | `lib/pilgrimage-planning.mjs` |
+| Procedural fictional traditions | [generational-institutions](generational-institutions.md) | `lib/procedural-traditions.mjs` |
+| Directed encounter relationships | [generational-institutions](generational-institutions.md) | `lib/relationship-history.mjs` |
+
+## Technology, culture, finance and communication
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Persistent local research | [technology-culture-finance](technology-culture-finance.md) | `lib/research-progress.mjs` |
+| Resource-limited seeded experiments | [technology-culture-finance](technology-culture-finance.md) | `lib/experimental-discovery.mjs` |
+| Technology installation | [technology-culture-finance](technology-culture-finance.md) | `lib/technology-adoption.mjs` |
+| Business expansion and distress | [technology-culture-finance](technology-culture-finance.md) | `lib/enterprise-lifecycle.mjs` |
+| Joint enterprise capitalization | [technology-culture-finance](technology-culture-finance.md) | `lib/enterprise-formation.mjs` |
+| Voluntary household transitions | [technology-culture-finance](technology-culture-finance.md) | `lib/household-transitions.mjs` |
+| Funded bilateral credit and repayment | [technology-culture-finance](technology-culture-finance.md) | `lib/credit-contracts.mjs` |
+| Explicit balance-sheet positions | [technology-culture-finance](technology-culture-finance.md) | `lib/financial-position.mjs` |
+| Delayed local messages | [technology-culture-finance](technology-culture-finance.md) | `lib/local-message-network.mjs` |
+| Origin-deduplicated message forwarding | [technology-culture-finance](technology-culture-finance.md) | `lib/message-inbox.mjs` |
+| Private trust-weighted beliefs | [technology-culture-finance](technology-culture-finance.md) | `lib/local-belief-updates.mjs` |
+| Voluntary cultural or religious affiliation | [technology-culture-finance](technology-culture-finance.md) | `lib/tradition-affiliation.mjs` |
+| Resource-limited community practices | [technology-culture-finance](technology-culture-finance.md) | `lib/community-practices.mjs` |
+| Tradition branching and ancestry | [technology-culture-finance](technology-culture-finance.md) | `lib/tradition-branches.mjs` |
+
+## Decentralized development
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Preventive maintenance forecast | [decentralized-development](decentralized-development.md) | `lib/maintenance-forecast.mjs` |
+| Bounded imperfect asset inspection | [decentralized-development](decentralized-development.md) | `lib/asset-inspection.mjs` |
+| Replay-safe embodied material accounting | [decentralized-development](decentralized-development.md) | `lib/embodied-materials.mjs` |
+| Repair versus replacement analysis | [decentralized-development](decentralized-development.md) | `lib/asset-replacement.mjs` |
+| Private household purchase intentions | [decentralized-development](decentralized-development.md) | `lib/household-demand.mjs` |
+| Local enterprise production planning | [decentralized-development](decentralized-development.md) | `lib/enterprise-planning.mjs` |
+| Adaptive posted prices | [decentralized-development](decentralized-development.md) | `lib/local-price-adjustment.mjs` |
+| Bilateral labor commitments | [decentralized-development](decentralized-development.md) | `lib/labor-market.mjs` |
+| Balanced institutional transfers | [decentralized-development](decentralized-development.md) | `lib/treasury-transfers.mjs` |
+| Shared service allocation | [decentralized-development](decentralized-development.md) | `lib/shared-service-flow.mjs` |
+| Vehicle fleet dispatch and arrivals | [decentralized-development](decentralized-development.md) | `lib/fleet-dispatch.mjs` |
+| Voluntary settlement founding | [decentralized-development](decentralized-development.md) | `lib/settlement-founding.mjs` |
+| Local knowledge diffusion | [decentralized-development](decentralized-development.md) | `lib/knowledge-diffusion.mjs` |
+| Exact bounded capital portfolio | [decentralized-development](decentralized-development.md) | `lib/capital-project-selection.mjs` |
+| Perishable stock aging | [decentralized-development](decentralized-development.md) | `lib/stock-aging.mjs` |
+| Settlement decline and recovery | [decentralized-development](decentralized-development.md) | `lib/settlement-continuity.mjs` |
+
 ## Societal lifecycle and logistics
 
 | Goal | Documentation | Main entry |
