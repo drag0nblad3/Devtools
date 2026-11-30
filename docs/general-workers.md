@@ -6,3 +6,5 @@ parallelMap runs trusted local Node modules with default task(input) exports on 
 
     node --test tests/parallel-map.test.mjs
     godot --headless --path godot-lab -s check_numeric_workers.gd
+
+Run the [native worker crossover benchmark](native-worker-benchmark.md) to compare barrier latency with serial execution at varying batch sizes before adopting threading.

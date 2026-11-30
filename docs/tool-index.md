@@ -55,6 +55,7 @@ Practical recipes: [agents](integration-agents.md), [navigation](integration-nav
 | Goal | Documentation | Main entry |
 |---|---|---|
 | Composed native simulation pipeline | [runtime-pipeline](runtime-pipeline.md) | `godot-lab/check_runtime_pipeline.gd` |
+| Native worker crossover benchmark | [native-worker-benchmark](native-worker-benchmark.md) | `godot-lab/check_worker_benchmark.gd` |
 | General background workers | [general-workers](general-workers.md) | `runtime/numeric_worker_pool.gd`; `lib/parallel-map.mjs` |
 | Native ecology composition | [native-ecology-example](native-ecology-example.md) | `godot-lab/check_local_ecology.gd` |
 | Local resource access stress test | [local-exchange](local-exchange.md) | `examples/local-exchange.mjs` |

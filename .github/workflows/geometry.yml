@@ -181,6 +181,13 @@ jobs:
           godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
           grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/local-ecology.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_worker_benchmark.gd 2>&1 | tee /tmp/worker-benchmark.log
+          grep -q 'DEVTOOLS_WORKER_BENCH_OK cases=9' /tmp/worker-benchmark.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/worker-benchmark.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-worker-benchmark
+          path: /tmp/worker-benchmark.log
       - name: Render turntable
         run: |
           set -o pipefail
