@@ -16,8 +16,8 @@ export function createTerrainRebuildSession({width=129,height=129,chunkSize=32,h
   const p=history.preview({expected,stamps,maxCells,maxChanges});if(p.status!=="complete")return p;
   return schedule(history.commit({expected,patch:p.patch,maxChecks}));
  }
- function take(limit){
-  return queue.take(limit).map(job=>{const [x,y]=job.id.split(":").map(Number),bounds=chunkWindowBounds({width,height,chunkSize,x,y}),window=history.readWindow(bounds);
+ function take(limit,rank=null){
+  return queue.take(limit,rank).map(job=>{const [x,y]=job.id.split(":").map(Number),bounds=chunkWindowBounds({width,height,chunkSize,x,y}),window=history.readWindow(bounds);
    if(window.status!=="complete")throw Error("window invariant");
    // Global history revision can be newer than a dirty chunk's revision.
    // Unrelated changes cannot affect this chunk's one-vertex halo.
