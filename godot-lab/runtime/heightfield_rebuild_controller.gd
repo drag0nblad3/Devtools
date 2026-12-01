@@ -12,6 +12,7 @@ var _published: Dictionary = {}
 var _nodes: Dictionary = {}
 var _revision: int = -1
 var _capacity: int = 0
+var _in_flight: int = 0
 var _running: bool = false
 var _serial: int = 0
 
@@ -22,6 +23,7 @@ func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: in
 		return false
 	_parent = parent
 	_capacity = capacity
+	_in_flight = in_flight
 	_running = true
 	return true
 
@@ -69,7 +71,7 @@ func dispatch(snapshot: Callable, focuses: Array[Vector2], budget: int = 4) -> i
 		return a["order"] < b["order"] if a["distance"] == b["distance"] else a["distance"] < b["distance"])
 	var count: int = 0
 	for row: Dictionary in ready:
-		if count >= budget:
+		if count >= budget or _jobs.size() >= _in_flight:
 			break
 		var key: Vector2i = row["key"]
 		var rev: int = _dirty[key]["revision"]

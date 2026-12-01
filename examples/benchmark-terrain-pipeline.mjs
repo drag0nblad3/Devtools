@@ -11,7 +11,7 @@ function edited(){
  for(let i=0;i<128;i++){const index=1+i*2;const r=h.commit({expected:i,patch:[{index,from:0,to:3}]});if(r.status!=="committed")throw Error("edit invariant")}
  return h;
 }
-const snapshot=edited().checkpoint({baseId:"flat-v1",base});
+const editedHistory=edited(),snapshot=editedHistory.checkpoint({baseId:"flat-v1",base});
 function rebuild(){
  const s=createTerrainRebuildSession({width,height,chunkSize,heights:base});
  const r=s.edit({expected:0,stamps:[{x:32,y:32,radius:0,delta:3}]});
@@ -25,7 +25,7 @@ const counts={worldSamples:base.length,overrides:snapshot.overrides.length,journ
 if(counts.overrides!==128||counts.journalChanges!==128)throw Error("sparse storage baseline");
 const cases=[
  {id:"sparse-edit",workload:"257x257-128-single-vertex-v1",run:edited},
- {id:"sparse-checkpoint",workload:"257x257-128-overrides-v1",run:()=>edited().checkpoint({baseId:"flat-v1",base})},
+ {id:"sparse-checkpoint",workload:"257x257-128-overrides-v1",run:()=>editedHistory.checkpoint({baseId:"flat-v1",base})},
  {id:"sparse-restore",workload:"257x257-128-overrides-v1",run:()=>TerrainPatchHistory.restore({baseId:"flat-v1",base,checkpoint:snapshot})},
  {id:"chunk-rebuild",workload:"257x257-four-32-cell-chunks-v1",run:rebuild}
 ];

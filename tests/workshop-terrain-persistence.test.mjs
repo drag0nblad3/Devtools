@@ -18,7 +18,7 @@ test("sparse save preserves evicted edits, undo, redo and revision",()=>{
 test("malformed or contradictory saves are rejected",()=>{
  const h=make();edit(h,0,2);edit(h,0,3);const s=save(h);
  for(const mutate of [s=>s.baseId="wrong",s=>s.overrides.push([0,2]),s=>s.undo[0][0].to=8,s=>s.revision=0,s=>delete s.maxEntries]){
-  const copy=structuredClone(s);mutate(copy);assert.throws(()=>restore(copy));
+  const copy=JSON.parse(JSON.stringify(s));mutate(copy);assert.throws(()=>restore(copy));
  }
  assert.equal(h.revision,2);
 });

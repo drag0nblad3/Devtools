@@ -89,7 +89,7 @@ The workshop-authoring reference bundle includes 17 explicit roots,
 20 files including three transitive dependencies (campaign-branches,
 heightfield-chunk-mesh, map-worker). The clean staged-package smoke
 runs the existing five mixed editor tests, seven terrain tests and
-one real worker test. The native profile now also includes the heightfield rebuild controller and its dependencies.
+one real worker test and four persistence/priority tests. The native profile now also includes the heightfield rebuild controller and its dependencies.
 Seven new synchronous terrain cases and all 120 cumulative workshop
 synchronous cases passed direct source-harness execution at
 cb771a04e23d7dc297ef374cc63ff2e761f3f14f. Real worker thread, Node pack
