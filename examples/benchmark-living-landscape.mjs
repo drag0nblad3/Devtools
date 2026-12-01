@@ -1,6 +1,7 @@
 import {performance} from "node:perf_hooks";
 import {arch,platform,cpus} from "node:os";
 import {collectBenchmarkSamples} from "../lib/benchmark-samples.mjs";
+import {simulateManagedEcology} from "./managed-ecology.mjs";
 import {simulateTerrainEcology} from "./terrain-ecology-world.mjs";
 import {simulateBiomeMosaic} from "./biome-mosaic.mjs";
 import {simulateLivingLandscape} from "./living-landscape.mjs";
@@ -14,6 +15,9 @@ const mr=mosaic();if(mr.maximumResidual>1e-7||mr.maximumWaterResidual>1e-7||mr.m
 const terrain=()=>simulateTerrainEcology({width:12,height:9,seed:17,weeks:104,develop:true});
 cases.push({id:"terrain-ecology",workload:"108-patches-104-weeks-harvest-v1",run:terrain});
 const tr=terrain();if(tr.maximumResidual>1e-7||tr.maximumWaterResidual>1e-7||tr.maximumOxygenResidual>1e-7||tr.exported<=0||Object.keys(tr.biomes).length<3)throw Error("terrain ecology baseline");
+const managed=()=>simulateManagedEcology({restore:true});
+cases.push({id:"managed-ecology",workload:"3-patches-208-weeks-abandonment-v1",run:managed});
+const mg=managed();if(mg.maximumResidual>1e-7||mg.maximumWaterResidual>1e-7||mg.maximumOxygenResidual>1e-7||mg.exported<=0||!mg.abandonment)throw Error("managed ecology baseline");
 const reference=[run(false),run(true),complex(false),complex(true)].map(({history,...r})=>r);
 if(reference.some(r=>Math.max(r.maxMassResidual,r.maxWaterResidual,r.maxSolidResidual)>1e-6)||reference[1].growth>=reference[0].growth||reference[3].growth>=reference[2].growth)throw Error("landscape baseline");
-console.log(JSON.stringify({schema:1,environment:{node:process.version,platform:platform(),arch:arch(),cpu:cpus()[0]?.model??"unknown"},reference,terrain:{biomes:tr.biomes,exported:tr.exported,maximumResidual:tr.maximumResidual},mosaic:{habitats:mr.habitats,corridors:mr.corridors,patchUpdates:mr.patchUpdates,maximumResidual:mr.maximumResidual},...collectBenchmarkSamples({clock:()=>performance.now(),warmups:1,repetitions:5,cases})},null,2));
+console.log(JSON.stringify({schema:1,environment:{node:process.version,platform:platform(),arch:arch(),cpu:cpus()[0]?.model??"unknown"},reference,managed:{exported:mg.exported,condition:mg.condition,maximumResidual:mg.maximumResidual},terrain:{biomes:tr.biomes,exported:tr.exported,maximumResidual:tr.maximumResidual},mosaic:{habitats:mr.habitats,corridors:mr.corridors,patchUpdates:mr.patchUpdates,maximumResidual:mr.maximumResidual},...collectBenchmarkSamples({clock:()=>performance.now(),warmups:1,repetitions:5,cases})},null,2));

@@ -57,6 +57,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Hysteretic biome transitions and stock conversion | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-transition.mjs` |
 | Labor-limited ecological harvest, clearing and fragmentation | [living-landscape](living-landscape.md) | `lib/ecosystem-land-use.mjs` |
 
+| Managed crops, pasture, livestock and labor receipts | [living-landscape](living-landscape.md) | `lib/ecosystem-agriculture.mjs` |
+| Flood exposure and persistent soil condition | [living-landscape](living-landscape.md) | `lib/ecosystem-flood-exposure.mjs` |
+| Wild/managed land conversion and abandonment | [living-landscape](living-landscape.md) | `lib/ecosystem-farm-conversion.mjs` |
+| Budgeted regional ecological epochs and checkpoints | [living-landscape](living-landscape.md) | `lib/ecosystem-region-clock.mjs` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |
