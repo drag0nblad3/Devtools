@@ -23,3 +23,5 @@ For content-driven mechanics, `content-progression` includes recipes, equipment 
 For deeper procedural authoring and validated runtime realization, see the [procedural-generation profile](procedural-generation.md). Most of its generation algorithms are portable offline modules; native mode includes topology and occupancy geometry.
 
 For settlement, maintenance, supply and independent economic decisions, use `societal-development reference` for the portable kernels. Native mode supplies only existing Godot ledger, leases and event scheduling support; it does not implement the entire societal suite. See [societal lifecycle](societal-lifecycle.md) and [decentralized development](decentralized-development.md). Review individual roots before adoption.
+
+For the optional workshop authoring controls, use `workshop-authoring` (native: five Godot controls; reference: twelve explicit portable roots plus dependencies). See [workshop adoption and recovery](workshop-adoption-recovery.md) for boundaries, selective bundles, and validation gates. The native profile has four standalone smoke fixtures; no JS-to-Godot parity claim.

@@ -77,3 +77,7 @@ Profiles are convenience starting points, not required frameworks. For a single 
     node bin/tool-bundle.mjs . - godot-lab/runtime/flow_accumulation.gd
 
 Each listed leaf has no local imports. Claim verification emits an explicit receipt, which an optional adapter can pass to trust memory; social memory does not need the tracker. Terrain stages exchange plain height/receiver/flow arrays; no common terrain manager is required. Tests assert exact local dependency closures and run selected portable leaves from separate verified one-file packs. Use the native profile smoke for engine fixtures, and maintain caller-owned rule and lifecycle decisions.
+
+## Workshop adoption
+
+For native graph, heightfield, property, inventory-slot and virtual-list controls, begin with [workshop-authoring](workshop-adoption-recovery.md), or select just the required runtime script. Asset generation and validation, terrain-aware locomotion, combat policy search, campaign auditing and original audio are portable tools; do not import all of them into a game merely to use one capability. The workshop guide identifies minimal roots and consumer acceptance checks.

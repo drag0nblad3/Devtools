@@ -2,6 +2,17 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop adoption and recovery
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| foothold selection | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/foothold-selection.mjs` |
+| support step admission | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/support-step-admission.mjs` |
+| asset release gate | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/asset-release-gate.mjs` |
+| animation pose blend | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/animation-pose-blend.mjs` |
+| Native graph editor | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `runtime/graph_editor_view.gd` |
+| Native heightfield brush | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `runtime/heightfield_brush_view.gd` |
+
 ## Workshop terrain and campaign validation
 
 | Goal | Documentation | Main entry |
