@@ -1,5 +1,5 @@
 extends RefCounted
-const Realization = preload("voxel_realization.gd")
+const Realization = preload("res://runtime/voxel_realization.gd")
 ## Main-thread only: reuse existing validated mesh/collision realization.
 ## A successful empty chunk stages an empty root. Failed/budget results
 ## must leave previously published resources in place.

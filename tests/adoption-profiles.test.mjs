@@ -8,6 +8,7 @@ import {join} from "node:path";
 import {listProfiles,profileRoots,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 import {auditToolLock} from "../lib/tool-lock.mjs";
+const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
 const root=fileURLToPath(new URL("../",import.meta.url)),revision="a".repeat(40);
 test("all adoption profiles resolve actual transitive roots and pack recipes",()=>{
  for(const p of listProfiles()){
@@ -52,7 +53,7 @@ test("portable workshop authoring profile stages and executes an isolated editor
   copyFileSync(join(root,"examples/workshop-authoring-session.mjs"),join(consumer,"examples/workshop-authoring-session.mjs"));
   copyFileSync(join(root,"tests/workshop-editor-integration.test.mjs"),join(consumer,"tests/workshop-editor-integration.test.mjs"));
   for(const path of ["examples/workshop-terrain-rebuild.mjs","examples/workshop-terrain-workers.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs","tests/workshop-terrain-streaming.test.mjs","examples/workshop-procedural-terrain.mjs","tests/workshop-procedural-terrain.test.mjs"])copyFileSync(join(root,path),join(consumer,path));
-  const result=spawnSync(process.execPath,["--test","tests/workshop-editor-integration.test.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs","tests/workshop-terrain-streaming.test.mjs","tests/workshop-procedural-terrain.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
+  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/workshop-editor-integration.test.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs","tests/workshop-terrain-streaming.test.mjs","tests/workshop-procedural-terrain.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
   assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
   assert.match(result.stdout,/# pass 29\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
@@ -67,7 +68,7 @@ test("living landscape reference bundle runs independently with region I/O and w
   for(const dir of ["lib","examples","tests"])mkdirSync(join(consumer,dir),{recursive:true});
   for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
   for(const p of ["examples/living-landscape.mjs","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
-  const result=spawnSync(process.execPath,["--test","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:120000,maxBuffer:1024*1024});
+  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:120000,maxBuffer:1024*1024});
   assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
   assert.match(result.stdout,/# pass 31\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}

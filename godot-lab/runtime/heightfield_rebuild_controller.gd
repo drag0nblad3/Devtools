@@ -1,9 +1,9 @@
 extends RefCounted
 ## Main-thread controller. Caller owns terrain, snapshots, parent and shutdown.
 ## One persistent numeric pool per controller; no worker touches the scene.
-const Pool = preload("numeric_worker_pool.gd")
-const Kernel = preload("heightfield_window_worker.gd")
-const VisualLOD = preload("heightfield_visual_lod.gd")
+const Pool = preload("res://runtime/numeric_worker_pool.gd")
+const Kernel = preload("res://runtime/heightfield_window_worker.gd")
+const VisualLOD = preload("res://runtime/heightfield_visual_lod.gd")
 var _pool := Pool.new()
 var _parent: Node3D
 var _dirty: Dictionary = {}
