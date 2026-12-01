@@ -15,7 +15,7 @@ func _window(key: Vector2i, _rev: int) -> PackedFloat64Array:
 func _wait(controller: Controller) -> Dictionary:
 	for i: int in range(300):
 		var r: Dictionary = controller.drain(1)
-		if r["stale"] or r["failed"] or not r["published"].is_empty():
+		if r["stale"] or r["failed"] or r["capacity"] or not r["published"].is_empty():
 			return r
 		await create_timer(0.005).timeout
 	return {}
@@ -33,7 +33,7 @@ func _run() -> void:
 	var b := Vector2i(1,0)
 	var keys: Array[Vector2i] = [a,b]
 	var focus: Array[Vector2] = [Vector2(1,0)]
-	var ok: bool = c.start(parent,1,8,1)
+	var ok: bool = c.start(parent,1,8,1,2,3,2)
 	ok = _check(ok and c.invalidate(keys,0),"initial admission") and ok
 	ok = _check(c.dispatch(_window,focus,1)==1,"priority dispatch") and ok
 	var r: Dictionary = await _wait(c)
@@ -59,6 +59,23 @@ func _run() -> void:
 	ok = _check(not hit.is_empty() and absf(hit.get("position",Vector3.ZERO).y-3.0)<0.01,"new collider raycast") and ok
 	var malformed := PackedFloat64Array([2,2,0])
 	ok = _check(Controller.stage(malformed)==null,"reject malformed resources") and ok
+	ok = _check(c.unload(b) and not c.is_current(b) and parent.get_child_count()==1,"unload") and ok
+	ok = _check(c.request(only_b,2),"same-revision streaming request") and ok
+	var invalid := func(_key: Vector2i,_rev: int) -> PackedFloat64Array: return PackedFloat64Array()
+	c.dispatch(invalid,focus,1)
+	c.dispatch(invalid,focus,1)
+	ok = _check(c.blocked().get(b)=="snapshot" and c.dispatch(_window,focus,1)==0,"bounded snapshot retries") and ok
+	ok = _check(c.retry(b) and c.dispatch(_window,focus,1)==1,"explicit retry") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[b],"reload published") and ok
+	ok = _check(c.invalidate(only_b,3) and c.dispatch(_window,focus,1)==1 and c.unload(b),"cancel in-flight unload") and ok
+	ok = _check(c.request(only_b,3),"re-request cancelled chunk") and ok
+	for i: int in range(300):
+		if c.dispatch(_window,focus,1)==1:
+			break
+		await create_timer(0.005).timeout
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[b] and c.published_revision(b)==3,"cancelled worker cannot resurrect stale node") and ok
 	c.shutdown()
 	ok = _check(parent.get_child_count()==0,"shutdown cleanup") and ok
 	parent.queue_free()

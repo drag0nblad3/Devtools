@@ -15,15 +15,23 @@ var _capacity: int = 0
 var _in_flight: int = 0
 var _running: bool = false
 var _serial: int = 0
+var _dispatch_count: int = 0
+var _fair_every: int = 8
+var _max_attempts: int = 3
+var _resident_limit: int = 4096
+var _blocked: Dictionary = {}
 
-func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8) -> bool:
-	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity:
+func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8, resident_limit: int = 4096, fair_every: int = 8, max_attempts: int = 3) -> bool:
+	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity or resident_limit < 1 or resident_limit > 100000 or fair_every < 1 or max_attempts < 1 or max_attempts > 100:
 		return false
 	if not _pool.start(Kernel.build,workers,in_flight):
 		return false
 	_parent = parent
 	_capacity = capacity
 	_in_flight = in_flight
+	_resident_limit = resident_limit
+	_fair_every = fair_every
+	_max_attempts = max_attempts
 	_running = true
 	return true
 
@@ -45,10 +53,71 @@ func invalidate(keys: Array[Vector2i], revision: int) -> bool:
 	for key: Vector2i in keys:
 		if not _dirty.has(key):
 			_serial += 1
-			_dirty[key] = {"revision":revision,"order":_serial}
+			_dirty[key] = {"revision":revision,"order":_serial,"attempts":0}
 		else:
 			_dirty[key]["revision"] = revision
+			_dirty[key]["attempts"] = 0
+		_blocked.erase(key)
 	return true
+
+## Streaming admission for previously unloaded chunks at the current revision.
+## Edits still use invalidate, which advances the world revision.
+func request(keys: Array[Vector2i], revision: int) -> bool:
+	if not _running or revision < 0 or revision != _revision or keys.size() > _capacity:
+		return false
+	var seen: Dictionary = {}
+	var added: int = 0
+	for key: Vector2i in keys:
+		if key.x < 0 or key.y < 0 or seen.has(key):
+			return false
+		seen[key] = true
+		if not _dirty.has(key) and not is_current(key):
+			added += 1
+	if _dirty.size()+added > _capacity:
+		return false
+	for key: Vector2i in keys:
+		if not _dirty.has(key) and not is_current(key):
+			_serial += 1
+			_dirty[key] = {"revision":revision,"order":_serial,"attempts":0}
+	return true
+
+## Explicit eviction, safe idle/main-thread phase. Reload via request at
+## current authority revision. Cancelled work cannot resurrect an evicted node.
+func unload(key: Vector2i) -> bool:
+	if not _running:
+		return false
+	var existed: bool = _dirty.has(key) or _nodes.has(key)
+	if _active.has(key):
+		var id: int = _active[key]
+		_pool.cancel(id)
+		_jobs.erase(id)
+		_active.erase(key)
+	_dirty.erase(key)
+	_blocked.erase(key)
+	_published.erase(key)
+	var node: Node3D = _nodes.get(key)
+	_nodes.erase(key)
+	if is_instance_valid(node):
+		if node.get_parent() != null:
+			node.get_parent().remove_child(node)
+		node.queue_free()
+	return existed
+
+func _fail(key: Vector2i,reason: String) -> void:
+	var row: Dictionary = _dirty[key]
+	row["attempts"] += 1
+	if row["attempts"] >= _max_attempts:
+		_blocked[key] = reason
+
+func retry(key: Vector2i) -> bool:
+	if not _blocked.has(key):
+		return false
+	_blocked.erase(key)
+	_dirty[key]["attempts"] = 0
+	return true
+
+func blocked() -> Dictionary:
+	return _blocked.duplicate()
 
 ## Snapshot callback (key, desired_revision) -> packed numeric window.
 ## Priority is squared distance to the nearest active gameplay focus in chunk units.
@@ -61,7 +130,7 @@ func dispatch(snapshot: Callable, focuses: Array[Vector2], budget: int = 4) -> i
 			return 0
 	var ready: Array[Dictionary] = []
 	for key: Vector2i in _dirty:
-		if _active.has(key):
+		if _active.has(key) or _blocked.has(key):
 			continue
 		var distance: float = INF if not focuses.is_empty() else 0.0
 		for focus: Vector2 in focuses:
@@ -70,13 +139,21 @@ func dispatch(snapshot: Callable, focuses: Array[Vector2], budget: int = 4) -> i
 	ready.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
 		return a["order"] < b["order"] if a["distance"] == b["distance"] else a["distance"] < b["distance"])
 	var count: int = 0
-	for row: Dictionary in ready:
-		if count >= budget or _jobs.size() >= _in_flight:
-			break
+	var attempted: int = 0
+	while not ready.is_empty() and attempted < budget and _jobs.size() < _in_flight:
+		var selected: int = 0
+		# Reserve every Nth successful slot for the oldest ready key.
+		if (_dispatch_count+1)%_fair_every == 0:
+			for i: int in range(1,ready.size()):
+				if ready[i]["order"] < ready[selected]["order"]:
+					selected = i
+		var row: Dictionary = ready.pop_at(selected)
 		var key: Vector2i = row["key"]
+		attempted += 1
 		var rev: int = _dirty[key]["revision"]
 		var input: Variant = snapshot.call(key,rev)
 		if not input is PackedFloat64Array or input.size() < 8 or input[2] != key.x or input[3] != key.y:
+			_fail(key,"snapshot")
 			continue
 		# Pool revision is a fixed generation; per-key revisions below reject stale results.
 		var id: int = _pool.submit(input,0)
@@ -84,6 +161,7 @@ func dispatch(snapshot: Callable, focuses: Array[Vector2], budget: int = 4) -> i
 			break
 		_jobs[id] = {"key":key,"revision":rev}
 		_active[key] = id
+		_dispatch_count += 1
 		count += 1
 	return count
 
@@ -152,11 +230,13 @@ static func stage(data: PackedFloat64Array, material: Material = null, collision
 ## Call from a safe idle/main-thread phase, never a physics query callback.
 ## Old render/collision stays together until both replacements are staged.
 func drain(budget: int = 2, material: Material = null, collision: bool = true) -> Dictionary:
-	var receipt: Dictionary = {"published":[],"stale":0,"failed":0}
+	var receipt: Dictionary = {"published":[],"stale":0,"failed":0,"capacity":0}
 	if not _running or not is_instance_valid(_parent) or not _parent.is_inside_tree():
 		return receipt
 	for result: Dictionary in _pool.drain(budget):
 		var id: int = result["id"]
+		if not _jobs.has(id):
+			continue
 		var job: Dictionary = _jobs[id]
 		_jobs.erase(id)
 		var key: Vector2i = job["key"]
@@ -165,9 +245,14 @@ func drain(budget: int = 2, material: Material = null, collision: bool = true) -
 		if _dirty[key]["revision"] != rev:
 			receipt["stale"] += 1
 			continue
+		if not _nodes.has(key) and _nodes.size() >= _resident_limit:
+			receipt["capacity"] += 1
+			_blocked[key] = "resident_capacity"
+			continue
 		var replacement: Node3D = stage(result["output"],material,collision) if result["status"] == "complete" else null
 		if replacement == null:
 			receipt["failed"] += 1
+			_fail(key,"worker_or_resource")
 			continue
 		var previous: Node3D = _nodes.get(key)
 		_parent.add_child(replacement)
@@ -187,7 +272,7 @@ func is_current(key: Vector2i) -> bool:
 	return _published.has(key) and not _dirty.has(key) and is_instance_valid(_nodes.get(key))
 
 func stats() -> Dictionary:
-	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"pool":_pool.stats()}
+	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"blocked":_blocked.size(),"resident_limit":_resident_limit,"pool":_pool.stats()}
 
 ## Explicit lifetime. Call before destroying the parent or abandoning controller.
 func shutdown() -> void:
@@ -204,6 +289,8 @@ func shutdown() -> void:
 	_active.clear()
 	_published.clear()
 	_nodes.clear()
+	_blocked.clear()
+	_dispatch_count = 0
 	_parent = null
 	_revision = -1
 	_serial = 0

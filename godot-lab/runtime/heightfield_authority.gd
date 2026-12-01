@@ -113,7 +113,9 @@ func commit(expected: int,indices: PackedInt32Array,from: PackedInt32Array,to: P
 		return _receipt("stale")
 	if _grid.is_empty() or indices.size() != from.size() or indices.size() != to.size() or indices.size() > 1000000 or _revision >= 9007199254740991:
 		return _receipt("invalid")
-	var row: Dictionary = {"indices":PackedInt32Array(),"from":PackedInt32Array(),"to":PackedInt32Array()}
+	var changed := PackedInt32Array()
+	var before := PackedInt32Array()
+	var after := PackedInt32Array()
 	var seen: Dictionary = {}
 	for i: int in range(indices.size()):
 		var index: int = indices[i]
@@ -123,10 +125,11 @@ func commit(expected: int,indices: PackedInt32Array,from: PackedInt32Array,to: P
 		if _grid[index] != from[i]:
 			return _receipt("conflict")
 		if from[i] != to[i]:
-			row["indices"].append(index)
-			row["from"].append(from[i])
-			row["to"].append(to[i])
-	var count: int = row["indices"].size()
+			changed.append(index)
+			before.append(from[i])
+			after.append(to[i])
+	var row: Dictionary = {"indices":changed,"from":before,"to":after}
+	var count: int = changed.size()
 	if count == 0:
 		return _receipt("unchanged")
 	if _max_entries > 0 and count > _max_changes:
