@@ -85,11 +85,11 @@ fail outstanding leases before propagating. Workers receive no shared
 world or scene objects. The worker pool creates workers per batch; this
 is not persistent native Godot streaming, nor a latency benchmark.
 
-The workshop-authoring reference bundle includes 17 explicit roots,
-20 files including three transitive dependencies (campaign-branches,
+The workshop-authoring reference bundle includes 19 explicit roots,
+22 files including three transitive dependencies (campaign-branches,
 heightfield-chunk-mesh, map-worker). The clean staged-package smoke
 runs the existing five mixed editor tests, seven terrain tests and
-one real worker test and four persistence/priority tests. The native profile now also includes the heightfield rebuild controller and its dependencies.
+one real worker test, four persistence/priority tests and four streaming/LOD tests. The native profile now also includes the heightfield rebuild controller and its dependencies.
 Seven new synchronous terrain cases and all 120 cumulative workshop
 synchronous cases passed direct source-harness execution at
 cb771a04e23d7dc297ef374cc63ff2e761f3f14f. Real worker thread, Node pack
@@ -110,7 +110,7 @@ on restore, and never restores in-flight leases or GPU handles.
 Queue take(limit, rank) uses highest finite caller rank first and FIFO ties.
 Rank is recomputed at dispatch; callers can combine player proximity, visibility,
 age or starvation policy. The native controller uses nearest active focus in
-chunk coordinates; persistent nearby activity may starve distant work.
+chunk coordinates; every configured Nth successful dispatch slot goes to the oldest ready key.
 
 Native root heightfield_rebuild_controller.gd depends on the existing
 numeric_worker_pool.gd and the pure heightfield_window_worker.gd. The snapshot
@@ -127,8 +127,8 @@ idle/main-thread phase, not inside physics query callbacks or flush. It stages
 both resources before attaching a replacement and removing the old node.
 Old geometry remains until accepted replacement; is_current is the gameplay
 gate, and physics-server visibility must be confirmed at a physics boundary.
-Do not treat stale collision as authoritative. No automatic collision masking,
-LOD, eviction, native undo journal, or retry backoff. Explicit shutdown joins
+Do not treat stale collision as authoritative. No automatic collision masking or retry time backoff. Native authority,
+explicit eviction, bounded retry and render-only reference LOD are described below. Explicit shutdown joins
 workers and removes owned nodes. Consumer owns lifetime and coordinate transform.
 If admission returns false, do not discard dirty keys; retry or pre-size capacity.
 
@@ -143,3 +143,53 @@ hardware to establish native render, physics and frame latency separately.
 Godot smoke exercises actual pool dispatch, focus ordering, stale completion,
 replacement collider raycast, resource rejection, and shutdown in both
 repository and isolated staged adoption contexts. Native CI is required.
+
+## Native terrain authority, streaming, and LOD
+The optional heightfield_authority.gd owns a detached base and current packed
+integer grid, and a sparse override map. Commits take parallel packed indices,
+old and new heights, validate conflicts, compute the same one-vertex normal
+halo invalidation as the portable authority, and optionally call a synchronous
+admission callback before mutating. Pass controller.invalidate for atomic
+queue admission; do not reenter authority or controller in callbacks. Configure
+once, initialize controller at authority revision with a selected set of
+chunks (all_chunks is suitable for small worlds). snapshot is directly usable
+as the controller callback. travel(expected,true/false,admit) is undo/redo.
+Native checkpoints use packed arrays and are NOT the portable JSON schema.
+Base identity is caller supplied. Restore into a fresh configured authority
+with matching limits, validates both journal directions, then rebuilds from
+authoritative state. SaveManifest and SaveFile can provide checksum, component
+validation and backup recovery; a dedicated isolated adoption fixture covers
+that composition. This does not authenticate malicious saves.
+
+The controller has independent dirty/in-flight/resident count caps.
+request(keys,current_revision) admits unloaded keys without inventing an edit.
+unload(key) cancels work and detaches owned scene resources; a re-request
+snapshots current authority. A cancelled active worker may still consume a pool
+slot until it exits. Failure attempts are bounded, blocked() reports reasons,
+retry(key) resets attempts, and newer invalidation clears prior failures.
+A resident cap blocks publication rather than silently evicting gameplay
+collision. Caller chooses eviction and can retry after releasing space.
+Use existing ChunkStream for higher-level hysteresis where appropriate;
+the controller does not implement a second world-streaming policy.
+Every fair_every successful dispatches reserves the oldest ready key.
+drain accepts an optional soft microsecond cap; a single resource build may
+exceed it. Never promise a hard frame-time limit for an indivisible engine call.
+Counts bound objects, not actual VRAM bytes.
+
+reduceHeightfieldMesh is a render-only reduction of an existing full-resolution
+heightfield mesh. Interior coarse tiles use a center fan; exterior lattice
+vertices, normals and UVs remain identical at every detail level. The full
+resolution mesh remains the collision oracle. This is not an adaptive
+geometric-error estimator, native LOD swap, morph or CPU generation speedup.
+A 32x32-cell flat reference chunk yields 2048/1088/352/176/136/128 triangles
+at steps 1/2/4/8/16/32, respectively. Mixed detail and partial-edge seam tests,
+projected area, positive winding, and atomic triangle budgets cover the
+reference. AdaptiveWorkBudget estimates a per-item cost from explicit elapsed
+samples, reacts immediately to expensive work and recovers gradually. A minimum
+allowance can exceed a predicted budget; zero available time yields zero work.
+No timing claim without real measurements.
+
+Native tests: check_heightfield_authority.gd, check_heightfield_rebuild.gd,
+check_heightfield_adoption.gd. Portable: node --test
+tests/workshop-terrain-streaming.test.mjs. All are registered in CI/adoption;
+Godot engine execution remains unverified until the queued workflow completes.

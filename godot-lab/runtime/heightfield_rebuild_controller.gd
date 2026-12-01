@@ -229,11 +229,18 @@ static func stage(data: PackedFloat64Array, material: Material = null, collision
 
 ## Call from a safe idle/main-thread phase, never a physics query callback.
 ## Old render/collision stays together until both replacements are staged.
-func drain(budget: int = 2, material: Material = null, collision: bool = true) -> Dictionary:
+func drain(budget: int = 2, material: Material = null, collision: bool = true, max_usec: int = -1) -> Dictionary:
 	var receipt: Dictionary = {"published":[],"stale":0,"failed":0,"capacity":0}
 	if not _running or not is_instance_valid(_parent) or not _parent.is_inside_tree():
 		return receipt
-	for result: Dictionary in _pool.drain(budget):
+	var began: int = Time.get_ticks_usec()
+	for i: int in range(maxi(0,budget)):
+		if max_usec >= 0 and Time.get_ticks_usec()-began >= max_usec:
+			break
+		var batch: Array[Dictionary] = _pool.drain(1)
+		if batch.is_empty():
+			break
+		var result: Dictionary = batch[0]
 		var id: int = result["id"]
 		if not _jobs.has(id):
 			continue
