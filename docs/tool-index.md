@@ -43,6 +43,10 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Region generation root save store | [living-landscape](living-landscape.md) | `lib/region-generation-store.mjs` |
 | Native voxel halo worker and staging | [living-landscape](living-landscape.md) | `runtime/voxel_window_worker.gd`; `runtime/voxel_window_stage.gd` |
 
+| Coarse aquatic habitat and oxygen ledger | [living-landscape](living-landscape.md) | `lib/ecosystem-aquatic.mjs` |
+| Forest succession and size classes | [living-landscape](living-landscape.md) | `lib/ecosystem-forest.mjs` |
+| Cross-habitat stock exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-exchange.mjs` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |

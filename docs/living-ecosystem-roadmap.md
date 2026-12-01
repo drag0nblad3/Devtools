@@ -53,3 +53,7 @@ without separate scope change. No consumer modifications or releases by default.
 - Expand parasites/host-seeking, spatial disease, territory, nests and parental care; integrate actual local sensing and transport rather than global scores.
 - Build native region streaming orchestration for voxel lease identity, safe scene swap, navigation and infrastructure revalidation; measure against existing geometry benchmark. Confirm pending full regression before merging.
 - Multi-year multi-seed comparisons with explicit resource/energy ledgers, density and individual counts, seasonal oscillations, invasions and disturbances; no tuning to guarantee survival.
+
+## Regional layer scope decision
+
+Keep aquatic ecosystems, forests and ecosystem coupling relatively coarse: habitat stocks, size classes, graph transfers and configurable seasonal/weekly steps. Do not require individual organisms, detailed genetics, local movement or full water chemistry at this layer. The three aggregate kernels and six-patch regional fixture implement the initial scope. Individual tools remain optional for games needing them; avoid deepening regional complexity until profiling or a gameplay requirement warrants it. Future regional additions should favor broader biome variety, hydrology inputs, land-use impacts and calibrated stock rates over additional organism detail.
