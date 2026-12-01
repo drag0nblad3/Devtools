@@ -6,6 +6,7 @@ import {VoxelRegion} from "../lib/voxel-region.mjs";
 import {createRegionalTerrainSampler} from "../lib/regional-terrain-sampler.mjs";
 import {TerrainInfrastructureImpact} from "../lib/terrain-infrastructure-impact.mjs";
 import {partitionRegionRecords} from "../lib/region-records.mjs";
+import {encounterFeeding} from "../lib/ecosystem-feeding.mjs";
 import {climateAt} from "../lib/ecosystem-climate.mjs";
 import {soilWaterStep} from "../lib/ecosystem-soil.mjs";
 import {plantCompetition} from "../lib/plant-competition.mjs";
@@ -72,4 +73,9 @@ test("living landscapes replay deterministically and conserve nutrient, water an
  const a=simulateLivingLandscape({days:180,width:6,height:4}),b=simulateLivingLandscape({days:180,width:6,height:4});
  assert.deepEqual(a,b);assert.ok(a.growth>0&&a.consumed>0&&a.moved>0&&a.fires>0);assert.ok(a.maxMassResidual<1e-7&&a.maxWaterResidual<1e-7&&a.maxSolidResidual<1e-7);
  const dry=simulateLivingLandscape({days:180,width:6,height:4,drought:true});assert.ok(dry.final.soilWater<a.final.soilWater);
+});
+
+test("feeding demand declines with prey density, without rescue stock",()=>{
+ const f=prey=>encounterFeeding({consumer:4,prey,maxIntake:.3,halfSaturation:2});
+ near(f(0));near(f(2),.6);assert.ok(f(.1)<f(2));assert.ok(f(100)<1.2);
 });

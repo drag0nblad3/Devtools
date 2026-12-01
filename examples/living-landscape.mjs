@@ -3,6 +3,7 @@ import {soilWaterStep} from "../lib/ecosystem-soil.mjs";
 import {plantCompetition} from "../lib/plant-competition.mjs";
 import {decomposeDetritus} from "../lib/ecosystem-decomposition.mjs";
 import {disperseStock} from "../lib/ecosystem-dispersal.mjs";
+import {encounterFeeding} from "../lib/ecosystem-feeding.mjs";
 import {trophicStep} from "../lib/trophic-transfer.mjs";
 import {pollinationStep} from "../lib/ecosystem-pollination.mjs";
 import {disturbBiomass} from "../lib/ecosystem-disturbance.mjs";
@@ -32,18 +33,17 @@ export function simulateLivingLandscape({width=12,height=8,days=730,seed=17,drou
  function summary(day){const total=k=>cells.reduce((s,c)=>s+c[k],0);return {day,grass:total("grass"),shrub:total("shrub"),grazer:total("grazer"),predator:total("predator"),pollinator:total("pollinator"),detritus:total("detritus"),nutrients:total("nutrients"),soilWater:total("water")}}
  for(let day=0;day<days;day++){
   const climate=climateAt({day,latitude:38,elevation:0,meanTemperature:24,annualRain:drought?145:500,rainSeasonality:.7});
-  let runoff=0;
   for(let i=0;i<n;i++){
    const c=cells[i],rain=climate.precipitation,soil=soilWaterStep({water:c.water,capacity:14,rain,infiltration:.8,evaporation:.35+climate.light*.3,drainage:.05});
-   c.water=soil.water;surface[i]+=soil.runoff;runoff+=soil.runoff;waterInput+=rain;waterLoss+=soil.evaporated+soil.drained;
-   const p=plantCompetition({plants:[{id:"grass",biomass:c.grass,seeds:c.grassSeeds,growth:.12,germination:.12,mortality:.018,waterPerUnit:.6,minTemp:0,maxTemp:36},{id:"shrub",biomass:c.shrub,seeds:c.shrubSeeds,growth:.07,germination:.04,mortality:.009,waterPerUnit:.4,minTemp:3,maxTemp:32}],nutrients:c.nutrients,water:c.water,space:18,temperature:climate.temperature,light:climate.light});
+   c.water=soil.water;surface[i]+=soil.runoff;waterInput+=rain;waterLoss+=soil.evaporated+soil.drained;
+   const p=plantCompetition({plants:[{id:"grass",biomass:c.grass,seeds:c.grassSeeds,growth:(i%4<2?.12:.045),germination:.12,mortality:.018,waterPerUnit:.6,minTemp:0,maxTemp:36},{id:"shrub",biomass:c.shrub,seeds:c.shrubSeeds,growth:(i%4<2?.045:.12),germination:.04,mortality:.009,waterPerUnit:.4,minTemp:3,maxTemp:32}],nutrients:c.nutrients,water:c.water,space:18,temperature:climate.temperature,light:climate.light});
    c.grass=p.plants[0].biomass;c.grassSeeds=p.plants[0].seeds;c.shrub=p.plants[1].biomass;c.shrubSeeds=p.plants[1].seeds;c.nutrients=p.nutrients;c.water=p.water;c.detritus+=p.litter;growth+=p.grown;waterLoss+=p.waterUsed;
    // Herbivores, predators and pollinators share opening biomass. Waste is
    // recycled as detritus; food-web mortality transfers existing material.
-   const food=trophicStep({biomass:[c.grass,c.shrub,c.grazer,c.predator,c.pollinator],links:[{prey:0,predator:2,request:c.grazer*.11,efficiency:.45},{prey:1,predator:4,request:c.pollinator*.09,efficiency:.55},{prey:2,predator:3,request:c.predator*.15,efficiency:.5}]});
+   const food=trophicStep({biomass:[c.grass,c.shrub,c.grazer,c.predator,c.pollinator],links:[{prey:0,predator:2,request:encounterFeeding({consumer:c.grazer,prey:c.grass,maxIntake:.13,halfSaturation:2}),efficiency:.45},{prey:1,predator:4,request:encounterFeeding({consumer:c.pollinator,prey:c.shrub,maxIntake:.09,halfSaturation:1}),efficiency:.55},{prey:2,predator:3,request:encounterFeeding({consumer:c.predator,prey:c.grazer,maxIntake:.16,halfSaturation:1}),efficiency:.5}]});
    [c.grass,c.shrub,c.grazer,c.predator,c.pollinator]=food.biomass;c.detritus+=food.waste;consumed+=food.transfers.reduce((s,t)=>s+t.consumed,0);
-   for(const [key,rate] of [["grazer",.025],["predator",.035],["pollinator",.024]]){const death=c[key]*rate;c[key]-=death;c.detritus+=death}
-   const poll=pollinationStep({plants:[{biomass:c.grass,seedLimit:c.grass*.015,visitsRequired:1},{biomass:c.shrub,seedLimit:c.shrub*.02,visitsRequired:2}],visitors:[c.pollinator*.6],links:[{visitor:0,plant:0,request:c.grass*.04},{visitor:0,plant:1,request:c.shrub*.06}]});
+   for(const [key,rate] of [["grazer",.025],["predator",.022],["pollinator",.024]]){const death=c[key]*rate;c[key]-=death;c.detritus+=death}
+   const poll=pollinationStep({plants:[{biomass:c.grass,seedLimit:c.grass*.004,visitsRequired:1},{biomass:c.shrub,seedLimit:c.shrub*.006,visitsRequired:2}],visitors:[c.pollinator*.6],links:[{visitor:0,plant:0,request:c.grass*.04},{visitor:0,plant:1,request:c.shrub*.06}]});
    c.grass=poll.plants[0].biomass;c.shrub=poll.plants[1].biomass;c.grassSeeds+=poll.plants[0].seeds;c.shrubSeeds+=poll.plants[1].seeds;seeded+=poll.plants.reduce((s,p)=>s+p.seeds,0);
    if(disturbance&&day%180===90&&i%7===0){const d=disturbBiomass({biomass:[c.grass,c.shrub],damage:[.55,.3],ashFraction:.25,exportFraction:.04});[c.grass,c.shrub]=d.biomass;c.detritus+=d.detritus;c.nutrients+=d.ash;exported+=d.exported;fires++}
    const decay=decomposeDetritus({detritus:c.detritus,nutrients:c.nutrients,temperature:climate.temperature,moisture:c.water/14,rate:.14,leachFraction:soil.drained*.001});
