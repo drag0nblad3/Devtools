@@ -2,6 +2,15 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop large terrain editing and rebuilding
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| terrain patch history | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/terrain-patch-history.mjs` |
+| chunk rebuild queue | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/chunk-rebuild-queue.mjs` |
+| heightfield chunk mesh | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-chunk-mesh.mjs` |
+| heightfield mesh worker | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-mesh-worker.mjs` |
+
 ## Workshop adoption and recovery
 
 | Goal | Documentation | Main entry |

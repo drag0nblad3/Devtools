@@ -4,7 +4,9 @@ import {chunkWindowBounds,meshHeightfieldChunk} from "../lib/heightfield-chunk-m
 
 // Small engine-neutral integration: authoritative terrain, dirty leases,
 // detached snapshots and guarded publication. A renderer owns GPU/collider swaps.
-export function createTerrainRebuildSession({width=129,height=129,chunkSize=32,heights=new Int32Array(width*height),maxInFlight=4,maxEntries=32,maxStoredChanges=100000}={}){
+export function createTerrainRebuildSession({width=129,height=129,chunkSize=32,heights=null,maxInFlight=4,maxEntries=32,maxStoredChanges=100000}={}){
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<2||height<2||width*height>16000000||!Number.isSafeInteger(chunkSize)||chunkSize<1||chunkSize>512||!Number.isSafeInteger(maxInFlight)||maxInFlight<1)throw Error("invalid session dimensions");
+ heights=heights??new Int32Array(width*height);
  const columns=Math.ceil((width-1)/chunkSize),rows=Math.ceil((height-1)/chunkSize);
  if(!Number.isSafeInteger(columns*rows)||columns*rows<1||columns*rows>100000||chunkSize>512)throw Error("invalid session dimensions");
  const history=new TerrainPatchHistory({width,height,heights,chunkSize,maxEntries,maxStoredChanges,halo:1}),queue=new ChunkRebuildQueue({capacity:columns*rows,maxInFlight:Math.min(maxInFlight,columns*rows)}),meshes=new Map();

@@ -139,3 +139,5 @@ The package test stages and hash-verifies the reference-only bundle,
 copies its files into a clean temporary consumer layout, and runs the
 five integrated editor cases there using real Node in CI. It does not
 modify consumer repositories or test native/portable parity.
+
+The subsequent [large terrain editing and rebuild pipeline](workshop-terrain-rebuild.md) adds sparse terrain-only history, per-chunk rebuild coordination and the existing worker pool integration to the authoring profile. Current reference closure: 17 roots, 20 files; staged smoke now includes 13 integrated editor/terrain cases (including real worker threads, pending CI).
