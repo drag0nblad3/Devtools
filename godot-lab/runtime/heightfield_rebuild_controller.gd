@@ -336,7 +336,7 @@ static func _resource_weight(node: Node3D) -> int:
 	var visual: MeshInstance3D = node.get_child(0)
 	var weight: int = _mesh_weight(full)
 	if visual.mesh != full:
-		weight += _mesh_weight(visual.mesh)
+		weight += _mesh_weight(visual.mesh as ArrayMesh)
 	if node.get_child_count() > 1:
 		weight += full.surface_get_array_index_len(0)*12
 	return weight
@@ -360,6 +360,22 @@ func set_visual_step(key: Vector2i,step: int) -> bool:
 	_weight_used += weight-prior
 	_resource_weights[key] = weight
 	return true
+
+## Caller supplies nearest camera distance, focal length in pixels and visibility.
+## Does not disable collision when hidden. Returns the chosen step or -1.
+func choose_visual_step(key: Vector2i,distance: float,focal_pixels: float,max_pixels: float = 2.0,visible: bool = true) -> int:
+	if not is_current(key) or not is_finite(distance) or distance < 0.0 or not is_finite(focal_pixels) or focal_pixels <= 0.0 or not is_finite(max_pixels) or max_pixels <= 0.0:
+		return -1
+	var node: Node3D = _nodes[key]
+	var visual: MeshInstance3D = node.get_child(0)
+	if not visible:
+		visual.visible = false
+		return 0
+	visual.visible = true
+	var full: ArrayMesh = node.get_meta("full_mesh")
+	var errors: Dictionary = VisualLOD.errors(full,node.get_meta("columns"),node.get_meta("rows"))
+	var step: int = VisualLOD.choose(errors,distance,focal_pixels,max_pixels,_visual_steps.get(key,1))
+	return step if step > 0 and set_visual_step(key,step) else -1
 
 func published_revision(key: Vector2i) -> int:
 	return _published.get(key,-1)

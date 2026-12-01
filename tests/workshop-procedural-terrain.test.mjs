@@ -29,6 +29,7 @@ test("procedural commits are atomic on conflict, dirty and override budgets",()=
  assert.equal(w.commit({expected:0,patch}).status,"capacity");assert.equal(w.heightAt(0,0),0);
  assert.equal(w.commit({expected:0,patch:[patch[0]],maxDirty:1}).status,"budget");
  assert.equal(w.commit({expected:0,patch:[{...patch[0],from:9}]}).status,"conflict");assert.equal(w.revision,0);
+ const limited=new ProceduralTerrain({...opts,maxChangedChunks:1});assert.equal(limited.commit({expected:0,patch:[patch[0]]}).status,"revision_capacity");assert.equal(limited.revision,0);
 });
 test("LOD selects visible detail using conservative terrain error and distance",()=>{
  const flat=new ProceduralTerrain({...opts,sample:()=>0}).mesh(0,0).mesh;
@@ -55,5 +56,5 @@ test("erosion patch conserves integer mass and respects bedrock",()=>{
 });
 test("moving-observer procedural stress is deterministic and bounded",()=>{
  const a=runProceduralTerrainStress({frames:80}),b=runProceduralTerrainStress({frames:80});
- assert.deepEqual(a,b);assert.ok(a.loads>25);assert.ok(a.unloads>0);assert.ok(a.peakResident<=25);assert.ok(a.peakCache<=320000);assert.equal(a.edits,16);assert.equal(a.erosionResidual,0);assert.ok(a.triangles<=a.fullTriangles);
+ assert.deepEqual(a,b);assert.ok(a.loads>25);assert.ok(a.unloads>0);assert.ok(a.cacheHits>0);assert.ok(a.peakResident<=25);assert.ok(a.peakCache<=320000);assert.equal(a.edits,16);assert.equal(a.erosionResidual,0);assert.ok(a.triangles<=a.fullTriangles);
 });

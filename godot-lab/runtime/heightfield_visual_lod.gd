@@ -81,3 +81,38 @@ static func build(source: ArrayMesh, columns: int, rows: int, step: int) -> Arra
 	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,output)
 	result.surface_set_material(0,source.surface_get_material(0))
 	return result
+
+## Conservative per-tile vertical error envelope, cached by callers if needed.
+static func errors(source: ArrayMesh,columns: int,rows: int) -> Dictionary:
+	if source == null or source.get_surface_count()!=1 or columns<2 or rows<2 or columns>257 or rows>257:
+		return {}
+	var vertices: PackedVector3Array = source.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	if vertices.size()!=columns*rows:
+		return {}
+	var result: Dictionary = {1:0.0}
+	for step: int in [2,4,8,16,32]:
+		var maximum: float = 0.0
+		for y: int in range(0,rows-1,step):
+			for x: int in range(0,columns-1,step):
+				var lo: float = INF
+				var hi: float = -INF
+				for j: int in range(y,mini(rows-1,y+step)+1):
+					for i: int in range(x,mini(columns-1,x+step)+1):
+						var value: float = vertices[j*columns+i].y
+						lo = minf(lo,value)
+						hi = maxf(hi,value)
+				maximum = maxf(maximum,hi-lo)
+		result[step] = maximum
+	return result
+
+static func choose(error: Dictionary,distance: float,focal_pixels: float,max_pixels: float,previous: int = 1) -> int:
+	if not error.has(1) or not is_finite(distance) or distance < 0.0 or not is_finite(focal_pixels) or focal_pixels <= 0.0 or not is_finite(max_pixels) or max_pixels <= 0.0:
+		return -1
+	if distance == 0.0:
+		return 1
+	var best: int = 1
+	for step: int in error:
+		var projected: float = float(error[step])*focal_pixels/distance
+		if projected <= max_pixels*(0.8 if step>previous else 1.0):
+			best = maxi(best,step)
+	return best

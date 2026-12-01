@@ -26,7 +26,7 @@ export function runProceduralTerrainStress({frames=160,seed=17,chunkSize=8}={}){
   resident.set(id,{x,y,revision:result.revision,mesh:result.mesh,tile:tile.value});
  }
  for(let frame=0;frame<frames;frame++){
-  const cx=Math.floor(frame/4)%20-10,cy=Math.floor(frame/80)-1;
+  const phase=Math.floor(frame/4)%20,cx=(phase<=10?phase:20-phase)-5,cy=Math.floor(frame/160)-1;
   const update=stream.update([[cx,cy,0]],{maxLoads:4,maxUnloads:8});
   for(const [x,y] of update.unloads){resident.delete(k(x,y));unloads++}
   for(const {cell,token} of update.loads){const [x,y]=cell;if(stream.complete(cell,token,true).status!=="loaded")throw Error("stream lease");rebuild(x,y,cx,cy);loads++}
