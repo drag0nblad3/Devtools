@@ -78,6 +78,22 @@ func _run() -> void:
 	ok = _check(r.get("published",[])==[b] and c.published_revision(b)==3,"cancelled worker cannot resurrect stale node") and ok
 	c.shutdown()
 	ok = _check(parent.get_child_count()==0,"shutdown cleanup") and ok
+	ok = _check(c.start(parent,1,8,1,1,2,2) and c.invalidate(keys,0),"fairness and capacity fixture") and ok
+	ok = _check(c.dispatch(_window,focus,1)==1,"near initial dispatch") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[b],"near initial published") and ok
+	ok = _check(c.invalidate(only_b,1) and c.dispatch(_window,focus,1)==1,"oldest dispatch under renewed near work") and ok
+	r = await _wait(c)
+	ok = _check(r.get("capacity",0)==1 and c.blocked().get(a)=="resident_capacity" and parent.get_child_count()==1,"oldest selected but resident cap protects existing chunk") and ok
+	ok = _check(c.unload(b) and c.retry(a) and c.dispatch(_window,focus,1)==1,"free resident slot") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[a],"oldest eventually published") and ok
+	ok = _check(c.invalidate_resident(only_b,2) and c.stats()["dirty"]==0,"offscreen edit does not force allocation") and ok
+	ok = _check(c.unload(a) and c.request(only_b,2) and c.dispatch(_window,focus,1)==1,"offscreen reload samples current revision") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[b] and c.published_revision(b)==2,"offscreen revision preserved") and ok
+	c.shutdown()
+	ok = _check(parent.get_child_count()==0,"second shutdown cleanup") and ok
 	parent.queue_free()
 	if ok:
 		print("DEVTOOLS_HEIGHTFIELD_REBUILD_OK")

@@ -60,6 +60,22 @@ func invalidate(keys: Array[Vector2i], revision: int) -> bool:
 		_blocked.erase(key)
 	return true
 
+## For streamed worlds: edits outside the resident or requested set advance
+## world revision without forcing offscreen mesh allocation. Authoritative
+## data remains in the consumer and is sampled when the chunk is requested.
+func invalidate_resident(keys: Array[Vector2i], revision: int) -> bool:
+	if not _running or revision <= _revision:
+		return false
+	var selected: Array[Vector2i] = []
+	var seen: Dictionary = {}
+	for key: Vector2i in keys:
+		if key.x < 0 or key.y < 0 or seen.has(key):
+			return false
+		seen[key] = true
+		if _dirty.has(key) or _nodes.has(key):
+			selected.append(key)
+	return invalidate(selected,revision)
+
 ## Streaming admission for previously unloaded chunks at the current revision.
 ## Edits still use invalidate, which advances the world revision.
 func request(keys: Array[Vector2i], revision: int) -> bool:
@@ -123,7 +139,7 @@ func blocked() -> Dictionary:
 ## Priority is squared distance to the nearest active gameplay focus in chunk units.
 ## Oldest insertion wins ties. Only available slots are filled; no deep worker backlog.
 func dispatch(snapshot: Callable, focuses: Array[Vector2], budget: int = 4) -> int:
-	if not _running or not snapshot.is_valid() or budget < 1 or focuses.size() > 64:
+	if not _running or not snapshot.is_valid() or budget < 1 or focuses.size() > 64 or _jobs.size() >= _in_flight:
 		return 0
 	for focus: Vector2 in focuses:
 		if not focus.is_finite():

@@ -34,8 +34,10 @@ func revision() -> int:
 func stats() -> Dictionary:
 	return {"revision":_revision,"undo":_undo.size(),"redo":_redo.size(),"stored_changes":_stored,"overrides":_overrides.size()}
 
-func all_chunks() -> Array[Vector2i]:
+func all_chunks(max_chunks: int = 100000) -> Array[Vector2i]:
 	var keys: Array[Vector2i] = []
+	if _grid.is_empty() or max_chunks < 1 or ceili(float(_width-1)/_chunk)*ceili(float(_height-1)/_chunk) > max_chunks:
+		return keys
 	for y: int in range(ceili(float(_height-1)/_chunk)):
 		for x: int in range(ceili(float(_width-1)/_chunk)):
 			keys.append(Vector2i(x,y))

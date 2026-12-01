@@ -193,3 +193,5 @@ Native tests: check_heightfield_authority.gd, check_heightfield_rebuild.gd,
 check_heightfield_adoption.gd. Portable: node --test
 tests/workshop-terrain-streaming.test.mjs. All are registered in CI/adoption;
 Godot engine execution remains unverified until the queued workflow completes.
+
+For streamed worlds, use invalidate_resident as the authority admission callback after initial controller revision setup: unloaded keys are not queued, while global revision still advances, and later request uses the latest authority. all_chunks is capped at 100000 by default and returns an empty array if the enumeration exceeds its budget; use explicit visible keys for large worlds. Native fairness/capacity regression includes repeated nearby work, reserved oldest dispatch, blocked publication, explicit eviction, and offscreen-edit reload.
