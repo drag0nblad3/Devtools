@@ -8,11 +8,11 @@ import {ecologicalLandUse,landUseCorridors} from "../lib/ecosystem-land-use.mjs"
 // Example economics use explicit exported receipts, not a duplicate stock.
 export function simulateTerrainEcology({width=20,height=14,seed=17,weeks=104,develop=false}={}){
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<3||height<3||width*height>4096||!Number.isSafeInteger(seed)||!Number.isSafeInteger(weeks)||weeks<1||weeks>10000||typeof develop!=="boolean")throw Error("invalid terrain ecology world");
- const noise=createGeologyNoise({seed,frequency:.09,octaves:3,relief:2200});
+ const noise=createGeologyNoise({seed,frequency:.09,octaves:3,relief:550});
  // West-edge ocean, continental interior and seeded local relief. Explicit
  // world-shape envelope rather than claiming a realistic plate simulation.
- const elevation=Array.from({length:width*height},(_,i)=>noise.sample(i%width,Math.floor(i/width)).elevation+((i%width)/(width-1)-.35)*650-180);
- const layout=layoutEcologicalTerrain({width,height,elevation,baseRain:9,streamThreshold:24,lakeDepth:15,wetlandDepth:3,coastalDepth:100});
+ const elevation=Array.from({length:width*height},(_,i)=>noise.sample(i%width,Math.floor(i/width)).elevation+((i%width)/(width-1)-.34)*2200);
+ const layout=layoutEcologicalTerrain({width,height,elevation,baseRain:12,streamThreshold:24,lakeDepth:15,wetlandDepth:3,coastalDepth:100});
  let patches=layout.cells.map(c=>initialBiomePatch({id:c.id,biome:c.biome})),profiles=new Map(layout.cells.map(c=>[c.id,terrainBiomeProfile({cell:c})]));
  const total=()=>patches.reduce((s,p)=>s+biomeStockTotal(p.stock),0),initial=total();
  const forest=layout.cells.find(c=>c.biome.endsWith("forest")||c.biome==="dry-woodland"),fish=layout.cells.find(c=>c.biome==="freshwater-stream")??layout.cells.find(c=>c.aquatic);
