@@ -420,6 +420,15 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Bounded pairwise test configurations | [production utilities](production-utilities.md) | `lib/pairwise-test-plan.mjs` |
 | Typed content snapshot field diffs | [production utilities](production-utilities.md) | `lib/content-snapshot-diff.mjs` |
 
+| Relative additive local poses | [production utilities](production-utilities.md) | `lib/animation-additive.mjs` |
+| Analytic action recoil and hit response | [production utilities](production-utilities.md) | `lib/action-feedback.mjs` |
+| Surface-aligned decal tangent quad | [production utilities](production-utilities.md) | `lib/surface-decal.mjs` |
+| Seeded directional particle descriptors | [production utilities](production-utilities.md) | `lib/particle-emission.mjs` |
+| Interruptible visual channel interpolation | [production utilities](production-utilities.md) | `lib/visual-transition.mjs` |
+| Scoped directional menu navigation and reachability | [production utilities](production-utilities.md) | `lib/ui-navigation-graph.mjs` |
+| Adapter-based UI interaction regression scripts | [production utilities](production-utilities.md) | `lib/ui-interaction-regression.mjs` |
+| Dependency-aware incremental asset builds | [production utilities](production-utilities.md) | `lib/asset-build-plan.mjs` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |

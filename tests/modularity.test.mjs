@@ -12,6 +12,14 @@ test("legacy primitive exports remain identical, no forked implementation",()=>{
 });
 test("selected leaf tools have explicit minimal dependency closures",()=>{
  const contracts={
+  "lib/animation-additive.mjs":["lib/animation-pose-blend.mjs"],
+  "lib/action-feedback.mjs":[],
+  "lib/surface-decal.mjs":[],
+  "lib/particle-emission.mjs":["lib/random.mjs"],
+  "lib/visual-transition.mjs":[],
+  "lib/ui-navigation-graph.mjs":[],
+  "lib/ui-interaction-regression.mjs":[],
+  "lib/asset-build-plan.mjs":[],
   "lib/animation-layers.mjs":["lib/animation-pose-blend.mjs"],
   "lib/animation-markers.mjs":[],
   "lib/camera-shot-track.mjs":[],

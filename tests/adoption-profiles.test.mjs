@@ -84,8 +84,8 @@ test("production and presentation utilities execute from isolated verified profi
    assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
    for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
   }
-  for(const p of ["tests/production-utilities.test.mjs","tests/production-presentation.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
-  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/production-utilities.test.mjs","tests/production-presentation.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
-  assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);assert.match(result.stdout,/# pass 18\b/);
+  for(const p of ["tests/production-utilities.test.mjs","tests/production-presentation.test.mjs","tests/production-interaction.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
+  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/production-utilities.test.mjs","tests/production-presentation.test.mjs","tests/production-interaction.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
+  assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);assert.match(result.stdout,/# pass 26\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
 });
