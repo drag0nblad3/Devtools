@@ -22,10 +22,21 @@ func _run() -> void:
 		quit(1)
 		return
 	await process_frame
-	graph._propose_add(&"GraphItem_0", 0, &"GraphItem_1", 0)
-	graph._propose_add(&"GraphItem_1", 0, &"GraphItem_0", 0)
+	graph._propose_add(&"GraphItem_1_0", 0, &"GraphItem_1_1", 0)
+	graph._propose_add(&"GraphItem_1_1", 0, &"GraphItem_1_0", 0)
 	if proposals != [["a",0,"b",0,4,false]] or not graph.get_connection_list().is_empty():
 		push_error("Graph proposal failed")
+		quit(1)
+		return
+	if not graph.configure(nodes, edges, 5) or graph.configure(nodes, edges, 4):
+		push_error("Graph revision refresh failed")
+		quit(1)
+		return
+	await process_frame
+	graph._propose_add(&"GraphItem_1_0", 0, &"GraphItem_1_1", 0)
+	graph._propose_add(&"GraphItem_2_0", 0, &"GraphItem_2_1", 0)
+	if proposals.size() != 2 or proposals[1] != ["a",0,"b",0,5,false]:
+		push_error("Stale graph identity escaped refresh")
 		quit(1)
 		return
 	var brush := BrushView.new()
@@ -38,7 +49,7 @@ func _run() -> void:
 	if not brush.propose_at(Vector2(110, 60)) or brush.propose_at(Vector2(200, 20)):
 		quit(1)
 		return
-	if proposals.size() != 2 or proposals[1] != [Vector2i(2,1),1,1,7]:
+	if proposals.size() != 3 or proposals[2] != [Vector2i(2,1),1,1,7]:
 		push_error("Brush proposal failed")
 		quit(1)
 		return

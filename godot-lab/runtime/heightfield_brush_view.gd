@@ -13,7 +13,7 @@ var _low: int = 0
 var _high: int = 0
 
 func configure(width: int, height: int, values: PackedInt32Array, revision: int) -> bool:
-	if width < 1 or height < 1 or width > 128 or height > 128 or values.size() != width * height or revision < 0:
+	if width < 1 or height < 1 or width > 128 or height > 128 or values.size() != width * height or revision < _revision:
 		return false
 	_width = width
 	_height = height
@@ -30,7 +30,7 @@ func configure(width: int, height: int, values: PackedInt32Array, revision: int)
 func cell_at(point: Vector2) -> Vector2i:
 	if _width == 0 or _height == 0 or size.x <= 0.0 or size.y <= 0.0 or not point.is_finite() or not Rect2(Vector2.ZERO, size).has_point(point):
 		return Vector2i(-1, -1)
-	return Vector2i(floori(point.x / size.x * _width), floori(point.y / size.y * _height))
+	return Vector2i(clampi(floori(point.x / size.x * _width), 0, _width - 1), clampi(floori(point.y / size.y * _height), 0, _height - 1))
 
 func propose_at(point: Vector2) -> bool:
 	var cell := cell_at(point)

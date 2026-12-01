@@ -3,14 +3,17 @@ extends VBoxContainer
 ## validator; never mutates the inspected entity or executes arbitrary code.
 signal edit_requested(field: String, value: Variant, revision: int)
 var _revision: int = 0
+var _generation: int = 0
 var _fields: Dictionary = {}
 
 func configure(fields: Array[Dictionary], revision: int) -> bool:
-	if not OS.is_debug_build() or revision < 0 or fields.size() > 256:
+	if not OS.is_debug_build() or revision < _revision or fields.size() > 256:
 		return false
 	var validated: Dictionary = {}
 	for field: Dictionary in fields:
-		var id: String = str(field.get("id", ""))
+		if not field.get("id") is String or not field.get("type") is String:
+			return false
+		var id: String = field["id"]
 		var kind: String = str(field.get("type", ""))
 		var value: Variant = field.get("value")
 		if id.is_empty() or validated.has(id) or not field.get("editable") is bool:
@@ -18,8 +21,12 @@ func configure(fields: Array[Dictionary], revision: int) -> bool:
 		if kind == "number":
 			if not (value is float or value is int) or not is_finite(float(value)):
 				return false
-			var low: float = float(field.get("min", -1000000.0))
-			var high: float = float(field.get("max", 1000000.0))
+			var low_value: Variant = field.get("min", -1000000.0)
+			var high_value: Variant = field.get("max", 1000000.0)
+			if not (low_value is float or low_value is int) or not (high_value is float or high_value is int):
+				return false
+			var low: float = float(low_value)
+			var high: float = float(high_value)
 			if not is_finite(low) or not is_finite(high) or low > high or float(value) < low or float(value) > high:
 				return false
 		elif kind == "boolean":
@@ -36,6 +43,7 @@ func configure(fields: Array[Dictionary], revision: int) -> bool:
 		child.queue_free()
 	_fields = validated
 	_revision = revision
+	_generation += 1
 	for id: String in _fields:
 		var field: Dictionary = _fields[id]
 		var row := HBoxContainer.new()
@@ -54,13 +62,13 @@ func configure(fields: Array[Dictionary], revision: int) -> bool:
 				spin.value = float(field["value"])
 				spin.editable = editable
 				row.add_child(spin)
-				spin.value_changed.connect(_propose.bind(id))
+				spin.value_changed.connect(_propose_from_view.bind(id, _generation))
 			"boolean":
 				var check := CheckBox.new()
 				check.button_pressed = field["value"]
 				check.disabled = not editable
 				row.add_child(check)
-				check.toggled.connect(_propose.bind(id))
+				check.toggled.connect(_propose_from_view.bind(id, _generation))
 			"string":
 				var line := LineEdit.new()
 				line.text = field["value"]
@@ -68,8 +76,12 @@ func configure(fields: Array[Dictionary], revision: int) -> bool:
 				line.editable = editable
 				line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				row.add_child(line)
-				line.text_submitted.connect(_propose.bind(id))
+				line.text_submitted.connect(_propose_from_view.bind(id, _generation))
 	return true
+
+func _propose_from_view(value: Variant, field: String, generation: int) -> void:
+	if generation == _generation:
+		_propose(value, field)
 
 func _propose(value: Variant, field: String) -> void:
 	if not OS.is_debug_build() or not _fields.has(field) or not _fields[field]["editable"]:

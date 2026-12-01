@@ -21,5 +21,17 @@ func _run() -> void:
 		push_error("Inspector proposal validation failed")
 		quit(1)
 		return
+	var old_spin := view.get_child(0).get_child(1) as SpinBox
+	if not view.configure(fields, 8) or view.configure(fields, 7):
+		push_error("Inspector refresh revision failed")
+		quit(1)
+		return
+	old_spin.value_changed.emit(3.0)
+	var new_spin := view.get_child(0).get_child(1) as SpinBox
+	new_spin.value_changed.emit(6.0)
+	if received.size() != 2 or received[1] != ["hp", 6.0, 8]:
+		push_error("Stale inspector callback escaped refresh")
+		quit(1)
+		return
 	print("DEVTOOLS_PROPERTY_INSPECTOR_OK")
 	quit(0)

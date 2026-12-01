@@ -3,6 +3,7 @@ extends GraphEdit
 signal connection_proposed(from_id: String, from_port: int, to_id: String, to_port: int, revision: int, remove: bool)
 
 var _revision: int = 0
+var _generation: int = 0
 var _logical_by_node: Dictionary = {}
 var _nodes_by_logical: Dictionary = {}
 
@@ -11,11 +12,13 @@ func _ready() -> void:
 	disconnection_request.connect(_propose_remove)
 
 func configure(nodes: Array[Dictionary], edges: Array[Dictionary], revision: int) -> bool:
-	if revision < 0 or nodes.size() > 1000 or edges.size() > 10000:
+	if revision < _revision or nodes.size() > 1000 or edges.size() > 10000:
 		return false
 	var specs: Dictionary = {}
 	for spec: Dictionary in nodes:
-		var id: String = str(spec.get("id", ""))
+		if not spec.get("id") is String:
+			return false
+		var id: String = spec["id"]
 		if id.is_empty() or specs.has(id) or not spec.get("position") is Vector2:
 			return false
 		var position_value: Vector2 = spec["position"]
@@ -24,9 +27,11 @@ func configure(nodes: Array[Dictionary], edges: Array[Dictionary], revision: int
 		specs[id] = spec
 	var seen: Dictionary = {}
 	for edge: Dictionary in edges:
-		var source: String = str(edge.get("from", ""))
-		var target: String = str(edge.get("to", ""))
-		var key: Array = [source, target]
+		if not edge.get("from") is String or not edge.get("to") is String:
+			return false
+		var source: String = edge["from"]
+		var target: String = edge["to"]
+		var key: String = JSON.stringify([source, target])
 		if source == target or not specs.has(source) or not specs.has(target) or seen.has(key):
 			return false
 		if not specs[source]["output"] or not specs[target]["input"]:
@@ -39,11 +44,12 @@ func configure(nodes: Array[Dictionary], edges: Array[Dictionary], revision: int
 	_logical_by_node.clear()
 	_nodes_by_logical.clear()
 	_revision = revision
+	_generation += 1
 	var serial: int = 0
 	for id: String in specs:
 		var spec: Dictionary = specs[id]
 		var node := GraphNode.new()
-		node.name = "GraphItem_%d" % serial
+		node.name = "GraphItem_%d_%d" % [_generation, serial]
 		serial += 1
 		node.title = str(spec.get("label", id))
 		var label := Label.new()
