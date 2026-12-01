@@ -21,6 +21,7 @@ func _run() -> void:
 	if not graph.configure(nodes, edges, 4):
 		quit(1)
 		return
+	await process_frame
 	graph._propose_add(&"GraphItem_0", 0, &"GraphItem_1", 0)
 	graph._propose_add(&"GraphItem_1", 0, &"GraphItem_0", 0)
 	if proposals != [["a",0,"b",0,4,false]] or not graph.get_connection_list().is_empty():

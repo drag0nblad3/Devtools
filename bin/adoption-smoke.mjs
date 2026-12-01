@@ -5,6 +5,7 @@ import {spawnSync} from "node:child_process";
 import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
+ "workshop-authoring":[["check_virtual_list.gd","DEVTOOLS_VIRTUAL_LIST_OK"],["check_slot_drop.gd","DEVTOOLS_SLOT_DROP_OK"],["check_property_inspector.gd","DEVTOOLS_PROPERTY_INSPECTOR_OK"],["check_workshop_editors.gd","DEVTOOLS_WORKSHOP_EDITORS_OK"]],
  "societal-development":[["check_resource_ledger.gd","DEVTOOLS_RESOURCE_LEDGER_OK"],["check_event_leases.gd","DEVTOOLS_EVENT_LEASES_OK"],["check_event_checkpoint.gd","DEVTOOLS_EVENT_CHECKPOINT_OK"]],
  "procedural-generation":[["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_occupancy_geometry.gd","DEVTOOLS_OCCUPANCY_GEOMETRY_OK"],["check_ramp_geometry.gd","DEVTOOLS_RAMP_GEOMETRY_OK"],["check_stair_geometry.gd","DEVTOOLS_STAIR_GEOMETRY_OK"],["check_modular_realization.gd","DEVTOOLS_MODULAR_REALIZATION_OK"],["check_flow_accumulation.gd","DEVTOOLS_FLOW_ACCUMULATION_OK"]],
  "content-progression":[["check_recipe_book.gd","DEVTOOLS_RECIPE_BOOK_OK"],["check_equipment_slots.gd","DEVTOOLS_EQUIPMENT_SLOTS_OK"],["check_progression_rewards.gd","DEVTOOLS_PROGRESSION_REWARDS_OK"],["check_objective_tracker.gd","DEVTOOLS_OBJECTIVE_TRACKER_OK"],["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_content_transaction.gd","DEVTOOLS_CONTENT_TRANSACTION_OK"]],
