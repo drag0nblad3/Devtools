@@ -2,6 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {TerrainPatchHistory} from "../lib/terrain-patch-history.mjs";
 import {ChunkRebuildQueue} from "../lib/chunk-rebuild-queue.mjs";
+import {createTerrainRebuildSession} from "../examples/workshop-terrain-rebuild.mjs";
 const base=new Int32Array(81);
 const make=()=>new TerrainPatchHistory({width:9,height:9,chunkSize:4,heights:base,maxEntries:2});
 const edit=(h,index,to)=>h.commit({expected:h.revision,patch:[{index,from:h.readWindow({x:index%9,y:Math.floor(index/9),width:1,height:1}).heights[0],to}]});
@@ -29,4 +30,14 @@ test("priority updates dispatch order while keeping equal-rank FIFO and stale gu
  q.invalidate(["near"],2);assert.equal(q.complete({...a,status:"complete"}).publish,false);
  assert.equal(q.complete({...b,status:"complete"}).publish,true);
  assert.deepEqual(q.take(2,rank).map(j=>j.id),["near","far"]);
+});
+
+test("restored session schedules all initial chunks and continues sparse undo",()=>{
+ const base=new Int32Array(81),s=createTerrainRebuildSession({width:9,height:9,chunkSize:4,heights:base});
+ s.edit({expected:0,stamps:[{x:4,y:4,radius:0,delta:5}]});
+ const restored=createTerrainRebuildSession({heights:base,baseId:"world",checkpoint:JSON.parse(JSON.stringify(s.checkpoint({baseId:"world",base})))});
+ assert.equal(restored.stats().queue.dirty,4);const jobs=restored.take();assert.equal(jobs.length,4);
+ for(const job of jobs)assert.equal(restored.finish(job,restored.build(job)).publish,true);
+ assert.equal(restored.mesh("0:0").mesh.vertices.find(v=>v[0]===4&&v[2]===4)[1],5);
+ assert.equal(restored.undo(1).status,"committed");assert.equal(restored.stats().queue.dirty,4);
 });

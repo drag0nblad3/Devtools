@@ -547,3 +547,5 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Verified asset bundles | [asset-packs](asset-packs.md) | `bin/pack.mjs` |
 
 Continue development from the [current checkpoint](development-checkpoint.md) after verifying head and CI.
+
+| Native persistent terrain rebuild and collision publication | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `godot-lab/runtime/heightfield_rebuild_controller.gd` |

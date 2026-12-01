@@ -21,8 +21,8 @@ revision; no world-sized snapshot per action. maxEntries and maxStoredChanges
 bound retained journal records, including redo. New edits drop redo and
 evict oldest undo entries only after a valid commit. Oversized individual
 patches are rejected with history_budget when history is enabled.
-maxEntries=0 explicitly disables journaling. History is in memory only;
-permissions and persistent saves are caller responsibilities. readWindow
+maxEntries=0 explicitly disables journaling. Versioned sparse checkpoints retain current overrides and both journal stacks;
+permissions and durable file writes are caller responsibilities. readWindow
 returns a detached copy with revision and bounds, not mutable world memory.
 
 The large-grid direct experiment used a 2049 x 2049 integer grid (4198401
@@ -89,9 +89,57 @@ The workshop-authoring reference bundle includes 17 explicit roots,
 20 files including three transitive dependencies (campaign-branches,
 heightfield-chunk-mesh, map-worker). The clean staged-package smoke
 runs the existing five mixed editor tests, seven terrain tests and
-one real worker test. The native profile remains five controls.
+one real worker test. The native profile now also includes the heightfield rebuild controller and its dependencies.
 Seven new synchronous terrain cases and all 120 cumulative workshop
 synchronous cases passed direct source-harness execution at
 cb771a04e23d7dc297ef374cc63ff2e761f3f14f. Real worker thread, Node pack
 hash/lock, Godot import and renderer workflows are registered but have not
 executed in the current environment. No target-device performance claim.
+
+## Persistence, native workers and performance
+Checkpoint takes an immutable Int32Array base grid and caller-supplied baseId
+(seed/generator/configuration/content identity). It scans the grid once and
+stores only differing vertices plus retained undo/redo patches. Restore uses
+the exact same base and validates schema, budgets, unique ordered overrides,
+revision and journal consistency in both directions. A baseId is a contract,
+not a computed checksum; use a content hash where untrusted inputs are possible.
+The consumer owns bounded file parsing, atomic durable save writes and migrations.
+The portable session accepts checkpoint/baseId/heights, rebuilds every chunk
+on restore, and never restores in-flight leases or GPU handles.
+
+Queue take(limit, rank) uses highest finite caller rank first and FIFO ties.
+Rank is recomputed at dispatch; callers can combine player proximity, visibility,
+age or starvation policy. The native controller uses nearest active focus in
+chunk coordinates; persistent nearby activity may starve distant work.
+
+Native root heightfield_rebuild_controller.gd depends on the existing
+numeric_worker_pool.gd and the pure heightfield_window_worker.gd. The snapshot
+callback returns PackedFloat64Array: [worldWidth,worldHeight,chunkX,chunkY,
+chunkSize,spacing,heightScale,uvScale,...clippedHaloHeights]. Native chunks
+are limited to 256 cells per edge to fit numeric pool and resource budgets.
+The worker produces detached positions, normals and UVs; index and resource
+construction is on the main thread. The controller keeps a fixed pool
+generation and independent desired revisions per chunk; invalidation of one
+key never cancels unrelated work. The caller must invalidate every affected
+halo and snapshot the authoritative world; do not mutate through callbacks.
+Dispatch uses active focus priority and pool capacity. Drain only in a safe
+idle/main-thread phase, not inside physics query callbacks or flush. It stages
+both resources before attaching a replacement and removing the old node.
+Old geometry remains until accepted replacement; is_current is the gameplay
+gate, and physics-server visibility must be confirmed at a physics boundary.
+Do not treat stale collision as authoritative. No automatic collision masking,
+LOD, eviction, native undo journal, or retry backoff. Explicit shutdown joins
+workers and removes owned nodes. Consumer owns lifetime and coordinate transform.
+If admission returns false, do not discard dirty keys; retry or pre-size capacity.
+
+Run node --test tests/workshop-terrain-persistence.test.mjs and
+node examples/benchmark-terrain-pipeline.mjs. Deterministic work gates:
+66049 grid samples, 128 sparse overrides and journal changes, four rebuilt
+chunks, 4356 mesh vertices. Timing samples include runtime/CPU labels; a
+same-environment prior JSON report can be supplied as the optional argument
+for median regression comparison (1.5x + 0.25ms tolerance, configurable in
+code). CI uploads raw samples, not a universal device baseline. Use target
+hardware to establish native render, physics and frame latency separately.
+Godot smoke exercises actual pool dispatch, focus ordering, stale completion,
+replacement collider raycast, resource rejection, and shutdown in both
+repository and isolated staged adoption contexts. Native CI is required.

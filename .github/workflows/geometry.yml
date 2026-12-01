@@ -199,6 +199,9 @@ jobs:
           node bin/adoption-smoke.mjs . content-progression
           node bin/adoption-smoke.mjs . runtime-services
           node bin/adoption-smoke.mjs . procedural-generation
+          timeout 30s godot --headless --path godot-lab -s check_heightfield_rebuild.gd 2>&1 | tee /tmp/heightfield-rebuild.log
+          grep -q DEVTOOLS_HEIGHTFIELD_REBUILD_OK /tmp/heightfield-rebuild.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/heightfield-rebuild.log; then exit 1; fi
           node bin/adoption-smoke.mjs . workshop-authoring
           godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
           grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log

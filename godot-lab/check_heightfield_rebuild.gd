@@ -1,6 +1,5 @@
 extends SceneTree
 const Controller = preload("runtime/heightfield_rebuild_controller.gd")
-const Kernel = preload("runtime/heightfield_window_worker.gd")
 var _height: int = 0
 
 func _initialize() -> void:
@@ -13,7 +12,7 @@ func _window(key: Vector2i, _rev: int) -> PackedFloat64Array:
 		input.append(_height)
 	return input
 
-func _wait(controller: RefCounted) -> Dictionary:
+func _wait(controller: Controller) -> Dictionary:
 	for i: int in range(300):
 		var r: Dictionary = controller.drain(1)
 		if r["stale"] or r["failed"] or not r["published"].is_empty():

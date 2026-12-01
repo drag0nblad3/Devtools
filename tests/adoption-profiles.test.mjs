@@ -51,8 +51,8 @@ test("portable workshop authoring profile stages and executes an isolated editor
   for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
   copyFileSync(join(root,"examples/workshop-authoring-session.mjs"),join(consumer,"examples/workshop-authoring-session.mjs"));
   copyFileSync(join(root,"tests/workshop-editor-integration.test.mjs"),join(consumer,"tests/workshop-editor-integration.test.mjs"));
-  for(const path of ["examples/workshop-terrain-rebuild.mjs","examples/workshop-terrain-workers.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs"])copyFileSync(join(root,path),join(consumer,path));
-  const result=spawnSync(process.execPath,["--test","tests/workshop-editor-integration.test.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
+  for(const path of ["examples/workshop-terrain-rebuild.mjs","examples/workshop-terrain-workers.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs"])copyFileSync(join(root,path),join(consumer,path));
+  const result=spawnSync(process.execPath,["--test","tests/workshop-editor-integration.test.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
   assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
   assert.match(result.stdout,/# pass 13\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
