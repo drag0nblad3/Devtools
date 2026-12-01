@@ -4,6 +4,7 @@ import {ProceduralTerrain} from "../lib/procedural-terrain.mjs";
 import {createGeologyNoise} from "../lib/geology-noise.mjs";
 import {terrainLodErrors,selectTerrainLod} from "../lib/terrain-lod-policy.mjs";
 import {terrainNavigationTile,terrainRouteCurrent} from "../lib/terrain-navigation-tile.mjs";
+import {routeTerrainTiles} from "../lib/terrain-tile-route.mjs";
 import {erosionTerrainPatch} from "../lib/terrain-deformation.mjs";
 import {runProceduralTerrainStress} from "../examples/workshop-procedural-terrain.mjs";
 const sample=(x,y)=>x*x+y*y,opts={sample,baseId:"quadratic-v1",chunkSize:8,cacheWeight:20000};
@@ -57,4 +58,19 @@ test("erosion patch conserves integer mass and respects bedrock",()=>{
 test("moving-observer procedural stress is deterministic and bounded",()=>{
  const a=runProceduralTerrainStress({frames:80}),b=runProceduralTerrainStress({frames:80});
  assert.deepEqual(a,b);assert.ok(a.loads>25);assert.ok(a.unloads>0);assert.ok(a.cacheHits>0);assert.ok(a.peakResident<=25);assert.ok(a.peakCache<=320000);assert.equal(a.edits,16);assert.equal(a.erosionResidual,0);assert.ok(a.triangles<=a.fullTriangles);
+});
+
+test("existing graph router consumes localized terrain tiles and rejects stale route dependencies",()=>{
+ const w=new ProceduralTerrain({...opts,sample:()=>0}),revisionAt=(x,y)=>w.chunkRevision(x,y);
+ const build=(x,y)=>terrainNavigationTile({x,y,chunkSize:8,sample:(a,b)=>w.heightAt(a,b),maxRise:1,revision:revisionAt(x,y)});
+ const tiles=[build(-1,0),build(0,0),build(2,0)];
+ const route=routeTerrainTiles({tiles,start:[-2,0],goal:[2,0],revisionAt});
+ assert.equal(route.status,"found");assert.equal(route.cost,4);assert.equal(route.dependencies.length,2);
+ const far=routeTerrainTiles({tiles,start:[16,0],goal:[18,0],revisionAt});
+ w.commit({expected:0,patch:[{x:0,y:0,from:0,to:5}]});
+ assert.equal(terrainRouteCurrent({dependencies:route.dependencies,revisionAt}),false);
+ assert.equal(terrainRouteCurrent({dependencies:far.dependencies,revisionAt}),true);
+ assert.equal(routeTerrainTiles({tiles,start:[-2,0],goal:[2,0],revisionAt}).status,"stale");
+ const rebuilt=routeTerrainTiles({tiles:[build(-1,0),build(0,0),tiles[2]],start:[-2,0],goal:[2,0],revisionAt});
+ assert.equal(rebuilt.status,"found");assert.equal(rebuilt.cost,6);assert.ok(rebuilt.path.every(p=>p[0]!==0||p[1]!==0));
 });

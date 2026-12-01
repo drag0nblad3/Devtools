@@ -265,6 +265,7 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/procedural-terrain.mjs":["lib/heightfield-chunk-mesh.mjs","lib/revision-cache.mjs"],
   "lib/terrain-lod-policy.mjs":[],
   "lib/terrain-navigation-tile.mjs":[],
+  "lib/terrain-tile-route.mjs":["lib/graph-route.mjs","lib/pathfinding.mjs","lib/spatial.mjs","lib/terrain-navigation-tile.mjs"],
   "lib/terrain-deformation.mjs":["lib/thermal-erosion.mjs"],
   "lib/adaptive-work-budget.mjs":[],
   "godot-lab/runtime/heightfield_authority.gd":[],

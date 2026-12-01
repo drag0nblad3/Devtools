@@ -39,11 +39,11 @@ test("portable workshop authoring profile stages and executes an isolated editor
  const temp=mkdtempSync(join(tmpdir(),"devtools-workshop-profile-"));
  try{
   const plan=planProfile(root,"workshop-authoring",{mode:"reference",revision}),target=join(temp,"bundle");
-  assert.equal(plan.files.length,30);
+  assert.equal(plan.files.length,34);
   assert.ok(plan.files.every(f=>f.target.startsWith("lib/")));
   for(const dependency of ["lib/campaign-branches.mjs","lib/heightfield-chunk-mesh.mjs","lib/map-worker.mjs"])assert.ok(plan.files.some(f=>f.source===dependency),dependency);
   assert.equal(createPack(root,plan.recipe,target).ok,true);
-  assert.equal(verifyPack(target).files,30);
+  assert.equal(verifyPack(target).files,34);
   assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
   // Keep the verified pack itself immutable; fixture and sibling lib copies
   // form a disposable consumer layout with no dependency on the lab.
@@ -54,6 +54,6 @@ test("portable workshop authoring profile stages and executes an isolated editor
   for(const path of ["examples/workshop-terrain-rebuild.mjs","examples/workshop-terrain-workers.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs","tests/workshop-terrain-streaming.test.mjs","examples/workshop-procedural-terrain.mjs","tests/workshop-procedural-terrain.test.mjs"])copyFileSync(join(root,path),join(consumer,path));
   const result=spawnSync(process.execPath,["--test","tests/workshop-editor-integration.test.mjs","tests/workshop-terrain-rebuild.test.mjs","tests/workshop-terrain-workers.test.mjs","tests/workshop-terrain-persistence.test.mjs","tests/workshop-terrain-streaming.test.mjs","tests/workshop-procedural-terrain.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
   assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
-  assert.match(result.stdout,/# pass 28\b/);
+  assert.match(result.stdout,/# pass 29\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
 });

@@ -25,8 +25,7 @@ authored map is appropriate. The new procedural mode avoids dense allocation.
 - terrainNavigationTile builds outgoing cardinal lattice edges, including
   cross-chunk destinations, with caller-controlled passability and maximum
   rise. Keep tile revisions and invalidate affected halo tiles; routeCurrent
-  checks captured dependencies, not global optimality. Connect edges to
-  existing routing tools. This is not a Godot NavigationMesh bake or full
+  checks captured dependencies, not global optimality. routeTerrainTiles composes a bounded set of current tiles into the existing Graph/graphRoute, returns the path and captured per-tile dependencies. It rebuilds a graph for each call; consumers with repeated queries should reuse a shared graph snapshot. Missing tiles are not implicitly traversable. This is not a Godot NavigationMesh bake or full
   agent movement planner. External obstacle/policy changes need explicit
   consumer invalidation as well.
 - erosionTerrainPatch wraps thermalErosion, a closed-domain conservative
