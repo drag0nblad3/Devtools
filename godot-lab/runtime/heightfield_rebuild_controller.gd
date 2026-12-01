@@ -3,6 +3,7 @@ extends RefCounted
 ## One persistent numeric pool per controller; no worker touches the scene.
 const Pool = preload("numeric_worker_pool.gd")
 const Kernel = preload("heightfield_window_worker.gd")
+const VisualLOD = preload("heightfield_visual_lod.gd")
 var _pool := Pool.new()
 var _parent: Node3D
 var _dirty: Dictionary = {}
@@ -20,9 +21,13 @@ var _fair_every: int = 8
 var _max_attempts: int = 3
 var _resident_limit: int = 4096
 var _blocked: Dictionary = {}
+var _visual_steps: Dictionary = {}
+var _resource_weights: Dictionary = {}
+var _weight_used: int = 0
+var _weight_limit: int = 0
 
-func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8, resident_limit: int = 4096, fair_every: int = 8, max_attempts: int = 3) -> bool:
-	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity or resident_limit < 1 or resident_limit > 100000 or fair_every < 1 or max_attempts < 1 or max_attempts > 100:
+func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8, resident_limit: int = 4096, fair_every: int = 8, max_attempts: int = 3, weight_limit: int = 0) -> bool:
+	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity or resident_limit < 1 or resident_limit > 100000 or fair_every < 1 or max_attempts < 1 or max_attempts > 100 or weight_limit < 0:
 		return false
 	if not _pool.start(Kernel.build,workers,in_flight):
 		return false
@@ -32,6 +37,7 @@ func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: in
 	_resident_limit = resident_limit
 	_fair_every = fair_every
 	_max_attempts = max_attempts
+	_weight_limit = weight_limit
 	_running = true
 	return true
 
@@ -111,6 +117,9 @@ func unload(key: Vector2i) -> bool:
 	_dirty.erase(key)
 	_blocked.erase(key)
 	_published.erase(key)
+	_visual_steps.erase(key)
+	_weight_used -= int(_resource_weights.get(key,0))
+	_resource_weights.erase(key)
 	var node: Node3D = _nodes.get(key)
 	_nodes.erase(key)
 	if is_instance_valid(node):
@@ -235,6 +244,9 @@ static func stage(data: PackedFloat64Array, material: Material = null, collision
 	var visual := MeshInstance3D.new()
 	visual.mesh = mesh
 	root.add_child(visual)
+	root.set_meta("full_mesh",mesh)
+	root.set_meta("columns",columns)
+	root.set_meta("rows",rows)
 	if collision:
 		var body := StaticBody3D.new()
 		var collider := CollisionShape3D.new()
@@ -277,16 +289,77 @@ func drain(budget: int = 2, material: Material = null, collision: bool = true, m
 			receipt["failed"] += 1
 			_fail(key,"worker_or_resource")
 			continue
+		var requested_step: int = _visual_steps.get(key,1)
+		if requested_step > 1 and not _apply_visual(replacement,requested_step):
+			replacement.free()
+			receipt["failed"] += 1
+			_fail(key,"visual_lod")
+			continue
+		var weight: int = _resource_weight(replacement)
+		var previous_weight: int = _resource_weights.get(key,0)
+		if _weight_limit > 0 and _weight_used-previous_weight+weight > _weight_limit:
+			replacement.free()
+			receipt["capacity"] += 1
+			_blocked[key] = "resource_weight"
+			continue
 		var previous: Node3D = _nodes.get(key)
 		_parent.add_child(replacement)
 		if is_instance_valid(previous):
 			_parent.remove_child(previous)
 			previous.queue_free()
 		_nodes[key] = replacement
+		_weight_used += weight-previous_weight
+		_resource_weights[key] = weight
 		_published[key] = rev
 		_dirty.erase(key)
 		receipt["published"].append(key)
 	return receipt
+
+## Explicit visual-only switching: collision node and full source are unchanged.
+## No implicit eviction or collision simplification. Call during idle.
+static func _apply_visual(node: Node3D,step: int) -> bool:
+	var full: ArrayMesh = node.get_meta("full_mesh")
+	var mesh: ArrayMesh = VisualLOD.build(full,node.get_meta("columns"),node.get_meta("rows"),step)
+	if mesh == null:
+		return false
+	var visual: MeshInstance3D = node.get_child(0)
+	visual.mesh = mesh
+	return true
+
+## Estimate retained payload: vertex attributes + indices + triangle positions
+## for static collision. Not actual Godot heap/VRAM or temporary allocations.
+static func _mesh_weight(mesh: ArrayMesh) -> int:
+	return mesh.surface_get_array_len(0)*32+mesh.surface_get_array_index_len(0)*4
+
+static func _resource_weight(node: Node3D) -> int:
+	var full: ArrayMesh = node.get_meta("full_mesh")
+	var visual: MeshInstance3D = node.get_child(0)
+	var weight: int = _mesh_weight(full)
+	if visual.mesh != full:
+		weight += _mesh_weight(visual.mesh)
+	if node.get_child_count() > 1:
+		weight += full.surface_get_array_index_len(0)*12
+	return weight
+
+func set_visual_step(key: Vector2i,step: int) -> bool:
+	if step < 1 or step > 512 or not is_current(key):
+		return false
+	var node: Node3D = _nodes[key]
+	var visual: MeshInstance3D = node.get_child(0)
+	var previous: Mesh = visual.mesh
+	if _visual_steps.get(key,1) == step:
+		return true
+	if not _apply_visual(node,step):
+		return false
+	var weight: int = _resource_weight(node)
+	var prior: int = _resource_weights[key]
+	if _weight_limit > 0 and _weight_used-prior+weight > _weight_limit:
+		visual.mesh = previous
+		return false
+	_visual_steps[key] = step
+	_weight_used += weight-prior
+	_resource_weights[key] = weight
+	return true
 
 func published_revision(key: Vector2i) -> int:
 	return _published.get(key,-1)
@@ -295,7 +368,7 @@ func is_current(key: Vector2i) -> bool:
 	return _published.has(key) and not _dirty.has(key) and is_instance_valid(_nodes.get(key))
 
 func stats() -> Dictionary:
-	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"blocked":_blocked.size(),"resident_limit":_resident_limit,"pool":_pool.stats()}
+	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"blocked":_blocked.size(),"resident_limit":_resident_limit,"resource_weight":_weight_used,"weight_limit":_weight_limit,"pool":_pool.stats()}
 
 ## Explicit lifetime. Call before destroying the parent or abandoning controller.
 func shutdown() -> void:
@@ -313,6 +386,9 @@ func shutdown() -> void:
 	_published.clear()
 	_nodes.clear()
 	_blocked.clear()
+	_visual_steps.clear()
+	_resource_weights.clear()
+	_weight_used = 0
 	_dispatch_count = 0
 	_parent = null
 	_revision = -1
