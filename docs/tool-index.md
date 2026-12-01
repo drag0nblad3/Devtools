@@ -2,6 +2,29 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Evolving landscapes and living ecosystems
+
+| Tool | Guide | Entry point |
+|---|---|---|
+| Hydraulic terrain and sediment transport | [living-landscape](living-landscape.md) | `lib/hydraulic-terrain.mjs` |
+| Terrain excavation support cascade | [living-landscape](living-landscape.md) | `lib/terrain-support.mjs` |
+| Sparse persistent volumetric terrain | [living-landscape](living-landscape.md) | `lib/voxel-region.mjs` |
+| Regional elevation and seamless detail sampler | [living-landscape](living-landscape.md) | `lib/regional-terrain-sampler.mjs` |
+| Local infrastructure impact index | [living-landscape](living-landscape.md) | `lib/terrain-infrastructure-impact.mjs` |
+| Sparse region record partition | [living-landscape](living-landscape.md) | `lib/region-records.mjs` |
+| Independent region save slots | [living-landscape](living-landscape.md) | `lib/region-save.mjs` |
+| Deterministic environmental feature worker | [living-landscape](living-landscape.md) | `lib/environment-feature-worker.mjs` |
+| Seasonal climate forcing | [living-landscape](living-landscape.md) | `lib/ecosystem-climate.mjs` |
+| Soil moisture and water ledger | [living-landscape](living-landscape.md) | `lib/ecosystem-soil.mjs` |
+| Shared-resource plant competition and germination | [living-landscape](living-landscape.md) | `lib/plant-competition.mjs` |
+| Decomposition and nutrient recycling | [living-landscape](living-landscape.md) | `lib/ecosystem-decomposition.mjs` |
+| Capacity-limited biomass dispersal | [living-landscape](living-landscape.md) | `lib/ecosystem-dispersal.mjs` |
+| Disease compartment transitions | [living-landscape](living-landscape.md) | `lib/ecosystem-disease.mjs` |
+| Food-limited stage reproduction | [living-landscape](living-landscape.md) | `lib/ecosystem-life-cycle.mjs` |
+| Disturbance and biomass fate | [living-landscape](living-landscape.md) | `lib/ecosystem-disturbance.mjs` |
+| Pollination and seed allocation | [living-landscape](living-landscape.md) | `lib/ecosystem-pollination.mjs` |
+| Encounter-limited feeding demand | [living-landscape](living-landscape.md) | `lib/ecosystem-feeding.mjs` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |

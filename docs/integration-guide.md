@@ -81,3 +81,5 @@ Each listed leaf has no local imports. Claim verification emits an explicit rece
 ## Workshop adoption
 
 For native graph, heightfield, property, inventory-slot and virtual-list controls, begin with [workshop-authoring](workshop-adoption-recovery.md), or select just the required runtime script. Asset generation and validation, terrain-aware locomotion, combat policy search, campaign auditing and original audio are portable tools; do not import all of them into a game merely to use one capability. The workshop guide identifies minimal roots and consumer acceptance checks.
+
+For evolving terrain and living ecosystems, start with [living-landscape](living-landscape.md). Use only the processes the game needs, compose local authoritative stocks and explicit transfers, keep rendering and simulation residency independent, and do not make a gameplay agent omniscient. The local-ecology reference profile now includes the terrain/ecosystem composition, region storage and background feature generation; native aggregate ecosystem parity is not claimed.

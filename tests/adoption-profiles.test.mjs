@@ -57,3 +57,18 @@ test("portable workshop authoring profile stages and executes an isolated editor
   assert.match(result.stdout,/# pass 29\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
 });
+
+test("living landscape reference bundle runs independently with region I/O and worker tests",()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-living-landscape-"));
+ try{
+  const plan=planProfile(root,"local-ecology",{mode:"reference",revision}),target=join(temp,"bundle"),consumer=join(temp,"consumer");
+  assert.equal(createPack(root,plan.recipe,target).ok,true);assert.equal(verifyPack(target).files,plan.files.length);
+  assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
+  for(const dir of ["lib","examples","tests"])mkdirSync(join(consumer,dir),{recursive:true});
+  for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
+  for(const p of ["examples/living-landscape.mjs","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
+  const result=spawnSync(process.execPath,["--test","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:120000,maxBuffer:1024*1024});
+  assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
+  assert.match(result.stdout,/# pass 14\b/);
+ }finally{rmSync(temp,{recursive:true,force:true})}
+});

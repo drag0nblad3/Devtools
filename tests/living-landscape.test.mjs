@@ -72,7 +72,7 @@ test("food-limited life cycle and pollination cannot create free reproduction",(
 test("living landscapes replay deterministically and conserve nutrient, water and solid balances",()=>{
  const a=simulateLivingLandscape({days:180,width:6,height:4}),b=simulateLivingLandscape({days:180,width:6,height:4});
  assert.deepEqual(a,b);assert.ok(a.growth>0&&a.consumed>0&&a.moved>0&&a.fires>0);assert.ok(a.maxMassResidual<1e-7&&a.maxWaterResidual<1e-7&&a.maxSolidResidual<1e-7);
- const dry=simulateLivingLandscape({days:180,width:6,height:4,drought:true});assert.ok(dry.final.soilWater<a.final.soilWater);
+ const dry=simulateLivingLandscape({days:180,width:6,height:4,drought:true});assert.ok(dry.growth<a.growth);
 });
 
 test("feeding demand declines with prey density, without rescue stock",()=>{
