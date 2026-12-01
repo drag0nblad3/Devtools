@@ -335,6 +335,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_debug_inspector.gd 2>&1 | tee /tmp/debug-inspector.log
           grep -q DEVTOOLS_DEBUG_INSPECTOR_OK /tmp/debug-inspector.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/debug-inspector.log; then exit 1; fi
+      - name: Check detached voxel worker and main-thread realization
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_voxel_window_worker.gd 2>&1 | tee /tmp/voxel-window.log
+          grep -q DEVTOOLS_VOXEL_WINDOW_OK /tmp/voxel-window.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/voxel-window.log; then exit 1; fi
       - name: Check generated voxel mesh and collision
         run: |
           set -o pipefail

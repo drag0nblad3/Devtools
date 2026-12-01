@@ -12,7 +12,7 @@ const fixtures={
  "runtime-services":[["check_asset_requests.gd","DEVTOOLS_ASSET_REQUESTS_OK"],["check_asset_handoff.gd","DEVTOOLS_ASSET_HANDOFF_OK"],["check_audio_voices.gd","DEVTOOLS_AUDIO_VOICES_OK"],["check_audio_mix.gd","DEVTOOLS_AUDIO_MIX_OK"],["check_debug_inspector.gd","DEVTOOLS_DEBUG_INSPECTOR_OK"],["check_debug_overlay.gd","DEVTOOLS_DEBUG_OVERLAY_OK"]],
  "player-presentation":["check_player_presentation.gd","DEVTOOLS_PLAYER_PRESENTATION_OK"],
  "gameplay-foundations":["check_gameplay_foundations.gd","DEVTOOLS_GAMEPLAY_FOUNDATIONS_OK"],
- "physical-world":["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],
+ "physical-world":[["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],["check_voxel_window_worker.gd","DEVTOOLS_VOXEL_WINDOW_OK"]],
  "crowd-presentation":["check_crowd_profile.gd","DEVTOOLS_CROWD_PROFILE_OK"],
  "runtime-diagnostics":["check_span_profiler.gd","DEVTOOLS_SPAN_PROFILER_OK"],
  "local-ecology":["check_ecology_adapter.gd","DEVTOOLS_ECOLOGY_ADAPTER_OK"],
