@@ -2,6 +2,20 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop IK and connected content pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| two bone ik | [workshop-ik-content](workshop-ik-content.md) | `lib/two-bone-ik.mjs` |
+| two bone pose | [workshop-ik-content](workshop-ik-content.md) | `lib/two-bone-pose.mjs` |
+| bone socket transforms | [workshop-ik-content](workshop-ik-content.md) | `lib/bone-socket-transforms.mjs` |
+| history quest seeds | [workshop-ik-content](workshop-ik-content.md) | `lib/history-quest-seeds.mjs` |
+| terrain edit chunks | [workshop-ik-content](workshop-ik-content.md) | `lib/terrain-edit-chunks.mjs` |
+| editor graph layout | [workshop-ik-content](workshop-ik-content.md) | `lib/editor-graph-layout.mjs` |
+| planar uv islands | [workshop-ik-content](workshop-ik-content.md) | `lib/planar-uv-islands.mjs` |
+| coevolving policies | [workshop-ik-content](workshop-ik-content.md) | `lib/coevolving-policies.mjs` |
+| ambient layer synthesis | [workshop-ik-content](workshop-ik-content.md) | `lib/ambient-layer-synthesis.mjs` |
+
 ## Workshop creature, competition and editor pipelines
 
 | Goal | Documentation | Main entry |

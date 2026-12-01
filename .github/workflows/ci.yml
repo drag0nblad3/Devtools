@@ -32,6 +32,10 @@ jobs:
           test -s /tmp/devtools-workshop-creature/creature.bin
           test -s /tmp/devtools-workshop-creature/variant-0.wav
           test -s /tmp/devtools-workshop-creature/variant-3.wav
+          node examples/export-workshop-ik.mjs /tmp/devtools-workshop-ik
+          test -s /tmp/devtools-workshop-ik/ik-creature.gltf
+          test -s /tmp/devtools-workshop-ik/ik-creature.bin
+          test -s /tmp/devtools-workshop-ik/ambience.wav
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike
