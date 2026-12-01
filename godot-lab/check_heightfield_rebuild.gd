@@ -1,0 +1,68 @@
+extends SceneTree
+const Controller = preload("runtime/heightfield_rebuild_controller.gd")
+const Kernel = preload("runtime/heightfield_window_worker.gd")
+var _height: int = 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _window(key: Vector2i, _rev: int) -> PackedFloat64Array:
+	# 5x3 world, 2-cell chunks; both have 4x3 clipped halo.
+	var input := PackedFloat64Array([5,3,key.x,key.y,2,1,1,1])
+	for i: int in range(12):
+		input.append(_height)
+	return input
+
+func _wait(controller: RefCounted) -> Dictionary:
+	for i: int in range(300):
+		var r: Dictionary = controller.drain(1)
+		if r["stale"] or r["failed"] or not r["published"].is_empty():
+			return r
+		await create_timer(0.005).timeout
+	return {}
+
+func _check(ok: bool, message: String) -> bool:
+	if not ok:
+		push_error(message)
+	return ok
+
+func _run() -> void:
+	var parent := Node3D.new()
+	root.add_child(parent)
+	var c := Controller.new()
+	var a := Vector2i(0,0)
+	var b := Vector2i(1,0)
+	var keys: Array[Vector2i] = [a,b]
+	var focus: Array[Vector2] = [Vector2(1,0)]
+	var ok: bool = c.start(parent,1,8,1)
+	ok = _check(ok and c.invalidate(keys,0),"initial admission") and ok
+	ok = _check(c.dispatch(_window,focus,1)==1,"priority dispatch") and ok
+	var r: Dictionary = await _wait(c)
+	ok = _check(r.get("published",[])==[b] and c.is_current(b),"near chunk first") and ok
+	ok = _check(c.dispatch(_window,focus,1)==1,"far dispatch") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[a],"far published") and ok
+	var original: Node = parent.get_child(0)
+	_height = 2
+	var only_b: Array[Vector2i] = [b]
+	ok = _check(c.invalidate(only_b,1) and c.dispatch(_window,focus,1)==1,"edit dispatch") and ok
+	_height = 3
+	ok = _check(c.invalidate(only_b,2) and not c.is_current(b) and c.is_current(a),"stale collision indicator") and ok
+	r = await _wait(c)
+	ok = _check(r.get("stale",0)==1 and is_instance_valid(original) and parent.get_child_count()==2,"stale result retained old resources") and ok
+	ok = _check(c.dispatch(_window,focus,1)==1,"retry dispatch") and ok
+	r = await _wait(c)
+	ok = _check(r.get("published",[])==[b] and c.published_revision(b)==2 and parent.get_child_count()==2,"replacement publication") and ok
+	await physics_frame
+	await physics_frame
+	var query := PhysicsRayQueryParameters3D.create(Vector3(3.5,10,1),Vector3(3.5,-10,1))
+	var hit: Dictionary = parent.get_world_3d().direct_space_state.intersect_ray(query)
+	ok = _check(not hit.is_empty() and absf(hit.get("position",Vector3.ZERO).y-3.0)<0.01,"new collider raycast") and ok
+	var malformed := PackedFloat64Array([2,2,0])
+	ok = _check(Controller.stage(malformed)==null,"reject malformed resources") and ok
+	c.shutdown()
+	ok = _check(parent.get_child_count()==0,"shutdown cleanup") and ok
+	parent.queue_free()
+	if ok:
+		print("DEVTOOLS_HEIGHTFIELD_REBUILD_OK")
+	quit(0 if ok else 1)
