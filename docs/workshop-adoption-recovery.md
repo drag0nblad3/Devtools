@@ -23,7 +23,7 @@ From a pinned checkout, select a native or portable entry point:
     node --test tests/workshop-adoption-recovery.test.mjs
 
 Native roots: virtual list, slot drop, property inspector, graph editor and
-heightfield brush. Reference roots: editor history, slot transaction, graph
+heightfield brush. Reference roots: editor history, inspector field validation, slot transaction, graph
 transaction/layout, terrain brush/chunks, asset release, UV/topology/deformation
 audits, campaign solvability and render suite audit. Campaign-solvability
 brings its campaign-branches dependency. The existing planner, pack and
@@ -96,3 +96,46 @@ source harness with plain-data clone and assertion adapters, not native
 Node test execution. Full Node, pack staging, Godot parser/renderer and
 standalone native fixture CI remain unverified. No consumer changes or
 builds. Before merging, verify both workflows on the exact head.
+
+## Integrated authoring and refresh hardening
+
+    node --test tests/workshop-editor-integration.test.mjs
+    node --test tests/adoption-profiles.test.mjs
+
+The single-stamp planner and new planTerrainStroke share one brush
+implementation. A stroke applies ordered stamps against a sparse overlay
+and returns one net patch, sorted by vertex index. Clamp after each stamp,
+not after summing deltas; overlapping strokes preserve sequential semantics.
+maxCells bounds scanned cells across all stamps, maxChanges bounds distinct
+staged changed indices even if a later stamp cancels the change. A budget
+result returns no partial patch. The grid remains untouched until
+applyTerrainPatch validates all expected heights and commits, or reverses
+the patch. Use a revision check in addition to height comparison when
+other state or permissions can change.
+
+The small example workshop-authoring-session composes field proposals,
+typed graph transactions, sparse terrain stroke planning and dirty chunk
+derivation before publishing one EditorHistory change. Stale revisions,
+invalid fields, graph cycles and terrain budgets leave the session
+unchanged. Undo/redo restore the entire edit and identify affected chunks.
+This example intentionally uses a tiny grid and full detached history
+snapshots; for large terrain retain sparse patches and bounded command
+history, not full world copies. Consumer owns persistent saves, actual
+mesh/collision invalidation and authorization.
+
+Native graph refreshes now use non-recycled presentation node names per
+configuration generation; delayed signals for removed nodes are rejected.
+Property controls bind their generation when connected, so an old detached
+control cannot emit an edit labeled with a newer revision. Both views and
+the heightfield view reject decreasing revisions. Create a fresh view for
+a different document/revision domain. The graph and inspector smoke
+fixtures check stale callbacks; real gestures and Godot parsing still
+need CI verification. The heightfield click view still emits individual
+brush proposals; consumer may aggregate input samples into a stroke.
+
+The reference profile now includes inspector-fields explicitly: 13 roots,
+14 files with campaign-branches. The native profile retains five roots.
+The package test stages and hash-verifies the reference-only bundle,
+copies its files into a clean temporary consumer layout, and runs the
+five integrated editor cases there using real Node in CI. It does not
+modify consumer repositories or test native/portable parity.

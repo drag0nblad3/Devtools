@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
-import {mkdtempSync,rmSync} from "node:fs";
+import {mkdtempSync,rmSync,mkdirSync,copyFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {listProfiles,profileRoots,planProfile} from "../lib/adoption-profiles.mjs";
@@ -32,4 +33,26 @@ test("native profile stages verified pack without installing in consumer",()=>{
 test("profiles are detached; reject unknown profile/mode",()=>{
  const a=listProfiles();a[0].roots.length=0;assert.ok(listProfiles()[0].roots.length);
  assert.throws(()=>profileRoots("missing"));assert.throws(()=>profileRoots("local-ecology","invalid"));
+});
+
+test("portable workshop authoring profile stages and executes an isolated editor session",()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-workshop-profile-"));
+ try{
+  const plan=planProfile(root,"workshop-authoring",{mode:"reference",revision}),target=join(temp,"bundle");
+  assert.equal(plan.files.length,14);
+  assert.ok(plan.files.every(f=>f.target.startsWith("lib/")));
+  assert.ok(plan.files.some(f=>f.source==="lib/campaign-branches.mjs"));
+  assert.equal(createPack(root,plan.recipe,target).ok,true);
+  assert.equal(verifyPack(target).files,14);
+  assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
+  // Keep the verified pack itself immutable; fixture and sibling lib copies
+  // form a disposable consumer layout with no dependency on the lab.
+  const consumer=join(temp,"consumer");mkdirSync(join(consumer,"lib"),{recursive:true});mkdirSync(join(consumer,"examples"));mkdirSync(join(consumer,"tests"));
+  for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
+  copyFileSync(join(root,"examples/workshop-authoring-session.mjs"),join(consumer,"examples/workshop-authoring-session.mjs"));
+  copyFileSync(join(root,"tests/workshop-editor-integration.test.mjs"),join(consumer,"tests/workshop-editor-integration.test.mjs"));
+  const result=spawnSync(process.execPath,["--test","tests/workshop-editor-integration.test.mjs"],{cwd:consumer,encoding:"utf8",timeout:30000,maxBuffer:1024*1024});
+  assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
+  assert.match(result.stdout,/# pass 5\b/);
+ }finally{rmSync(temp,{recursive:true,force:true})}
 });
