@@ -409,6 +409,17 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Context-sensitive command palette ranking | [production utilities](production-utilities.md) | `lib/command-search.mjs` |
 | Co-active input binding conflict and coverage audit | [production utilities](production-utilities.md) | `lib/input-binding-audit.mjs` |
 
+| Masked override pose layers | [production utilities](production-utilities.md) | `lib/animation-layers.mjs` |
+| Loop-safe presentation marker crossings | [production utilities](production-utilities.md) | `lib/animation-markers.mjs` |
+| Cinematic camera tracks and obstruction response | [production utilities](production-utilities.md) | `lib/camera-shot-track.mjs` |
+| Shared particle/decal/visual effect admission | [production utilities](production-utilities.md) | `lib/effect-admission.mjs` |
+| Screen-safe anchored tooltips and menus | [production utilities](production-utilities.md) | `lib/anchored-overlay-layout.mjs` |
+| Priority and coalescing notifications | [production utilities](production-utilities.md) | `lib/notification-center.mjs` |
+| Presentation-only audio sample variation | [production utilities](production-utilities.md) | `lib/audio-event-variants.mjs` |
+| Distance, pan and obstruction mix targets | [production utilities](production-utilities.md) | `lib/spatial-audio-mix.mjs` |
+| Bounded pairwise test configurations | [production utilities](production-utilities.md) | `lib/pairwise-test-plan.mjs` |
+| Typed content snapshot field diffs | [production utilities](production-utilities.md) | `lib/content-snapshot-diff.mjs` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |

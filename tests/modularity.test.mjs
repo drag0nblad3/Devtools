@@ -12,6 +12,16 @@ test("legacy primitive exports remain identical, no forked implementation",()=>{
 });
 test("selected leaf tools have explicit minimal dependency closures",()=>{
  const contracts={
+  "lib/animation-layers.mjs":["lib/animation-pose-blend.mjs"],
+  "lib/animation-markers.mjs":[],
+  "lib/camera-shot-track.mjs":[],
+  "lib/effect-admission.mjs":[],
+  "lib/anchored-overlay-layout.mjs":[],
+  "lib/notification-center.mjs":[],
+  "lib/audio-event-variants.mjs":[],
+  "lib/spatial-audio-mix.mjs":[],
+  "lib/pairwise-test-plan.mjs":[],
+  "lib/content-snapshot-diff.mjs":[],
   "lib/geology-noise.mjs":[],
   "lib/tectonic-plates.mjs":[],
   "lib/geological-evolution.mjs":[],

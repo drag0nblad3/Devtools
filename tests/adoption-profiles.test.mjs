@@ -73,3 +73,19 @@ test("living landscape reference bundle runs independently with region I/O and w
   assert.match(result.stdout,/# pass 56\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
 });
+
+test("production and presentation utilities execute from isolated verified profile union",()=>{
+ const temp=mkdtempSync(join(tmpdir(),"devtools-production-"));
+ try{
+  const consumer=join(temp,"consumer");for(const dir of ["lib","tests"])mkdirSync(join(consumer,dir),{recursive:true});
+  for(const id of ["gameplay-foundations","player-presentation","runtime-services","runtime-diagnostics"]){
+   const plan=planProfile(root,id,{mode:"reference",revision}),target=join(temp,id);
+   assert.equal(createPack(root,plan.recipe,target).ok,true);assert.equal(verifyPack(target).files,plan.files.length);
+   assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
+   for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
+  }
+  for(const p of ["tests/production-utilities.test.mjs","tests/production-presentation.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
+  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/production-utilities.test.mjs","tests/production-presentation.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:60000,maxBuffer:1024*1024});
+  assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);assert.match(result.stdout,/# pass 18\b/);
+ }finally{rmSync(temp,{recursive:true,force:true})}
+});
