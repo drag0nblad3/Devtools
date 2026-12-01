@@ -63,8 +63,7 @@ Weight limit is optional and estimates retained full mesh, reduced mesh and
 collision triangle payload; it does not measure actual GPU/heap memory,
 temporary allocations or implement automatic eviction. Reduced visual mesh
 can increase total retained memory because full source remains available.
-Portable mesh LRU is actual logical reuse; native controller has weighted
-admission and explicit unloading, not native GPU LRU.
+Portable mesh LRU is logical reuse of generated mesh data. Native controller also accepts an optional lod_cache_limit for a weighted LRU of alternate render ArrayMesh resources. Switching back can reuse the same resource, and edits/unloading invalidate affected entries. It never caches scene nodes or stale collision. Resident and alternate-LOD caps are independent; their sum is an estimate, not actual GPU memory. Native offscreen full chunk resource caching is not included.
 
 ## Evidence and validation
 

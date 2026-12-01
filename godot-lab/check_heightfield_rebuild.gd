@@ -33,7 +33,7 @@ func _run() -> void:
 	var b := Vector2i(1,0)
 	var keys: Array[Vector2i] = [a,b]
 	var focus: Array[Vector2] = [Vector2(1,0)]
-	var ok: bool = c.start(parent,1,8,1,2,3,2)
+	var ok: bool = c.start(parent,1,8,1,2,3,2,100000,100000)
 	ok = _check(ok and c.invalidate(keys,0),"initial admission") and ok
 	ok = _check(c.dispatch(_window,focus,1)==1,"priority dispatch") and ok
 	var r: Dictionary = await _wait(c)
@@ -42,9 +42,18 @@ func _run() -> void:
 	r = await _wait(c)
 	ok = _check(r.get("published",[])==[a],"far published") and ok
 	var original: Node = parent.get_child(0)
+	var visual: MeshInstance3D = original.get_child(0)
+	var body: StaticBody3D = original.get_child(1)
+	var collider: CollisionShape3D = body.get_child(0)
+	var shape: Shape3D = collider.shape
+	ok = _check(c.set_visual_step(b,2),"reduced visual") and ok
+	var reduced: Mesh = visual.mesh
+	ok = _check(c.set_visual_step(b,1) and c.stats()["lod_cache_weight"]>0,"retain alternate visual") and ok
+	ok = _check(c.set_visual_step(b,2) and visual.mesh==reduced and collider.shape==shape and c.stats()["lod_cache_hits"]==1,"reuse cached visual without changing collider") and ok
+	ok = _check(c.set_visual_step(b,1),"restore full visual") and ok
 	_height = 2
 	var only_b: Array[Vector2i] = [b]
-	ok = _check(c.invalidate(only_b,1) and c.dispatch(_window,focus,1)==1,"edit dispatch") and ok
+	ok = _check(c.invalidate(only_b,1) and c.stats()["lod_cache_weight"]==0 and c.dispatch(_window,focus,1)==1,"edit dispatch and variant invalidation") and ok
 	_height = 3
 	ok = _check(c.invalidate(only_b,2) and not c.is_current(b) and c.is_current(a),"stale collision indicator") and ok
 	r = await _wait(c)

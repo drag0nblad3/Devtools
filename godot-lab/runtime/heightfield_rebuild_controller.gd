@@ -25,9 +25,13 @@ var _visual_steps: Dictionary = {}
 var _resource_weights: Dictionary = {}
 var _weight_used: int = 0
 var _weight_limit: int = 0
+var _lod_cache: Dictionary = {}
+var _lod_cache_weight: int = 0
+var _lod_cache_limit: int = 0
+var _lod_cache_hits: int = 0
 
-func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8, resident_limit: int = 4096, fair_every: int = 8, max_attempts: int = 3, weight_limit: int = 0) -> bool:
-	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity or resident_limit < 1 or resident_limit > 100000 or fair_every < 1 or max_attempts < 1 or max_attempts > 100 or weight_limit < 0:
+func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: int = 8, resident_limit: int = 4096, fair_every: int = 8, max_attempts: int = 3, weight_limit: int = 0, lod_cache_limit: int = 0) -> bool:
+	if _running or not is_instance_valid(parent) or capacity < 1 or capacity > 100000 or in_flight < workers or in_flight > capacity or resident_limit < 1 or resident_limit > 100000 or fair_every < 1 or max_attempts < 1 or max_attempts > 100 or weight_limit < 0 or lod_cache_limit < 0:
 		return false
 	if not _pool.start(Kernel.build,workers,in_flight):
 		return false
@@ -38,6 +42,7 @@ func start(parent: Node3D, workers: int = 2, capacity: int = 4096, in_flight: in
 	_fair_every = fair_every
 	_max_attempts = max_attempts
 	_weight_limit = weight_limit
+	_lod_cache_limit = lod_cache_limit
 	_running = true
 	return true
 
@@ -56,6 +61,9 @@ func invalidate(keys: Array[Vector2i], revision: int) -> bool:
 	if _dirty.size()+added > _capacity:
 		return false
 	_revision = revision
+	for cache_id: Vector3i in _lod_cache.keys():
+		if seen.has(Vector2i(cache_id.x,cache_id.y)):
+			_cache_remove(cache_id)
 	for key: Vector2i in keys:
 		if not _dirty.has(key):
 			_serial += 1
@@ -118,6 +126,9 @@ func unload(key: Vector2i) -> bool:
 	_blocked.erase(key)
 	_published.erase(key)
 	_visual_steps.erase(key)
+	for cache_id: Vector3i in _lod_cache.keys():
+		if cache_id.x == key.x and cache_id.y == key.y:
+			_cache_remove(cache_id)
 	_weight_used -= int(_resource_weights.get(key,0))
 	_resource_weights.erase(key)
 	var node: Node3D = _nodes.get(key)
@@ -341,21 +352,50 @@ static func _resource_weight(node: Node3D) -> int:
 		weight += full.surface_get_array_index_len(0)*12
 	return weight
 
+# LRU of alternate render Mesh resources, never scene nodes or collision.
+# Dictionary preserves insertion order. All entries belong to current
+# resident revisions, and invalidation/unload removes affected variants.
+func _cache_remove(id: Vector3i) -> void:
+	if _lod_cache.has(id):
+		_lod_cache_weight -= int(_lod_cache[id]["weight"])
+		_lod_cache.erase(id)
+
+func _cache_put(id: Vector3i,mesh: ArrayMesh) -> void:
+	var weight: int = _mesh_weight(mesh)
+	if _lod_cache_limit == 0 or weight > _lod_cache_limit:
+		return
+	_cache_remove(id)
+	while _lod_cache_weight+weight > _lod_cache_limit and not _lod_cache.is_empty():
+		var oldest: Vector3i = _lod_cache.keys()[0]
+		_cache_remove(oldest)
+	_lod_cache[id] = {"mesh":mesh,"weight":weight}
+	_lod_cache_weight += weight
+
 func set_visual_step(key: Vector2i,step: int) -> bool:
 	if step < 1 or step > 512 or not is_current(key):
 		return false
 	var node: Node3D = _nodes[key]
 	var visual: MeshInstance3D = node.get_child(0)
-	var previous: Mesh = visual.mesh
-	if _visual_steps.get(key,1) == step:
+	var previous: ArrayMesh = visual.mesh as ArrayMesh
+	var previous_step: int = _visual_steps.get(key,1)
+	if previous_step == step:
 		return true
-	if not _apply_visual(node,step):
+	var id := Vector3i(key.x,key.y,step)
+	var cached: bool = _lod_cache.has(id)
+	if cached:
+		visual.mesh = _lod_cache[id]["mesh"]
+	elif not _apply_visual(node,step):
 		return false
 	var weight: int = _resource_weight(node)
 	var prior: int = _resource_weights[key]
 	if _weight_limit > 0 and _weight_used-prior+weight > _weight_limit:
 		visual.mesh = previous
 		return false
+	if cached:
+		_cache_remove(id)
+		_lod_cache_hits += 1
+	if previous_step > 1:
+		_cache_put(Vector3i(key.x,key.y,previous_step),previous)
 	_visual_steps[key] = step
 	_weight_used += weight-prior
 	_resource_weights[key] = weight
@@ -386,7 +426,7 @@ func is_current(key: Vector2i) -> bool:
 	return _published.has(key) and not _dirty.has(key) and is_instance_valid(_nodes.get(key))
 
 func stats() -> Dictionary:
-	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"blocked":_blocked.size(),"resident_limit":_resident_limit,"resource_weight":_weight_used,"weight_limit":_weight_limit,"pool":_pool.stats()}
+	return {"dirty":_dirty.size(),"in_flight":_jobs.size(),"published":_published.size(),"blocked":_blocked.size(),"resident_limit":_resident_limit,"resource_weight":_weight_used,"weight_limit":_weight_limit,"lod_cache_weight":_lod_cache_weight,"lod_cache_limit":_lod_cache_limit,"lod_cache_hits":_lod_cache_hits,"pool":_pool.stats()}
 
 ## Explicit lifetime. Call before destroying the parent or abandoning controller.
 func shutdown() -> void:
@@ -406,6 +446,9 @@ func shutdown() -> void:
 	_blocked.clear()
 	_visual_steps.clear()
 	_resource_weights.clear()
+	_lod_cache.clear()
+	_lod_cache_weight = 0
+	_lod_cache_hits = 0
 	_weight_used = 0
 	_dispatch_count = 0
 	_parent = null
