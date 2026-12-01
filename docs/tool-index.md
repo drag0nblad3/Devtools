@@ -9,6 +9,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | terrain patch history | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/terrain-patch-history.mjs` |
 | chunk rebuild queue | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/chunk-rebuild-queue.mjs` |
 | heightfield chunk mesh | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-chunk-mesh.mjs` |
+| Global sparse procedural terrain and weighted mesh cache | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/procedural-terrain.mjs` |
+| Conservative terrain error and visual detail selection | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-lod-policy.mjs` |
+| Local terrain navigation tiles and route revisions | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-navigation-tile.mjs` |
+| Conservative integer deformation proposals | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-deformation.mjs` |
+| Native visual-only terrain LOD | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `godot-lab/runtime/heightfield_visual_lod.gd` |
 | Native sparse terrain authority | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `godot-lab/runtime/heightfield_authority.gd` |
 | Boundary-preserving terrain visual LOD | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-lod.mjs` |
 | Adaptive frame phase allowance | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/adaptive-work-budget.mjs` |

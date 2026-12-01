@@ -373,7 +373,9 @@ func choose_visual_step(key: Vector2i,distance: float,focal_pixels: float,max_pi
 		return 0
 	visual.visible = true
 	var full: ArrayMesh = node.get_meta("full_mesh")
-	var errors: Dictionary = VisualLOD.errors(full,node.get_meta("columns"),node.get_meta("rows"))
+	if not node.has_meta("lod_errors"):
+		node.set_meta("lod_errors",VisualLOD.errors(full,node.get_meta("columns"),node.get_meta("rows")))
+	var errors: Dictionary = node.get_meta("lod_errors")
 	var step: int = VisualLOD.choose(errors,distance,focal_pixels,max_pixels,_visual_steps.get(key,1))
 	return step if step > 0 and set_visual_step(key,step) else -1
 

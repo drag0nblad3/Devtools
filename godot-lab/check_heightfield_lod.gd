@@ -10,10 +10,12 @@ func _initialize() -> void:
 	var ok: bool = node != null
 	if ok:
 		var mesh: ArrayMesh = node.get_meta("full_mesh")
+		var errors: Dictionary = LOD.errors(mesh,33,33)
+		ok = ok and LOD.choose(errors,1.0,100.0,2.0)==32 and LOD.choose(errors,0.0,100.0,2.0)==1
 		var body: StaticBody3D = node.get_child(1)
 		var collider: CollisionShape3D = body.get_child(0)
 		var shape: Shape3D = collider.shape
-		ok = Controller._apply_visual(node,8)
+		ok = ok and Controller._apply_visual(node,8)
 		var visual: MeshInstance3D = node.get_child(0)
 		var reduced: ArrayMesh = visual.mesh
 		ok = ok and reduced.surface_get_array_index_len(0)==176*3 and collider.shape==shape

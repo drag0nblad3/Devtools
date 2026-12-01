@@ -205,6 +205,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_heightfield_authority.gd 2>&1 | tee /tmp/heightfield-authority.log
           grep -q DEVTOOLS_HEIGHTFIELD_AUTHORITY_OK /tmp/heightfield-authority.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/heightfield-authority.log; then exit 1; fi
+          timeout 30s godot --headless --path godot-lab -s check_heightfield_lod.gd 2>&1 | tee /tmp/heightfield-lod.log
+          grep -q DEVTOOLS_HEIGHTFIELD_LOD_OK /tmp/heightfield-lod.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/heightfield-lod.log; then exit 1; fi
+          timeout 30s godot --headless --path godot-lab -s check_procedural_heightfield.gd 2>&1 | tee /tmp/procedural-heightfield.log
+          grep -q DEVTOOLS_PROCEDURAL_HEIGHTFIELD_OK /tmp/procedural-heightfield.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/procedural-heightfield.log; then exit 1; fi
           node bin/adoption-smoke.mjs . workshop-authoring
           godot --headless --path godot-lab -s check_local_ecology.gd 2>&1 | tee /tmp/local-ecology.log
           grep -q DEVTOOLS_LOCAL_ECOLOGY_OK /tmp/local-ecology.log
