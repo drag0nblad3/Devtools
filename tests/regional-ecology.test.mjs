@@ -24,3 +24,8 @@ test("cross-habitat exchanges share opening stock and cannot cascade within a ti
 test("six-patch regional simulation is deterministic and conserves nutrients under stress",()=>{
  const a=simulateRegionalEcology(),b=simulateRegionalEcology({disturbance:true,enrichment:2,drought:true});assert.deepEqual(a,simulateRegionalEcology());assert.ok(a.exchanged>0&&a.history.at(-1).regrowthMature>0);assert.ok(b.forestKilled>0&&b.added===520);assert.ok(a.maxResidual<1e-7&&b.maxResidual<1e-7);
 });
+
+test("open watershed exports real stock and bounded producer space prevents unbounded growth",()=>{
+ const a=simulateRegionalEcology({outflow:.08,enrichment:2});assert.ok(a.exported>0);near(a.initial+a.added-a.exported,a.finalTotal);
+ const capped=aquaticHabitatStep({stock:water,depth:4,producerCapacity:6});near(capped.growth);near(capped.residual);
+});
