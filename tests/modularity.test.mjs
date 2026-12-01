@@ -278,6 +278,8 @@ test("selected leaf tools have explicit minimal dependency closures",()=>{
   "lib/ecosystem-forest.mjs":["lib/plant-competition.mjs"],
   "lib/ecosystem-exchange.mjs":[],
   "lib/ecosystem-biomes.mjs":[],
+  "lib/ecosystem-terrain-layout.mjs":["lib/depression-fill.mjs","lib/flow-accumulation.mjs","lib/ecosystem-biomes.mjs"],
+  "lib/ecosystem-terrain-profile.mjs":["lib/ecosystem-biomes.mjs"],
   "lib/ecosystem-open-habitat.mjs":["lib/plant-competition.mjs"],
   "lib/ecosystem-biome-network.mjs":["lib/ecosystem-biomes.mjs","lib/ecosystem-exchange.mjs"],
   "lib/ecosystem-diet.mjs":["lib/trophic-transfer.mjs"],

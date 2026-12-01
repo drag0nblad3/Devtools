@@ -52,6 +52,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Common biome patch step | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-step.mjs` |
 | Sparse habitat corridor exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-network.mjs` |
 
+| Terrain-driven ecological layout and drainage corridors | [living-landscape](living-landscape.md) | `lib/ecosystem-terrain-layout.mjs` |
+| Terrain climate and depth adaptation | [living-landscape](living-landscape.md) | `lib/ecosystem-terrain-profile.mjs` |
+| Hysteretic biome transitions and stock conversion | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-transition.mjs` |
+| Labor-limited ecological harvest, clearing and fragmentation | [living-landscape](living-landscape.md) | `lib/ecosystem-land-use.mjs` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |
