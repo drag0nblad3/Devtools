@@ -39,6 +39,12 @@ func _run() -> void:
 	expect(a.active_count() == 0, "Expired effects freed")
 	b.reset()
 	expect(b.active_count() == 0 and b.dropped == 0, "Pool reset")
+	var axis := Vector3(1, 2, 3).normalized()
+	expect(b.burst(Vector3.ZERO, 32, 91, Color.WHITE, 3.0, 1.0, 0.1, Vector3.ZERO, axis, PI / 6.0) == 32, "Directional burst")
+	b.advance(0.1)
+	for point: Vector3 in b.snapshot():
+		expect(point.normalized().dot(axis) >= cos(PI / 6.0) - 0.00001, "Cone direction bound")
+	expect(b.burst(Vector3.ZERO, 1, 2, Color.WHITE, 3.0, 1.0, 0.1, Vector3.ZERO, Vector3.ZERO, 0.5) == 0, "Invalid cone axis")
 	a.free()
 	b.free()
 	if not failed:

@@ -5,3 +5,5 @@ runtime/effect_pool.gd is a fixed-capacity visual-only burst system. Set up once
 runtime/spring_motion.gd supplies exact critically damped scalar/vector integration for a constant target per step. Useful for camera follow, recoil recovery, UI and secondary motion. No gameplay or physics authority. Avoid using visual interpolation to change authoritative positions.
 
 Headless fixture checks deterministic trajectories, capacity, expiry, reset and timestep parity. The real-renderer gallery saves pooled_effects.png. This is a visual smoke test, not an Android benchmark.
+
+Directional emission: burst accepts optional axis and cone half-angle (radians, 0..PI) after gravity. Default Vector3.UP and PI retain spherical emission and original seeded distribution; zero cone emits along the normalized axis. The existing fixed MultiMesh pool, expiry, AABB and analytic trajectory remain authoritative for visual particles. The native fixture tests cone bounds against actual pool snapshots. No collision, GPU particle system or measured rendering speed added.
