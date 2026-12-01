@@ -398,6 +398,17 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Conservative frustum bounds | [cross-suite-kernels](cross-suite-kernels.md) | `lib/visibility-bounds.mjs` |
 | Weighted revision-aware LRU | [cross-suite-kernels](cross-suite-kernels.md) | `lib/revision-cache.mjs` |
 
+## Production utilities and authoring diagnostics
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Ordered content overrides and atomic registry publication | [production utilities](production-utilities.md) | `lib/content-layers.mjs` |
+| Transitive typed content change impact | [production utilities](production-utilities.md) | `lib/content-impact.mjs` |
+| Dependency-aware asset residency budget | [production utilities](production-utilities.md) | `lib/asset-residency-plan.mjs` |
+| Bounded frame-spike evidence and phase attribution | [production utilities](production-utilities.md) | `lib/frame-spike-recorder.mjs` |
+| Context-sensitive command palette ranking | [production utilities](production-utilities.md) | `lib/command-search.mjs` |
+| Co-active input binding conflict and coverage audit | [production utilities](production-utilities.md) | `lib/input-binding-audit.mjs` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |

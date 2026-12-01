@@ -4,6 +4,8 @@ import {composeContentLayers,publishContentLayers} from "../lib/content-layers.m
 import {ContentRegistry} from "../lib/content-registry.mjs";
 import {planAssetResidency} from "../lib/asset-residency-plan.mjs";
 import {FrameSpikeRecorder} from "../lib/frame-spike-recorder.mjs";
+import {contentImpact} from "../lib/content-impact.mjs";
+import {auditInputBindings} from "../lib/input-binding-audit.mjs";
 import {searchCommands} from "../lib/command-search.mjs";
 const base=[{type:"item",records:[{id:"sword",damage:2},{id:"shield",damage:0}]},{type:"enemy",records:[{id:"guard",weapon:"sword"}]}];
 const schemas=[{type:"item",fields:{damage:{type:"integer",min:0}}},{type:"enemy",fields:{weapon:{type:"ref",target:"item"}}}];
@@ -38,4 +40,16 @@ const commands=[{id:"save",title:"Save Game",aliases:["store progress"],requires
 test("command palette ranks exact, alias, prefix and recent commands without executing",()=>{
  assert.equal(searchCommands({commands,query:"save game",context:["session"]})[0].id,"save");assert.equal(searchCommands({commands,query:"store",context:["session"]})[0].id,"save");assert.equal(searchCommands({commands,query:"set"})[0].id,"settings");assert.equal(searchCommands({commands,query:"",recent:["load"]})[0].id,"load");
  assert.equal(searchCommands({commands,query:"spawn"}).length,0);const disabled=searchCommands({commands,query:"spawn",includeDisabled:true})[0];assert.equal(disabled.enabled,false);assert.deepEqual(disabled.missing,["debug"]);
+});
+
+test("content impact follows aliases and transitive references without mutating registry",()=>{
+ const registry=new ContentRegistry([...schemas,{type:"level",fields:{boss:{type:"ref",target:"enemy"}}}]);
+ assert.equal(registry.replace([base[0],{type:"enemy",records:[{id:"guard",weapon:"oldSword"}]},{type:"level",records:[{id:"tower",boss:"guard"}]}],{aliases:[{type:"item",from:"oldSword",to:"sword"}]}).status,"published");
+ const before=registry.snapshot(),r=contentImpact({registry,changed:[{type:"item",id:"oldSword"}]});
+ assert.deepEqual(r.affected.map(x=>[x.id,x.distance]),[["guard",1],["tower",2]]);assert.equal(r.affected[0].via.referencedAs,"oldSword");assert.equal(r.roots[0].id,"sword");assert.deepEqual(registry.snapshot(),before);assert.equal(contentImpact({registry,changed:[{type:"item",id:"sword"}],maxVisits:0}).status,"budget");
+});
+test("input audit distinguishes exclusive contexts, exact modifiers and required device coverage",()=>{
+ const contexts=["battle","menu","global"],bindings=[{id:"attack",action:"attack",context:"battle",device:"keyboard",control:"KeyA"},{id:"accept",action:"accept",context:"menu",device:"keyboard",control:"KeyA"},{id:"altAttack",action:"attack",context:"battle",device:"keyboard",control:"KeyA",modifiers:["Shift"]},{id:"save",action:"save",context:"global",device:"keyboard",control:"KeyA"}];
+ const r=auditInputBindings({contexts,bindings,coactive:[["battle","global"],["menu","global"]],required:[{context:"battle",action:"attack",device:"gamepad"}]});
+ assert.equal(r.total,2);assert.equal(r.missing.length,1);assert.equal(r.ok,false);assert.equal(auditInputBindings({contexts,bindings,coactive:[]}).ok,true);assert.equal(auditInputBindings({contexts,bindings,maxChecks:0}).status,"budget");
 });
