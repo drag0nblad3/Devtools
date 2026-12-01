@@ -67,9 +67,9 @@ test("living landscape reference bundle runs independently with region I/O and w
   assert.equal(auditToolLock(root,plan.lock,{revision,destination:target}).ok,true);
   for(const dir of ["lib","examples","tests"])mkdirSync(join(consumer,dir),{recursive:true});
   for(const f of plan.files)copyFileSync(join(target,f.target),join(consumer,f.target));
-  for(const p of ["examples/living-landscape.mjs","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs","examples/regional-ecology.mjs","tests/regional-ecology.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
-  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs","tests/regional-ecology.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:120000,maxBuffer:1024*1024});
+  for(const p of ["examples/living-landscape.mjs","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs","examples/regional-ecology.mjs","tests/regional-ecology.test.mjs","examples/biome-mosaic.mjs","tests/ecosystem-biomes.test.mjs"])copyFileSync(join(root,p),join(consumer,p));
+  const result=spawnSync(process.execPath,["--test","--test-reporter=tap","tests/living-landscape.test.mjs","tests/terrain-region-io.test.mjs","tests/ecosystem-complexity.test.mjs","tests/living-landscape-complex.test.mjs","tests/ecosystem-individual-traits.test.mjs","tests/region-generation-store.test.mjs","tests/regional-ecology.test.mjs","tests/ecosystem-biomes.test.mjs"],{cwd:consumer,env:childEnv,encoding:"utf8",timeout:120000,maxBuffer:1024*1024});
   assert.equal(result.status,0,(result.error?.message??"")+"\n"+result.stdout+"\n"+result.stderr);
-  assert.match(result.stdout,/# pass 36\b/);
+  assert.match(result.stdout,/# pass 42\b/);
  }finally{rmSync(temp,{recursive:true,force:true})}
 });

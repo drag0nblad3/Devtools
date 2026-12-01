@@ -1,11 +1,15 @@
 import {performance} from "node:perf_hooks";
 import {arch,platform,cpus} from "node:os";
 import {collectBenchmarkSamples} from "../lib/benchmark-samples.mjs";
+import {simulateBiomeMosaic} from "./biome-mosaic.mjs";
 import {simulateLivingLandscape} from "./living-landscape.mjs";
 const run=drought=>simulateLivingLandscape({days:365,width:12,height:8,seed:17,drought});
 const cases=[{id:"landscape-normal",workload:"96-cells-365-days-seed17-v1",run:()=>run(false)},{id:"landscape-drought",workload:"96-cells-365-days-seed17-dry-v1",run:()=>run(true)}];
 const complex=drought=>simulateLivingLandscape({days:365,width:12,height:8,seed:17,drought,complex:true});
 cases.push({id:"complex-normal",workload:"96-cells-365-days-complex-v1",run:()=>complex(false)},{id:"complex-drought",workload:"96-cells-365-days-complex-dry-v1",run:()=>complex(true)});
+const mosaic=()=>simulateBiomeMosaic({weeks:260,drought:true,saltIntrusion:true,disturbance:true});
+cases.push({id:"biome-mosaic",workload:"19-patches-38-corridors-260-steps-v1",run:mosaic});
+const mr=mosaic();if(mr.maximumResidual>1e-7||mr.maximumWaterResidual>1e-7||mr.maximumOxygenResidual>1e-7)throw Error("mosaic baseline");
 const reference=[run(false),run(true),complex(false),complex(true)].map(({history,...r})=>r);
 if(reference.some(r=>Math.max(r.maxMassResidual,r.maxWaterResidual,r.maxSolidResidual)>1e-6)||reference[1].growth>=reference[0].growth||reference[3].growth>=reference[2].growth)throw Error("landscape baseline");
-console.log(JSON.stringify({schema:1,environment:{node:process.version,platform:platform(),arch:arch(),cpu:cpus()[0]?.model??"unknown"},reference,...collectBenchmarkSamples({clock:()=>performance.now(),warmups:1,repetitions:5,cases})},null,2));
+console.log(JSON.stringify({schema:1,environment:{node:process.version,platform:platform(),arch:arch(),cpu:cpus()[0]?.model??"unknown"},reference,mosaic:{habitats:mr.habitats,corridors:mr.corridors,patchUpdates:mr.patchUpdates,maximumResidual:mr.maximumResidual},...collectBenchmarkSamples({clock:()=>performance.now(),warmups:1,repetitions:5,cases})},null,2));

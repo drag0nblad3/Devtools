@@ -47,6 +47,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Forest succession and size classes | [living-landscape](living-landscape.md) | `lib/ecosystem-forest.mjs` |
 | Cross-habitat stock exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-exchange.mjs` |
 
+| Editable coarse biome presets and seasonal forcing | [living-landscape](living-landscape.md) | `lib/ecosystem-biomes.mjs` |
+| Grassland, scrub, desert and tundra vegetation | [living-landscape](living-landscape.md) | `lib/ecosystem-open-habitat.mjs` |
+| Common biome patch step | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-step.mjs` |
+| Sparse habitat corridor exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-network.mjs` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |

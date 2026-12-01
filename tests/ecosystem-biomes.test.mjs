@@ -32,5 +32,5 @@ test("freshwater to ocean transports nutrients but does not freely move incompat
 });
 test("five-year mosaic is deterministic and stress changes ecosystem behavior without leaking stocks",()=>{
  const a=simulateBiomeMosaic(),b=simulateBiomeMosaic({drought:true,saltIntrusion:true,disturbance:true});
- assert.deepEqual(a,simulateBiomeMosaic());assert.equal(a.patchUpdates,19*260);assert.ok(a.transferred>0&&b.dryWeeks>a.dryWeeks&&b.oxygenStressWeeks>a.oxygenStressWeeks);assert.ok(b.killed>a.killed);for(const r of [a,b]){near(r.maximumResidual);near(r.maximumWaterResidual);near(r.maximumOxygenResidual)}
+ assert.deepEqual(a,simulateBiomeMosaic());assert.equal(a.patchUpdates,19*260);assert.ok(a.transferred>0&&b.dryWeeks>a.dryWeeks&&b.aquaticStressWeeks>a.aquaticStressWeeks);assert.ok(b.history.at(-1).cover.savanna<a.history.at(-1).cover.savanna);for(const r of [a,b]){near(r.maximumResidual);near(r.maximumWaterResidual);near(r.maximumOxygenResidual)}
 });
