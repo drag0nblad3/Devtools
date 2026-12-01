@@ -13,6 +13,7 @@ decomposition, dispersal, disturbances, disease and food-limited stage transitio
 Existing independent agents, spatial indexes, event agendas, population processes,
 groundwater, resource ledgers and worker pools remain the reusable base.
 Aggregate landscape reference is synthetic and intentionally allows collapse.
+The optional complexity layer now adds shared multi-prey intake, carrion and scavenging, canopy and phenology, vegetation/hydrology feedback and local fire propagation to the reference. Layered soil, individual metabolism/clutches, traits, local foraging, parasite loads, symbiosis, contact spread and conservative detail transfer have independent tested kernels. Immutable region generations and detached native voxel workers are implemented with real I/O/engine fixtures pending.
 
 ## Next development stages
 1. Habitat and climate: soil layers and nutrient chemistry, temperature/moisture
@@ -44,3 +45,11 @@ Aggregate landscape reference is synthetic and intentionally allows collapse.
 
 Do not introduce multiplayer, localization or accessibility-specific tooling
 without separate scope change. No consumer modifications or releases by default.
+
+## Next integration batch
+
+- Couple individual metabolism, life-cycle escrow, inherited traits and food receipts into a persistent local-agent fixture; ensure extinction really removes authority counts, and detail promotion cannot duplicate offspring or parasite burden.
+- Add aquatic oxygen, nutrient loading, wetland and freshwater food webs; soil-layer uptake, soil organisms, succession and plant structure.
+- Expand parasites/host-seeking, spatial disease, territory, nests and parental care; integrate actual local sensing and transport rather than global scores.
+- Build native region streaming orchestration for voxel lease identity, safe scene swap, navigation and infrastructure revalidation; measure against existing geometry benchmark. Confirm pending full regression before merging.
+- Multi-year multi-seed comparisons with explicit resource/energy ledgers, density and individual counts, seasonal oscillations, invasions and disturbances; no tuning to guarantee survival.

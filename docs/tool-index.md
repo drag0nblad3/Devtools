@@ -25,6 +25,24 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Pollination and seed allocation | [living-landscape](living-landscape.md) | `lib/ecosystem-pollination.mjs` |
 | Encounter-limited feeding demand | [living-landscape](living-landscape.md) | `lib/ecosystem-feeding.mjs` |
 
+| Multi-prey diet and shared intake | [living-landscape](living-landscape.md) | `lib/ecosystem-diet.mjs` |
+| Canopy light and phenology | [living-landscape](living-landscape.md) | `lib/ecosystem-canopy.mjs` |
+| Layered soil water and nutrient transport | [living-landscape](living-landscape.md) | `lib/ecosystem-soil-profile.mjs` |
+| Individual energy and mass metabolism | [living-landscape](living-landscape.md) | `lib/ecosystem-metabolism.mjs` |
+| Gestation and clutch escrow | [living-landscape](living-landscape.md) | `lib/ecosystem-reproduction.mjs` |
+| Local fire spread | [living-landscape](living-landscape.md) | `lib/ecosystem-disturbance-spread.mjs` |
+| Mutualistic material exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-mutualism.mjs` |
+| Local contact disease | [living-landscape](living-landscape.md) | `lib/ecosystem-contact.mjs` |
+| Conservative aggregate/individual detail transfer | [living-landscape](living-landscape.md) | `lib/ecosystem-cohort-detail.mjs` |
+| Habitat and erosion feedback | [living-landscape](living-landscape.md) | `lib/ecosystem-habitat-feedback.mjs` |
+| Inherited traits | [living-landscape](living-landscape.md) | `lib/ecosystem-traits.mjs` |
+| Observation-based foraging intent | [living-landscape](living-landscape.md) | `lib/ecosystem-local-foraging.mjs` |
+| Host parasite burden | [living-landscape](living-landscape.md) | `lib/ecosystem-parasite-load.mjs` |
+| Detached voxel window mesh worker | [living-landscape](living-landscape.md) | `lib/voxel-window-worker.mjs` |
+| Immutable region commit planning | [living-landscape](living-landscape.md) | `lib/region-commit-plan.mjs` |
+| Region generation root save store | [living-landscape](living-landscape.md) | `lib/region-generation-store.mjs` |
+| Native voxel halo worker and staging | [living-landscape](living-landscape.md) | `runtime/voxel_window_worker.gd`; `runtime/voxel_window_stage.gd` |
+
 ## Workshop large terrain editing and rebuilding
 
 | Goal | Documentation | Main entry |
