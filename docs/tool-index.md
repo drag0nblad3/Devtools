@@ -2,6 +2,20 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Workshop terrain and campaign validation
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| terrain foot sampling | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/terrain-foot-sampling.mjs` |
+| support polygon | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/support-polygon.mjs` |
+| stance foot lock | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/stance-foot-lock.mjs` |
+| body height planning | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/body-height-planning.mjs` |
+| uv overlap audit | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/uv-overlap-audit.mjs` |
+| campaign solvability | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/campaign-solvability.mjs` |
+| instrument synthesis | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/instrument-synthesis.mjs` |
+| curved strip uv | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/curved-strip-uv.mjs` |
+| benchmark samples | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/benchmark-samples.mjs` |
+
 ## Workshop IK and connected content pipelines
 
 | Goal | Documentation | Main entry |
