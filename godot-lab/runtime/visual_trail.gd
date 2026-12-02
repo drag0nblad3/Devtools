@@ -14,6 +14,13 @@ func configure(capacity: int = 64, life: float = 0.5, spacing: float = 0.01) -> 
 	_capacity = capacity
 	_life = life
 	_spacing = spacing
+	if material_override == null:
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.vertex_color_use_as_albedo = true
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		material_override = material
 	clear()
 	return true
 

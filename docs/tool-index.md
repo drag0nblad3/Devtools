@@ -429,6 +429,13 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Adapter-based UI interaction regression scripts | [production utilities](production-utilities.md) | `lib/ui-interaction-regression.mjs` |
 | Dependency-aware incremental asset builds | [production utilities](production-utilities.md) | `lib/asset-build-plan.mjs` |
 
+| Native screen-space anchored controls | [production utilities](production-utilities.md) | `godot-lab/runtime/anchored_overlay.gd` |
+| Native interruptible numeric transitions | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_transition.gd` |
+| Native pooled notification labels | [production utilities](production-utilities.md) | `godot-lab/runtime/notification_view.gd` |
+| Native scripted InputEvent replay | [production utilities](production-utilities.md) | `godot-lab/runtime/input_replay.gd` |
+| Native projected decal lifetime and priority pool | [production utilities](production-utilities.md) | `godot-lab/runtime/projected_decal_pool.gd` |
+| Native bounded fading trail mesh | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_trail.gd` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |
