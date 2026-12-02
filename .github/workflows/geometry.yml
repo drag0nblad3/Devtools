@@ -89,6 +89,9 @@ jobs:
           godot --headless --path godot-lab -s check_branches.gd 2>&1 | tee /tmp/branches.log
           grep -q DEVTOOLS_BRANCHES_OK /tmp/branches.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/branches.log; then exit 1; fi
+          timeout 30s godot --headless --path godot-lab -s check_combat_presentation_native.gd 2>&1 | tee /tmp/combat-presentation-native.log
+          grep -q DEVTOOLS_COMBAT_PRESENTATION_NATIVE_OK /tmp/combat-presentation-native.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/combat-presentation-native.log; then exit 1; fi
           timeout 30s godot --headless --path godot-lab -s check_action_cue_player.gd 2>&1 | tee /tmp/action-cue-player.log
           grep -q DEVTOOLS_ACTION_CUE_PLAYER_OK /tmp/action-cue-player.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/action-cue-player.log; then exit 1; fi
@@ -521,6 +524,20 @@ jobs:
           timeout 90s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s effect_gallery.gd 2>&1 | tee /tmp/effect-gallery.log
           grep -q DEVTOOLS_EFFECT_GALLERY_OK /tmp/effect-gallery.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/effect-gallery.log; then exit 1; fi
+      - name: Render integrated combat and measure visual quality workloads
+        run: |
+          set -o pipefail
+          timeout 90s xvfb-run -a -s '-screen 0 800x800x24' godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s combat_presentation_gallery.gd 2>&1 | tee /tmp/combat-presentation-gallery.log
+          grep -q DEVTOOLS_COMBAT_PRESENTATION_GALLERY_OK /tmp/combat-presentation-gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/combat-presentation-gallery.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combat-presentation-workloads
+          path: |
+            godot-lab/shots/combat_*.png
+            godot-lab/shots/combat_workloads.json
+            /tmp/combat-presentation-gallery.log
       - name: Render native presentation effects and phone layouts
         run: |
           set -o pipefail

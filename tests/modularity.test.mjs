@@ -12,6 +12,13 @@ test("legacy primitive exports remain identical, no forked implementation",()=>{
 });
 test("selected leaf tools have explicit minimal dependency closures",()=>{
  const contracts={
+  "godot-lab/runtime/secondary_motion.gd":["godot-lab/runtime/spring_motion.gd"],
+  "godot-lab/runtime/textured_feedback.gd":[],
+  "godot-lab/runtime/selection_indicator.gd":[],
+  "godot-lab/runtime/screen_feedback_layout.gd":[],
+  "godot-lab/runtime/character_animation_controller.gd":[],
+  "godot-lab/runtime/visual_quality_controller.gd":[],
+  "godot-lab/runtime/combat_motion.gd":[],
   "lib/weapon-motion.mjs":[],
   "lib/projectile-presentation.mjs":[],
   "lib/action-cue-plan.mjs":[],

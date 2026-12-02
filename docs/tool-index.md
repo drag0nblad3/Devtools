@@ -449,6 +449,14 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Tangent-plane targeting ring geometry | [production utilities](production-utilities.md) | `lib/selection-ring.mjs` |
 | Native parallel action cue player | [production utilities](production-utilities.md) | `godot-lab/runtime/action_cue_player.gd` |
 
+| Lit albedo-preserving flash, rim and dissolve | [production utilities](production-utilities.md) | `godot-lab/runtime/textured_feedback.gd` |
+| Native annular targeting indicator | [production utilities](production-utilities.md) | `godot-lab/runtime/selection_indicator.gd` |
+| Nonoverlapping screen-space feedback controls | [production utilities](production-utilities.md) | `godot-lab/runtime/screen_feedback_layout.gd` |
+| Authored character clip state controller | [production utilities](production-utilities.md) | `godot-lab/runtime/character_animation_controller.gd` |
+| Spring-driven secondary visual motion | [production utilities](production-utilities.md) | `godot-lab/runtime/secondary_motion.gd` |
+| Native adaptive decorative preset application | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_quality_controller.gd` |
+| Native weapon and projectile presentation paths | [production utilities](production-utilities.md) | `godot-lab/runtime/combat_motion.gd` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |
