@@ -441,6 +441,14 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Pooled floating 3D feedback labels | [production utilities](production-utilities.md) | `godot-lab/runtime/floating_feedback.gd` |
 | Segmented current/preview status indicator | [production utilities](production-utilities.md) | `godot-lab/runtime/status_indicator.gd` |
 
+| Procedural visual weapon arcs | [production utilities](production-utilities.md) | `lib/weapon-motion.mjs` |
+| Resolved-endpoint projectile animation | [production utilities](production-utilities.md) | `lib/projectile-presentation.mjs` |
+| Parallel visual action cue planning | [production utilities](production-utilities.md) | `lib/action-cue-plan.mjs` |
+| Hysteretic visual quality policy | [production utilities](production-utilities.md) | `lib/visual-quality-policy.mjs` |
+| Priority floating label packing | [production utilities](production-utilities.md) | `lib/floating-label-layout.mjs` |
+| Tangent-plane targeting ring geometry | [production utilities](production-utilities.md) | `lib/selection-ring.mjs` |
+| Native parallel action cue player | [production utilities](production-utilities.md) | `godot-lab/runtime/action_cue_player.gd` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |

@@ -89,6 +89,9 @@ jobs:
           godot --headless --path godot-lab -s check_branches.gd 2>&1 | tee /tmp/branches.log
           grep -q DEVTOOLS_BRANCHES_OK /tmp/branches.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/branches.log; then exit 1; fi
+          timeout 30s godot --headless --path godot-lab -s check_action_cue_player.gd 2>&1 | tee /tmp/action-cue-player.log
+          grep -q DEVTOOLS_ACTION_CUE_PLAYER_OK /tmp/action-cue-player.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/action-cue-player.log; then exit 1; fi
           timeout 30s godot --headless --path godot-lab -s check_feedback_tools.gd 2>&1 | tee /tmp/feedback-tools.log
           grep -q DEVTOOLS_FEEDBACK_TOOLS_OK /tmp/feedback-tools.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/feedback-tools.log; then exit 1; fi

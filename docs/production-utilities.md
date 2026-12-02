@@ -69,3 +69,15 @@ check_feedback_tools.gd tests shader parameter isolation, range rejection, prior
     xvfb-run -a -s "-screen 0 800x800x24" godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s presentation_effects_gallery.gd
 
 Roots registered in runtime-services and player-presentation. Embedded shader strings keep bundle discovery compatible with existing .gd-only runtime dependency rules. Latest full engine and renderer verification pending CI.
+
+## Coordinated action presentation
+
+sampleWeaponMotion samples a local axis-angle weapon arc with smooth windup, strike and recovery, returns rest position at completion. sampleProjectile interpolates between already-resolved endpoints with a caller arc vector and analytic tangent. Neither decides hit, range, obstruction or damage. Zero-duration optional phases may cause intentional cuts.
+
+planActionCues compiles explicit action ID, outcome and impact timestamp with templates specifying channel, start/impact anchor, offset, duration, optional outcome filter and payload. Cues overlap; crossActionCues emits ordered start/finish crossings, including time zero only when from=null. Negative starts clamp to zero; budget failures do not return partial events. Native action_cue_player.gd consumes the resulting cue records via configure and advance; budget failure preserves cursor; caller routes receipts to actual effects/audio/animation. Engine fixture dispatches to existing particle and floating text pools, verifies no repeated emissions and unchanged authoritative receipt. No implicit rule commitment, cancellation cleanup, time warp or late-event age compensation; caller owns those.
+
+VisualQualityPolicy advises a lower/higher ordered visual preset after sustained slow/fast frame samples, headroom hysteresis and cooldown. No device benchmarking, automatic setting changes or rule throttling. Required cues must remain visible.
+
+layoutFloatingLabels packs measured screen-space labels in priority order into bounded upward lanes and avoids existing obstacles/other labels; reports hidden overflow, no automatic world projection or temporal smoothing. selectionRing produces annular sector vertices, UVs and triangle indices on a caller tangent plane; no terrain projection or actual rules range. Geometry winding is conventional cross-product front face; convert for renderer as needed.
+
+Reference production union now runs 32 cases. Six focused combat cases passed direct source execution. Native cue fixture and latest full CI pending. Prior headless shader check failed when unset shader uniform read as null; material_feedback.gd now explicitly initializes flash/dissolve/rim. Renderer evidence remains pending until successful gallery run. No consumer changes.
