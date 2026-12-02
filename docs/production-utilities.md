@@ -55,3 +55,17 @@ The preceding portable work is now complemented by six optional native modules:
 - visual_trail.gd retains bounded ordered local-space positions and times, expires samples, avoids nearby duplicates, constructs a fading and tapering ribbon ArrayMesh facing a supplied view axis. Default unshaded vertex-color alpha material, optional caller override; local-space only, no physical collision or authoritative movement. Rebuild allocates a small mesh on explicit refresh; profile and rate-limit in actual games. No guarantee of no self-intersections or correct transparency sorting.
 
 Native roots belong to player-presentation and runtime-services. check_native_presentation_tools.gd checks actual Control placement, transition continuity, notification node reuse, native touch routing during a modal change, mesh arrays and decal node lifecycle. Registered in Geometry/Godot CI. Actual renderer comparison, mobile measurements and consumer integrations remain separate tasks.
+
+## Native visual feedback and rendered evidence
+
+- material_feedback.gd creates independent ShaderMaterial objects sharing one factory-owned embedded shader. Its unlit stylized surface has caller-controlled base/flash/edge colors, flash amount, local-cell dissolve with edge tint and view-angle rim highlight. This is an opt-in replacement material, not a transparent overlay on arbitrary existing textured or PBR materials. Dissolve discard changes visual coverage only, not collision. No gameplay timers.
+- outline_material.gd supplies a shared inverted-hull shader with local mesh-space thickness. Caller mounts a duplicate closed mesh with the same pose and transform. Not a screen-space outline, not a guarantee on open geometry, skinned duplicates or intersecting surfaces. No automatic node duplication.
+- floating_feedback.gd preallocates Label3D nodes, uses caller time to sample analytic rise and alpha fade, and admits by priority then oldest identity. Labels billboard in 3D, expire and reuse slots. Local positions; caller supplies text, direction and lifetime. No automatic damage, aggregation or screen-space collision avoidance.
+- status_indicator.gd draws configurable segmented current/preview fill in a pointer-transparent Control. Values are supplied by the consumer; ghost area is the difference between the two fractions. Use visual_transition.gd for interpolation rather than moving authoritative values.
+
+check_feedback_tools.gd tests shader parameter isolation, range rejection, priority label reuse, expiry and status admission. presentation_effects_gallery.gd captures baseline/flash/outline/dissolve/composed effects, checks changed pixels inside the effect regions and unchanged neighboring sphere, then captures 360x780 and 780x360 UI layouts with status/notifications/anchored overlay. The gallery uses real GL Compatibility rendering under Xvfb and emits PNG artifacts plus counts. This is threshold-based visual smoke evidence, not a golden-image regression baseline, artistic quality score, Mobile/Forward+ decal check, or physical device performance measurement. Run after import:
+
+    godot --headless --path godot-lab -s check_feedback_tools.gd
+    xvfb-run -a -s "-screen 0 800x800x24" godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s presentation_effects_gallery.gd
+
+Roots registered in runtime-services and player-presentation. Embedded shader strings keep bundle discovery compatible with existing .gd-only runtime dependency rules. Latest full engine and renderer verification pending CI.

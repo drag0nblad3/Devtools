@@ -436,6 +436,11 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Native projected decal lifetime and priority pool | [production utilities](production-utilities.md) | `godot-lab/runtime/projected_decal_pool.gd` |
 | Native bounded fading trail mesh | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_trail.gd` |
 
+| Stylized shader flash, dissolve and rim highlight | [production utilities](production-utilities.md) | `godot-lab/runtime/material_feedback.gd` |
+| Inverted-hull silhouette material | [production utilities](production-utilities.md) | `godot-lab/runtime/outline_material.gd` |
+| Pooled floating 3D feedback labels | [production utilities](production-utilities.md) | `godot-lab/runtime/floating_feedback.gd` |
+| Segmented current/preview status indicator | [production utilities](production-utilities.md) | `godot-lab/runtime/status_indicator.gd` |
+
 ## Adoption, validation and diagnostics
 
 | Goal | Documentation | Main entry |
