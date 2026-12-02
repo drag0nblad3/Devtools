@@ -47,6 +47,9 @@ func create_material(base: Color = Color(0.35,0.55,0.8), flash: Color = Color(1,
 	material.set_shader_parameter("base_tint",base)
 	material.set_shader_parameter("flash_tint",flash)
 	material.set_shader_parameter("edge_tint",edge)
+	material.set_shader_parameter("flash_amount",0.0)
+	material.set_shader_parameter("dissolve",0.0)
+	material.set_shader_parameter("rim_strength",0.0)
 	return material
 
 func _color_valid(c: Color) -> bool:
