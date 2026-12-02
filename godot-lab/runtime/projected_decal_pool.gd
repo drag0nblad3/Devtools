@@ -34,7 +34,7 @@ func advance(now: float) -> bool:
 ## All input positions and normals are local to this pool; +Y is outward.
 ## Caller supplies surface hit, cull mask, textures and lifetime.
 func stamp(point: Vector3, normal: Vector3, extent: Vector3, texture: Texture2D, now: float, life: float = 4.0, fade: float = 1.0, priority: int = 0, tint: Color = Color.WHITE, angle: float = 0.0, mask: int = 1048575) -> Dictionary:
-	if _slots.is_empty() or not point.is_finite() or not normal.is_finite() or normal.length_squared() < 0.00000001 or not extent.is_finite() or minf(extent.x,minf(extent.y,extent.z)) <= 0.0 or texture == null or not is_finite(now) or now < _now or not is_finite(life) or life <= 0.0 or not is_finite(now+life) or not is_finite(fade) or fade < 0.0 or not is_finite(angle) or not tint.is_finite() or mask < 0 or mask > 1048575:
+	if _slots.is_empty() or not point.is_finite() or not normal.is_finite() or normal.length_squared() < 0.00000001 or not extent.is_finite() or minf(extent.x,minf(extent.y,extent.z)) <= 0.0 or texture == null or not is_finite(now) or now < _now or not is_finite(life) or life <= 0.0 or not is_finite(now+life) or not is_finite(fade) or fade < 0.0 or not is_finite(angle) or not is_finite(tint.r) or not is_finite(tint.g) or not is_finite(tint.b) or not is_finite(tint.a) or mask < 0 or mask > 1048575:
 		return {"status":"invalid"}
 	advance(now)
 	var slot: int = -1

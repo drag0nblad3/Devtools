@@ -37,7 +37,7 @@ func append_sample(point: Vector3, now: float) -> bool:
 	return true
 
 func refresh(now: float, view_axis: Vector3, width: float, tint: Color = Color.WHITE) -> bool:
-	if not is_finite(now) or now < _now or not view_axis.is_finite() or view_axis.length_squared() < 0.00000001 or not is_finite(width) or width <= 0.0 or not tint.is_finite():
+	if not is_finite(now) or now < _now or not view_axis.is_finite() or view_axis.length_squared() < 0.00000001 or not is_finite(width) or width <= 0.0 or not is_finite(tint.r) or not is_finite(tint.g) or not is_finite(tint.b) or not is_finite(tint.a):
 		return false
 	_expire(now)
 	if _points.size() < 2:
@@ -48,6 +48,7 @@ func refresh(now: float, view_axis: Vector3, width: float, tint: Color = Color.W
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
 	var axis := view_axis.normalized()
+	var previous_side := Vector3.ZERO
 	for i: int in _points.size():
 		var tangent := _points[mini(i+1,_points.size()-1)]-_points[maxi(0,i-1)]
 		if tangent.length_squared() < 0.00000001:
@@ -56,6 +57,9 @@ func refresh(now: float, view_axis: Vector3, width: float, tint: Color = Color.W
 		if side.length_squared() < 0.00000001:
 			side = tangent.cross(Vector3.RIGHT if absf(tangent.normalized().y) > 0.9 else Vector3.UP)
 		side = side.normalized()
+		if i > 0 and side.dot(previous_side) < 0.0:
+			side = -side
+		previous_side = side
 		var alpha := clampf(1.0-(now-_times[i])/_life,0.0,1.0)
 		var color := tint
 		color.a *= alpha

@@ -18,7 +18,7 @@ static func run(steps: Array[Dictionary], dispatch: Callable, observe: Callable,
 		var event: InputEvent = null
 		var kind: String = step["kind"]
 		if kind in ["touch_down","touch_up","touch_drag"]:
-			if not step.get("position") is Vector2 or not step.get("index") is int or int(step["index"]) < 0 or not Vector2(step["position"]).is_finite():
+			if not step.get("position") is Vector2 or not step.get("index") is int or int(step["index"]) < 0 or not (step["position"] as Vector2).is_finite():
 				return {"status":"invalid","step":i+1}
 			if kind == "touch_drag":
 				var drag := InputEventScreenDrag.new()
@@ -32,7 +32,7 @@ static func run(steps: Array[Dictionary], dispatch: Callable, observe: Callable,
 				touch.pressed = kind == "touch_down"
 				event = touch
 		elif kind in ["mouse_down","mouse_up"]:
-			if not step.get("position") is Vector2 or not Vector2(step["position"]).is_finite():
+			if not step.get("position") is Vector2 or not (step["position"] as Vector2).is_finite():
 				return {"status":"invalid","step":i+1}
 			var button := InputEventMouseButton.new()
 			button.position = step["position"]

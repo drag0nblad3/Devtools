@@ -89,6 +89,9 @@ jobs:
           godot --headless --path godot-lab -s check_branches.gd 2>&1 | tee /tmp/branches.log
           grep -q DEVTOOLS_BRANCHES_OK /tmp/branches.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/branches.log; then exit 1; fi
+          godot --headless --path godot-lab -s check_native_presentation_tools.gd 2>&1 | tee /tmp/native-presentation-tools.log
+          grep -q DEVTOOLS_NATIVE_PRESENTATION_TOOLS_OK /tmp/native-presentation-tools.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/native-presentation-tools.log; then exit 1; fi
           godot --headless --path godot-lab -s check_effects.gd 2>&1 | tee /tmp/effects.log
           grep -q DEVTOOLS_EFFECTS_OK /tmp/effects.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/effects.log; then exit 1; fi
