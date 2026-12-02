@@ -30,7 +30,8 @@ func advance(dt: float, target: Vector3 = Vector3.ZERO) -> bool:
 	if not is_instance_valid(_pivot) or not is_finite(dt) or dt < 0.0 or not target.is_finite():
 		return false
 	var r: Dictionary = Spring.vector(_position,_velocity,target.limit_length(_limit),_frequency,dt)
-	_position = Vector3(r["position"]).limit_length(_limit)
+	var next: Vector3 = r["position"]
+	_position = next.limit_length(_limit)
 	_velocity = r["velocity"]
 	_pivot.position = _rest+_position
 	return true

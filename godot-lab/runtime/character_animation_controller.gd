@@ -21,6 +21,8 @@ func configure(player: AnimationPlayer, states: Dictionary, default_state: Strin
 		for track: int in clip.get_track_count():
 			if clip.track_get_type(track) == Animation.TYPE_METHOD:
 				return false
+		if (not spec.get("speed",1.0) is float and not spec.get("speed",1.0) is int) or (not spec.get("blend",0.15) is float and not spec.get("blend",0.15) is int):
+			return false
 		var speed: float = float(spec.get("speed",1.0))
 		var blend: float = float(spec.get("blend",0.15))
 		if not is_finite(speed) or speed <= 0.0 or not is_finite(blend) or blend < 0.0:

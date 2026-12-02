@@ -26,7 +26,7 @@ void fragment() {
 	float n = fract(sin(dot(floor(local_pos*20.0),vec3(12.9898,78.233,37.719)))*43758.5453);
 	if (dissolve >= 1.0 || n < dissolve) { discard; }
 	float rim = pow(1.0-clamp(dot(normalize(NORMAL),normalize(VIEW)),0.0,1.0),2.0)*rim_amount;
-	float edge = float(dissolve > 0.0 && n < dissolve+0.06);
+	float edge = (dissolve > 0.0 && n < dissolve+0.06) ? 1.0 : 0.0;
 	ALBEDO = tex.rgb;
 	ROUGHNESS = roughness_value;
 	METALLIC = metallic_value;
