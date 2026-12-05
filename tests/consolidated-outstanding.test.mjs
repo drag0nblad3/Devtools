@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {solveContactWrench,contactFrictionRays} from "../lib/contact-wrench-support.mjs";
 import {settleRegionalEstate} from "../lib/regional-estate-settlement.mjs";
+import {settleRegionalLoanEstate} from "../lib/regional-loan-estate.mjs";
 import {commitRegionalDeathEstate} from "../lib/regional-estate-handoff.mjs";
 function verifyWrench(){
  const check=(x,m)=>{if(!x)throw Error(m)};
@@ -26,4 +27,15 @@ test("death, debt payment and inheritance conserve exact cross-region stock",()=
  assert.equal(r.state.world.regions[0].records[0].values.cash,9);assert.equal(r.state.world.regions[1].records[0].values.cash,11);
  assert.equal(r.state.world.revision,2);assert.equal(cleared.world.regions[0].totals.cash,2);
  assert.equal(settleRegionalEstate({...req,state:r.state,expectedRevision:2}).status,"duplicate");
+});
+
+test("estate cash settlement closes actual loan principal and interest atomically",()=>{
+ const state={world:{revision:1,regions:[{id:"a",mode:"aggregate",revision:1,totals:{cash:2},roster:[{id:"heir",pinned:true,weights:{}}],records:[{id:"heir",values:{cash:2}}]},{id:"b",mode:"aggregate",revision:0,totals:{cash:7},roster:[{id:"creditor",pinned:true,weights:{}}],records:[{id:"creditor",values:{cash:7}}]}],retired:["dead"],receipts:["death"]},estates:[{id:"estate",memberId:"dead",cleared:true,distributed:false,goods:[{id:"cash",quantity:11}]}],loans:[{id:"loan",borrower:"dead",lender:"creditor",principal:3,interest:1,carry:7,rateBps:100}]};
+ const req={state,distribution:{id:"settlement",estate:"estate",approved:true,heirs:[{id:"heir",weight:1}]},approvedLoanIds:["loan"],expectedRevision:1,authorize:()=>true};
+ assert.equal(settleRegionalLoanEstate({...req,approvedLoanIds:[]}).status,"claims_unapproved");
+ assert.equal(settleRegionalLoanEstate({...req,authorize:()=>false}).status,"unauthorized");
+ const r=settleRegionalLoanEstate(req);assert.equal(r.status,"committed");
+ assert.deepEqual(r.state.world.regions.map(x=>x.totals.cash),[9,11]);assert.equal(r.state.estates[0].goods[0].quantity,0);
+ assert.equal(r.state.loans[0].principal,0);assert.equal(r.state.loans[0].interest,0);assert.equal(r.state.loans[0].carry,0);assert.equal(state.loans[0].principal,3);
+ assert.equal(r.receipt.loanReceipts[0].principal,3);assert.equal(r.receipt.loanReceipts[0].interest,1);
 });

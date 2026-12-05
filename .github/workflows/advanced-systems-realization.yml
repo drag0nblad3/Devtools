@@ -7,6 +7,11 @@ on:
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'examples/consolidated-music-cues.mjs'
+      - 'lib/adaptive-original-score.mjs'
+      - 'lib/long-note-timeline.mjs'
+      - 'lib/audio.mjs'
+      - 'lib/wav.mjs'
       - 'godot-lab/consolidated_wearable_render.gd'
       - 'examples/advanced-wearable.mjs'
       - 'lib/wearable-shell-geometry.mjs'
@@ -20,6 +25,11 @@ on:
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'examples/consolidated-music-cues.mjs'
+      - 'lib/adaptive-original-score.mjs'
+      - 'lib/long-note-timeline.mjs'
+      - 'lib/audio.mjs'
+      - 'lib/wav.mjs'
       - 'godot-lab/consolidated_wearable_render.gd'
       - 'examples/advanced-wearable.mjs'
       - 'lib/wearable-shell-geometry.mjs'
@@ -66,7 +76,8 @@ jobs:
       - name: Check collision-aware locomotion and stream playback
         run: |
           set -o pipefail
-          timeout 30s godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd 2>&1 | tee /tmp/consolidated-motion-audio.log
+          node examples/consolidated-music-cues.mjs /tmp/consolidated-cues
+          timeout 30s godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd -- /tmp/consolidated-cues 2>&1 | tee /tmp/consolidated-motion-audio.log
           grep -q DEVTOOLS_CONSOLIDATED_MOTION_AUDIO_OK /tmp/consolidated-motion-audio.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/consolidated-motion-audio.log; then exit 1; fi
       - name: Render garment before and after bone pose

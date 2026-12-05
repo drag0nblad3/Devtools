@@ -19,3 +19,11 @@ advanced_music_transport.gd schedules explicitly bound AudioStreamPlayers by cal
 The existing generated wearable fixture is imported into a Skeleton3D, rendered twice in an actual graphics context with a nonzero bone rotation and compared for changed pixels. CI saves both PNGs and checks that the scene is nonblank and pose changes are visible. This is visual realization evidence, not aesthetic review or proof of no clipping. The existing CPU deformation audit remains the quantitative oracle. Adoption bundles now include the new narrow roots and dependency closure.
 
 Native test: godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd. Render: generate examples/advanced-wearable.mjs fixture JSON, then run Godot with graphics context and -s consolidated_wearable_render.gd -- /absolute/fixture.json /absolute/output-directory. Existing realization workflow contains both commands. Latest full CI pending; no consumer edits or main merge.
+
+### Loan-ledger and original score handoff
+
+regional-loan-estate.mjs derives all outstanding borrower claims from actual loan state, requires explicitly approved IDs, uses existing settleCredit (zero accrual periods) as the isolated estate cash settlement oracle, then publishes actual regional credits, zeroed estate and updated loan balances in a single returned state. Insufficient cash, outstanding receivables owed to the deceased, or missing approvals block the transaction. No write-offs or receivable succession are guessed.
+
+The native transport fixture now loads two generated original 2-second WAV cue arrangements rather than test tones. Run node examples/consolidated-music-cues.mjs /tmp/consolidated-cues, then godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd -- /tmp/consolidated-cues. Consumer selects cue from game state and calls schedule using the authoritative musical clock. Late starts are reported, not silently claimed sample-accurate. The detach regression allows retained upward momentum before gravity lowers the character.
+
+Latest tests are committed; no actual audible review or native GPU/mobile benchmark yet.

@@ -16,20 +16,6 @@ func _box(parent: Node3D, position: Vector3, size: Vector3) -> StaticBody3D:
 	body.add_child(collision)
 	return body
 
-func _stream(hz: float) -> AudioStreamWAV:
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = 8000
-	var bytes := PackedByteArray()
-	bytes.resize(16000*2)
-	for i: int in range(16000):
-		bytes.encode_s16(i*2,int(sin(TAU*hz*float(i)/8000.0)*2000.0))
-	wav.data = bytes
-	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	wav.loop_begin = 0
-	wav.loop_end = 16000
-	return wav
-
 func _run() -> void:
 	var world := Node3D.new()
 	root.add_child(world)
@@ -63,7 +49,7 @@ func _run() -> void:
 	if body.position.y < start_y+0.9 or body.position.x > 0.71:
 		_fail("wall translation"); return
 	var top: float = body.position.y
-	for i: int in range(30):
+	for i: int in range(45):
 		Motor.step(body,Vector3.ZERO,1.0/60.0,false,Vector3.RIGHT)
 		await physics_frame
 	if body.position.y >= top-0.5:
@@ -73,8 +59,21 @@ func _run() -> void:
 	var b := AudioStreamPlayer.new()
 	root.add_child(a)
 	root.add_child(b)
-	a.stream = _stream(220)
-	b.stream = _stream(330)
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 1:
+		_fail("original cue directory")
+		return
+	var calm := AudioStreamWAV.load_from_file(args[0].path_join("calm.wav"))
+	var active := AudioStreamWAV.load_from_file(args[0].path_join("active.wav"))
+	if calm == null or active == null or absf(calm.get_length()-2.0)>0.001 or absf(active.get_length()-2.0)>0.001:
+		_fail("generated original cue loading")
+		return
+	for wav: AudioStreamWAV in [calm,active]:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = 16000
+	a.stream = calm
+	b.stream = active
 	var transport := Transport.new()
 	if not transport.configure({"calm":a,"active":b}) or transport.schedule("calm",0.0,0.0).get("status") != "scheduled":
 		_fail("audio setup"); return
