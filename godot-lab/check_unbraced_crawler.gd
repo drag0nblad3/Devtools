@@ -98,7 +98,11 @@ func _course(climb: bool, world: Node3D) -> Dictionary:
 			if not climb:
 				assist = Vector3.UP*5.0
 			var g: Dictionary = Grip.drive(holder,local_point,anchor,normal,4.0,climb,350.0,35.0,65.0,0.35,assist)
-			var motor: Dictionary = Grip.drive_extension(a,b,direction,goal,50.0,12.0,18.0)
+			# The free link must carry its own weight through the internal
+			# actuator. Equal/opposite forces still sum to zero; the grip
+			# bears total weight. Bias sign changes with the planted link.
+			var bias: float = (9.8*b.mass if phase%2==0 else -9.8*a.mass) if climb else 0.0
+			var motor: Dictionary = Grip.drive_extension(a,b,direction,goal,50.0,12.0,18.0,bias)
 			if g.get("status")!="complete" or motor.get("status")!="complete":
 				return {"status":"drive_failure","phase":phase,"grip":g,"motor":motor}
 			if climb:

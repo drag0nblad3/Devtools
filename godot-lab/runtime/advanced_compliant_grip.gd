@@ -27,15 +27,17 @@ static func drive(body: RigidBody3D, local_point: Vector3, anchor: Vector3, norm
 	body.apply_force(force,offset)
 	return {"status":"complete","force":force,"error":error.length(),"saturated":requested.length()>cap}
 
-static func drive_extension(a: RigidBody3D, b: RigidBody3D, direction: Vector3, target_distance: float, kp: float, kd: float, cap: float) -> Dictionary:
+static func drive_extension(a: RigidBody3D, b: RigidBody3D, direction: Vector3, target_distance: float, kp: float, kd: float, cap: float, feedforward: float = 0.0) -> Dictionary:
 	if not is_instance_valid(a) or not is_instance_valid(b) or a==b or a.freeze or b.freeze or not a.is_inside_tree() or not b.is_inside_tree() or not direction.is_finite() or absf(direction.length()-1.0)>0.0001:
 		return {"status":"invalid"}
 	for v: float in [target_distance,kp,kd,cap]:
 		if not is_finite(v) or v<0.0 or v>1.0e6:
 			return {"status":"invalid"}
+	if not is_finite(feedforward) or absf(feedforward)>1.0e6:
+		return {"status":"invalid"}
 	var distance: float = (b.global_position-a.global_position).dot(direction)
 	var speed: float = (b.linear_velocity-a.linear_velocity).dot(direction)
-	var force: float = clampf(kp*(target_distance-distance)-kd*speed,-cap,cap)
+	var force: float = clampf(kp*(target_distance-distance)-kd*speed+feedforward,-cap,cap)
 	a.apply_central_force(-direction*force)
 	b.apply_central_force(direction*force)
 	return {"status":"complete","distance":distance,"speed":speed,"force":force}
