@@ -10,6 +10,7 @@ on:
       - 'godot-lab/check_consolidated_contact_loads.gd'
       - 'godot-lab/check_articulated_locomotion.gd'
       - 'godot-lab/check_locomotion_crowd.gd'
+      - 'godot-lab/check_unbraced_crawler.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -35,6 +36,7 @@ on:
       - 'godot-lab/check_consolidated_contact_loads.gd'
       - 'godot-lab/check_articulated_locomotion.gd'
       - 'godot-lab/check_locomotion_crowd.gd'
+      - 'godot-lab/check_unbraced_crawler.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -124,6 +126,12 @@ jobs:
           name: locomotion-native-crowd
           path: /tmp/locomotion-native-crowd.json
           if-no-files-found: error
+      - name: Exercise unbraced dynamic crawler on ground and wall
+        run: |
+          set -o pipefail
+          timeout 45s godot --headless --path godot-lab -s check_unbraced_crawler.gd 2>&1 | tee /tmp/unbraced-crawler.log
+          grep -q DEVTOOLS_UNBRACED_CRAWLER_OK /tmp/unbraced-crawler.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/unbraced-crawler.log; then exit 1; fi
       - name: Render garment before and after bone pose
         run: |
           set -o pipefail
