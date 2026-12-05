@@ -4,12 +4,14 @@ on:
     paths:
       - 'godot-lab/runtime/advanced_*.gd'
       - 'godot-lab/check_advanced_systems_stage6.gd'
+      - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/advanced_systems_gallery.gd'
       - '.github/workflows/advanced-systems-realization.yml'
   pull_request:
     paths:
       - 'godot-lab/runtime/advanced_*.gd'
       - 'godot-lab/check_advanced_systems_stage6.gd'
+      - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/advanced_systems_gallery.gd'
       - '.github/workflows/advanced-systems-realization.yml'
 permissions:
@@ -33,6 +35,12 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_advanced_systems_stage6.gd 2>&1 | tee /tmp/advanced-stage6.log
           grep -q DEVTOOLS_ADVANCED_STAGE6_OK /tmp/advanced-stage6.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-stage6.log; then exit 1; fi
+      - name: Check skin surface and audio gain adapter
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_advanced_systems_stage7.gd 2>&1 | tee /tmp/advanced-stage7.log
+          grep -q DEVTOOLS_ADVANCED_STAGE7_OK /tmp/advanced-stage7.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-stage7.log; then exit 1; fi
       - name: Render actual scene
         run: |
           set -o pipefail
