@@ -39,3 +39,10 @@ test("estate cash settlement closes actual loan principal and interest atomicall
  assert.equal(r.state.loans[0].principal,0);assert.equal(r.state.loans[0].interest,0);assert.equal(r.state.loans[0].carry,0);assert.equal(state.loans[0].principal,3);
  assert.equal(r.receipt.loanReceipts[0].principal,3);assert.equal(r.receipt.loanReceipts[0].interest,1);
 });
+
+test("dynamic feedback produces bounded load proposals and no loads without support",async()=>{
+ const {planDynamicContactSupport}=await import("../lib/dynamic-contact-support.mjs");
+ const {createContactLoadFixture}=await import("../examples/consolidated-contact-loads.mjs");
+ const f=createContactLoadFixture();assert.equal(f.loads.length,2);assert.ok(Math.abs(f.loads.reduce((s,x)=>s+x.force[1],0)-19.6)<.0002);
+ const r=planDynamicContactSupport({center:[0,1,0],velocity:[0,0,0],targetCenter:[0,2,0],mass:2,contacts:[],maxAcceleration:1});assert.equal(r.status,"unresolved");assert.deepEqual(r.loads,[]);assert.deepEqual(r.acceleration,[0,1,0]);
+});

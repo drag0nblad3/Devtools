@@ -7,6 +7,10 @@ on:
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'godot-lab/check_consolidated_contact_loads.gd'
+      - 'examples/consolidated-contact-loads.mjs'
+      - 'lib/dynamic-contact-support.mjs'
+      - 'lib/contact-wrench-support.mjs'
       - 'examples/consolidated-music-cues.mjs'
       - 'lib/adaptive-original-score.mjs'
       - 'lib/long-note-timeline.mjs'
@@ -25,6 +29,10 @@ on:
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'godot-lab/check_consolidated_contact_loads.gd'
+      - 'examples/consolidated-contact-loads.mjs'
+      - 'lib/dynamic-contact-support.mjs'
+      - 'lib/contact-wrench-support.mjs'
       - 'examples/consolidated-music-cues.mjs'
       - 'lib/adaptive-original-score.mjs'
       - 'lib/long-note-timeline.mjs'
@@ -80,6 +88,13 @@ jobs:
           timeout 30s godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd -- /tmp/consolidated-cues 2>&1 | tee /tmp/consolidated-motion-audio.log
           grep -q DEVTOOLS_CONSOLIDATED_MOTION_AUDIO_OK /tmp/consolidated-motion-audio.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/consolidated-motion-audio.log; then exit 1; fi
+      - name: Apply solved support loads to real rigid bodies
+        run: |
+          set -o pipefail
+          node examples/consolidated-contact-loads.mjs /tmp/consolidated-loads.json
+          timeout 30s godot --headless --path godot-lab -s check_consolidated_contact_loads.gd -- /tmp/consolidated-loads.json 2>&1 | tee /tmp/consolidated-loads.log
+          grep -q DEVTOOLS_CONSOLIDATED_CONTACT_LOADS_OK /tmp/consolidated-loads.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/consolidated-loads.log; then exit 1; fi
       - name: Render garment before and after bone pose
         run: |
           set -o pipefail
