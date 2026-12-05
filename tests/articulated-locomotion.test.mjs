@@ -32,3 +32,14 @@ test("articulated stance respects joint limits and reach",()=>{
  const far=planArticulatedContactStep({feedback,contacts,limbs:limbs.map(l=>({...l,origin:[0,5,0],restJoint:[0,4.5,0],restEnd:[0,4,0]})),joints});
  assert.equal(far.status,"unreachable");
 });
+
+test("closed-loop centroidal walking and climbing exchange real support loads",async()=>{
+ const {runArticulatedContactCourse}=await import("../examples/articulated-contact-course.mjs");
+ for(const mode of ["walk","climb"]){
+  const r=runArticulatedContactCourse({mode,cycles:2});
+  assert.equal(r.releases,12);assert.equal(r.acquisitions,12);
+  assert.ok(Math.hypot(...r.center.map((x,i)=>x-r.goal[i]))<.08,JSON.stringify(r));
+  assert.ok(Math.abs(r.angle)<.08);assert.ok(r.maxTilt<.3);assert.ok(r.peakTorque<=70.0001);
+  assert.ok(Math.hypot(...r.velocity)<.15);
+ }
+});
