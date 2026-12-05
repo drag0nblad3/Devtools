@@ -28,3 +28,7 @@ Player presentation uses a real Camera3D and synthetic input events; see integra
 The content-progression and runtime-services profiles run multiple independent fixtures from the same verified staged bundle; each has a separate process, timeout, log and Linux user directory. These check the individual module contracts and dependency closure, not a full cross-system consumer integration.
 
 Procedural generation independently stages native topology and occupancy geometry; a separate CI step exports a portable curated portfolio and checks native rectangle parity and physical collision. See procedural-generation.md.
+
+Workshop authoring: `node bin/adoption-smoke.mjs . workshop-authoring` stages the five native controls and runs the virtual-list, slot-drop, property-inspector and graph/brush proposal fixtures. These exercise callbacks and configuration, not actual device gestures or rendered appearance.
+
+The workshop authoring reference-only package test in tests/adoption-profiles.test.mjs stages and verifies the dependency closure and runs the integrated editor example in a disposable Node consumer layout; it complements the separate Godot smoke profile.

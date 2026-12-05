@@ -13,6 +13,29 @@ jobs:
         with:
           node-version: '22'
       - run: node --test
+      - name: Generate workshop geometry and original audio
+        run: |
+          node examples/workshop-assets.mjs /tmp/devtools-workshop-assets
+          test -s /tmp/devtools-workshop-assets/limb.obj
+          test -s /tmp/devtools-workshop-assets/original.wav
+          test -s /tmp/devtools-workshop-assets/skin.json
+          node examples/workshop-rig.mjs /tmp/devtools-workshop-rig
+          test -s /tmp/devtools-workshop-rig/limb.gltf
+          test -s /tmp/devtools-workshop-rig/limb.bin
+          test -s /tmp/devtools-workshop-rig/original-stereo.wav
+          node examples/export-workshop-character.mjs /tmp/devtools-workshop-character
+          test -s /tmp/devtools-workshop-character/character.gltf
+          test -s /tmp/devtools-workshop-character/character.bin
+          test -s /tmp/devtools-workshop-character/character.png
+          node examples/export-workshop-creature.mjs /tmp/devtools-workshop-creature
+          test -s /tmp/devtools-workshop-creature/creature.gltf
+          test -s /tmp/devtools-workshop-creature/creature.bin
+          test -s /tmp/devtools-workshop-creature/variant-0.wav
+          test -s /tmp/devtools-workshop-creature/variant-3.wav
+          node examples/export-workshop-ik.mjs /tmp/devtools-workshop-ik
+          test -s /tmp/devtools-workshop-ik/ik-creature.gltf
+          test -s /tmp/devtools-workshop-ik/ik-creature.bin
+          test -s /tmp/devtools-workshop-ik/ambience.wav
       - run: node bin/devtools.mjs plan Frostgame
       - run: node bin/devtools.mjs plan BtechMobile
       - run: node bin/devtools.mjs plan Sporelike
@@ -44,6 +67,9 @@ jobs:
       - name: Record algorithm crossover benchmarks
         run: |
           mkdir -p /tmp/devtools-benchmarks
+          node examples/benchmark-terrain-pipeline.mjs > /tmp/devtools-benchmarks/terrain-pipeline.json
+          node examples/benchmark-procedural-terrain.mjs > /tmp/devtools-benchmarks/procedural-terrain.json
+          node examples/benchmark-living-landscape.mjs > /tmp/devtools-benchmarks/living-landscape.json
           node bin/compare-algorithms.mjs all 5 > /tmp/devtools-benchmarks/crossover.json
           node bin/compare-algorithms.mjs collision-scale 3 > /tmp/devtools-benchmarks/collision-scale.json
           node -e 'const x=require("/tmp/devtools-benchmarks/collision-scale.json");for(const r of x.rows)console.log("COLLISION_SCALE "+JSON.stringify({count:r.count,domain:r.domain,motion:r.motion,sweepMs:r.sweep.timing_ms.median,persistentMs:r.persistent.timing_ms.median,sweepChecks:r.sweep.pairChecks,cachedChecks:r.persistent.pairChecks,updateChecks:r.persistent.updateChecks,reindexed:r.persistent.reindexed,hits:r.sweep.hits}))'

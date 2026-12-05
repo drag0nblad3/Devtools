@@ -2,6 +2,226 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Evolving landscapes and living ecosystems
+
+| Tool | Guide | Entry point |
+|---|---|---|
+| Hydraulic terrain and sediment transport | [living-landscape](living-landscape.md) | `lib/hydraulic-terrain.mjs` |
+| Terrain excavation support cascade | [living-landscape](living-landscape.md) | `lib/terrain-support.mjs` |
+| Sparse persistent volumetric terrain | [living-landscape](living-landscape.md) | `lib/voxel-region.mjs` |
+| Regional elevation and seamless detail sampler | [living-landscape](living-landscape.md) | `lib/regional-terrain-sampler.mjs` |
+| Local infrastructure impact index | [living-landscape](living-landscape.md) | `lib/terrain-infrastructure-impact.mjs` |
+| Sparse region record partition | [living-landscape](living-landscape.md) | `lib/region-records.mjs` |
+| Independent region save slots | [living-landscape](living-landscape.md) | `lib/region-save.mjs` |
+| Deterministic environmental feature worker | [living-landscape](living-landscape.md) | `lib/environment-feature-worker.mjs` |
+| Seasonal climate forcing | [living-landscape](living-landscape.md) | `lib/ecosystem-climate.mjs` |
+| Soil moisture and water ledger | [living-landscape](living-landscape.md) | `lib/ecosystem-soil.mjs` |
+| Shared-resource plant competition and germination | [living-landscape](living-landscape.md) | `lib/plant-competition.mjs` |
+| Decomposition and nutrient recycling | [living-landscape](living-landscape.md) | `lib/ecosystem-decomposition.mjs` |
+| Capacity-limited biomass dispersal | [living-landscape](living-landscape.md) | `lib/ecosystem-dispersal.mjs` |
+| Disease compartment transitions | [living-landscape](living-landscape.md) | `lib/ecosystem-disease.mjs` |
+| Food-limited stage reproduction | [living-landscape](living-landscape.md) | `lib/ecosystem-life-cycle.mjs` |
+| Disturbance and biomass fate | [living-landscape](living-landscape.md) | `lib/ecosystem-disturbance.mjs` |
+| Pollination and seed allocation | [living-landscape](living-landscape.md) | `lib/ecosystem-pollination.mjs` |
+| Encounter-limited feeding demand | [living-landscape](living-landscape.md) | `lib/ecosystem-feeding.mjs` |
+
+| Multi-prey diet and shared intake | [living-landscape](living-landscape.md) | `lib/ecosystem-diet.mjs` |
+| Canopy light and phenology | [living-landscape](living-landscape.md) | `lib/ecosystem-canopy.mjs` |
+| Layered soil water and nutrient transport | [living-landscape](living-landscape.md) | `lib/ecosystem-soil-profile.mjs` |
+| Individual energy and mass metabolism | [living-landscape](living-landscape.md) | `lib/ecosystem-metabolism.mjs` |
+| Gestation and clutch escrow | [living-landscape](living-landscape.md) | `lib/ecosystem-reproduction.mjs` |
+| Local fire spread | [living-landscape](living-landscape.md) | `lib/ecosystem-disturbance-spread.mjs` |
+| Mutualistic material exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-mutualism.mjs` |
+| Local contact disease | [living-landscape](living-landscape.md) | `lib/ecosystem-contact.mjs` |
+| Conservative aggregate/individual detail transfer | [living-landscape](living-landscape.md) | `lib/ecosystem-cohort-detail.mjs` |
+| Habitat and erosion feedback | [living-landscape](living-landscape.md) | `lib/ecosystem-habitat-feedback.mjs` |
+| Inherited traits | [living-landscape](living-landscape.md) | `lib/ecosystem-traits.mjs` |
+| Observation-based foraging intent | [living-landscape](living-landscape.md) | `lib/ecosystem-local-foraging.mjs` |
+| Host parasite burden | [living-landscape](living-landscape.md) | `lib/ecosystem-parasite-load.mjs` |
+| Detached voxel window mesh worker | [living-landscape](living-landscape.md) | `lib/voxel-window-worker.mjs` |
+| Immutable region commit planning | [living-landscape](living-landscape.md) | `lib/region-commit-plan.mjs` |
+| Region generation root save store | [living-landscape](living-landscape.md) | `lib/region-generation-store.mjs` |
+| Native voxel halo worker and staging | [living-landscape](living-landscape.md) | `runtime/voxel_window_worker.gd`; `runtime/voxel_window_stage.gd` |
+
+| Coarse aquatic habitat and oxygen ledger | [living-landscape](living-landscape.md) | `lib/ecosystem-aquatic.mjs` |
+| Forest succession and size classes | [living-landscape](living-landscape.md) | `lib/ecosystem-forest.mjs` |
+| Cross-habitat stock exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-exchange.mjs` |
+
+| Editable coarse biome presets and seasonal forcing | [living-landscape](living-landscape.md) | `lib/ecosystem-biomes.mjs` |
+| Grassland, scrub, desert and tundra vegetation | [living-landscape](living-landscape.md) | `lib/ecosystem-open-habitat.mjs` |
+| Common biome patch step | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-step.mjs` |
+| Sparse habitat corridor exchange | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-network.mjs` |
+
+| Terrain-driven ecological layout and drainage corridors | [living-landscape](living-landscape.md) | `lib/ecosystem-terrain-layout.mjs` |
+| Terrain climate and depth adaptation | [living-landscape](living-landscape.md) | `lib/ecosystem-terrain-profile.mjs` |
+| Hysteretic biome transitions and stock conversion | [living-landscape](living-landscape.md) | `lib/ecosystem-biome-transition.mjs` |
+| Labor-limited ecological harvest, clearing and fragmentation | [living-landscape](living-landscape.md) | `lib/ecosystem-land-use.mjs` |
+
+| Managed crops, pasture, livestock and labor receipts | [living-landscape](living-landscape.md) | `lib/ecosystem-agriculture.mjs` |
+| Flood exposure and persistent soil condition | [living-landscape](living-landscape.md) | `lib/ecosystem-flood-exposure.mjs` |
+| Wild/managed land conversion and abandonment | [living-landscape](living-landscape.md) | `lib/ecosystem-farm-conversion.mjs` |
+| Budgeted regional ecological epochs and checkpoints | [living-landscape](living-landscape.md) | `lib/ecosystem-region-clock.mjs` |
+
+## Workshop large terrain editing and rebuilding
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| terrain patch history | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/terrain-patch-history.mjs` |
+| chunk rebuild queue | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/chunk-rebuild-queue.mjs` |
+| heightfield chunk mesh | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-chunk-mesh.mjs` |
+| Global sparse procedural terrain and weighted mesh cache | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/procedural-terrain.mjs` |
+| Conservative terrain error and visual detail selection | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-lod-policy.mjs` |
+| Route across loaded terrain tiles | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-tile-route.mjs` |
+| Local terrain navigation tiles and route revisions | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-navigation-tile.mjs` |
+| Conservative integer deformation proposals | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `lib/terrain-deformation.mjs` |
+| Native visual-only terrain LOD | [workshop-procedural-terrain](workshop-procedural-terrain.md) | `godot-lab/runtime/heightfield_visual_lod.gd` |
+| Native sparse terrain authority | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `godot-lab/runtime/heightfield_authority.gd` |
+| Boundary-preserving terrain visual LOD | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-lod.mjs` |
+| Adaptive frame phase allowance | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/adaptive-work-budget.mjs` |
+| Native persistent terrain rebuild and collision publication | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `godot-lab/runtime/heightfield_rebuild_controller.gd` |
+| heightfield mesh worker | [workshop-terrain-rebuild](workshop-terrain-rebuild.md) | `lib/heightfield-mesh-worker.mjs` |
+
+## Workshop adoption and recovery
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| foothold selection | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/foothold-selection.mjs` |
+| support step admission | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/support-step-admission.mjs` |
+| asset release gate | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/asset-release-gate.mjs` |
+| animation pose blend | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `lib/animation-pose-blend.mjs` |
+| Native graph editor | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `runtime/graph_editor_view.gd` |
+| Native heightfield brush | [workshop-adoption-recovery](workshop-adoption-recovery.md) | `runtime/heightfield_brush_view.gd` |
+
+## Workshop terrain and campaign validation
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| terrain foot sampling | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/terrain-foot-sampling.mjs` |
+| support polygon | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/support-polygon.mjs` |
+| stance foot lock | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/stance-foot-lock.mjs` |
+| body height planning | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/body-height-planning.mjs` |
+| uv overlap audit | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/uv-overlap-audit.mjs` |
+| campaign solvability | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/campaign-solvability.mjs` |
+| instrument synthesis | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/instrument-synthesis.mjs` |
+| curved strip uv | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/curved-strip-uv.mjs` |
+| benchmark samples | [workshop-terrain-campaign](workshop-terrain-campaign.md) | `lib/benchmark-samples.mjs` |
+
+## Workshop IK and connected content pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| two bone ik | [workshop-ik-content](workshop-ik-content.md) | `lib/two-bone-ik.mjs` |
+| two bone pose | [workshop-ik-content](workshop-ik-content.md) | `lib/two-bone-pose.mjs` |
+| bone socket transforms | [workshop-ik-content](workshop-ik-content.md) | `lib/bone-socket-transforms.mjs` |
+| history quest seeds | [workshop-ik-content](workshop-ik-content.md) | `lib/history-quest-seeds.mjs` |
+| terrain edit chunks | [workshop-ik-content](workshop-ik-content.md) | `lib/terrain-edit-chunks.mjs` |
+| editor graph layout | [workshop-ik-content](workshop-ik-content.md) | `lib/editor-graph-layout.mjs` |
+| planar uv islands | [workshop-ik-content](workshop-ik-content.md) | `lib/planar-uv-islands.mjs` |
+| coevolving policies | [workshop-ik-content](workshop-ik-content.md) | `lib/coevolving-policies.mjs` |
+| ambient layer synthesis | [workshop-ik-content](workshop-ik-content.md) | `lib/ambient-layer-synthesis.mjs` |
+
+## Workshop creature, competition and editor pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| creature body plan | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/creature-body-plan.mjs` |
+| skin deformation | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/skin-deformation.mjs` |
+| gait cycle | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/gait-cycle.mjs` |
+| mesh deformation audit | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/mesh-deformation-audit.mjs` |
+| graph edit transactions | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/graph-edit-transactions.mjs` |
+| terrain brush | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/terrain-brush.mjs` |
+| competitive policy search | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/competitive-policy-search.mjs` |
+| character history | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/character-history.mjs` |
+| asset topology audit | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/asset-topology-audit.mjs` |
+| audio loop crossfade | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/audio-loop-crossfade.mjs` |
+| procedural sound variants | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/procedural-sound-variants.mjs` |
+| pcm wave export | [workshop-creatures-editors](workshop-creatures-editors.md) | `lib/pcm-wave-export.mjs` |
+
+## Workshop character and campaign pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| pareto front | [workshop-character-campaign](workshop-character-campaign.md) | `lib/pareto-front.mjs` |
+| adversarial policy audit | [workshop-character-campaign](workshop-character-campaign.md) | `lib/adversarial-policy-audit.mjs` |
+| pacing sequence | [workshop-character-campaign](workshop-character-campaign.md) | `lib/pacing-sequence.mjs` |
+| campaign branches | [workshop-character-campaign](workshop-character-campaign.md) | `lib/campaign-branches.mjs` |
+| character mesh assembly | [workshop-character-campaign](workshop-character-campaign.md) | `lib/character-mesh-assembly.mjs` |
+| triangle uv layout | [workshop-character-campaign](workshop-character-campaign.md) | `lib/triangle-uv-layout.mjs` |
+| chart material bake | [workshop-character-campaign](workshop-character-campaign.md) | `lib/chart-material-bake.mjs` |
+| mesh vertex normals | [workshop-character-campaign](workshop-character-campaign.md) | `lib/mesh-vertex-normals.mjs` |
+| audio environment | [workshop-character-campaign](workshop-character-campaign.md) | `lib/audio-environment.mjs` |
+| instrument envelope | [workshop-character-campaign](workshop-character-campaign.md) | `lib/instrument-envelope.mjs` |
+| render suite audit | [workshop-character-campaign](workshop-character-campaign.md) | `lib/render-suite-audit.mjs` |
+| skeleton rest | [workshop-character-campaign](workshop-character-campaign.md) | `lib/skeleton-rest.mjs` |
+| quest template generation | [workshop-character-campaign](workshop-character-campaign.md) | `lib/quest-template-generation.mjs` |
+| Native debug property editor | [workshop-character-campaign](workshop-character-campaign.md) | `runtime/property_inspector_view.gd` |
+
+## Workshop production pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| discrete strategy search | [workshop-production](workshop-production.md) | `lib/discrete-strategy-search.mjs` |
+| counterexample reduction | [workshop-production](workshop-production.md) | `lib/counterexample-reduction.mjs` |
+| scenario test matrix | [workshop-production](workshop-production.md) | `lib/scenario-test-matrix.mjs` |
+| action costs | [workshop-production](workshop-production.md) | `lib/action-costs.mjs` |
+| conditional effects | [workshop-production](workshop-production.md) | `lib/conditional-effects.mjs` |
+| target selection | [workshop-production](workshop-production.md) | `lib/target-selection.mjs` |
+| skinned gltf | [workshop-production](workshop-production.md) | `lib/skinned-gltf.mjs` |
+| rotation retarget | [workshop-production](workshop-production.md) | `lib/rotation-retarget.mjs` |
+| stateful dialogue | [workshop-production](workshop-production.md) | `lib/stateful-dialogue.mjs` |
+| quest objectives | [workshop-production](workshop-production.md) | `lib/quest-objectives.mjs` |
+| drag drop transaction | [workshop-production](workshop-production.md) | `lib/drag-drop-transaction.mjs` |
+| polyphonic audio | [workshop-production](workshop-production.md) | `lib/polyphonic-audio.mjs` |
+| performance regression | [workshop-production](workshop-production.md) | `lib/performance-regression.mjs` |
+| sprite sheet frames | [workshop-production](workshop-production.md) | `lib/sprite-sheet-frames.mjs` |
+| Native slot drag proposal | [workshop-production](workshop-production.md) | `runtime/slot_drop_control.gd` |
+
+## Workshop integrated pipelines
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| mechanic candidates | [workshop-pipelines](workshop-pipelines.md) | `lib/mechanic-candidates.mjs` |
+| strategy tournament | [workshop-pipelines](workshop-pipelines.md) | `lib/strategy-tournament.mjs` |
+| difficulty profile | [workshop-pipelines](workshop-pipelines.md) | `lib/difficulty-profile.mjs` |
+| ability commitments | [workshop-pipelines](workshop-pipelines.md) | `lib/ability-commitments.mjs` |
+| damage resolution | [workshop-pipelines](workshop-pipelines.md) | `lib/damage-resolution.mjs` |
+| finite rule audit | [workshop-pipelines](workshop-pipelines.md) | `lib/finite-rule-audit.mjs` |
+| limb mesh | [workshop-pipelines](workshop-pipelines.md) | `lib/limb-mesh.mjs` |
+| skin influences | [workshop-pipelines](workshop-pipelines.md) | `lib/skin-influences.mjs` |
+| retarget translations | [workshop-pipelines](workshop-pipelines.md) | `lib/retarget-translations.mjs` |
+| narrative facts | [workshop-pipelines](workshop-pipelines.md) | `lib/narrative-facts.mjs` |
+| editor history | [workshop-pipelines](workshop-pipelines.md) | `lib/editor-history.mjs` |
+| grid hit routing | [workshop-pipelines](workshop-pipelines.md) | `lib/grid-hit-routing.mjs` |
+| procedural note plan | [workshop-pipelines](workshop-pipelines.md) | `lib/procedural-note-plan.mjs` |
+| note synthesis | [workshop-pipelines](workshop-pipelines.md) | `lib/note-synthesis.mjs` |
+| mesh obj export | [workshop-pipelines](workshop-pipelines.md) | `lib/mesh-obj-export.mjs` |
+| Native virtualized row control | [workshop-pipelines](workshop-pipelines.md) | `runtime/virtual_list_view.gd` |
+
+## Game development workshop
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| dice distributions | [game-development-workshop](game-development-workshop.md) | `lib/dice-distributions.mjs` |
+| weighted card draw | [game-development-workshop](game-development-workshop.md) | `lib/weighted-card-draw.mjs` |
+| playtest matchups | [game-development-workshop](game-development-workshop.md) | `lib/playtest-matchups.mjs` |
+| resource loop audit | [game-development-workshop](game-development-workshop.md) | `lib/resource-loop-audit.mjs` |
+| paired sensitivity | [game-development-workshop](game-development-workshop.md) | `lib/paired-sensitivity.mjs` |
+| card zones | [game-development-workshop](game-development-workshop.md) | `lib/card-zones.mjs` |
+| trigger resolution | [game-development-workshop](game-development-workshop.md) | `lib/trigger-resolution.mjs` |
+| phase turn order | [game-development-workshop](game-development-workshop.md) | `lib/phase-turn-order.mjs` |
+| texture atlas layout | [game-development-workshop](game-development-workshop.md) | `lib/texture-atlas-layout.mjs` |
+| bone retarget map | [game-development-workshop](game-development-workshop.md) | `lib/bone-retarget-map.mjs` |
+| pixel regression | [game-development-workshop](game-development-workshop.md) | `lib/pixel-regression.mjs` |
+| save mutation fixtures | [game-development-workshop](game-development-workshop.md) | `lib/save-mutation-fixtures.mjs` |
+| adaptive panel layout | [game-development-workshop](game-development-workshop.md) | `lib/adaptive-panel-layout.mjs` |
+| virtual list window | [game-development-workshop](game-development-workshop.md) | `lib/virtual-list-window.mjs` |
+| mystery evidence | [game-development-workshop](game-development-workshop.md) | `lib/mystery-evidence.mjs` |
+| dialogue graph audit | [game-development-workshop](game-development-workshop.md) | `lib/dialogue-graph-audit.mjs` |
+| encounter budget | [game-development-workshop](game-development-workshop.md) | `lib/encounter-budget.mjs` |
+| adaptive audio plan | [game-development-workshop](game-development-workshop.md) | `lib/adaptive-audio-plan.mjs` |
+| inspector fields | [game-development-workshop](game-development-workshop.md) | `lib/inspector-fields.mjs` |
+| mechanic portfolio | [game-development-workshop](game-development-workshop.md) | `lib/mechanic-portfolio.mjs` |
+
 ## Utility development and regional agents
 
 | Goal | Documentation | Main entry |
@@ -177,6 +397,65 @@ Select by task. Start with [integration guide](integration-guide.md) and [choosi
 | Connected seeded interior partition | [cross-suite-kernels](cross-suite-kernels.md) | `lib/interior-partition.mjs` |
 | Conservative frustum bounds | [cross-suite-kernels](cross-suite-kernels.md) | `lib/visibility-bounds.mjs` |
 | Weighted revision-aware LRU | [cross-suite-kernels](cross-suite-kernels.md) | `lib/revision-cache.mjs` |
+
+## Production utilities and authoring diagnostics
+
+| Goal | Documentation | Main entry |
+|---|---|---|
+| Ordered content overrides and atomic registry publication | [production utilities](production-utilities.md) | `lib/content-layers.mjs` |
+| Transitive typed content change impact | [production utilities](production-utilities.md) | `lib/content-impact.mjs` |
+| Dependency-aware asset residency budget | [production utilities](production-utilities.md) | `lib/asset-residency-plan.mjs` |
+| Bounded frame-spike evidence and phase attribution | [production utilities](production-utilities.md) | `lib/frame-spike-recorder.mjs` |
+| Context-sensitive command palette ranking | [production utilities](production-utilities.md) | `lib/command-search.mjs` |
+| Co-active input binding conflict and coverage audit | [production utilities](production-utilities.md) | `lib/input-binding-audit.mjs` |
+
+| Masked override pose layers | [production utilities](production-utilities.md) | `lib/animation-layers.mjs` |
+| Loop-safe presentation marker crossings | [production utilities](production-utilities.md) | `lib/animation-markers.mjs` |
+| Cinematic camera tracks and obstruction response | [production utilities](production-utilities.md) | `lib/camera-shot-track.mjs` |
+| Shared particle/decal/visual effect admission | [production utilities](production-utilities.md) | `lib/effect-admission.mjs` |
+| Screen-safe anchored tooltips and menus | [production utilities](production-utilities.md) | `lib/anchored-overlay-layout.mjs` |
+| Priority and coalescing notifications | [production utilities](production-utilities.md) | `lib/notification-center.mjs` |
+| Presentation-only audio sample variation | [production utilities](production-utilities.md) | `lib/audio-event-variants.mjs` |
+| Distance, pan and obstruction mix targets | [production utilities](production-utilities.md) | `lib/spatial-audio-mix.mjs` |
+| Bounded pairwise test configurations | [production utilities](production-utilities.md) | `lib/pairwise-test-plan.mjs` |
+| Typed content snapshot field diffs | [production utilities](production-utilities.md) | `lib/content-snapshot-diff.mjs` |
+
+| Relative additive local poses | [production utilities](production-utilities.md) | `lib/animation-additive.mjs` |
+| Analytic action recoil and hit response | [production utilities](production-utilities.md) | `lib/action-feedback.mjs` |
+| Surface-aligned decal tangent quad | [production utilities](production-utilities.md) | `lib/surface-decal.mjs` |
+| Seeded directional particle descriptors | [production utilities](production-utilities.md) | `lib/particle-emission.mjs` |
+| Interruptible visual channel interpolation | [production utilities](production-utilities.md) | `lib/visual-transition.mjs` |
+| Scoped directional menu navigation and reachability | [production utilities](production-utilities.md) | `lib/ui-navigation-graph.mjs` |
+| Adapter-based UI interaction regression scripts | [production utilities](production-utilities.md) | `lib/ui-interaction-regression.mjs` |
+| Dependency-aware incremental asset builds | [production utilities](production-utilities.md) | `lib/asset-build-plan.mjs` |
+
+| Native screen-space anchored controls | [production utilities](production-utilities.md) | `godot-lab/runtime/anchored_overlay.gd` |
+| Native interruptible numeric transitions | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_transition.gd` |
+| Native pooled notification labels | [production utilities](production-utilities.md) | `godot-lab/runtime/notification_view.gd` |
+| Native scripted InputEvent replay | [production utilities](production-utilities.md) | `godot-lab/runtime/input_replay.gd` |
+| Native projected decal lifetime and priority pool | [production utilities](production-utilities.md) | `godot-lab/runtime/projected_decal_pool.gd` |
+| Native bounded fading trail mesh | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_trail.gd` |
+
+| Stylized shader flash, dissolve and rim highlight | [production utilities](production-utilities.md) | `godot-lab/runtime/material_feedback.gd` |
+| Inverted-hull silhouette material | [production utilities](production-utilities.md) | `godot-lab/runtime/outline_material.gd` |
+| Pooled floating 3D feedback labels | [production utilities](production-utilities.md) | `godot-lab/runtime/floating_feedback.gd` |
+| Segmented current/preview status indicator | [production utilities](production-utilities.md) | `godot-lab/runtime/status_indicator.gd` |
+
+| Procedural visual weapon arcs | [production utilities](production-utilities.md) | `lib/weapon-motion.mjs` |
+| Resolved-endpoint projectile animation | [production utilities](production-utilities.md) | `lib/projectile-presentation.mjs` |
+| Parallel visual action cue planning | [production utilities](production-utilities.md) | `lib/action-cue-plan.mjs` |
+| Hysteretic visual quality policy | [production utilities](production-utilities.md) | `lib/visual-quality-policy.mjs` |
+| Priority floating label packing | [production utilities](production-utilities.md) | `lib/floating-label-layout.mjs` |
+| Tangent-plane targeting ring geometry | [production utilities](production-utilities.md) | `lib/selection-ring.mjs` |
+| Native parallel action cue player | [production utilities](production-utilities.md) | `godot-lab/runtime/action_cue_player.gd` |
+
+| Lit albedo-preserving flash, rim and dissolve | [production utilities](production-utilities.md) | `godot-lab/runtime/textured_feedback.gd` |
+| Native annular targeting indicator | [production utilities](production-utilities.md) | `godot-lab/runtime/selection_indicator.gd` |
+| Nonoverlapping screen-space feedback controls | [production utilities](production-utilities.md) | `godot-lab/runtime/screen_feedback_layout.gd` |
+| Authored character clip state controller | [production utilities](production-utilities.md) | `godot-lab/runtime/character_animation_controller.gd` |
+| Spring-driven secondary visual motion | [production utilities](production-utilities.md) | `godot-lab/runtime/secondary_motion.gd` |
+| Native adaptive decorative preset application | [production utilities](production-utilities.md) | `godot-lab/runtime/visual_quality_controller.gd` |
+| Native weapon and projectile presentation paths | [production utilities](production-utilities.md) | `godot-lab/runtime/combat_motion.gd` |
 
 ## Adoption, validation and diagnostics
 

@@ -33,18 +33,22 @@ func setup(limit: int = 256, mesh: Mesh = null) -> bool:
 	return true
 
 
-func burst(origin: Vector3, count: int, seed_value: int, tint: Color, speed: float = 2.0, life: float = 0.6, particle_size: float = 0.12, gravity: Vector3 = Vector3(0, -4, 0)) -> int:
-	if _view == null or count < 0 or count > 4096 or not origin.is_finite() or not gravity.is_finite() or not is_finite(speed) or not is_finite(life) or not is_finite(particle_size) or speed < 0.0 or life <= 0.0 or particle_size <= 0.0 or not is_finite(tint.r) or not is_finite(tint.g) or not is_finite(tint.b):
+func burst(origin: Vector3, count: int, seed_value: int, tint: Color, speed: float = 2.0, life: float = 0.6, particle_size: float = 0.12, gravity: Vector3 = Vector3(0, -4, 0), axis: Vector3 = Vector3.UP, cone: float = PI) -> int:
+	if _view == null or count < 0 or count > 4096 or not origin.is_finite() or not gravity.is_finite() or not is_finite(speed) or not is_finite(life) or not is_finite(particle_size) or speed < 0.0 or life <= 0.0 or particle_size <= 0.0 or not is_finite(tint.r) or not is_finite(tint.g) or not is_finite(tint.b) or not axis.is_finite() or axis.length_squared() < 0.00000001 or not is_finite(cone) or cone < 0.0 or cone > PI:
 		return 0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
+	var up := axis.normalized()
+	var helper := Vector3.RIGHT if absf(up.y) > 0.9 else Vector3.UP
+	var tangent := (helper - up * helper.dot(up)).normalized()
+	var bitangent := tangent.cross(up).normalized()
 	var accepted: int = mini(count, capacity - _particles.size())
 	dropped += count - accepted
 	for i: int in range(accepted):
-		var y: float = rng.randf_range(-1.0, 1.0)
+		var y: float = rng.randf_range(cos(cone), 1.0)
 		var angle: float = rng.randf_range(0.0, TAU)
 		var horizontal: float = sqrt(maxf(0.0, 1.0 - y * y))
-		var direction := Vector3(horizontal * cos(angle), y, horizontal * sin(angle))
+		var direction := tangent * (horizontal * cos(angle)) + up * y + bitangent * (horizontal * sin(angle))
 		_particles.append({"origin": origin, "velocity": direction * speed * rng.randf_range(0.55, 1.0), "gravity": gravity, "age": 0.0, "life": life * rng.randf_range(0.7, 1.0), "size": particle_size * rng.randf_range(0.7, 1.3), "color": tint})
 	_refresh()
 	return accepted

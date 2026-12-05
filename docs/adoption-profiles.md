@@ -23,3 +23,9 @@ For content-driven mechanics, `content-progression` includes recipes, equipment 
 For deeper procedural authoring and validated runtime realization, see the [procedural-generation profile](procedural-generation.md). Most of its generation algorithms are portable offline modules; native mode includes topology and occupancy geometry.
 
 For settlement, maintenance, supply and independent economic decisions, use `societal-development reference` for the portable kernels. Native mode supplies only existing Godot ledger, leases and event scheduling support; it does not implement the entire societal suite. See [societal lifecycle](societal-lifecycle.md) and [decentralized development](decentralized-development.md). Review individual roots before adoption.
+
+For the optional workshop authoring controls, use `workshop-authoring` (native: five Godot controls; reference: seventeen explicit portable roots plus dependencies). See [workshop adoption and recovery](workshop-adoption-recovery.md) for boundaries, selective bundles, and validation gates. The native profile has four standalone smoke fixtures; no JS-to-Godot parity claim.
+
+The local-ecology reference profile includes optional evolving terrain, region storage, deterministic feature workers and living ecosystem processes. An isolated staged reference test covers the landscape, region-file recovery and real Node worker execution; native profile remains the existing local-agent/runtime composition. For details see [living-landscape](living-landscape.md).
+
+The local-ecology reference bundle now stages the complex food web and individual-process kernels as well as immutable region generation storage; the isolated package test expects 31 cases. Physical-world native adoption adds the voxel-window worker/realization fixture using existing numeric worker pool. Native ecology parity remains limited to earlier local-agent tools; no individual life-cycle runtime integration is claimed.

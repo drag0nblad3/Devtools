@@ -5,13 +5,14 @@ import {spawnSync} from "node:child_process";
 import {listProfiles,planProfile} from "../lib/adoption-profiles.mjs";
 import {createPack,verifyPack} from "../lib/pack.mjs";
 const fixtures={
+ "workshop-authoring":[["check_virtual_list.gd","DEVTOOLS_VIRTUAL_LIST_OK"],["check_slot_drop.gd","DEVTOOLS_SLOT_DROP_OK"],["check_property_inspector.gd","DEVTOOLS_PROPERTY_INSPECTOR_OK"],["check_workshop_editors.gd","DEVTOOLS_WORKSHOP_EDITORS_OK"],["check_heightfield_rebuild.gd","DEVTOOLS_HEIGHTFIELD_REBUILD_OK"],["check_heightfield_authority.gd","DEVTOOLS_HEIGHTFIELD_AUTHORITY_OK"],["check_heightfield_adoption.gd","DEVTOOLS_HEIGHTFIELD_ADOPTION_OK"],["check_heightfield_lod.gd","DEVTOOLS_HEIGHTFIELD_LOD_OK"],["check_procedural_heightfield.gd","DEVTOOLS_PROCEDURAL_HEIGHTFIELD_OK"]],
  "societal-development":[["check_resource_ledger.gd","DEVTOOLS_RESOURCE_LEDGER_OK"],["check_event_leases.gd","DEVTOOLS_EVENT_LEASES_OK"],["check_event_checkpoint.gd","DEVTOOLS_EVENT_CHECKPOINT_OK"]],
  "procedural-generation":[["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_occupancy_geometry.gd","DEVTOOLS_OCCUPANCY_GEOMETRY_OK"],["check_ramp_geometry.gd","DEVTOOLS_RAMP_GEOMETRY_OK"],["check_stair_geometry.gd","DEVTOOLS_STAIR_GEOMETRY_OK"],["check_modular_realization.gd","DEVTOOLS_MODULAR_REALIZATION_OK"],["check_flow_accumulation.gd","DEVTOOLS_FLOW_ACCUMULATION_OK"]],
  "content-progression":[["check_recipe_book.gd","DEVTOOLS_RECIPE_BOOK_OK"],["check_equipment_slots.gd","DEVTOOLS_EQUIPMENT_SLOTS_OK"],["check_progression_rewards.gd","DEVTOOLS_PROGRESSION_REWARDS_OK"],["check_objective_tracker.gd","DEVTOOLS_OBJECTIVE_TRACKER_OK"],["check_scenario_topology.gd","DEVTOOLS_SCENARIO_TOPOLOGY_OK"],["check_content_transaction.gd","DEVTOOLS_CONTENT_TRANSACTION_OK"]],
  "runtime-services":[["check_asset_requests.gd","DEVTOOLS_ASSET_REQUESTS_OK"],["check_asset_handoff.gd","DEVTOOLS_ASSET_HANDOFF_OK"],["check_audio_voices.gd","DEVTOOLS_AUDIO_VOICES_OK"],["check_audio_mix.gd","DEVTOOLS_AUDIO_MIX_OK"],["check_debug_inspector.gd","DEVTOOLS_DEBUG_INSPECTOR_OK"],["check_debug_overlay.gd","DEVTOOLS_DEBUG_OVERLAY_OK"]],
  "player-presentation":["check_player_presentation.gd","DEVTOOLS_PLAYER_PRESENTATION_OK"],
  "gameplay-foundations":["check_gameplay_foundations.gd","DEVTOOLS_GAMEPLAY_FOUNDATIONS_OK"],
- "physical-world":["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],
+ "physical-world":[["check_physical_profile.gd","DEVTOOLS_PHYSICAL_PROFILE_OK"],["check_voxel_window_worker.gd","DEVTOOLS_VOXEL_WINDOW_OK"]],
  "crowd-presentation":["check_crowd_profile.gd","DEVTOOLS_CROWD_PROFILE_OK"],
  "runtime-diagnostics":["check_span_profiler.gd","DEVTOOLS_SPAN_PROFILER_OK"],
  "local-ecology":["check_ecology_adapter.gd","DEVTOOLS_ECOLOGY_ADAPTER_OK"],

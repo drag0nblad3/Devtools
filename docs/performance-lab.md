@@ -8,3 +8,11 @@ The district gallery renders unbatched and batched geometry in the same camera a
     node bin/probe.mjs godot-lab/shots/gatehouse_individual.json godot-lab/shots/gatehouse_batched.json
 
 Run after generating both district fixtures and importing. Compare only the same engine, hardware, scenario, seed, camera, viewport and renderer. The CLI rejects mismatched declared conditions, but cannot prove hardware/engine equivalence. Use longer captures and on-device runs for mobile performance decisions.
+
+## Integrated combat presentation workload
+
+After import, run:
+
+    xvfb-run -a -s "-screen 0 800x800x24" godot --audio-driver Dummy --path godot-lab --rendering-method gl_compatibility -s combat_presentation_gallery.gd
+
+The gallery uses 640x480 SubViewport, procedural checker albedo and lit feedback shader, native cue timeline, analytic projectile and swing, spring recoil, fixed particle pool, trail, selection ring and projected screen labels. Runs 36 sampled rendered frames per preset after six warmup frames, fixed visual step 1/30 second independent of real frame time. Low uses 16 impact particles and trail refresh every third frame; high 128 and refresh each frame. Adaptive starts high and uses measured elapsed frame duration for native quality policy, with eight mandatory impact sparks under either profile. Captures one image per mode, combat_workloads.json records p50/p95 wall intervals, mean whole-viewport draw calls, peak particles, changes and final quality. Reports must distinguish low/high particle load and preserve the committed receipt. These are short CI software-renderer diagnostics, not GPU timing, stable throughput estimates, device benchmarks or performance guarantees; frame pacing and screenshot overhead can affect results. Adaptive changes need not occur if measured durations do not cross thresholds. Use equivalent hardware, renderer, scene and settings for comparisons. No numerical results until successful execution.
