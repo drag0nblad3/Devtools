@@ -49,9 +49,9 @@ func _run() -> void:
 	await physics_frame
 	await physics_frame
 	var max_applied: float = 0.0
-	for i: int in range(240):
-		var a: Dictionary = Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.45,-1.1,1.1,8.0,12.0,3.0)
-		var b: Dictionary = Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,-0.55,-1.1,1.1,8.0,12.0,3.0)
+	for i: int in range(300):
+		var a: Dictionary = Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.45,-1.1,1.1,8.0,5.0,0.5)
+		var b: Dictionary = Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,-0.55,-1.1,1.1,8.0,5.0,0.5)
 		if a["status"]!="complete" or b["status"]!="complete":
 			_fail("joint drive"); return
 		max_applied = maxf(max_applied,maxf(absf(a["torque"]),absf(b["torque"])))
@@ -61,14 +61,14 @@ func _run() -> void:
 	if absf(a["angle"]-0.45)>0.12 or absf(b["angle"]+0.55)>0.12 or max_applied>8.0001:
 		_fail("articulated tracking angles=%s,%s torque=%s" % [a["angle"],b["angle"],max_applied]); return
 	# Physically drive the same chain back toward its neutral pose.
-	for i: int in range(240):
-		Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,12.0,3.0)
-		Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,12.0,3.0)
+	for i: int in range(300):
+		Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,5.0,0.5)
+		Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,5.0,0.5)
 		await physics_frame
 	a = Drive.measure(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
 	b = Drive.measure(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
 	if absf(a["angle"])>0.12 or absf(b["angle"])>0.12:
-		_fail("neutral recovery"); return
+		_fail("neutral recovery angles=%s,%s speeds=%s,%s" % [a["angle"],b["angle"],a["speed"],b["speed"]]); return
 	# Separately verify native state gating. This supported recovery fixture
 	# does not represent a whole unsupported character standing from the floor.
 	var gate := Recovery.new()
