@@ -5,6 +5,10 @@ on:
       - 'godot-lab/runtime/advanced_*.gd'
       - 'godot-lab/check_advanced_systems_stage6.gd'
       - 'godot-lab/check_advanced_systems_stage7.gd'
+      - 'godot-lab/check_advanced_wearable.gd'
+      - 'examples/advanced-wearable.mjs'
+      - 'lib/wearable-shell-geometry.mjs'
+      - 'lib/joint-influence-weights.mjs'
       - 'godot-lab/advanced_systems_gallery.gd'
       - '.github/workflows/advanced-systems-realization.yml'
   pull_request:
@@ -12,6 +16,10 @@ on:
       - 'godot-lab/runtime/advanced_*.gd'
       - 'godot-lab/check_advanced_systems_stage6.gd'
       - 'godot-lab/check_advanced_systems_stage7.gd'
+      - 'godot-lab/check_advanced_wearable.gd'
+      - 'examples/advanced-wearable.mjs'
+      - 'lib/wearable-shell-geometry.mjs'
+      - 'lib/joint-influence-weights.mjs'
       - 'godot-lab/advanced_systems_gallery.gd'
       - '.github/workflows/advanced-systems-realization.yml'
 permissions:
@@ -22,6 +30,9 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install Godot and virtual display
         run: |
           sudo apt-get update -qq
@@ -41,6 +52,13 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_advanced_systems_stage7.gd 2>&1 | tee /tmp/advanced-stage7.log
           grep -q DEVTOOLS_ADVANCED_STAGE7_OK /tmp/advanced-stage7.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-stage7.log; then exit 1; fi
+      - name: Import generated wearable and bind skin
+        run: |
+          set -o pipefail
+          node examples/advanced-wearable.mjs /tmp/advanced-wearable.json
+          timeout 30s godot --headless --path godot-lab -s check_advanced_wearable.gd -- /tmp/advanced-wearable.json 2>&1 | tee /tmp/advanced-wearable.log
+          grep -q DEVTOOLS_ADVANCED_WEARABLE_OK /tmp/advanced-wearable.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-wearable.log; then exit 1; fi
       - name: Render actual scene
         run: |
           set -o pipefail
