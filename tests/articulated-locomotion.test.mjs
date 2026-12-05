@@ -43,3 +43,19 @@ test("closed-loop centroidal walking and climbing exchange real support loads",a
   assert.ok(Math.hypot(...r.velocity)<.15);
  }
 });
+
+import {planRecoverySequence} from "../lib/recovery-pose-sequence.mjs";
+function verifySequence(){
+ const assert=(v,m)=>{if(!v)throw Error(m)};
+ const profile={id:"rise",stages:[{id:"brace",requires:["hand"],hold:.2,timeout:1,angleTolerance:.05,speedTolerance:.1,targets:[{id:"hip",angle:.5,torque:4,kp:5,kd:.5}]},{id:"stand",requires:["foot"],hold:.2,timeout:1,angleTolerance:.05,speedTolerance:.1,targets:[{id:"hip",angle:0,torque:4,kp:5,kd:.5}]}]};
+ let state={profile:"rise",stage:0,elapsed:0,stable:0},observations=[{id:"hip",angle:1,speed:0,min:-1.2,max:1.2,maxTorque:5}];
+ const step=(support,clear=true)=>{const r=planRecoverySequence({profile,state,observations,support,clear,dt:.1});state=r.state;return r};
+ assert(step([],true).status==="blocked","support gate");
+ assert(step(["hand"]).status==="driving","drive");
+ observations[0].angle=.5;observations[0].speed=1;
+ assert(step(["hand"]).status==="driving","velocity gate");
+ observations[0].speed=0;step(["hand"]);assert(step(["hand"]).status==="advanced","measured brace");
+ assert(step(["hand"]).status==="blocked","new support required");
+ observations[0].angle=0;step(["foot"]);assert(step(["foot"]).status==="complete","measured stand");
+}
+test("get-up stages require actual pose, speed and support",verifySequence);

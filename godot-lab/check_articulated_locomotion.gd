@@ -60,15 +60,33 @@ func _run() -> void:
 	var b: Dictionary = Drive.measure(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
 	if absf(a["angle"]-0.45)>0.12 or absf(b["angle"]+0.55)>0.12 or max_applied>8.0001:
 		_fail("articulated tracking angles=%s,%s torque=%s" % [a["angle"],b["angle"],max_applied]); return
+	# Drive the supported displaced chain through the recovery state machine.
+	# The fixed base is the fixture's confirmed brace. No teleporting the links.
+	var assisted := Recovery.new()
+	if assisted.advance(upper,0.1,false,false,false,false)["mode"]!="falling":
+		_fail("assisted recovery fall gate"); return
+	for i: int in range(120):
+		Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.45,-1.1,1.1,8.0,5.0,0.5)
+		Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,-0.55,-1.1,1.1,8.0,5.0,0.5)
+		assisted.advance(upper,DT,true,true,true,false)
+		await physics_frame
+		if assisted.mode=="rising":
+			break
+	if assisted.mode!="rising":
+		_fail("assisted rise admission: "+assisted.mode); return
 	# Physically drive the same chain back toward its neutral pose.
 	for i: int in range(300):
 		Drive.drive(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,5.0,0.5)
 		Drive.drive(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN,0.0,-1.1,1.1,8.0,5.0,0.5)
+		var knee: Dictionary = Drive.measure(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
+		assisted.advance(upper,DT,true,true,true,absf(knee["angle"])<0.12)
 		await physics_frame
 	a = Drive.measure(base,upper,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
 	b = Drive.measure(upper,lower,Vector3.BACK,Vector3.DOWN,Vector3.DOWN)
 	if absf(a["angle"])>0.12 or absf(b["angle"])>0.12:
 		_fail("neutral recovery angles=%s,%s speeds=%s,%s" % [a["angle"],b["angle"],a["speed"],b["speed"]]); return
+	if assisted.mode!="walking":
+		_fail("assisted recovery completion: "+assisted.mode); return
 	# Separately verify native state gating. This supported recovery fixture
 	# does not represent a whole unsupported character standing from the floor.
 	var gate := Recovery.new()
