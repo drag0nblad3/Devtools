@@ -1,0 +1,47 @@
+name: Advanced systems realization
+on:
+  push:
+    paths:
+      - 'godot-lab/runtime/advanced_*.gd'
+      - 'godot-lab/check_advanced_systems_stage6.gd'
+      - 'godot-lab/advanced_systems_gallery.gd'
+      - '.github/workflows/advanced-systems-realization.yml'
+  pull_request:
+    paths:
+      - 'godot-lab/runtime/advanced_*.gd'
+      - 'godot-lab/check_advanced_systems_stage6.gd'
+      - 'godot-lab/advanced_systems_gallery.gd'
+      - '.github/workflows/advanced-systems-realization.yml'
+permissions:
+  contents: read
+jobs:
+  realize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v4.5.1-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Native grid and actual physics checks
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_advanced_systems_stage6.gd 2>&1 | tee /tmp/advanced-stage6.log
+          grep -q DEVTOOLS_ADVANCED_STAGE6_OK /tmp/advanced-stage6.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-stage6.log; then exit 1; fi
+      - name: Render actual scene
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/advanced-shots
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 60s xvfb-run -a -s '-screen 0 1280x800x24' godot --audio-driver Dummy --rendering-method gl_compatibility --path godot-lab -s advanced_systems_gallery.gd -- /tmp/advanced-shots/advanced-gallery.png 2>&1 | tee /tmp/advanced-gallery.log
+          grep -q DEVTOOLS_ADVANCED_GALLERY_OK /tmp/advanced-gallery.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-gallery.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advanced-gallery
+          path: /tmp/advanced-shots/advanced-gallery.png
+          if-no-files-found: error
