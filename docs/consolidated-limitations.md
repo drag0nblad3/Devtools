@@ -7,3 +7,9 @@ Prior revision ecd54e8984f8214ad961f9943ed4f92e1d02697b passed all five workflow
 - sample-cue-mixer: single integer sample clock, looping phase alignment, equal-power per-sample crossfade, exact transition frames regardless of block boundaries. One pending cue, bounded copied PCM and explicit late-command refusal. Output clipping is counted; this is not device latency or hardware synchronization.
  
 Direct standalone tests passed for triangle contacts and sample-block invariance. Full Node integration pending. Native realization and device harness follow. No consumer edits or builds.
+
+## Pose guard and native sample clock
+
+guarded-garment-pose limits an interpolated candidate at the first observed failed sample using existing deformation quality and the new self-contact audit. Returns last validated pose on collision or budget stop, with explicit status. Discrete interpolation can miss tunneling between samples; safe opening required; no cloth pressure, friction or repair.
+
+advanced_sample_music.gd mirrors the portable mixer using a single AudioStreamGeneratorPlayback. schedule uses absolute generated sample index, not update-loop time; pump reports rejected pushes, cursor and driver skips and rolls its state back on failed push. Consumer schedules ahead of already queued samples, sets the generator mix rate to match, owns buffering/driver and must respond to underruns. No hardware latency or external device synchronization claim. Native regression checks block partition invariance, sample boundary and actual generator buffer submission. It uses test PCM values, not audible music. Prior dual-player transport remains an alternative for independently authored streams; choose one, do not run both.

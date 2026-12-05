@@ -24,3 +24,12 @@ test("alternating authorized climbing grips never release unsupported load",()=>
  // Repeated moving support exchange. Each step retains two usable wall grips.
  for(let i=0;i<60;i++){const next={id:"new"+i,position:[0,2+i*.025,0],maxForce:40,directions,confirmed:true};const r=planContactStep({feedback:{...feedback,center:[.3,1+i*.025,0],targetCenter:[.3,1+i*.025,0]},contacts,acquire:[next],release:[{id:contacts[0].id}]});assert.equal(r.status,"complete");const all=[...contacts,next];contacts=all.filter(c=>r.contacts.includes(c.id));assert.ok(contacts.length>=2);assert.ok(r.loads.length===contacts.length)}
 });
+
+test("pose guard refuses observed intersection before publishing",async()=>{
+ const {guardGarmentPose}=await import("../lib/guarded-garment-pose.mjs");
+ const rest=[[0,0,0],[2,0,0],[0,2,0],[.2,.2,1],[.4,.2,1],[.2,.4,1]],faces=[[0,1,2],[3,4,5]];
+ const candidate=rest.map((p,i)=>i<3?p:[p[0],p[1],-1]);
+ const r=guardGarmentPose({rest,safe:rest,candidate,faces,steps:4});
+ assert.equal(r.status,"limited");assert.equal(r.fraction,.25);assert.equal(r.reason,"contact");
+ assert.equal(guardGarmentPose({rest,safe:rest,candidate:rest,faces}).status,"complete");
+});
