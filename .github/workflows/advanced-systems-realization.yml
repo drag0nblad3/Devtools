@@ -6,6 +6,8 @@ on:
       - 'godot-lab/check_advanced_systems_stage6.gd'
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
+      - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'godot-lab/consolidated_wearable_render.gd'
       - 'examples/advanced-wearable.mjs'
       - 'lib/wearable-shell-geometry.mjs'
       - 'lib/joint-influence-weights.mjs'
@@ -17,6 +19,8 @@ on:
       - 'godot-lab/check_advanced_systems_stage6.gd'
       - 'godot-lab/check_advanced_systems_stage7.gd'
       - 'godot-lab/check_advanced_wearable.gd'
+      - 'godot-lab/check_consolidated_motion_audio.gd'
+      - 'godot-lab/consolidated_wearable_render.gd'
       - 'examples/advanced-wearable.mjs'
       - 'lib/wearable-shell-geometry.mjs'
       - 'lib/joint-influence-weights.mjs'
@@ -59,6 +63,24 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_advanced_wearable.gd -- /tmp/advanced-wearable.json 2>&1 | tee /tmp/advanced-wearable.log
           grep -q DEVTOOLS_ADVANCED_WEARABLE_OK /tmp/advanced-wearable.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/advanced-wearable.log; then exit 1; fi
+      - name: Check collision-aware locomotion and stream playback
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_motion_audio.gd 2>&1 | tee /tmp/consolidated-motion-audio.log
+          grep -q DEVTOOLS_CONSOLIDATED_MOTION_AUDIO_OK /tmp/consolidated-motion-audio.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/consolidated-motion-audio.log; then exit 1; fi
+      - name: Render garment before and after bone pose
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/wearable-shots
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 60s xvfb-run -a -s '-screen 0 1280x800x24' godot --audio-driver Dummy --rendering-method gl_compatibility --path godot-lab -s consolidated_wearable_render.gd -- /tmp/advanced-wearable.json /tmp/wearable-shots 2>&1 | tee /tmp/wearable-render.log
+          grep -q DEVTOOLS_CONSOLIDATED_WEARABLE_RENDER_OK /tmp/wearable-render.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/wearable-render.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wearable-deformation
+          path: /tmp/wearable-shots/*.png
+          if-no-files-found: error
       - name: Render actual scene
         run: |
           set -o pipefail
