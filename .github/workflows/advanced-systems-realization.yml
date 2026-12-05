@@ -8,6 +8,7 @@ on:
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
       - 'godot-lab/check_consolidated_contact_loads.gd'
+      - 'godot-lab/check_articulated_locomotion.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -31,6 +32,7 @@ on:
       - 'godot-lab/check_advanced_wearable.gd'
       - 'godot-lab/check_consolidated_motion_audio.gd'
       - 'godot-lab/check_consolidated_contact_loads.gd'
+      - 'godot-lab/check_articulated_locomotion.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -103,6 +105,12 @@ jobs:
           timeout 30s godot --headless --audio-driver Dummy --path godot-lab -s check_consolidated_sample_music.gd 2>&1 | tee /tmp/consolidated-sample-music.log
           grep -q DEVTOOLS_CONSOLIDATED_SAMPLE_MUSIC_OK /tmp/consolidated-sample-music.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/consolidated-sample-music.log; then exit 1; fi
+      - name: Check native articulated joint torque and recovery gates
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path godot-lab -s check_articulated_locomotion.gd 2>&1 | tee /tmp/articulated-locomotion.log
+          grep -q DEVTOOLS_ARTICULATED_LOCOMOTION_OK /tmp/articulated-locomotion.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/articulated-locomotion.log; then exit 1; fi
       - name: Render garment before and after bone pose
         run: |
           set -o pipefail
