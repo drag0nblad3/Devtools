@@ -39,3 +39,26 @@ static func drive_extension(a: RigidBody3D, b: RigidBody3D, direction: Vector3, 
 	a.apply_central_force(-direction*force)
 	b.apply_central_force(direction*force)
 	return {"status":"complete","distance":distance,"speed":speed,"force":force}
+
+## A mechanically anchored patch may transmit a moment as well as a force.
+## Use only when the attachment explicitly supports that moment. The patch
+## compensates its point-force lever arm and restores an authorized orientation.
+static func drive_patch_moment(body: RigidBody3D, local_point: Vector3, force: Vector3, target_basis: Basis, kp: float, kd: float, cap: float) -> Dictionary:
+	if not is_instance_valid(body) or not body.is_inside_tree() or body.freeze or not local_point.is_finite() or not force.is_finite() or not target_basis.is_finite() or not target_basis.is_conformal():
+		return {"status":"invalid"}
+	for v: float in [kp,kd,cap]:
+		if not is_finite(v) or v<0.0 or v>1.0e6:
+			return {"status":"invalid"}
+	var current := body.global_basis.orthonormalized().get_rotation_quaternion()
+	var target := target_basis.orthonormalized().get_rotation_quaternion()
+	var error := (target*current.inverse()).normalized()
+	if error.w<0.0:
+		error = Quaternion(-error.x,-error.y,-error.z,-error.w)
+	var rotation_error := Vector3.ZERO
+	if Vector3(error.x,error.y,error.z).length_squared()>0.00000001:
+		rotation_error = error.get_axis()*error.get_angle()
+	var moment := (kp*rotation_error-kd*body.angular_velocity-(body.global_basis*local_point).cross(force)).limit_length(cap)
+	if not moment.is_finite():
+		return {"status":"invalid"}
+	body.apply_torque(moment)
+	return {"status":"complete","moment":moment}

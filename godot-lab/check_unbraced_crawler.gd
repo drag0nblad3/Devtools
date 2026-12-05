@@ -73,6 +73,7 @@ func _course(climb: bool, world: Node3D) -> Dictionary:
 	await physics_frame
 	var opening: float = ((a.global_position+b.global_position)*0.5).dot(direction)
 	var peak: float = 0.0
+	var peak_moment: float = 0.0
 	var grip_switches: int = 0
 	# Alternately plant the rear link, extend, plant the forward link,
 	# retract. The next attachment is admitted only after a real ray hit.
@@ -81,7 +82,7 @@ func _course(climb: bool, world: Node3D) -> Dictionary:
 		var other: RigidBody3D = b if phase%2==0 else a
 		var hit: Dictionary = _observe(holder,other,normal)
 		if hit.is_empty():
-			return {"status":"missing_surface","phase":phase}
+			return {"status":"missing_surface","phase":phase,"holder":str(holder.global_position),"other":str(other.global_position),"holder_rotation":str(holder.rotation)}
 		var anchor: Vector3 = hit["position"]
 		# Anchor the actual surface-facing point. A wall grip is a bilateral
 		# attachment; floor support is still supplied by real collision.
@@ -100,19 +101,26 @@ func _course(climb: bool, world: Node3D) -> Dictionary:
 			var motor: Dictionary = Grip.drive_extension(a,b,direction,goal,50.0,12.0,18.0)
 			if g.get("status")!="complete" or motor.get("status")!="complete":
 				return {"status":"drive_failure","phase":phase,"grip":g,"motor":motor}
+			if climb:
+				# This test uses a mechanically attached patch, not a point
+				# friction contact. Explicitly cap its orientation moment.
+				var patch: Dictionary = Grip.drive_patch_moment(holder,local_point,g["force"],Basis.IDENTITY,20.0,4.0,20.0)
+				if patch.get("status")!="complete":
+					return {"status":"patch_failure","phase":phase}
+				peak_moment = maxf(peak_moment,Vector3(patch["moment"]).length())
 			peak = maxf(peak,maxf(Vector3(g["force"]).length(),absf(motor["force"])))
 			await physics_frame
 		grip_switches += 1
 	var closing: float = ((a.global_position+b.global_position)*0.5).dot(direction)
 	var distance: float = (b.global_position-a.global_position).dot(direction)
-	return {"status":"complete","travel":closing-opening,"switches":grip_switches,"distance":distance,"peak_force":peak,"climb":climb}
+	return {"status":"complete","travel":closing-opening,"switches":grip_switches,"distance":distance,"peak_force":peak,"peak_moment":peak_moment,"climb":climb}
 
 func _run() -> void:
 	for climb: bool in [false,true]:
 		var world := Node3D.new()
 		root.add_child(world)
 		var r: Dictionary = await _course(climb,world)
-		if r.get("status")!="complete" or float(r.get("travel",0.0))<0.15 or absf(float(r.get("distance",0.0))-0.6)>0.18 or float(r.get("peak_force",1000.0))>65.001 or r.get("switches")!=6:
+		if r.get("status")!="complete" or float(r.get("travel",0.0))<0.15 or absf(float(r.get("distance",0.0))-0.6)>0.18 or float(r.get("peak_force",1000.0))>65.001 or float(r.get("peak_moment",1000.0))>20.001 or r.get("switches")!=6:
 			_fail("unbraced course "+JSON.stringify(r))
 			return
 		print("DEVTOOLS_UNBRACED_COURSE ",JSON.stringify(r))
