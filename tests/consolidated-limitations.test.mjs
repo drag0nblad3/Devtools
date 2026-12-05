@@ -21,8 +21,17 @@ test("alternating authorized climbing grips never release unsupported load",()=>
  const feedback={center:[.3,1,0],velocity:[0,0,0],targetCenter:[.3,1,0],mass:2,tolerance:.05};
  const no=planContactStep({feedback,contacts,release:[{id:"left"},{id:"right"}]});assert.equal(no.status,"complete");assert.ok(no.contacts.length>0);assert.ok(no.deferred.length>0);
  const absent=planContactStep({feedback,contacts:[],acquire:[{...contacts[0],confirmed:false}]});assert.equal(absent.status,"unresolved");
- // Repeated moving support exchange. Each step retains two usable wall grips.
- for(let i=0;i<60;i++){const next={id:"new"+i,position:[0,2+i*.025,0],maxForce:40,directions,confirmed:true};const r=planContactStep({feedback:{...feedback,center:[.3,1+i*.025,0],targetCenter:[.3,1+i*.025,0]},contacts,acquire:[next],release:[{id:contacts[0].id}]});assert.equal(r.status,"complete");const all=[...contacts,next];contacts=all.filter(c=>r.contacts.includes(c.id));assert.ok(contacts.length>=2);assert.ok(r.loads.length===contacts.length)}
+ // Replace alternate grips by a nearby confirmed grip, shifting the center
+ // with the midpoint. Unlike the earlier fixture, never stack failed releases.
+ contacts=contacts.map(c=>({...c,maxForce:100}));
+ for(let i=0;i<60;i++){
+  const index=i%2,old=contacts[index],next={...old,id:"new"+i,position:[0,old.position[1]+.025,0],confirmed:true};
+  const center=[.3,(contacts[1-index].position[1]+next.position[1])/2,0];
+  const r=planContactStep({feedback:{...feedback,center,targetCenter:center,tolerance:.1},contacts,acquire:[next],release:[{id:old.id}]});
+  assert.equal(r.status,"complete");assert.deepEqual(r.admitted,[old.id]);assert.equal(r.contacts.length,2);assert.equal(r.loads.length,2);contacts[index]=next;
+ }
+ const full=Array.from({length:32},(_,i)=>({...contacts[0],id:"c"+i}));
+ assert.equal(planContactStep({feedback,contacts:full,acquire:[{...contacts[0],id:"overflow",confirmed:true}]}).status,"capacity");
 });
 
 test("pose guard refuses observed intersection before publishing",async()=>{
