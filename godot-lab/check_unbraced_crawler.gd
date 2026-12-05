@@ -25,7 +25,6 @@ func _body(world: Node3D, center: Vector3) -> RigidBody3D:
 	b.position = center
 	b.mass = 1.0
 	b.can_sleep = false
-	b.lock_rotation = true
 	b.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	b.linear_damp = 1.0
 	var material := PhysicsMaterial.new()
@@ -86,7 +85,7 @@ func _course(climb: bool, world: Node3D) -> Dictionary:
 		var anchor: Vector3 = hit["position"]
 		# Anchor the actual surface-facing point. A wall grip is a bilateral
 		# attachment; floor support is still supplied by real collision.
-		var local_point: Vector3 = -normal*0.2
+		var local_point: Vector3 = holder.global_basis.inverse()*(-normal*0.2)
 		var goal: float = 0.8 if phase%2==0 else 0.6
 		for i: int in range(100):
 			# For frictionless ground, only the tangential grip is required;
