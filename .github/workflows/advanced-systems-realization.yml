@@ -9,6 +9,7 @@ on:
       - 'godot-lab/check_consolidated_motion_audio.gd'
       - 'godot-lab/check_consolidated_contact_loads.gd'
       - 'godot-lab/check_articulated_locomotion.gd'
+      - 'godot-lab/check_locomotion_crowd.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -33,6 +34,7 @@ on:
       - 'godot-lab/check_consolidated_motion_audio.gd'
       - 'godot-lab/check_consolidated_contact_loads.gd'
       - 'godot-lab/check_articulated_locomotion.gd'
+      - 'godot-lab/check_locomotion_crowd.gd'
       - 'godot-lab/check_consolidated_sample_music.gd'
       - 'examples/consolidated-contact-loads.mjs'
       - 'lib/dynamic-contact-support.mjs'
@@ -111,6 +113,17 @@ jobs:
           timeout 30s godot --headless --path godot-lab -s check_articulated_locomotion.gd 2>&1 | tee /tmp/articulated-locomotion.log
           grep -q DEVTOOLS_ARTICULATED_LOCOMOTION_OK /tmp/articulated-locomotion.log
           if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/articulated-locomotion.log; then exit 1; fi
+      - name: Measure native articulated crowd and continuous limb sweep
+        run: |
+          set -o pipefail
+          timeout 60s godot --headless --path godot-lab -s check_locomotion_crowd.gd -- /tmp/locomotion-native-crowd.json 2>&1 | tee /tmp/locomotion-native-crowd.log
+          grep -q DEVTOOLS_LOCOMOTION_CROWD_OK /tmp/locomotion-native-crowd.log
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' /tmp/locomotion-native-crowd.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locomotion-native-crowd
+          path: /tmp/locomotion-native-crowd.json
+          if-no-files-found: error
       - name: Render garment before and after bone pose
         run: |
           set -o pipefail
