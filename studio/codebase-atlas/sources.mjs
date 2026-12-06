@@ -13,18 +13,27 @@ export function sampleIndex(){return {...buildDevelopmentIndex({files:sample}),l
 function candidate(path){return allowedSourcePath(path);}
 const rank=p=>/\.(?:md|json|toml|ya?ml)$/i.test(p)?1:0;
 export async function collect(entries,read,{label,revision=null,complete=true,signal,onProgress=()=>{}}={}){
- const files=[], omitted=[];let chars=0;
+ const files=[], omitted=[], planned=[];let chars=0,reserved=0,done=0;
  const selected=entries.filter(e=>candidate(e.path)).sort((a,b)=>rank(a.path)-rank(b.path)||a.path.localeCompare(b.path));
  for(const e of selected){
   signal?.throwIfAborted();
-  if(files.length>=LIMITS.maxFiles||e.size>LIMITS.maxFileChars||chars+e.size>LIMITS.maxChars){omitted.push({path:e.path,reason:"budget"});continue;}
-  try{
-   const source=await read(e,signal);
-   if(typeof source!=="string"||source.includes("\0")){omitted.push({path:e.path,reason:"non-text"});continue;}
-   if(source.length>LIMITS.maxFileChars||chars+source.length>LIMITS.maxChars){omitted.push({path:e.path,reason:"budget"});continue;}
-   files.push({path:e.path,source});chars+=source.length;
-   onProgress(files.length,selected.length);
-  }catch(error){if(signal?.aborted)throw error;omitted.push({path:e.path,reason:"unreadable"});}
+  if(planned.length>=LIMITS.maxFiles||e.size>LIMITS.maxFileChars||reserved+e.size>LIMITS.maxChars){omitted.push({path:e.path,reason:"budget"});continue;}
+  planned.push(e);reserved+=e.size;
+ }
+ // Small concurrent batches; deterministic admission and result order.
+ for(let offset=0;offset<planned.length;offset+=6){
+  signal?.throwIfAborted();
+  const batch=await Promise.all(planned.slice(offset,offset+6).map(async e=>{
+   try{return {e,source:await read(e,signal)};}
+   catch(error){if(signal?.aborted)throw error;return {e,error};}
+  }));
+  for(const {e,source,error} of batch){
+   if(error)omitted.push({path:e.path,reason:"unreadable"});
+   else if(typeof source!=="string"||source.includes("\\0"))omitted.push({path:e.path,reason:"non-text"});
+   else if(source.length>LIMITS.maxFileChars||chars+source.length>LIMITS.maxChars)omitted.push({path:e.path,reason:"budget"});
+   else {files.push({path:e.path,source});chars+=source.length;}
+   onProgress(++done,planned.length);
+  }
  }
  signal?.throwIfAborted();
  const index=buildDevelopmentIndex({files,...LIMITS});
