@@ -1,0 +1,29 @@
+# Codebase Atlas & Health Analyzer
+
+An independent, read-only Dev Tools Studio application. It is not a game dependency and does not install or execute consumer code. The existing revision-aware development index remains the authoritative source extraction and impact engine; the atlas adds graph/health reports and a browser interface.
+
+## Try it
+
+From a trusted Devtools checkout with Node 20+:
+
+    node studio/codebase-atlas/build.mjs /tmp/codebase-atlas.html
+
+Open the resulting HTML file in a browser. It starts with a synthetic demonstration including a two-file dependency cycle, a 520-line module and a possible affected test. The file works offline for demo, local folder and index import. Browser policies may restrict local clipboard access or public GitHub requests from file://; serve the repository root over a local static HTTP server if necessary. The PR workflow also builds this file as a downloadable artifact; no website is published automatically.
+
+For the full studio, serve the repository root and open /studio/. The static application needs no server-side service, database, API key, game installation, build framework or CDN. A future Pages deployment should publish the studio and its required shared modules together, not copy the studio folder alone.
+
+## Real projects
+
+- Public GitHub: enter owner/repository (or its GitHub URL). Anonymous requests resolve the default branch to a commit and read that commit's tree/raw source. No token entry, no write access. API limits, CORS, inaccessible files, and truncated trees can limit coverage.
+- Local folder: choose a trusted source folder. All processing stays in the browser; no source upload. Folder-picker support varies by browser/device. Unlike the tracked CLI, this may include untracked files. Path/extension exclusions are heuristic, not secret detection.
+- Import: build an index with `node bin/development-index.mjs build ../SomeGame /tmp/game-index.json`, then import the JSON. This is the recommended route for private, large or tracked-only checkouts. Browser input caps: 500 paths/10 MB/512 KiB per file for source collection, 100 MB for an existing JSON index. Reports retain revision/coverage metadata. No implicit persistence; export explicit snapshots.
+
+## Workbench
+
+Architecture bars compare indexed character volume and show file counts. Cross-directory links count resolved indexed code references, excluding docs/config. The worklist ranks by count of selected inspection flags (large file, fan-in, fan-out, cycle) and then line count; it is not a defect score. Thresholds default to 500/12/15 and are adjustable. The file explorer shows indexed symbols, immediate imports/importers, and the shared reverse-dependency impact candidate tests. Task queries use the existing bounded context selector. Baselines compare revision fingerprints and line counts, not semantic differences. Unresolved references and normalized duplicate candidates need human inspection.
+
+## Limits and verification
+
+Literal relative imports only; extensionless imports, aliases, dynamic references, general Python and non-default Godot roots can be incomplete. TSX/JSX are indexed but extraction is lexical, not a compiler. Neither unused code nor cyclomatic complexity is proven. Cycles are strongly connected components of the resolved indexed code graph; unknown edges may hide cycles. Absent paths in a partial or differently scoped index are not evidence of deletion. Fingerprints are noncryptographic. Never share source-derived index/report data without review. No automatic changes, code execution, publishing or refactoring.
+
+Run `node --test tests/codebase-atlas.test.mjs` and `node --test`. The standalone bundle test checks JS syntax and wiring of trusted module source; browser interaction and live public API behavior need manual verification. Next steps: stronger parser adapters, committed baseline scope identity, actual browser smoke coverage, and optional explicit Pages hosting.
