@@ -54,3 +54,14 @@ test("older indexes are usable and are refreshed on rebuilding",()=>{
  const again=buildDevelopmentIndex({files,previous:rebuilt});assert.equal(again.reused,1);
  assert.throws(()=>checkIndex({...first,files:[{...first.files[0],healthSignals:{version:1}}]}));
 });
+
+test("structural fingerprints find consistent renaming but preserve member names",()=>{
+ const a=["const total = input.map(item => item.price);","const selected = total.filter(value => value > 3);","const count = selected.reduce((sum, value) => sum + value, 0);","if (count > limit) return selected.slice(0, limit);","const result = selected.concat(extra);","return result.map(value => value + count);"].join("\n");
+ const b=a.replaceAll(/\b(total|input|item|selected|value|count|sum|limit|result|extra)\b/g,(_,n)=>"v_"+n);
+ const index=buildDevelopmentIndex({files:[{path:"a.ts",source:a},{path:"b.ts",source:b}]});
+ const report=maintenanceReport(index,buildHealth(index));
+ assert.equal(report.cloneGroups.length,0);
+ assert.ok(report.structuralGroups.some(g=>g.fileCount===2));
+ const changed=buildDevelopmentIndex({files:[{path:"a.ts",source:a},{path:"b.ts",source:b.replace(".price",".weight")}]});
+ assert.equal(maintenanceReport(changed,buildHealth(changed)).structuralGroups.length,0);
+});
