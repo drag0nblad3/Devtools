@@ -3,11 +3,13 @@ import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
 import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
 import {maintenanceReport} from "./maintenance.mjs";
 import {historyHotspots} from "./history.mjs";
+import {projectSnapshot,validatePortfolio,saveProjectSnapshot,comparePortfolio} from "./portfolio.mjs";
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
 let index,health,maintenance,baseline,historyData,historyReport,selected,page=0,controller=null,context="";
 const PAGE=40;
+let portfolio={version:1,snapshots:[]};
 function fileLink(path){const b=make("button",path,"filelink");b.onclick=()=>{showFile(path);$("detail").scrollIntoView({block:"start",behavior:"smooth"});};return b;}
 function list(id,values,{links=false,limit=30}={}){
  const out=make("div",undefined,"stack");
@@ -82,6 +84,18 @@ function renderHistory(){
  const el=$("history");el.replaceChildren(make("p",historyReport.commits+" recent non-merge commits"+(historyReport.truncated?" · bounded sample":"")+" · "+historyReport.rows.length+" changed indexed code files"));
  for(const r of historyReport.rows.slice(0,30)){const box=make("div",undefined,"findings stack");box.append(fileLink(r.path),make("small",r.commits+" commits · "+r.lines+" lines · "+(r.flags.join(", ")||"no size/coupling flags")));el.append(box);}
 }
+function renderPortfolio(){
+ const report=comparePortfolio(portfolio),el=$("portfolio");
+ el.replaceChildren(make("p",report.rows.length+" captured snapshots · "+(report.sameThresholds?"Matching size/coupling thresholds":"Different thresholds; compare cautiously")+" · "+(report.completeScopes?"Within indexed scopes":"Some scans incomplete"),"muted"));
+ if(!report.rows.length)return;
+ const wrapper=make("div",undefined,"scroll"),table=make("table"),head=make("tr");
+ for(const name of ["Project / revision","Code files","Lines","Flagged / 100","Cyclic files","Scope","Remove"])head.append(make("th",name));
+ const thead=make("thead");thead.append(head);table.append(thead);const tbody=make("tbody");
+ for(const s of report.rows){const row=make("tr"),label=make("td");label.append(make("strong",s.label),make("div",(s.revision||"unversioned").slice(0,12)+(s.dirty===true?" · dirty":"") ,"muted"));row.append(label);
+ for(const v of [s.code,s.lines,s.flaggedPer100===null?"—":s.flaggedPer100.toFixed(1),s.cyclic,s.complete?"Indexed scope":"Partial"])row.append(make("td",String(v)));
+ const td=make("td"),button=make("button","Remove");button.onclick=()=>{portfolio.snapshots.splice(s.position,1);renderPortfolio();};td.append(button);row.append(td);tbody.append(row);}
+ table.append(tbody);wrapper.append(table);el.append(wrapper);
+}
 function render(){
  const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
  if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return render();}
@@ -90,7 +104,7 @@ function render(){
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
  renderArchitecture();renderTable();renderMaintenance();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
  if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
- comparison();
+ comparison();renderPortfolio();
 }
 function activate(next){checkIndex(next);index=next;page=0;selected=null;context="";$("context").textContent="";$("copy-context").disabled=true;render();}
 async function run(load){
@@ -109,6 +123,10 @@ $("baseline").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(
 $("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,o));};
 $("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
 $("history-input").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>20000000)throw Error("History JSON exceeds 20 MB");historyData=JSON.parse(await f.text());renderHistory();}catch(err){$("status").textContent=err.message;}};
+$("portfolio-save").onclick=()=>{try{portfolio=saveProjectSnapshot(portfolio,projectSnapshot(index,health,maintenance,{large:Number($("large").value),fanOut:Number($("fanout").value),fanIn:Number($("fanin").value)}));renderPortfolio();}catch(e){$("status").textContent=e.message;}};
+$("portfolio-export").onclick=()=>download("atlas-portfolio.json",portfolio);
+$("portfolio-import").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>1000000)throw Error("Portfolio JSON exceeds 1 MB");portfolio=validatePortfolio(JSON.parse(await f.text()));renderPortfolio();}catch(err){$("status").textContent=err.message;}};
+$("portfolio-clear").onclick=()=>{if(confirm("Clear all captured portfolio snapshots?")){portfolio={version:1,snapshots:[]};renderPortfolio();}};
 $("export").onclick=()=>download("development-index.json",index);
 $("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,maintenance,history:historyReport,comparison:baseline?compareIndexes(index,baseline):null});
 for(const id of ["large","fanout","fanin"])$(id).onchange=render;
