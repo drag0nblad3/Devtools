@@ -676,3 +676,14 @@ Practical recipe: [gameplay integration](integration-gameplay.md).
 | Verified asset bundles | [asset-packs](asset-packs.md) | `bin/pack.mjs` |
 
 Continue development from the [current checkpoint](development-checkpoint.md) after verifying head and CI.
+
+## Development assurance and final integration
+
+| Tool | Guide | Entry point |
+|---|---|---|
+| Observation-driven playtesting and reproducible failures | [feature completion](feature-completion.md) | `lib/gameplay-campaign.mjs` |
+| Bounded failure reduction | [feature completion](feature-completion.md) | `lib/failure-reduction.mjs` |
+| Hardware-specific calibration with holdout | [feature completion](feature-completion.md) | `lib/hardware-calibration.mjs` |
+| Sparse checkpointable multi-rate coordination | [feature completion](feature-completion.md) | `lib/multirate-systems.mjs` |
+| Declared state ownership audit | [feature completion](feature-completion.md) | `lib/system-ownership-audit.mjs` |
+| Unified adoption recommendations | [feature completion](feature-completion.md) | `lib/toolkit-adoption-advisor.mjs`, `bin/adoption-advisor.mjs` |

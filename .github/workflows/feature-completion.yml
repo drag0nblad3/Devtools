@@ -1,0 +1,44 @@
+name: Development assurance
+on:
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'bin/adopt.mjs'
+      - 'bin/adoption-advisor.mjs'
+      - 'examples/feature-completion.mjs'
+      - 'examples/workshop-design.mjs'
+      - 'tests/feature-completion-*.test.mjs'
+      - 'docs/**'
+      - '.github/workflows/feature-completion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure actual composed workload
+        run: |
+          node examples/feature-completion.mjs > /tmp/assurance.json
+          node -e 'const r=require("/tmp/assurance.json"); console.log(JSON.stringify({example:r.example,calibration:{status:r.calibration.status,selected:r.calibration.selected,runs:r.calibration.runs,hardware:r.calibration.hardware,training:r.calibration.training.map(x=>({id:x.id,eligible:x.eligible,score:x.score})),validation:r.calibration.validation?.score}}))'
+      - name: Audit actual checkout and unified adoption catalog
+        run: |
+          node bin/development-index.mjs build . /tmp/devtools-index.json
+          node bin/development-index.mjs audit /tmp/devtools-index.json > /tmp/devtools-audit.json
+          node bin/adopt.mjs list-all > /tmp/devtools-catalog.json
+          node bin/adoption-advisor.mjs . reference 'gameplay rules' 'performance tuning' > /tmp/devtools-advice.json
+          node -e 'const a=require("/tmp/devtools-audit.json"),i=require("/tmp/devtools-index.json"),p=require("/tmp/devtools-catalog.json"); console.log(JSON.stringify({indexed:i.files.length,complete:i.complete,profiles:p.length,duplicateCandidates:a.duplicateCandidates,unresolvedReferences:a.unresolvedReferences.length,architecture:a.architecture}))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: development-assurance-evidence
+          path: |
+            /tmp/assurance.json
+            /tmp/devtools-audit.json
+            /tmp/devtools-catalog.json
+            /tmp/devtools-advice.json
+          if-no-files-found: error

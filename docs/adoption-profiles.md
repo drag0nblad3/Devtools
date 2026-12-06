@@ -29,3 +29,9 @@ For the optional workshop authoring controls, use `workshop-authoring` (native: 
 The local-ecology reference profile includes optional evolving terrain, region storage, deterministic feature workers and living ecosystem processes. An isolated staged reference test covers the landscape, region-file recovery and real Node worker execution; native profile remains the existing local-agent/runtime composition. For details see [living-landscape](living-landscape.md).
 
 The local-ecology reference bundle now stages the complex food web and individual-process kernels as well as immutable region generation storage; the isolated package test expects 31 cases. Physical-world native adoption adds the voxel-window worker/realization fixture using existing numeric worker pool. Native ecology parity remains limited to earlier local-agent tools; no individual life-cycle runtime integration is claimed.
+
+## Unified catalog and developer assurance
+    node bin/adopt.mjs list-all
+    node bin/adoption-advisor.mjs ../SomeGame reference 'combat rules' 'performance'
+    node bin/adopt.mjs plan-any . development-assurance reference - "$(git rev-parse HEAD)"
+The advisor ranks explicit capability hints and bounded source evidence from a tracked local consumer checkout. It never installs or rewrites files. plan-any resolves the general and advanced catalogs using their existing lock and bundle implementation. development-assurance is reference-only and has a standalone Node fixture, not a native smoke script. Select the profile mode explicitly.

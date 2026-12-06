@@ -13,3 +13,10 @@ test("campaign runs actual ActionSession transactions, observes policy boundary 
  const r=runPlaytestCampaign({adapter,scenario,policies,seeds:[1,2,3],maxSteps:10,classify:c=>c,restoreEvery:2});
  assert.equal(r.runs,6);assert.equal(r.counts.complete,3);assert.equal(r.counts.failed,3);assert.equal(r.failures.length,1);assert.equal(r.failures[0].reproducible,true);assert.deepEqual(r.failures[0].reduction.commands,["arm","break"]);assert.ok(r.coverage.wait>0);
 });
+
+test("step limits distinguish observed stagnation from a proven softlock",()=>{
+ const adapter={id:"wait",version:1,validate:()=>({legal:true}),invariant:()=>true,apply:s=>({state:{...s,tick:s.tick+1},events:[],reversible:true,revealed:false})};
+ const scenario={create:()=>({tick:0,goal:0}),done:()=>false,commands:()=>["wait"],observe:s=>({tick:s.tick}),progress:s=>s.goal};
+ const r=runPlaytestCampaign({adapter,scenario,policies:[{id:"wait",choose:()=>0}],seeds:[1],maxSteps:12});
+ assert.equal(r.counts.limit,1);assert.equal(r.summaries[0].progress.stagnationCandidate,true);assert.equal(r.summaries[0].progress.longestUnchanged,12);
+});
