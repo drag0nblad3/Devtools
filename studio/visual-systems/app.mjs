@@ -107,6 +107,7 @@ for(const id of ["ticks","seed","stochastic"])$(id).onchange=clearResults;
 $("monte-carlo").onclick=()=>attempt(()=>{
  trialResult=monteCarlo(model,{...runSettings(),runs:Number($("trials").value)});
  $("trial-result").replaceChildren(el("p",trialResult.runs+" trials · starting seed "+trialResult.seed),table(["Stock","P10 final","Median","P90 final","Ever empty","Ever full"],trialResult.stocks.map(s=>[s.id,s.final.p10.toFixed(1),s.final.median.toFixed(1),s.final.p90.toFixed(1),percent(s.emptyRunFraction),percent(s.fullRunFraction)])),table(["Flow","Median executed","Ever blocked"],trialResult.flows.map(f=>[f.id,f.executed.median.toFixed(1),percent(f.blockedRunFraction)])));
+ if(trialResult.checks.length)$("trial-result").append(el("h3","Acceptance checks across trials"),el("p","All checks passed in "+percent(trialResult.allChecksPassFraction)+" of trials"),table(["Check","Target","Metric","Condition","Pass fraction"],trialResult.checks.map(c=>[c.id,c.target,c.metric,c.op+" "+c.value,percent(c.passFraction)])));
  $("trials-export").disabled=false;$("status").textContent="Repeated trials complete.";
 });
 $("trials-export").onclick=()=>{if(trialResult)download("systems-trials.json",{model,result:trialResult});};
@@ -115,7 +116,7 @@ $("sweep").onclick=()=>attempt(()=>{
  if(![start,end,step].every(Number.isSafeInteger)||start<0||end<start||end>1000000000||step<1||Math.floor((end-start)/step)+1>64)throw Error("Sweep requires 1–64 integer rates");
  const values=[];for(let n=start;n<=end;n+=step)values.push(n);
  sweepResult=sweepRates(model,{...runSettings(),flow:$("sweep-flow").value,stock:$("sweep-stock").value,values});
- $("sweep-result").replaceChildren(table(["Rate","Final stock","Min","Mean","Empty ticks","Executed","Blocked ticks"],sweepResult.rows.map(r=>[r.rate,r.final,r.min,r.mean.toFixed(1),r.emptyTicks,r.executed,r.blockedTicks])));
+ $("sweep-result").replaceChildren(table(["Rate","Final stock","Min","Mean","Empty ticks","Executed","Blocked ticks","Checks"],sweepResult.rows.map(r=>[r.rate,r.final,r.min,r.mean.toFixed(1),r.emptyTicks,r.executed,r.blockedTicks,r.checksPassed===null?"—":r.checksPassed?"PASS":"FAIL"])));
  $("sweep-export").disabled=false;$("status").textContent="Parameter sweep complete.";
 });
 $("sweep-export").onclick=()=>{if(sweepResult)download("systems-sweep.json",{model,result:sweepResult});};
