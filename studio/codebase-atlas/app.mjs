@@ -1,4 +1,4 @@
-import {analyzeDevelopmentIndex,selectDevelopmentContext} from "../../lib/development-index.mjs";
+import {createDevelopmentAnalyzer,selectDevelopmentContext} from "../../lib/development-index.mjs";
 import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
 import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
 import {maintenanceReport} from "./maintenance.mjs";
@@ -10,7 +10,7 @@ import {buildAssignments,assignmentsMarkdown} from "./assignments.mjs";
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
-let index,health,maintenance,baseline,historyData,historyReport,selected,page=0,controller=null,context="";
+let index,analyzeImpact,health,maintenance,baseline,historyData,historyReport,selected,page=0,controller=null,context="";
 const PAGE=40;
 let directory="",policy,policyReport,measuredCoverage,measuredReport,assignmentPlan;
 let portfolio={version:1,snapshots:[]};
@@ -96,7 +96,7 @@ function showFile(path){
  const side=(paths,label)=>{const box=make("div",undefined,"node stack");box.append(make("small",label+" ("+paths.length+")"));for(const p of paths.slice(0,4))box.append(fileLink(p));if(paths.length>4)box.append(make("small","+"+(paths.length-4)+" more"));return box;};
  const center=make("div",path,"node center");center.append(make("small","→ imports"));graph.append(side(incoming,"Imported by →"),center,side(outgoing,"Dependencies"));$("graph").replaceChildren(graph);
  list("imports",f.dependencies,{links:true});list("dependents",incoming,{links:true});
- const impact=analyzeDevelopmentIndex({index,changed:[path]});
+ const impact=analyzeImpact({changed:[path]});
  list("impact",["Affected indexed files: "+impact.affected.length,"Candidate tests: "+impact.tests.length,"Full regression required",...impact.tests],{limit:30});
  list("symbols",f.symbols.map(s=>s.name+" · line "+s.line),{limit:60});
  if(f.healthSignals)list("regions",f.healthSignals.regions.map(r=>r.name+" · "+r.start+"–"+r.end+" · "+r.decisions+" decision tokens"),{limit:60});else empty("regions","No lexical health metadata; rebuild the source index.");
@@ -153,7 +153,7 @@ function render(){
  if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
  comparison();renderPortfolio();
 }
-function activate(next){checkIndex(next);index=next;page=0;selected=null;directory="";context="";$("context").textContent="";$("copy-context").disabled=true;render();}
+function activate(next){checkIndex(next);index=next;analyzeImpact=createDevelopmentAnalyzer(index);page=0;selected=null;directory="";context="";$("context").textContent="";$("copy-context").disabled=true;render();}
 async function run(load){
  controller?.abort();const own=new AbortController();controller=own;$("cancel").disabled=false;
  $("status").textContent="Reading source metadata…";
