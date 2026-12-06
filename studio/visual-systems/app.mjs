@@ -1,5 +1,5 @@
 import {validateModel,runModel,compareScenarios} from "./model.mjs";
-import {monteCarlo,sweepRates,diagnoseRun} from "./experiments.mjs";
+import {monteCarlo,sweepRates,diagnoseRun,evaluateChecks} from "./experiments.mjs";
 import {templates} from "./examples.mjs";
 const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 const svg=(tag,attrs={},text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
@@ -11,7 +11,7 @@ let model=validateModel(templates[0]),selection=null,result=null,trialResult=nul
 const runSettings=()=>({ticks:Number($("ticks").value),seed:Number($("seed").value),stochastic:$("stochastic").checked});
 const percent=n=>(100*n).toFixed(1)+"%";
 function attempt(fn){try{fn();}catch(e){$("status").textContent=e.message;}}
-function clearResults(){result=null;trialResult=null;sweepResult=null;for(const id of ["diagnostics","trial-result","sweep-result"])$(id).replaceChildren();$("trials-export").disabled=true;$("sweep-export").disabled=true;$("results").replaceChildren();$("chart").replaceChildren();$("inspect-tick").replaceChildren();$("scenario-result").replaceChildren();$("results-export").disabled=true;}
+function clearResults(){result=null;trialResult=null;sweepResult=null;for(const id of ["diagnostics","trial-result","sweep-result","check-results"])$(id).replaceChildren();$("trials-export").disabled=true;$("sweep-export").disabled=true;$("results").replaceChildren();$("chart").replaceChildren();$("inspect-tick").replaceChildren();$("scenario-result").replaceChildren();$("results-export").disabled=true;}
 function commit(next){const clean=validateModel(next);undo.push(model);if(undo.length>50)undo.shift();redo=[];model=clean;clearResults();render();$("status").textContent="Model updated.";}
 function select(id){selection=id;renderLists();renderGraph();renderEditor();}
 function unique(prefix){let i=1;const ids=new Set([...model.stocks,...model.flows].map(n=>n.id));while(ids.has(prefix+i))i++;return prefix+i;}
@@ -58,17 +58,20 @@ function renderEditor(){
  }
  const save=el("button","Apply changes");save.type="submit";form.append(save,button("Delete selection",()=>attempt(()=>{
   if(stock&&model.flows.some(f=>f.inputs.concat(f.outputs).some(p=>p.stock===stock.id)||f.gate?.stock===stock.id||f.driver?.stock===stock.id))throw Error("Remove connected ports, gates and productivity drivers before deleting this stock.");
-  if(model.events.some(e=>e.target===n.id))throw Error("Remove scheduled events targeting this node first.");
+  if(model.events.some(e=>e.target===n.id)||model.checks.some(c=>c.target===n.id))throw Error("Remove scheduled events and checks targeting this node first.");
   const next={...model,stocks:model.stocks.filter(s=>s.id!==n.id),flows:model.flows.filter(f=>f.id!==n.id)};selection=null;commit(next);
  })));
  form.onsubmit=e=>{e.preventDefault();attempt(()=>commit({...model,stocks:stock?model.stocks.map(s=>s.id===n.id?read():s):model.stocks,flows:flow?model.flows.map(f=>f.id===n.id?read():f):model.flows}));};panel.append(form);
 }
 function eventTargets(){const rows=$("event-kind").value==="stockDelta"?model.stocks:model.flows,prev=$("event-target").value;$("event-target").replaceChildren(...rows.map(n=>option(n.id,n.name)));if(rows.some(n=>n.id===prev))$("event-target").value=prev;$("add-event").disabled=!rows.length;}
 function renderEvents(){const out=$("events");out.replaceChildren();for(const e of model.events){const row=el("div");row.className="item";row.append(el("span","Tick "+e.tick+" · "+e.kind+" · "+e.target+" · "+e.value),button("Remove",()=>attempt(()=>commit({...model,events:model.events.filter(x=>x.id!==e.id)}))));out.append(row);}if(!model.events.length)out.append(el("p","No scheduled events."));eventTargets();}
-function render(){$("name").value=model.name;$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;renderLists();renderGraph();renderEditor();renderEvents();}
+function checkTargets(){const rows=["executed","blockedTicks","gateTicks"].includes($("check-metric").value)?model.flows:model.stocks,prev=$("check-target").value;$("check-target").replaceChildren(...rows.map(n=>option(n.id,n.name)));if(rows.some(n=>n.id===prev))$("check-target").value=prev;$("add-check").disabled=!rows.length;}
+function renderChecks(){const out=$("checks");out.replaceChildren();for(const c of model.checks){const row=el("div");row.className="item";row.append(el("span",c.target+" · "+c.metric+" "+c.op+" "+c.value),button("Remove",()=>attempt(()=>commit({...model,checks:model.checks.filter(x=>x.id!==c.id)}))));out.append(row);}if(!model.checks.length)out.append(el("p","No acceptance checks configured."));checkTargets();}
+function render(){$("name").value=model.name;$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;renderLists();renderGraph();renderEditor();renderEvents();renderChecks();}
 function table(headers,rows){const t=el("table"),head=el("tr");head.append(...headers.map(h=>el("th",h)));t.append(head);for(const values of rows){const row=el("tr");row.append(...values.map(v=>el("td",String(v))));t.append(row);}return t;}
 function showResults(){
  $("results").replaceChildren(table(["Flow","Requested","Executed","Blocked ticks","Gate ticks"],result.totals.map(t=>[model.flows.find(f=>f.id===t.id).name,t.requested,t.executed,t.blockedTicks,t.gateTicks])));
+ const checks=evaluateChecks(model,result);$("check-results").replaceChildren(el("p",checks.rows.length?checks.passedCount+" passed · "+checks.failedCount+" failed":"No checks evaluated"),table(["Target","Metric","Condition","Actual","Result"],checks.rows.map(c=>[c.target,c.metric,c.op+" "+c.value,c.actual,c.passed?"PASS":"FAIL"])));
  const report=diagnoseRun(model,result),diagnostics=$("diagnostics");
  diagnostics.replaceChildren(table(["Stock","Min","Mean","Max","Empty ticks","Full ticks","Ledger"],result.stockStats.map(s=>[s.id,s.min,s.mean.toFixed(1),s.max,s.emptyTicks,s.fullTicks,report.balance.find(b=>b.id===s.id).balanced?"Balanced":"Mismatch"])));
  diagnostics.append(el("h3","Limiting resources"),table(["Flow","Stock","Constraint","Ticks","Missed executions"],report.bottlenecks.slice(0,50).map(b=>[b.flow,b.stock,b.reason,b.ticks,b.missedExecutions])),el("p",report.note));
@@ -94,8 +97,10 @@ $("redo").onclick=()=>{if(!redo.length)return;undo.push(model);model=redo.pop();
 $("import").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>1000000)throw Error("Model exceeds 1 MB");const next=validateModel(JSON.parse(await f.text()));selection=null;commit(next);}catch(err){$("status").textContent=err.message;}};
 $("export").onclick=()=>download("systems-model.json",model);
 $("run").onclick=()=>attempt(()=>{result=runModel(model,runSettings());showResults();$("status").textContent="Simulation complete."});
-$("results-export").onclick=()=>{if(result)download("systems-results.json",{model,result});};
+$("results-export").onclick=()=>{if(result)download("systems-results.json",{model,result,checks:evaluateChecks(model,result),diagnostics:diagnoseRun(model,result)});};
 $("compare").onclick=()=>attempt(()=>{const id=$("scenario-flow").value,rate=Number($("scenario-rate").value),r=compareScenarios(model,{...runSettings(),scenarios:[{name:"Alternative",overrides:{[id]:rate}}]}),alt=r.scenarios[0];$("scenario-result").replaceChildren(table(["Stock","Baseline","Alternative","Difference"],model.stocks.map(s=>[s.name,r.baseline.final[s.id],alt.final[s.id],alt.delta[s.id]])));});
+$("check-metric").onchange=checkTargets;
+$("add-check").onclick=()=>attempt(()=>{let i=1;while(model.checks.some(c=>c.id==="check"+i))i++;commit({...model,checks:[...model.checks,{id:"check"+i,target:$("check-target").value,metric:$("check-metric").value,op:$("check-op").value,value:Number($("check-value").value)}]});});
 $("event-kind").onchange=eventTargets;
 $("add-event").onclick=()=>attempt(()=>{let i=1;while(model.events.some(e=>e.id==="event"+i))i++;commit({...model,events:[...model.events,{id:"event"+i,tick:Number($("event-tick").value),kind:$("event-kind").value,target:$("event-target").value,value:Number($("event-value").value)}]});});
 for(const id of ["ticks","seed","stochastic"])$(id).onchange=clearResults;
