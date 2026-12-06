@@ -13,7 +13,10 @@ export function buildStandalone(){
   ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
   ["history","./history.mjs",["index"],["summarizeHistory","historyHotspots"]],
   ["portfolio","./portfolio.mjs",[],["projectSnapshot","validatePortfolio","saveProjectSnapshot","comparePortfolio"]],
-  ["app","./app.mjs",["index","health","sources","maintenance","history","portfolio"],[]]
+  ["architecture","./architecture.mjs",["health"],["validateArchitecturePolicy","architectureReport","directoryView"]],
+  ["coverage","./coverage.mjs",["index"],["parseLcov","coverageReport"]],
+  ["assignments","./assignments.mjs",["index","health"],["buildAssignments","assignmentsMarkdown"]],
+  ["app","./app.mjs",["index","health","sources","maintenance","history","portfolio","architecture","coverage","assignments"],[]]
  ];
  const exportsBy=new Map(modules.map(([name,,,exports])=>[name,exports]));
  const script=modules.map(([name,path,deps,exports])=>{
