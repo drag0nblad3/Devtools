@@ -2,6 +2,7 @@
 // Feedback is legal; products become available next tick. No source evaluation.
 const idOK=s=>typeof s==="string"&&/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(s);
 const qty=n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000000;
+const signed=n=>Number.isSafeInteger(n)&&Math.abs(n)<=1000000000;
 const label=s=>typeof s==="string"&&s.length>0&&s.length<=100;
 export function validateModel(raw){
  if(raw?.version!==1||!label(raw.name)||!Array.isArray(raw.stocks)||raw.stocks.length>100||!Array.isArray(raw.flows)||raw.flows.length>200)throw Error("Invalid model or size limit");
@@ -26,27 +27,57 @@ export function validateModel(raw){
   if(inputs.some(p=>outputs.some(q=>q.stock===p.stock)))throw Error("Flow uses same stock on both sides");
   const gate=f.gate??null;
   if(gate!==null&&(!stocks.has(gate.stock)||!qty(gate.threshold)||!["gte","lt"].includes(gate.op)))throw Error("Invalid gate");
-  return {id:f.id,name:f.name,rate:f.rate,priority:f.priority,inputs,outputs,gate:gate?{stock:gate.stock,threshold:gate.threshold,op:gate.op}:null};
+  const jitter=f.jitter??0;if(!qty(jitter))throw Error("Invalid flow variability");
+  return {id:f.id,name:f.name,rate:f.rate,priority:f.priority,inputs,outputs,gate:gate?{stock:gate.stock,threshold:gate.threshold,op:gate.op}:null,jitter};
  });
- return {version:1,name:raw.name,stocks:nodes,flows};
+ const events=raw.events??[];
+ if(!Array.isArray(events)||events.length>500)throw Error("Invalid event list");
+ const flowIds=new Set(flows.map(f=>f.id)),eventIds=new Set();
+ const schedule=events.map(e=>{
+  if(!e||!idOK(e.id)||eventIds.has(e.id)||!Number.isSafeInteger(e.tick)||e.tick<1||e.tick>1000||!["stockDelta","setRate"].includes(e.kind))throw Error("Invalid scheduled event");
+  eventIds.add(e.id);
+  if(e.kind==="stockDelta"?(!stocks.has(e.target)||!signed(e.value)):(!flowIds.has(e.target)||!qty(e.value)))throw Error("Invalid event target or value");
+  return {id:e.id,tick:e.tick,kind:e.kind,target:e.target,value:e.value};
+ }).sort((a,b)=>a.tick-b.tick||(a.id<b.id?-1:1));
+ return {version:1,name:raw.name,stocks:nodes,flows,events:schedule};
 }
-export function runModel(raw,{ticks=60,overrides={}}={}){
+// Random access by seed, tick and stable flow ID. Independent of execution
+// order and gates, enabling paired scenario comparisons.
+export function sampleRate(seed,tick,id,rate,jitter){
+ if(!jitter)return rate;
+ let h=(seed^Math.imul(tick,0x9e3779b1))>>>0;
+ for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619)>>>0;
+ h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h=(h^(h>>>16))>>>0;
+ const offset=Math.floor(h/4294967296*(2*jitter+1))-jitter;
+ return Math.max(0,Math.min(1000000000,rate+offset));
+}
+export function runModel(raw,{ticks=60,overrides={},initial={},seed=1,stochastic=false,detail=true}={}){
  const model=validateModel(raw);
  if(!Number.isSafeInteger(ticks)||ticks<0||ticks>1000||!overrides||typeof overrides!=="object"||Array.isArray(overrides))throw Error("Invalid run settings");
+ if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295||typeof stochastic!=="boolean"||typeof detail!=="boolean"||!initial||typeof initial!=="object"||Array.isArray(initial))throw Error("Invalid experiment settings");
  if(ticks*model.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0)>1000000)throw Error("Simulation work budget exceeded");
  const ids=new Set(model.flows.map(f=>f.id));for(const [id,value] of Object.entries(overrides))if(!ids.has(id)||!qty(value))throw Error("Invalid rate override");
  const ordered=[...model.flows].sort((a,b)=>b.priority-a.priority||(a.id<b.id?-1:1));
  const stock=new Map(model.stocks.map(s=>[s.id,s])),values=new Map(model.stocks.map(s=>[s.id,s.initial]));
+ for(const [id,n] of Object.entries(initial)){if(!stock.has(id)||!qty(n)||n>stock.get(id).capacity)throw Error("Invalid initial override");values.set(id,n);}
+ const rates=new Map(ordered.map(f=>[f.id,Object.hasOwn(overrides,f.id)?overrides[f.id]:f.rate]));
+ const events=new Map();for(const e of model.events){const group=events.get(e.tick)??[];group.push(e);events.set(e.tick,group);}
+ const stockStats=new Map(model.stocks.map(s=>[s.id,{id:s.id,min:values.get(s.id),max:values.get(s.id),sum:values.get(s.id),emptyTicks:0,fullTicks:0,produced:0,consumed:0,eventDelta:0}]));
  const snapshot=()=>Object.fromEntries(values);
  const series=[{tick:0,stocks:snapshot()}],totals=new Map(ordered.map(f=>[f.id,{id:f.id,requested:0,executed:0,blockedTicks:0,gateTicks:0}]));
  const receipts=[];
  for(let tick=1;tick<=ticks;tick++){
+  const applied=[];
+  for(const e of events.get(tick)??[]){
+   if(e.kind==="setRate"){const before=rates.get(e.target);rates.set(e.target,e.value);if(detail)applied.push({...e,before,after:e.value,applied:e.value});}
+   else{const before=values.get(e.target),after=Math.max(0,Math.min(stock.get(e.target).capacity,before+e.value));values.set(e.target,after);stockStats.get(e.target).eventDelta+=after-before;if(detail)applied.push({...e,before,after,applied:after-before});}
+  }
   const start=new Map(values),remaining=new Map(values);
   // Opening capacity only: consumption cannot create same-tick output headroom.
   const headroom=new Map(model.stocks.map(s=>[s.id,s.capacity-start.get(s.id)]));
   const rows=[];
   for(const f of ordered){
-   const rate=Object.hasOwn(overrides,f.id)?overrides[f.id]:f.rate,stat=totals.get(f.id);
+   const base=rates.get(f.id),rate=stochastic?sampleRate(seed,tick,f.id,base,f.jitter):base,stat=totals.get(f.id);
    const enabled=!f.gate||(f.gate.op==="gte"?start.get(f.gate.stock)>=f.gate.threshold:start.get(f.gate.stock)<f.gate.threshold);
    let runs=enabled?rate:0;const limiting=[];
    if(enabled){
@@ -58,24 +89,27 @@ export function runModel(raw,{ticks=60,overrides={}}={}){
      stat.blockedTicks++;
     }
    }else stat.gateTicks++;
-   for(const p of f.inputs){const n=p.units*runs;remaining.set(p.stock,remaining.get(p.stock)-n);values.set(p.stock,values.get(p.stock)-n);}
-   for(const p of f.outputs){const n=p.units*runs;headroom.set(p.stock,headroom.get(p.stock)-n);values.set(p.stock,values.get(p.stock)+n);}
+   for(const p of f.inputs){const n=p.units*runs;remaining.set(p.stock,remaining.get(p.stock)-n);values.set(p.stock,values.get(p.stock)-n);stockStats.get(p.stock).consumed+=n;}
+   for(const p of f.outputs){const n=p.units*runs;headroom.set(p.stock,headroom.get(p.stock)-n);values.set(p.stock,values.get(p.stock)+n);stockStats.get(p.stock).produced+=n;}
    stat.requested+=rate;stat.executed+=runs;
-   rows.push({id:f.id,requested:rate,executed:runs,enabled,limiting});
+   if(detail)rows.push({id:f.id,requested:rate,executed:runs,enabled,limiting});
   }
-  for(const [id,n] of values)if(!qty(n)||n>stock.get(id).capacity)throw Error("Stock invariant violated");
-  series.push({tick,stocks:snapshot()});receipts.push({tick,flows:rows});
+  for(const [id,n] of values){
+   if(!qty(n)||n>stock.get(id).capacity)throw Error("Stock invariant violated");
+   const stat=stockStats.get(id);stat.min=Math.min(stat.min,n);stat.max=Math.max(stat.max,n);stat.sum+=n;if(n===0)stat.emptyTicks++;if(n===stock.get(id).capacity)stat.fullTicks++;
+  }
+  if(detail){series.push({tick,stocks:snapshot()});receipts.push({tick,flows:rows,events:applied});}
  }
- return {version:1,ticks,series,totals:[...totals.values()],receipts,final:snapshot()};
+ return {version:1,ticks,seed,stochastic,series:detail?series:[],totals:[...totals.values()],receipts,final:snapshot(),stockStats:[...stockStats.values()].map(({sum,...s})=>({...s,mean:sum/(ticks+1)}))};
 }
-export function compareScenarios(raw,{ticks=60,scenarios=[]}={}){
+export function compareScenarios(raw,{ticks=60,scenarios=[],seed=1,stochastic=false}={}){
  if(!Array.isArray(scenarios)||scenarios.length>12)throw Error("Invalid scenario count");
  const model=validateModel(raw);
  if(ticks*(scenarios.length+1)*model.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0)>2000000)throw Error("Scenario work budget exceeded");
- const baseline=runModel(model,{ticks});
+ const baseline=runModel(model,{ticks,seed,stochastic,detail:false});
  const rows=scenarios.map(s=>{
   if(!s||!label(s.name))throw Error("Invalid scenario name");
-  const result=runModel(model,{ticks,overrides:s.overrides});
+  const result=runModel(model,{ticks,seed,stochastic,overrides:s.overrides,initial:s.initial,detail:false});
   return {name:s.name,final:result.final,delta:Object.fromEntries(Object.entries(result.final).map(([id,v])=>[id,v-baseline.final[id]])),totals:result.totals};
  });
  return {baseline:{final:baseline.final,totals:baseline.totals},scenarios:rows};
