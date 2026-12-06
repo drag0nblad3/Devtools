@@ -48,3 +48,13 @@ export function diagnoseRun(raw,result){
  return {bottlenecks:[...groups.values()].sort((a,b)=>b.missedExecutions-a.missedExecutions||b.ticks-a.ticks||a.flow.localeCompare(b.flow)||a.stock.localeCompare(b.stock)),balance,warnings,
  note:"A blocked execution can have multiple simultaneous limiting ports; missed counts are not additive across bottlenecks."};
 }
+
+export function evaluateChecks(raw,result){
+ const model=validateModel(raw),stocks=new Map(result.stockStats.map(s=>[s.id,s])),flows=new Map(result.totals.map(f=>[f.id,f]));
+ const rows=model.checks.map(c=>{
+  const actual=c.metric==="final"?result.final[c.target]:["min","max","emptyTicks","fullTicks"].includes(c.metric)?stocks.get(c.target)?.[c.metric]:flows.get(c.target)?.[c.metric];
+  if(!Number.isFinite(actual))throw Error("Check result missing: "+c.id);
+  return {...c,actual,passed:c.op==="gte"?actual>=c.value:c.op==="lte"?actual<=c.value:actual===c.value};
+ });
+ return {passed:rows.every(r=>r.passed),passedCount:rows.filter(r=>r.passed).length,failedCount:rows.filter(r=>!r.passed).length,rows};
+}
