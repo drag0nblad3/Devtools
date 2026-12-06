@@ -39,3 +39,7 @@ Export bounded history from a trusted checkout:
     node bin/atlas-history.mjs ../SomeGame /tmp/game-history.json 500
 
 Import the resulting JSON in Recent change hotspots. It must match the exact commit of a clean tracked checkout index or an immutable public GitHub scan. The CLI counts each allowed source path at most once per non-merge commit in the most recent reachable commits; rename detection is disabled, so counts follow paths rather than logical file identities. No commit messages, authors or source contents are exported. The ranking is commit count multiplied by max(1, number of current size/coupling flags), not measured defect risk. Shallow history and partial source coverage limit conclusions. The output must not already exist.
+
+## Comparing projects
+
+Capture a summary snapshot after scanning each repository. The portfolio displays code file counts, line totals, flagged files per 100 code files and cyclic files. Compare thresholds and coverage before interpreting rates. The same known clean revision and label replaces its previous snapshot; unknown/dirty revisions are separate captures. Up to 100 snapshots per portfolio, newest first. Export/import JSON for persistence; nothing is stored automatically in browser storage. The project label and revision are still source-derived metadata. No source text, file paths or credentials are included in the portfolio.
