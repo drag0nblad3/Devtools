@@ -5,7 +5,7 @@ export function maintenanceReport(index,health,{regionLines=80,regionDecisions=2
  checkIndex(index);
  if(![regionLines,regionDecisions,maxCloneGroups,maxPlans].every(n=>Number.isSafeInteger(n)&&n>0)||maxCloneGroups>1000||maxPlans>100)throw Error("Invalid maintenance limits");
  const rows=health.rows, by=new Map(rows.map(r=>[r.path,r])), metadata=index.files.filter(f=>f.healthSignals);
- const hotRegions=[], blocks=new Map();let truncatedFiles=0;
+ const hotRegions=[], blocks=new Map(),shapes=new Map();let truncatedFiles=0;
  for(const f of metadata){
   const s=f.healthSignals;if(s.blocksTruncated)truncatedFiles++;
   for(const r of s.regions)if(r.span>=regionLines||r.decisions>=regionDecisions)hotRegions.push({path:f.path,...r});
@@ -13,6 +13,7 @@ export function maintenanceReport(index,health,{regionLines=80,regionDecisions=2
    let matches=blocks.get(block.key);
    if(!matches){matches=[];blocks.set(block.key,matches);}
    matches.push({path:f.path,start:block.start,end:block.end});
+   if(block.shape){const list=shapes.get(block.shape)??[];list.push({path:f.path,start:block.start,end:block.end,key:block.key});shapes.set(block.shape,list);}
   }
  }
  hotRegions.sort((a,b)=>b.decisions-a.decisions||b.span-a.span||a.path.localeCompare(b.path)||a.start-b.start);
@@ -31,6 +32,18 @@ export function maintenanceReport(index,health,{regionLines=80,regionDecisions=2
   if(cloneGroups.length>=maxCloneGroups)continue;
   const g={occurrences,windows:1};cloneGroups.push(g);recent.set(signature,g);
  }
+ // Structural candidates are deliberately separate from exact block matches.
+ const structuralGroups=[];
+ let structuralCandidateCount=0;
+ for(const occurrences of shapes.values()){
+  if(occurrences.length<2||new Set(occurrences.map(o=>o.path)).size<2||new Set(occurrences.map(o=>o.key)).size<2)continue;
+  structuralCandidateCount++;
+  if(structuralGroups.length>=maxCloneGroups)continue;
+  const firstByPath=new Map();
+  for(const o of occurrences)if(!firstByPath.has(o.path))firstByPath.set(o.path,o);
+  structuralGroups.push({occurrences:[...firstByPath.values()].slice(0,100).map(({key,...o})=>o),fileCount:firstByPath.size});
+ }
+ structuralGroups.sort((a,b)=>b.fileCount-a.fileCount||a.occurrences[0].path.localeCompare(b.occurrences[0].path));
  const proposed=[];
  const add=(kind,paths,reason,priority)=>proposed.push({kind,paths:[...new Set(paths)].sort(),reason,priority});
  for(const component of health.components)add("cycle",component,"Inspect ownership and break unnecessary dependency cycles",100+Math.min(component.length,20));
@@ -56,6 +69,6 @@ export function maintenanceReport(index,health,{regionLines=80,regionDecisions=2
   plans.push(plan);p.paths.forEach(x=>used.add(x));
  }
  return {metadataFiles:metadata.length,codeFiles:rows.length,truncatedFiles,hotRegions:hotRegions.slice(0,1000),hotRegionCount:hotRegions.length,
- cloneGroups,matchingFingerprints:candidates.length,cloneLimitReached:cloneGroups.length>=maxCloneGroups,plans,
+ cloneGroups,structuralGroups,structuralCandidateCount,structuralMetadataFiles:metadata.filter(f=>f.healthSignals.version>=2).length,matchingFingerprints:candidates.length,cloneLimitReached:cloneGroups.length>=maxCloneGroups,plans,
  caveat:"Lexical inspection hints only; declaration spans and decision tokens are not measured cyclomatic complexity. Missing metadata and truncated scans reduce coverage."};
 }
