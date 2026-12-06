@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {buildDevelopmentIndex} from "../lib/development-index.mjs";
+import {buildDevelopmentIndex,analyzeDevelopmentIndex,createDevelopmentAnalyzer} from "../lib/development-index.mjs";
 const file=(path,source="")=>({path,source});
 const row=(index,path)=>index.files.find(f=>f.path===path);
 test("Python absolute, relative and package-member imports",()=>{
@@ -30,4 +30,23 @@ test("legacy source extraction refreshes metadata",()=>{
  delete old.files[0].dependencyAdapterVersion;
  const fresh=buildDevelopmentIndex({files,previous:old});
  assert.equal(fresh.reused,1);assert.deepEqual(row(fresh,"a.py").dependencies,["b.py"]);
+});
+
+test("prepared impact queries match one-off queries and do not share result arrays",()=>{
+ const index=buildDevelopmentIndex({files:[file("a.ts",'import "./b.ts";'),file("b.ts",'import "./c.ts";'),file("c.ts",'import "./a.ts";'),file("tests/a.test.ts",'import "../a.ts";')]});
+ const analyze=createDevelopmentAnalyzer(index);
+ const opts={changed:["c.ts"]};
+ const expected=analyzeDevelopmentIndex({index,...opts});
+ assert.deepEqual(analyze(opts),expected);
+ assert.deepEqual(expected.affected,["a.ts","b.ts","c.ts","tests/a.test.ts"]);
+ expected.architecture[0].files=999;expected.stages[1].files.push("other");
+ assert.notEqual(analyze(opts).architecture[0].files,999);
+ assert.deepEqual(analyze(opts).tests,["tests/a.test.ts"]);
+ assert.equal(analyze({...opts,maxAffected:2}).impactTruncated,true);
+ assert.equal(analyze({...opts,maxAffected:4}).impactTruncated,false);
+});
+test("dense graph visits each affected path once at exact limit",()=>{
+ const files=Array.from({length:40},(_,i)=>file("n"+i+".ts",Array.from({length:i},(_,j)=>'import "./n'+j+'.ts";').join("\n")));
+ const index=buildDevelopmentIndex({files}),r=createDevelopmentAnalyzer(index)({changed:["n0.ts"],maxAffected:40});
+ assert.equal(r.affected.length,40);assert.equal(r.impactTruncated,false);
 });
