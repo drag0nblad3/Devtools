@@ -25,4 +25,12 @@ jobs:
           name: codebase-atlas-preview
           path: /tmp/codebase-atlas.html
           if-no-files-found: error
+      - name: Browser smoke (when Chrome is installed)
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/codebase-atlas.html > /tmp/atlas-dom.html
+            grep -F 'Synthetic demonstration loaded. Choose a real source above.' /tmp/atlas-dom.html
+          else
+            echo 'Chrome unavailable; browser smoke not run.'
+          fi
       - run: node --test
