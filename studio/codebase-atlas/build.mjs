@@ -1,12 +1,13 @@
 // Build a single offline HTML file without a bundler or dependency install.
-// Only the four trusted toolkit modules listed below are included.
+// Only the trusted toolkit modules listed below are included.
 import {readFileSync,writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 const read=path=>readFileSync(new URL(path,import.meta.url),"utf8");
 const strip=source=>source.replace(/^import .*;\r?\n/gm,"").replace(/^export (?=(?:async )?(?:function|const) )/gm,"");
 export function buildStandalone(){
  const modules=[
-  ["index","../../lib/development-index.mjs",[],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex"]],
+  ["signals","../../lib/source-health-signals.mjs",[],["sourceHealthSignals","SOURCE_HEALTH_VERSION"]],
+  ["index","../../lib/development-index.mjs",["signals"],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex"]],
   ["health","./health.mjs",["index"],["buildHealth","checkIndex","compareIndexes"]],
   ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex"]],
   ["app","./app.mjs",["index","health","sources"],[]]
