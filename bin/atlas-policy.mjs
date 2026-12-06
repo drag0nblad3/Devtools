@@ -13,7 +13,8 @@ try{
  // Unresolved dependencies are reported separately, not silently certified.
  const indexedPaths=new Set(index.files.map(f=>f.path));
  const unresolved=[...new Set(index.files.filter(f=>["source","cli","test","example"].includes(f.type)).flatMap(f=>f.dependencies).filter(p=>!indexedPaths.has(p)))].sort();
- const strict=flags.includes("--strict-scope"),scopeFailed=strict&&(scopeIncomplete||unresolved.length>0);
- console.log(JSON.stringify({...report,scopeIncomplete,unresolved,strict,scopeFailed},null,2));
+ const unresolvedHints=index.files.filter(f=>["source","cli","test","example"].includes(f.type)).reduce((n,f)=>n+(f.unresolvedHints?.length??0),0);
+ const strict=flags.includes("--strict-scope"),scopeFailed=strict&&(scopeIncomplete||unresolved.length>0||unresolvedHints>0);
+ console.log(JSON.stringify({...report,scopeIncomplete,unresolved,unresolvedHints,strict,scopeFailed},null,2));
  if(report.errorCount||scopeFailed)process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=2;}
