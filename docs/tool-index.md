@@ -687,3 +687,4 @@ Continue development from the [current checkpoint](development-checkpoint.md) af
 | Sparse checkpointable multi-rate coordination | [feature completion](feature-completion.md) | `lib/multirate-systems.mjs` |
 | Declared state ownership audit | [feature completion](feature-completion.md) | `lib/system-ownership-audit.mjs` |
 | Unified adoption recommendations | [feature completion](feature-completion.md) | `lib/toolkit-adoption-advisor.mjs`, `bin/adoption-advisor.mjs` |
+| Developer-only sparse action timeline and branch replay | [feature completion](feature-completion.md) | `lib/action-timeline.mjs`, `bin/playtest-campaign.mjs` |

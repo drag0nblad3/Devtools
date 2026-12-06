@@ -54,3 +54,5 @@ The verified [three-way field benchmark](native-field-benchmark.md) shows packed
 - Use EventAgenda/ActorAgenda for sparse individual events, WorkBudget/DependencyJobs for resumable work, MultirateSystems for a small graph of periodic systems with committed snapshots. These solve different scheduling contracts; do not schedule the same authority in two loops.
 - Use development-index for lexical source/impact review, system-ownership-audit for explicit declarations, and adoption-advisor for capability recommendations. Existing bundle/lock/pack tools are authoritative for staging.
 - Use state-delta for revisioned state changes, checkpoint for authoritative restoration, replay-diff for divergence diagnosis and failure-reduction for smaller reproductions. Keep diagnostic replay isolated from player-visible undo.
+
+For diagnostic time travel use action-timeline rather than adding player undo or copying all state every command. Its sparse checkpoints and deterministic replay compose ActionSession; recording/branching are private developer operations and do not alter live consumer state.

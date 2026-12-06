@@ -4,6 +4,8 @@ on:
     paths:
       - 'lib/**'
       - 'bin/adopt.mjs'
+      - 'bin/playtest-campaign.mjs'
+      - 'tests/action-timeline.test.mjs'
       - 'bin/adoption-advisor.mjs'
       - 'examples/feature-completion.mjs'
       - 'examples/workshop-design.mjs'
@@ -32,7 +34,7 @@ jobs:
           node bin/development-index.mjs audit /tmp/devtools-index.json > /tmp/devtools-audit.json
           node bin/adopt.mjs list-all > /tmp/devtools-catalog.json
           node bin/adoption-advisor.mjs . reference 'gameplay rules' 'performance tuning' > /tmp/devtools-advice.json
-          node -e 'const a=require("/tmp/devtools-audit.json"),i=require("/tmp/devtools-index.json"),p=require("/tmp/devtools-catalog.json"); console.log(JSON.stringify({indexed:i.files.length,complete:i.complete,profiles:p.length,duplicateCandidates:a.duplicateCandidates,unresolvedReferences:a.unresolvedReferences.length,architecture:a.architecture}))'
+          node -e 'const a=require("/tmp/devtools-audit.json"),i=require("/tmp/devtools-index.json"),p=require("/tmp/devtools-catalog.json"); console.log(JSON.stringify({indexed:i.files.length,complete:i.complete,profiles:p.length,duplicateCandidates:a.duplicateCandidates,unresolvedReferences:a.unresolvedReferences,architecture:a.architecture.reduce((out,x)=>{const k=x.root.startsWith("godot-lab/")?"godot-lab":x.root;out[k]=(out[k]??0)+x.files;return out},{})}))'
       - uses: actions/upload-artifact@v4
         with:
           name: development-assurance-evidence
