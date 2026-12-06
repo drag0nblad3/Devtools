@@ -1,17 +1,18 @@
 // Produce conservative worker waves from maintenance plans. Impact sets are
 // read-only evidence; direct targets and potential downstream overlaps both
 // count as conflicts. Incomplete graphs are explicitly advisory.
-import {analyzeDevelopmentIndex} from "../../lib/development-index.mjs";
+import {createDevelopmentAnalyzer} from "../../lib/development-index.mjs";
 import {checkIndex} from "./health.mjs";
 export function buildAssignments(index,maintenance,{maxWorkers=4,maxPlans=20}={}){
  checkIndex(index);
  if(!Number.isSafeInteger(maxWorkers)||maxWorkers<1||maxWorkers>16||!Number.isSafeInteger(maxPlans)||maxPlans<1||maxPlans>100||!Array.isArray(maintenance?.plans))throw Error("Invalid assignment limits");
+ const analyze=createDevelopmentAnalyzer(index);
  const waves=[],jobs=[],by=new Set(index.files.map(f=>f.path)),knownRevision=typeof index.revision==="string"&&/^[a-f0-9]{40}$/i.test(index.revision)&&index.dirty===false;
  for(const [i,p] of maintenance.plans.slice(0,maxPlans).entries()){
   if(!Array.isArray(p.paths)||!p.paths.length||!p.paths.every(x=>by.has(x)))throw Error("Invalid maintenance plan");
-  const impact=analyzeDevelopmentIndex({index,changed:p.paths,maxAffected:10000});
+  const impact=analyze({changed:p.paths,maxAffected:10000});
   const scope=new Set([...p.paths,...impact.affected,...impact.tests,...impact.documentationReview.map(x=>x.path)]);
-  const serial=!index.complete||impact.impactTruncated||!knownRevision||impact.unknownChanges.length>0;
+  const serial=!index.complete||impact.impactTruncated||!knownRevision||impact.unknownChanges.length>0||!impact.targetedSelectionReliable;
   // Keep waves in proposal order, and never move a job earlier than a
   // conflicting predecessor (including serial work).
   let min=0;
