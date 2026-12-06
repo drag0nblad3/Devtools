@@ -10,7 +10,7 @@ export function buildStandalone(){
   ["dependencyAdapters","../../lib/source-dependency-adapters.mjs",[],["extractDependencyHints","createDependencyResolver","DEPENDENCY_ADAPTER_VERSION"]],
   ["index","../../lib/development-index.mjs",["signals","dependencyAdapters"],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex","createDevelopmentAnalyzer"]],
   ["health","./health.mjs",["index"],["buildHealth","checkIndex","compareIndexes"]],
-  ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex"]],
+  ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex","createPublicScanCache"]],
   ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
   ["history","./history.mjs",["index"],["summarizeHistory","historyHotspots"]],
   ["portfolio","./portfolio.mjs",[],["projectSnapshot","validatePortfolio","saveProjectSnapshot","comparePortfolio"]],
