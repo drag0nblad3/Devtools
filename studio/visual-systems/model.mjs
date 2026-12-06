@@ -28,7 +28,9 @@ export function validateModel(raw){
   const gate=f.gate??null;
   if(gate!==null&&(!stocks.has(gate.stock)||!qty(gate.threshold)||!["gte","lt"].includes(gate.op)))throw Error("Invalid gate");
   const jitter=f.jitter??0;if(!qty(jitter))throw Error("Invalid flow variability");
-  return {id:f.id,name:f.name,rate:f.rate,priority:f.priority,inputs,outputs,gate:gate?{stock:gate.stock,threshold:gate.threshold,op:gate.op}:null,jitter};
+  const driver=f.driver??null;
+  if(driver!==null&&(!stocks.has(driver.stock)||!qty(driver.per)||driver.per===0||!qty(driver.increment)||!qty(driver.cap)))throw Error("Invalid productivity driver");
+  return {id:f.id,name:f.name,rate:f.rate,priority:f.priority,inputs,outputs,gate:gate?{stock:gate.stock,threshold:gate.threshold,op:gate.op}:null,jitter,driver:driver?{stock:driver.stock,per:driver.per,increment:driver.increment,cap:driver.cap}:null};
  });
  const events=raw.events??[];
  if(!Array.isArray(events)||events.length>500)throw Error("Invalid event list");
@@ -77,7 +79,13 @@ export function runModel(raw,{ticks=60,overrides={},initial={},seed=1,stochastic
   const headroom=new Map(model.stocks.map(s=>[s.id,s.capacity-start.get(s.id)]));
   const rows=[];
   for(const f of ordered){
-   const base=rates.get(f.id),rate=stochastic?sampleRate(seed,tick,f.id,base,f.jitter):base,stat=totals.get(f.id);
+   const nominal=rates.get(f.id),d=f.driver;
+   // Saturate before multiplying: the unconstrained product may exceed safe integers.
+   const groups=d?Math.floor(start.get(d.stock)/d.per):0;
+   const room=d?Math.max(0,d.cap-nominal):0;
+   const bonus=d&&groups&&d.increment?(groups>Math.floor(room/d.increment)?room:groups*d.increment):0;
+   const base=d?Math.min(d.cap,nominal+bonus):nominal;
+   const sampled=stochastic?sampleRate(seed,tick,f.id,base,f.jitter):base,rate=d?Math.min(d.cap,sampled):sampled,stat=totals.get(f.id);
    const enabled=!f.gate||(f.gate.op==="gte"?start.get(f.gate.stock)>=f.gate.threshold:start.get(f.gate.stock)<f.gate.threshold);
    let runs=enabled?rate:0;const limiting=[];
    if(enabled){
@@ -92,7 +100,7 @@ export function runModel(raw,{ticks=60,overrides={},initial={},seed=1,stochastic
    for(const p of f.inputs){const n=p.units*runs;remaining.set(p.stock,remaining.get(p.stock)-n);values.set(p.stock,values.get(p.stock)-n);stockStats.get(p.stock).consumed+=n;}
    for(const p of f.outputs){const n=p.units*runs;headroom.set(p.stock,headroom.get(p.stock)-n);values.set(p.stock,values.get(p.stock)+n);stockStats.get(p.stock).produced+=n;}
    stat.requested+=rate;stat.executed+=runs;
-   if(detail)rows.push({id:f.id,requested:rate,executed:runs,enabled,limiting});
+   if(detail)rows.push({id:f.id,baseRate:nominal,drivenRate:base,requested:rate,executed:runs,enabled,limiting});
   }
   for(const [id,n] of values){
    if(!qty(n)||n>stock.get(id).capacity)throw Error("Stock invariant violated");
