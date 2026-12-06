@@ -61,6 +61,7 @@ export async function githubIndex(repo,options={}){
  if(!/^[a-f0-9]{40}$/i.test(commit.sha)||!/^[a-f0-9]{40}$/i.test(commit.commit.tree.sha))throw Error("Invalid GitHub revision");
  const tree=await request(api+"/git/trees/"+commit.commit.tree.sha+"?recursive=1",signal);
  const entries=tree.tree.filter(e=>e.type==="blob"&&/^100[0-9]{3}$/.test(e.mode)&&Number.isFinite(e.size));
- return collect(entries,(e,s)=>request("https://raw.githubusercontent.com/"+name+"/"+commit.sha+"/"+e.path.split("/").map(encodeURIComponent).join("/"),s,false),
+ const index=await collect(entries,(e,s)=>request("https://raw.githubusercontent.com/"+name+"/"+commit.sha+"/"+e.path.split("/").map(encodeURIComponent).join("/"),s,false),
  {...options,label:name,revision:commit.sha,complete:!tree.truncated});
+ return {...index,dirty:false};
 }
