@@ -3,7 +3,6 @@
 import {checkIndex} from "./health.mjs";
 const idOk=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(s);
 const prefixOk=s=>typeof s==="string"&&s.length<=512&&/^[A-Za-z0-9_.\/-]+$/.test(s)&&!s.split("/").some(x=>!x||x==="."||x==="..");
-const under=(p,root)=>p===root||p.startsWith(root+"/");
 export function validateArchitecturePolicy(policy){
  if(policy?.version!==1||!Array.isArray(policy.layers)||policy.layers.length>100||!Array.isArray(policy.rules)||policy.rules.length>500)throw Error("Expected architecture policy version 1");
  const ids=new Set(),prefixes=new Set();
@@ -22,9 +21,10 @@ export function validateArchitecturePolicy(policy){
 export function architectureReport(index,health,rawPolicy){
  checkIndex(index);
  const policy=validateArchitecturePolicy(rawPolicy);
- const prefixes=policy.layers.flatMap(l=>l.prefixes.map(p=>({prefix:p,id:l.id}))).sort((a,b)=>b.prefix.length-a.prefix.length||a.prefix.localeCompare(b.prefix));
+ const prefixes=new Map(policy.layers.flatMap(l=>l.prefixes.map(p=>[p,l.id])));
+ const lookup=path=>{let p=path;while(p){if(prefixes.has(p))return prefixes.get(p);const slash=p.lastIndexOf("/");if(slash<0)break;p=p.slice(0,slash);}return null;};
  const assigned=new Map(),counts=new Map(policy.layers.map(l=>[l.id,0]));
- for(const f of health.rows){const layer=prefixes.find(p=>under(f.path,p.prefix))?.id??null;assigned.set(f.path,layer);if(layer)counts.set(layer,counts.get(layer)+1);}
+ for(const f of health.rows){const layer=lookup(f.path);assigned.set(f.path,layer);if(layer)counts.set(layer,counts.get(layer)+1);}
  const rules=new Map();for(const r of policy.rules){const a=rules.get(r.from)??[];a.push({...r,allowed:new Set(r.allow)});rules.set(r.from,a);}
  let checked=0,unclassifiedEdges=0,violationCount=0,errorCount=0;const violations=[],links=new Map();
  for(const f of health.rows){
