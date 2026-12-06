@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {runModel,validateModel,sampleRate,compareScenarios} from "../studio/visual-systems/model.mjs";
-import {monteCarlo,sweepRates,diagnoseRun} from "../studio/visual-systems/experiments.mjs";
+import {monteCarlo,sweepRates,diagnoseRun,evaluateChecks} from "../studio/visual-systems/experiments.mjs";
 const base={version:1,name:"Test",stocks:[{id:"food",name:"Food",initial:5,capacity:10}],flows:[
  {id:"produce",name:"Produce",rate:2,jitter:2,priority:0,inputs:[],outputs:[{stock:"food",units:1}]},
  {id:"eat",name:"Eat",rate:3,priority:1,inputs:[{stock:"food",units:1}],outputs:[]}
@@ -67,4 +67,11 @@ test("stock-driven productivity uses opening state and saturates safely",()=>{
  const f=model.flows[1];assert.throws(()=>validateModel({...model,flows:[{...f,driver:{...f.driver,per:0}}]}));
  const extreme={...model,stocks:[{id:"workers",name:"Workers",initial:1000000000,capacity:1000000000},{id:"food",name:"Food",initial:0,capacity:1000000000}],flows:[{...f,driver:{stock:"workers",per:1,increment:1000000000,cap:1000000000}}]};
  assert.equal(runModel(extreme,{ticks:1}).final.food,1000000000);
+});
+
+test("declarative checks evaluate detailed or summary runs identically",()=>{
+ const model={...base,checks:[{id:"reserve",target:"food",metric:"min",op:"gte",value:2},{id:"output",target:"produce",metric:"executed",op:"eq",value:6},{id:"bad",target:"eat",metric:"executed",op:"gte",value:100}]};
+ const a=evaluateChecks(model,runModel(model,{ticks:3})),b=evaluateChecks(model,runModel(model,{ticks:3,detail:false}));
+ assert.deepEqual(a,b);assert.equal(a.passedCount,2);assert.equal(a.failedCount,1);assert.equal(a.passed,false);
+ assert.throws(()=>validateModel({...model,checks:[{...model.checks[0],target:"eat"}]}));
 });
