@@ -1,5 +1,5 @@
 // Pure report layer over the existing development index. No source execution.
-import {analyzeDevelopmentIndex} from "../../lib/development-index.mjs";
+import {analyzeDevelopmentIndex,allowedSourcePath} from "../../lib/development-index.mjs";
 const isCode = f => ["source","cli","example","test"].includes(f.type);
 const group = p => p.includes("/") ? p.split("/")[0] : "(root)";
 function validSignals(s){
@@ -12,7 +12,7 @@ export function checkIndex(index) {
     !Array.isArray(index.omitted) || index.omitted.length>100000 || typeof index.complete!=="boolean") throw Error("Expected development-index version 1");
  const seen=new Set(); let edges=0, symbols=0, blocks=0;
  for(const f of index.files){
-  if(typeof f.path!=="string" || f.path.length>512 || seen.has(f.path) ||
+  if(!allowedSourcePath(f.path) || seen.has(f.path) ||
      !["source","cli","example","test","doc","config"].includes(f.type) ||
      !Number.isSafeInteger(f.lines) || f.lines<0 || !Number.isSafeInteger(f.chars) || f.chars<0 ||
      !Array.isArray(f.dependencies) || !Array.isArray(f.symbols) || !Array.isArray(f.terms) ||
