@@ -2,10 +2,15 @@
 import {analyzeDevelopmentIndex} from "../../lib/development-index.mjs";
 const isCode = f => ["source","cli","example","test"].includes(f.type);
 const group = p => p.includes("/") ? p.split("/")[0] : "(root)";
+function validSignals(s){
+ return s.version===1&&Number.isSafeInteger(s.decisionTokens)&&s.decisionTokens>=0&&
+ Array.isArray(s.regions)&&s.regions.length<=1000&&s.regions.every(r=>typeof r.name==="string"&&[r.start,r.end,r.span,r.decisions].every(n=>Number.isSafeInteger(n)&&n>=0)&&r.start>=1&&r.end>=r.start&&r.span===r.end-r.start+1)&&
+ Array.isArray(s.blocks)&&s.blocks.length<=256&&s.blocks.every(b=>typeof b.key==="string"&&/^[a-f0-9]{16}$/.test(b.key)&&Number.isSafeInteger(b.start)&&Number.isSafeInteger(b.end)&&b.start>=1&&b.end>=b.start);
+}
 export function checkIndex(index) {
  if(index?.version!==1 || !Array.isArray(index.files) || index.files.length>20000 ||
     !Array.isArray(index.omitted) || index.omitted.length>100000 || typeof index.complete!=="boolean") throw Error("Expected development-index version 1");
- const seen=new Set(); let edges=0, symbols=0;
+ const seen=new Set(); let edges=0, symbols=0, blocks=0;
  for(const f of index.files){
   if(typeof f.path!=="string" || f.path.length>512 || seen.has(f.path) ||
      !["source","cli","example","test","doc","config"].includes(f.type) ||
@@ -13,9 +18,11 @@ export function checkIndex(index) {
      !Array.isArray(f.dependencies) || !Array.isArray(f.symbols) || !Array.isArray(f.terms) ||
      !f.dependencies.every(p=>typeof p==="string"&&p.length<=512) ||
      !f.symbols.every(s=>typeof s?.name==="string"&&Number.isSafeInteger(s.line)) ||
-     !f.terms.every(t=>Array.isArray(t)&&typeof t[0]==="string"&&Number.isFinite(t[1]))) throw Error("Malformed index record");
+     !f.terms.every(t=>Array.isArray(t)&&typeof t[0]==="string"&&Number.isFinite(t[1])) ||
+     (f.healthSignals!=null&&!validSignals(f.healthSignals))) throw Error("Malformed index record");
   seen.add(f.path); edges+=f.dependencies.length; symbols+=f.symbols.length;
-  if(edges>250000||symbols>500000)throw Error("Index exceeds display budget");
+  blocks+=f.healthSignals?.blocks.length??0;
+  if(edges>250000||symbols>500000||blocks>1000000)throw Error("Index exceeds display budget");
  }
  return index;
 }
