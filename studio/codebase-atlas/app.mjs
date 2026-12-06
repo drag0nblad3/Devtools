@@ -2,10 +2,11 @@ import {analyzeDevelopmentIndex,selectDevelopmentContext} from "../../lib/develo
 import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
 import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
 import {maintenanceReport} from "./maintenance.mjs";
+import {historyHotspots} from "./history.mjs";
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
-let index,health,maintenance,baseline,selected,page=0,controller=null,context="";
+let index,health,maintenance,baseline,historyData,historyReport,selected,page=0,controller=null,context="";
 const PAGE=40;
 function fileLink(path){const b=make("button",path,"filelink");b.onclick=()=>{showFile(path);$("detail").scrollIntoView({block:"start",behavior:"smooth"});};return b;}
 function list(id,values,{links=false,limit=30}={}){
@@ -73,13 +74,21 @@ function renderMaintenance(){
  for(const p of maintenance.plans){const box=make("div",undefined,"findings stack");box.append(make("strong",p.kind+" · "+p.reason));for(const path of p.paths.slice(0,10))box.append(fileLink(path));box.append(make("small",p.affected+" potentially affected files · "+p.testCount+" candidate tests"+(p.impactTruncated?" · truncated impact":"")));for(const test of p.tests.slice(0,4))box.append(fileLink(test));plans.append(box);}
  if(!maintenance.plans.length)plans.append(make("p","No recommended review batches","muted"));
 }
+function renderHistory(){
+ historyReport=null;
+ if(!historyData){empty("history","No history imported");return;}
+ try{historyReport=historyHotspots(index,health,historyData);}catch(e){empty("history",e.message);return;}
+ if(!historyReport.aligned){empty("history",historyReport.reason);return;}
+ const el=$("history");el.replaceChildren(make("p",historyReport.commits+" recent non-merge commits"+(historyReport.truncated?" · bounded sample":"")+" · "+historyReport.rows.length+" changed indexed code files"));
+ for(const r of historyReport.rows.slice(0,30)){const box=make("div",undefined,"findings stack");box.append(fileLink(r.path),make("small",r.commits+" commits · "+r.lines+" lines · "+(r.flags.join(", ")||"no size/coupling flags")));el.append(box);}
+}
 function render(){
  const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
  if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return render();}
  health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
  $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
- renderArchitecture();renderTable();renderMaintenance();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
+ renderArchitecture();renderTable();renderMaintenance();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
  if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
  comparison();
 }
@@ -99,8 +108,9 @@ $("import").onchange=e=>{const f=e.target.files[0];if(f)run(()=>readIndex(f));e.
 $("baseline").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)try{baseline=await readIndex(f);comparison();}catch(err){$("status").textContent=err.message;}};
 $("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,o));};
 $("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
+$("history-input").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>20000000)throw Error("History JSON exceeds 20 MB");historyData=JSON.parse(await f.text());renderHistory();}catch(err){$("status").textContent=err.message;}};
 $("export").onclick=()=>download("development-index.json",index);
-$("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,maintenance,comparison:baseline?compareIndexes(index,baseline):null});
+$("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,maintenance,history:historyReport,comparison:baseline?compareIndexes(index,baseline):null});
 for(const id of ["large","fanout","fanin"])$(id).onchange=render;
 for(const id of ["filter","flagged","sort"])$(id).oninput=()=>{page=0;renderTable();};
 $("prev").onclick=()=>{page--;renderTable();};$("next").onclick=()=>{page++;renderTable();};
