@@ -31,3 +31,11 @@ Run `node --test tests/codebase-atlas.test.mjs` and `node --test`. The standalon
 ## Maintenance planner
 
 New indexes include versioned lexical source-health metadata. Long declaration-to-next-declaration spans (80 lines) or high decision-token counts (20) are inspection candidates, not measured function lengths or cyclomatic complexity. Comments and quoted text are approximately masked; language-specific syntax and nesting can distort counts. Partial clone candidates compare noncryptographic fingerprints of six consecutive substantive source lines (outer whitespace trimmed, full-line comments omitted); up to 256 unique windows per file. Inspect actual text before consolidation. Review batches prefer cycles and duplicates, then module size and coupling; edit targets are nonoverlapping, but affected files/tests can overlap. Old index JSON remains readable, but rebuild to get new signals. Reports include coverage and truncation information.
+
+## Git change frequency
+
+Export bounded history from a trusted checkout:
+
+    node bin/atlas-history.mjs ../SomeGame /tmp/game-history.json 500
+
+Import the resulting JSON in Recent change hotspots. It must match the exact commit of a clean tracked checkout index or an immutable public GitHub scan. The CLI counts each allowed source path at most once per non-merge commit in the most recent reachable commits; rename detection is disabled, so counts follow paths rather than logical file identities. No commit messages, authors or source contents are exported. The ranking is commit count multiplied by max(1, number of current size/coupling flags), not measured defect risk. Shallow history and partial source coverage limit conclusions. The output must not already exist.
