@@ -12,7 +12,7 @@ export const sample=[
 export function sampleIndex(){return {...buildDevelopmentIndex({files:sample}),label:"Synthetic demo",revision:"demo-v1",dirty:false};}
 function candidate(path){return allowedSourcePath(path);}
 const rank=p=>/\.(?:md|json|toml|ya?ml)$/i.test(p)?1:0;
-export async function collect(entries,read,{label,revision=null,complete=true,signal,onProgress=()=>{}}={}){
+export async function collect(entries,read,{label,revision=null,complete=true,signal,onProgress=()=>{},buildIndex=buildDevelopmentIndex,previous=null}={}){
  const files=[], omitted=[], planned=[];let chars=0,reserved=0,done=0;
  const selected=entries.filter(e=>candidate(e.path)).sort((a,b)=>rank(a.path)-rank(b.path)||a.path.localeCompare(b.path));
  for(const e of selected){
@@ -36,7 +36,8 @@ export async function collect(entries,read,{label,revision=null,complete=true,si
   }
  }
  signal?.throwIfAborted();
- const index=buildDevelopmentIndex({files,...LIMITS});
+ const index=await buildIndex({files,previous,...LIMITS});
+ signal?.throwIfAborted();
  index.omitted.push(...omitted);index.complete=complete&&index.complete&&!omitted.length;
  return {...index,label,revision,dirty:null};
 }
