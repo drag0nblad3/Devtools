@@ -1,3 +1,8 @@
+import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {spawnSync} from "node:child_process";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildDevelopmentIndex} from "../lib/development-index.mjs";
@@ -50,4 +55,25 @@ test("worker waves serialize overlapping impact and allow disjoint known scopes"
  assert.match(assignmentsMarkdown(plan),/Full regression required/);
  assert.equal(buildAssignments({...index,complete:false},plans).waves.length,3);
  assert.equal(buildAssignments({...index,dirty:true},plans).waves.length,3);
+});
+
+test("architecture CLI gate reports violations and distinguishes invalid input",()=>{
+ const root=mkdtempSync(join(tmpdir(),"atlas-policy-"));
+ try{
+  const ip=join(root,"index.json"),pp=join(root,"policy.json"),cli=fileURLToPath(new URL("../bin/atlas-policy.mjs",import.meta.url));
+  const policy={version:1,layers:[{id:"core",prefixes:["src/core"]},{id:"ui",prefixes:["src/ui"]}],rules:[{id:"core",from:"core",allow:["core"],severity:"error"}]};
+  writeFileSync(ip,JSON.stringify(index));writeFileSync(pp,JSON.stringify(policy));
+  const run=(...args)=>spawnSync(process.execPath,[cli,ip,pp,...args],{encoding:"utf8"});
+  const failed=run();assert.equal(failed.status,1);assert.equal(JSON.parse(failed.stdout).errorCount,1);
+  policy.rules[0].severity="warning";writeFileSync(pp,JSON.stringify(policy));
+  assert.equal(run().status,0);
+  const strict=run("--strict-scope");assert.equal(strict.status,1);assert.equal(JSON.parse(strict.stdout).scopeFailed,true);
+  writeFileSync(pp,"invalid JSON");assert.equal(run().status,2);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
+test("unmapped absolute coverage paths are surfaced without suffix guessing",()=>{
+ const coverage=parseLcov("SF:/somewhere/src/ui/b.ts\nLF:3\nLH:1\nend_of_record",{revision});
+ const r=coverageReport(index,health,coverage);
+ assert.equal(r.measuredFiles,0);assert.ok(r.unmatched.includes("/somewhere/src/ui/b.ts"));
+ assert.equal(r.summary.lines.total,0);
 });
