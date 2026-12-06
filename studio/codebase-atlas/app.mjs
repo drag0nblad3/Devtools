@@ -147,7 +147,7 @@ function render(){
  health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
  $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
- renderArchitecture();renderDirectory();renderTable();renderMaintenance();renderAssignments();renderPolicy();renderMeasuredCoverage();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
+ renderArchitecture();renderDirectory();renderTable();renderMaintenance();renderAssignments();renderPolicy();renderMeasuredCoverage();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved.concat(health.unresolvedHints.map(h=>h.path+" · "+h.kind+": "+h.value)));
  if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
  comparison();renderPortfolio();
 }
