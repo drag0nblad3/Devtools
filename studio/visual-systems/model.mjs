@@ -33,6 +33,7 @@ export function validateModel(raw){
 export function runModel(raw,{ticks=60,overrides={}}={}){
  const model=validateModel(raw);
  if(!Number.isSafeInteger(ticks)||ticks<0||ticks>1000||!overrides||typeof overrides!=="object"||Array.isArray(overrides))throw Error("Invalid run settings");
+ if(ticks*model.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0)>1000000)throw Error("Simulation work budget exceeded");
  const ids=new Set(model.flows.map(f=>f.id));for(const [id,value] of Object.entries(overrides))if(!ids.has(id)||!qty(value))throw Error("Invalid rate override");
  const ordered=[...model.flows].sort((a,b)=>b.priority-a.priority||(a.id<b.id?-1:1));
  const stock=new Map(model.stocks.map(s=>[s.id,s])),values=new Map(model.stocks.map(s=>[s.id,s.initial]));
@@ -69,10 +70,12 @@ export function runModel(raw,{ticks=60,overrides={}}={}){
 }
 export function compareScenarios(raw,{ticks=60,scenarios=[]}={}){
  if(!Array.isArray(scenarios)||scenarios.length>12)throw Error("Invalid scenario count");
- const baseline=runModel(raw,{ticks});
+ const model=validateModel(raw);
+ if(ticks*(scenarios.length+1)*model.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0)>2000000)throw Error("Scenario work budget exceeded");
+ const baseline=runModel(model,{ticks});
  const rows=scenarios.map(s=>{
   if(!s||!label(s.name))throw Error("Invalid scenario name");
-  const result=runModel(raw,{ticks,overrides:s.overrides});
+  const result=runModel(model,{ticks,overrides:s.overrides});
   return {name:s.name,final:result.final,delta:Object.fromEntries(Object.entries(result.final).map(([id,v])=>[id,v-baseline.final[id]])),totals:result.totals};
  });
  return {baseline:{final:baseline.final,totals:baseline.totals},scenarios:rows};
