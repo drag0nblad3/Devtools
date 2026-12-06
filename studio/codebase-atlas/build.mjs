@@ -12,7 +12,8 @@ export function buildStandalone(){
   ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex"]],
   ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
   ["history","./history.mjs",["index"],["summarizeHistory","historyHotspots"]],
-  ["app","./app.mjs",["index","health","sources","maintenance","history"],[]]
+  ["portfolio","./portfolio.mjs",[],["projectSnapshot","validatePortfolio","saveProjectSnapshot","comparePortfolio"]],
+  ["app","./app.mjs",["index","health","sources","maintenance","history","portfolio"],[]]
  ];
  const exportsBy=new Map(modules.map(([name,,,exports])=>[name,exports]));
  const script=modules.map(([name,path,deps,exports])=>{
