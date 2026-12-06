@@ -1,4 +1,4 @@
-import {analyzeDevelopmentIndex} from "../../lib/development-index.mjs";
+import {createDevelopmentAnalyzer} from "../../lib/development-index.mjs";
 import {checkIndex} from "./health.mjs";
 // Rank concrete inspection candidates; never automatically refactor.
 export function maintenanceReport(index,health,{regionLines=80,regionDecisions=20,maxCloneGroups=200,maxPlans=20}={}){
@@ -58,11 +58,11 @@ export function maintenanceReport(index,health,{regionLines=80,regionDecisions=2
  }
  // Prefer high-priority batches, avoid recommending overlapping edits.
  proposed.sort((a,b)=>b.priority-a.priority||a.kind.localeCompare(b.kind)||a.paths[0].localeCompare(b.paths[0]));
- const used=new Set(),plans=[];
+ const used=new Set(),plans=[],analyze=createDevelopmentAnalyzer(index);
  for(const p of proposed){
   if(plans.length>=maxPlans)break;
   if(p.paths.length>100||p.paths.some(x=>used.has(x)))continue;
-  const impact=analyzeDevelopmentIndex({index,changed:p.paths,maxAffected:2000});
+  const impact=analyze({changed:p.paths,maxAffected:2000});
   const plan={...p,affected:impact.affected.length,tests:impact.tests.slice(0,50),testCount:impact.tests.length,
    docs:impact.documentationReview.slice(0,30).map(x=>x.path),impactTruncated:impact.impactTruncated,fullRegressionRequired:true,
    steps:["Inspect source and confirm ownership","Add or identify regression coverage","Make a behavior-preserving change","Run targeted tests, then full regression"]};
