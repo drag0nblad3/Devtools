@@ -47,3 +47,12 @@ For native Godot diffusion choose using [native field crossover](native-field-be
 For finite mostly empty or moderately active grids, compare the [packed active-cell field](active-field.md) against dense and dictionary sparse backends. It allocates fixed grid storage, processes active sources, and budgets old-buffer cleanup; it is not a replacement for enormous sparse domains.
 
 The verified [three-way field benchmark](native-field-benchmark.md) shows packed active wins low-to-moderate density in the tested finite domains, while dense wins high occupancy. Use explicit [checkpoint conversion](field-checkpoint.md) only at a completed boundary. Worker batch submission reduces caller overhead but not necessarily total barrier latency.
+
+## Final assurance tool selection
+- Use gameplay-regression for one action-session scenario and gameplay-campaign for a policy/seed campaign; failure-reduction consumes an exact failure signature. Finite rule audit and campaign solvability remain bounded explicit-state analyses; a stochastic run limit alone is not proof of a softlock.
+- Use strategy-tournament/playtest-matchups for observed paired competition, adversarial-policy-audit for worst observed challenge, parameter-tuning for deterministic game metrics and hardware-calibration for measured settings with semantic parity and independent holdout.
+- Use EventAgenda/ActorAgenda for sparse individual events, WorkBudget/DependencyJobs for resumable work, MultirateSystems for a small graph of periodic systems with committed snapshots. These solve different scheduling contracts; do not schedule the same authority in two loops.
+- Use development-index for lexical source/impact review, system-ownership-audit for explicit declarations, and adoption-advisor for capability recommendations. Existing bundle/lock/pack tools are authoritative for staging.
+- Use state-delta for revisioned state changes, checkpoint for authoritative restoration, replay-diff for divergence diagnosis and failure-reduction for smaller reproductions. Keep diagnostic replay isolated from player-visible undo.
+
+For diagnostic time travel use action-timeline rather than adding player undo or copying all state every command. Its sparse checkpoints and deterministic replay compose ActionSession; recording/branching are private developer operations and do not alter live consumer state.

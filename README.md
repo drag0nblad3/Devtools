@@ -11,7 +11,8 @@ Reusable game-development tooling: Node.js reference algorithms, Godot 4.5 runti
 | Adopt modules into an existing game | [Practical integration guide](docs/integration-guide.md), [executable profiles](docs/adoption-profiles.md) |
 | Efficient AI-assisted development | [Efficient development](docs/efficient-development.md) |
 | Validate graphics and performance | [3D workflow](docs/3d-workflow.md), [performance lab](docs/performance-lab.md) |
-| Review future toolkit priorities | [Broader roadmap](docs/roadmap.md) |
+| Development assurance, playtesting and final tool selection | [Feature completion guide](docs/feature-completion.md) |
+| Review historical toolkit priorities | [Broader roadmap](docs/roadmap.md) |
 | Continue toolkit development | [Current checkpoint](docs/development-checkpoint.md) |
 
 ## Quick start
@@ -19,6 +20,8 @@ Reusable game-development tooling: Node.js reference algorithms, Godot 4.5 runti
 Requires Node.js 20+ and Godot 4.5-compatible executable for native validation. Run from a trusted toolkit checkout:
 
     node --test
+    node bin/adopt.mjs list-all
+    node bin/adoption-advisor.mjs ../SomeGame reference 'combat rules' 'performance'
     node bin/devtools.mjs plan Frostgame
     node bin/devtools.mjs check ../Frostgame
     node bin/devtools.mjs check ../BtechMobile
