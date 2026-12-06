@@ -8,6 +8,7 @@ on:
       - 'tests/source-health-signals.test.mjs'
       - 'tests/atlas-history.test.mjs'
       - 'tests/atlas-portfolio.test.mjs'
+      - 'tests/atlas-architecture-coverage.test.mjs'
       - 'bin/atlas-history.mjs'
       - 'tests/codebase-atlas.test.mjs'
       - '.github/workflows/codebase-atlas.yml'
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/codebase-atlas.test.mjs tests/source-health-signals.test.mjs tests/atlas-history.test.mjs tests/atlas-portfolio.test.mjs
+      - run: node --test tests/codebase-atlas.test.mjs tests/source-health-signals.test.mjs tests/atlas-history.test.mjs tests/atlas-portfolio.test.mjs tests/atlas-architecture-coverage.test.mjs
       - run: node studio/codebase-atlas/build.mjs /tmp/codebase-atlas.html
       - uses: actions/upload-artifact@v4
         with:
