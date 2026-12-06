@@ -47,3 +47,17 @@ test("progress callback error is attributed after the committed command",async()
  assert.equal(reproduceGameplay(adapter,scenario,report,{maxSteps:2}).ok,true);
  assert.equal(reproduceGameplay(adapter,scenario,{...report,initialHash:"changed"},{maxSteps:2}).ok,false);
 });
+
+test("revision-bound campaign batches combine ranges and reject overlaps",async()=>{
+ const {mergePlaytestBatches}=await import("../lib/playtest-batch-report.mjs");
+ const adapter={id:"merge-fixture",version:1,validate:()=>({legal:true}),invariant:s=>s>=0,apply:(s,c)=>({state:c==="break"?-1:s+1,events:[],revealed:false,reversible:false})};
+ const scenario={create:()=>0,done:s=>s===2,commands:()=>["wait","break"],observe:s=>s};
+ const opts={adapter,scenario,policies:[{id:"safe",choose:()=>0},{id:"stress",choose:()=>1}],seeds:[1,2,3],maxSteps:5,campaignRevision:"fixture-v1",classify:c=>c};
+ const whole=runPlaytestCampaign(opts),a=runPlaytestCampaign({...opts,maxRuns:4}),b=runPlaytestCampaign({...opts,startRun:4});
+ const merged=mergePlaytestBatches([b,a]);assert.equal(merged.status,"complete");assert.deepEqual(merged.counts,whole.counts);assert.deepEqual(merged.coverage,whole.coverage);assert.deepEqual(merged.summaries,whole.summaries);assert.equal(merged.failures[0].count,3);assert.equal(merged.omittedFailures,0);
+ assert.deepEqual(mergePlaytestBatches([b]).missing,[{startRun:0,endRun:4}]);
+ assert.throws(()=>mergePlaytestBatches([a,a]),/overlap/);
+ assert.throws(()=>mergePlaytestBatches([a,{...b,campaignRevision:"wrong"}]),/incompatible/);
+ assert.equal(mergePlaytestBatches([a,b],{maxFailures:0}).omittedFailures,3);
+ assert.equal(mergePlaytestBatches([a,b],{maxSummaries:1}).status,"budget");
+});
