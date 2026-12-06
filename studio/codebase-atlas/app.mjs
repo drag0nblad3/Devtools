@@ -1,6 +1,6 @@
 import {createDevelopmentAnalyzer,selectDevelopmentContext} from "../../lib/development-index.mjs";
 import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
-import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
+import {sampleIndex,localIndex,githubIndex,createPublicScanCache} from "./sources.mjs";
 import {maintenanceReport} from "./maintenance.mjs";
 import {historyHotspots} from "./history.mjs";
 import {projectSnapshot,validatePortfolio,saveProjectSnapshot,comparePortfolio} from "./portfolio.mjs";
@@ -15,6 +15,7 @@ let index,analyzeImpact,health,maintenance,baseline,historyData,historyReport,se
 const PAGE=40;
 let directory="",policy,policyReport,measuredCoverage,measuredReport,assignmentPlan;
 let portfolio={version:1,snapshots:[]};
+const publicCache=createPublicScanCache();
 function fileLink(path){const b=make("button",path,"filelink");b.onclick=()=>{showFile(path);$("detail").scrollIntoView({block:"start",behavior:"smooth"});};return b;}
 function list(id,values,{links=false,limit=30}={}){
  const out=make("div",undefined,"stack");
@@ -167,7 +168,7 @@ async function run(load){
  const task=(kind,payload)=>executeAtlasTask(kind,payload,{signal:own.signal,onMode:mode=>{if(controller===own)$("status").textContent="Computing "+kind+" ("+mode+")…";}});
  try{const next=await load({signal:own.signal,buildIndex:payload=>task("index",payload),onProgress:(n,total)=>{if(controller===own)$("status").textContent="Read "+n+" of "+total+" eligible paths";}});if(controller!==own||own.signal.aborted)return;
   const computed=await task("workspace",{index:next,thresholds:thresholdsNow(),maxWorkers:workersNow()});if(controller!==own||own.signal.aborted)return;
-  activate(next,computed);$("status").textContent="Loaded "+next.files.length+" indexed files."; }
+  activate(next,computed);const s=next.scanStats;$("status").textContent="Loaded "+next.files.length+" indexed files."+(s?" "+s.cacheHits+" cache hits; "+s.downloadAttempts+" download attempts; "+s.metadataReused+" metadata rows reused.":""); }
  catch(e){if(controller===own)$("status").textContent=own.signal.aborted?"Scan cancelled":String(e.message||e);}
  finally{if(controller===own){controller=null;$("cancel").disabled=true;for(const id of locked)$(id).disabled=false;}}
 }
@@ -177,7 +178,8 @@ $("demo").onclick=()=>run(async()=>sampleIndex());
 $("folder").onchange=e=>{const files=Array.from(e.target.files);if(files.length)run(o=>localIndex(files,o));e.target.value="";};
 $("import").onchange=e=>{const f=e.target.files[0];if(f)run(()=>readIndex(f));e.target.value="";};
 $("baseline").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)try{baseline=await readIndex(f);comparison();}catch(err){$("status").textContent=err.message;}};
-$("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,o));};
+$("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,{...o,cache:publicCache}));};
+$("cache-clear").onclick=()=>{publicCache.clear();$("status").textContent="Public source cache cleared.";};
 $("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
 $("history-input").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>20000000)throw Error("History JSON exceeds 20 MB");historyData=JSON.parse(await f.text());renderHistory();}catch(err){$("status").textContent=err.message;}};
 $("portfolio-save").onclick=()=>{try{portfolio=saveProjectSnapshot(portfolio,projectSnapshot(index,health,maintenance,{large:Number($("large").value),fanOut:Number($("fanout").value),fanIn:Number($("fanin").value)}));renderPortfolio();}catch(e){$("status").textContent=e.message;}};
