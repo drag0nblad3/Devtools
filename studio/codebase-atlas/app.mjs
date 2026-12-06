@@ -1,10 +1,11 @@
 import {analyzeDevelopmentIndex,selectDevelopmentContext} from "../../lib/development-index.mjs";
 import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
 import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
+import {maintenanceReport} from "./maintenance.mjs";
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
-let index,health,baseline,selected,page=0,controller=null,context="";
+let index,health,maintenance,baseline,selected,page=0,controller=null,context="";
 const PAGE=40;
 function fileLink(path){const b=make("button",path,"filelink");b.onclick=()=>{showFile(path);$("detail").scrollIntoView({block:"start",behavior:"smooth"});};return b;}
 function list(id,values,{links=false,limit=30}={}){
@@ -40,7 +41,7 @@ function renderTable(){
  $("page").textContent=(page+1)+" / "+pages+" · "+rows.length+" files";$("prev").disabled=page===0;$("next").disabled=page>=pages-1;
 }
 function showFile(path){
- const f=index.files.find(x=>x.path===path);if(!f){selected=null;$("selection").textContent=path+" · not present in current index";for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"Not present in this index");return;}
+ const f=index.files.find(x=>x.path===path);if(!f){selected=null;$("selection").textContent=path+" · not present in current index";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"Not present in this index");return;}
  selected=path;const r=health.rows.find(x=>x.path===path),incoming=r?.dependents??index.files.filter(x=>x.dependencies.includes(path)).map(x=>x.path),outgoing=r?.dependencies??f.dependencies;
  $("selection").textContent=path+" · "+f.lines+" lines · "+f.type;
  const graph=make("div",undefined,"graph");
@@ -50,6 +51,7 @@ function showFile(path){
  const impact=analyzeDevelopmentIndex({index,changed:[path]});
  list("impact",["Affected indexed files: "+impact.affected.length,"Candidate tests: "+impact.tests.length,"Full regression required",...impact.tests],{limit:30});
  list("symbols",f.symbols.map(s=>s.name+" · line "+s.line),{limit:60});
+ if(f.healthSignals)list("regions",f.healthSignals.regions.map(r=>r.name+" · "+r.start+"–"+r.end+" · "+r.decisions+" decision tokens"),{limit:60});else empty("regions","No lexical health metadata; rebuild the source index.");
 }
 function comparison(){
  if(!baseline)return;
@@ -58,14 +60,27 @@ function comparison(){
  for(const row of diff.rows.slice(0,100)){const el=make("div",undefined,"stack");el.append(fileLink(row.path),make("small",row.state+(row.delta===null?"":" · "+(row.delta>0?"+":"")+row.delta+" lines")));container.append(el);}
  if(diff.rows.length>100)container.append(make("p","First 100 shown; export full report."));
 }
+function renderMaintenance(){
+ maintenance=maintenanceReport(index,health);
+ $("signal-coverage").textContent=maintenance.metadataFiles+" / "+maintenance.codeFiles+" code files contain lexical health metadata · "+maintenance.truncatedFiles+" block scans capped. Declaration spans are not AST function boundaries; decision tokens are not measured cyclomatic complexity.";
+ const hot=$("hot-regions");hot.replaceChildren();
+ for(const h of maintenance.hotRegions.slice(0,20)){const box=make("div",undefined,"findings stack");box.append(fileLink(h.path),make("span",h.name+" · lines "+h.start+"–"+h.end+" · "+h.decisions+" decision tokens"));hot.append(box);}
+ if(!maintenance.hotRegions.length)hot.append(make("p","No region candidates in available metadata","muted"));
+ const clone=$("clone-blocks");clone.replaceChildren();
+ for(const g of maintenance.cloneGroups.slice(0,15)){const box=make("div",undefined,"findings stack");for(const o of g.occurrences.slice(0,10))box.append(fileLink(o.path),make("small","Lines "+o.start+"–"+o.end));if(g.occurrences.length>10)box.append(make("small","More occurrences in export"));clone.append(box);}
+ if(!maintenance.cloneGroups.length)clone.append(make("p","No matching blocks in available metadata","muted"));
+ const plans=$("plans");plans.replaceChildren();
+ for(const p of maintenance.plans){const box=make("div",undefined,"findings stack");box.append(make("strong",p.kind+" · "+p.reason));for(const path of p.paths.slice(0,10))box.append(fileLink(path));box.append(make("small",p.affected+" potentially affected files · "+p.testCount+" candidate tests"+(p.impactTruncated?" · truncated impact":"")));for(const test of p.tests.slice(0,4))box.append(fileLink(test));plans.append(box);}
+ if(!maintenance.plans.length)plans.append(make("p","No recommended review batches","muted"));
+}
 function render(){
  const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
  if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return render();}
  health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
  $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
- renderArchitecture();renderTable();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
- if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"No indexed files");}
+ renderArchitecture();renderTable();renderMaintenance();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
+ if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
  comparison();
 }
 function activate(next){checkIndex(next);index=next;page=0;selected=null;context="";$("context").textContent="";$("copy-context").disabled=true;render();}
@@ -85,7 +100,7 @@ $("baseline").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(
 $("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,o));};
 $("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
 $("export").onclick=()=>download("development-index.json",index);
-$("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,comparison:baseline?compareIndexes(index,baseline):null});
+$("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,maintenance,comparison:baseline?compareIndexes(index,baseline):null});
 for(const id of ["large","fanout","fanin"])$(id).onchange=render;
 for(const id of ["filter","flagged","sort"])$(id).oninput=()=>{page=0;renderTable();};
 $("prev").onclick=()=>{page--;renderTable();};$("next").onclick=()=>{page++;renderTable();};
