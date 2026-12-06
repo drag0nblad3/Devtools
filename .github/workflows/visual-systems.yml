@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'studio/visual-systems/**'
-      - 'tests/visual-systems.test.mjs'
+      - 'tests/visual-systems*.test.mjs'
       - '.github/workflows/visual-systems.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/visual-systems.test.mjs
+      - run: node --test tests/visual-systems*.test.mjs
       - run: node studio/visual-systems/build.mjs /tmp/visual-systems.html
       - uses: actions/upload-artifact@v4
         with:
