@@ -29,7 +29,7 @@ export async function collect(entries,read,{label,revision=null,complete=true,si
   }));
   for(const {e,source,error} of batch){
    if(error)omitted.push({path:e.path,reason:"unreadable"});
-   else if(typeof source!=="string"||source.includes("\\0"))omitted.push({path:e.path,reason:"non-text"});
+   else if(typeof source!=="string"||source.includes("\0"))omitted.push({path:e.path,reason:"non-text"});
    else if(source.length>LIMITS.maxFileChars||chars+source.length>LIMITS.maxChars)omitted.push({path:e.path,reason:"budget"});
    else {files.push({path:e.path,source});chars+=source.length;}
    onProgress(++done,planned.length);
