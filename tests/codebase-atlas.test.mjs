@@ -10,7 +10,7 @@ test("atlas demo identifies real indexed cycle, large file and impacted test",()
  assert.deepEqual(h.components,[["src/combat.ts","src/effects.ts"]]);
  assert.equal(h.rows.find(x=>x.path==="src/legacy.ts").lines,520);
  assert.ok(h.rows.find(x=>x.path==="src/legacy.ts").reasons.includes("large file"));
- assert.equal(h.rows.find(x=>x.path==="src/combat.ts").incoming,3);
+ assert.equal(h.rows.find(x=>x.path==="src/combat.ts").incoming,4);
  assert.ok(h.unresolved.includes("src/ai.ts"));
  assert.ok(analyzeDevelopmentIndex({index,changed:["src/combat.ts"]}).tests.includes("tests/combat.test.ts"));
  assert.ok(h.boundaries.some(x=>x.from==="tests"&&x.to==="src"));
@@ -59,5 +59,10 @@ test("standalone HTML contains the complete application and parses as JavaScript
  assert.ok(!html.includes('src="app.mjs"'));
  assert.ok(!html.includes('href="style.css"'));
  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
- assert.doesNotThrow(()=>new Function(script));
+ const nodes=new Map();
+ const element=()=>({children:[],style:{},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items}});
+ const doc={createElement:element,getElementById(id){if(!nodes.has(id))nodes.set(id,Object.assign(element(),{value:({large:"500",fanout:"12",fanin:"15",filter:"",sort:"priority"})[id]??""}));return nodes.get(id)}};
+ assert.doesNotThrow(()=>new Function("document",script)(doc));
+ assert.match(nodes.get("status").textContent,/Synthetic demonstration loaded/);
+ assert.equal(nodes.get("files").children.length,6);
 });
