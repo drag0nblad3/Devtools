@@ -10,7 +10,8 @@ export function buildStandalone(){
   ["index","../../lib/development-index.mjs",["signals"],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex"]],
   ["health","./health.mjs",["index"],["buildHealth","checkIndex","compareIndexes"]],
   ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex"]],
-  ["app","./app.mjs",["index","health","sources"],[]]
+  ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
+  ["app","./app.mjs",["index","health","sources","maintenance"],[]]
  ];
  const exportsBy=new Map(modules.map(([name,,,exports])=>[name,exports]));
  const script=modules.map(([name,path,deps,exports])=>{
