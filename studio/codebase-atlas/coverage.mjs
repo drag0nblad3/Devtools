@@ -51,11 +51,11 @@ export function coverageReport(index,health,coverage){
   by.set(f.path,f);
  }
  const summary={lines:{hit:0,total:0},branches:{hit:0,total:0},functions:{hit:0,total:0}};
- const source=health.rows.filter(r=>r.type==="source"||r.type==="cli");
+ const source=health.rows.filter(r=>r.type==="source"||r.type==="cli"),sourcePaths=new Set(source.map(r=>r.path));
  const rows=source.filter(r=>by.has(r.path)).map(r=>{
   const data=by.get(r.path);for(const k of Object.keys(summary))if(data[k]){summary[k].hit+=data[k].hit;summary[k].total+=data[k].total;}
   return {path:r.path,flags:r.reasons,lines:data.lines,branches:data.branches,functions:data.functions,linePercent:data.lines?pct(data.lines.hit,data.lines.total):null};
  }).sort((a,b)=>(a.linePercent??101)-(b.linePercent??101)||b.flags.length-a.flags.length||a.path.localeCompare(b.path));
- return {aligned:true,rows,summary,sourceFiles:source.length,measuredFiles:rows.length,missing:source.filter(r=>!by.has(r.path)).map(r=>r.path),unmatched:coverage.files.filter(f=>!source.some(r=>r.path===f.path)).map(f=>f.path),
+ return {aligned:true,rows,summary,sourceFiles:source.length,measuredFiles:rows.length,missing:source.filter(r=>!by.has(r.path)).map(r=>r.path),unmatched:[...new Set([...(coverage.unmatched??[]),...coverage.files.filter(f=>!sourcePaths.has(f.path)).map(f=>f.path)])],
  note:"Measured totals only for matched source/CLI files. Missing files are unknown, not zero coverage. LCOV revision is supplied by the user, not independently certified."};
 }
