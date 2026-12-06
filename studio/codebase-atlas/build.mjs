@@ -13,7 +13,7 @@ export function buildStandalone(){
   ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex","createPublicScanCache"]],
   ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
   ["history","./history.mjs",["index"],["summarizeHistory","historyHotspots"]],
-  ["portfolio","./portfolio.mjs",[],["projectSnapshot","validatePortfolio","saveProjectSnapshot","comparePortfolio"]],
+  ["portfolio","./portfolio.mjs",[],["projectSnapshot","validatePortfolio","saveProjectSnapshot","comparePortfolio","portfolioTrends"]],
   ["architecture","./architecture.mjs",["health"],["validateArchitecturePolicy","architectureReport","directoryView"]],
   ["coverage","./coverage.mjs",["index"],["parseLcov","coverageReport"]],
   ["assignments","./assignments.mjs",["index","health"],["buildAssignments","assignmentsMarkdown"]],
