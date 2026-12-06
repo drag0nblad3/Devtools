@@ -1,0 +1,94 @@
+import {analyzeDevelopmentIndex,selectDevelopmentContext} from "../../lib/development-index.mjs";
+import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
+import {sampleIndex,localIndex,githubIndex} from "./sources.mjs";
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
+let index,health,baseline,selected,page=0,controller=null,context="";
+const PAGE=40;
+function fileLink(path){const b=make("button",path,"filelink");b.onclick=()=>{showFile(path);$("detail").scrollIntoView({block:"start",behavior:"smooth"});};return b;}
+function list(id,values,{links=false,limit=30}={}){
+ const out=make("div",undefined,"stack");
+ for(const value of values.slice(0,limit))out.append(links?fileLink(value):make("div",value));
+ if(values.length>limit)out.append(make("div","+"+(values.length-limit)+" more (see report)","muted"));
+ if(!values.length)out.append(make("span","None detected","muted"));
+ $(id).replaceChildren(out);
+}
+function groupList(id,groups){
+ const out=make("div");
+ for(const paths of groups.slice(0,30)){const box=make("div",undefined,"findings stack");for(const p of paths.slice(0,20))box.append(fileLink(p));if(paths.length>20)box.append(make("span","+"+(paths.length-20)+" more"));out.append(box);}
+ if(!groups.length)out.append(make("span","None detected","muted"));
+ if(groups.length>30)out.append(make("span","+"+(groups.length-30)+" groups (see report)"));
+ $(id).replaceChildren(out);
+}
+function renderArchitecture(){
+ const top=health.architecture.slice().sort((a,b)=>b.chars-a.chars),max=Math.max(1,...top.map(x=>x.chars));
+ $("groups").replaceChildren(...top.slice(0,30).map(g=>{
+  const row=make("div",undefined,"barrow"),track=make("div",undefined,"bartrack"),bar=make("div",undefined,"bar");
+  bar.style.width=(100*g.chars/max)+"%";track.append(bar);row.append(make("span",g.root),track,make("span",g.files+" files"));return row;
+ }));
+ list("boundaries",health.boundaries.map(x=>x.from+" → "+x.to+" · "+x.count+" links"));
+}
+function renderTable(){
+ const q=$("filter").value.toLowerCase(),sort=$("sort").value;
+ const rows=health.rows.filter(r=>r.path.toLowerCase().includes(q)&&(!$("flagged").checked||r.priority));
+ rows.sort((a,b)=>sort==="path"?a.path.localeCompare(b.path):b[sort]-a[sort]||b.lines-a.lines||a.path.localeCompare(b.path));
+ const pages=Math.max(1,Math.ceil(rows.length/PAGE));page=Math.min(page,pages-1);
+ $("files").replaceChildren(...rows.slice(page*PAGE,(page+1)*PAGE).map(r=>{
+  const tr=make("tr"),td=make("td");td.append(fileLink(r.path));tr.append(td,...[r.lines,r.incoming,r.outgoing,r.reasons.join(", ")||"—"].map(v=>make("td",String(v))));return tr;
+ }));
+ $("page").textContent=(page+1)+" / "+pages+" · "+rows.length+" files";$("prev").disabled=page===0;$("next").disabled=page>=pages-1;
+}
+function showFile(path){
+ const f=index.files.find(x=>x.path===path);if(!f){empty("graph","Not present in this index");return;}
+ selected=path;const r=health.rows.find(x=>x.path===path),incoming=r?.dependents??index.files.filter(x=>x.dependencies.includes(path)).map(x=>x.path),outgoing=r?.dependencies??f.dependencies;
+ $("selection").textContent=path+" · "+f.lines+" lines · "+f.type;
+ const graph=make("div",undefined,"graph");
+ const side=(paths,label)=>{const box=make("div",undefined,"node stack");box.append(make("small",label+" ("+paths.length+")"));for(const p of paths.slice(0,4))box.append(fileLink(p));if(paths.length>4)box.append(make("small","+"+(paths.length-4)+" more"));return box;};
+ const center=make("div",path,"node center");center.append(make("small","→ imports"));graph.append(side(incoming,"Imported by →"),center,side(outgoing,"Dependencies"));$("graph").replaceChildren(graph);
+ list("imports",f.dependencies,{links:true});list("dependents",incoming,{links:true});
+ const impact=analyzeDevelopmentIndex({index,changed:[path]});
+ list("impact",["Affected indexed files: "+impact.affected.length,"Candidate tests: "+impact.tests.length,"Full regression required",...impact.tests],{limit:30});
+ list("symbols",f.symbols.map(s=>s.name+" · line "+s.line),{limit:60});
+}
+function comparison(){
+ if(!baseline)return;
+ const diff=compareIndexes(index,baseline);
+ const container=$("comparison");container.replaceChildren(make("p",diff.rows.length+" differences in indexed paths"+(diff.comparableCoverage?"":" · incomplete coverage; absence is not proof of deletion")));
+ for(const row of diff.rows.slice(0,100)){const el=make("div",undefined,"stack");el.append(fileLink(row.path),make("small",row.state+(row.delta===null?"":" · "+(row.delta>0?"+":"")+row.delta+" lines")));container.append(el);}
+ if(diff.rows.length>100)container.append(make("p","First 100 shown; export full report."));
+}
+function render(){
+ const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
+ if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0))return;
+ health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
+ $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
+ $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
+ renderArchitecture();renderTable();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
+ if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"No indexed files");}
+ comparison();
+}
+function activate(next){checkIndex(next);index=next;page=0;selected=null;context="";$("context").textContent="";$("copy-context").disabled=true;render();}
+async function run(load){
+ controller?.abort();const own=new AbortController();controller=own;$("cancel").disabled=false;
+ $("status").textContent="Reading source metadata…";
+ try{const next=await load({signal:own.signal,onProgress:(n,total)=>{if(controller===own)$("status").textContent="Read "+n+" of "+total+" eligible paths";}});if(controller!==own||own.signal.aborted)return;activate(next);$("status").textContent="Loaded "+next.files.length+" indexed files.";}
+ catch(e){if(controller===own)$("status").textContent=own.signal.aborted?"Scan cancelled":String(e.message||e);}
+ finally{if(controller===own){controller=null;$("cancel").disabled=true;}}
+}
+async function readIndex(file){if(!file||file.size>100000000)throw Error("Choose a JSON index under 100 MB");return checkIndex(JSON.parse(await file.text()));}
+function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));const a=make("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("demo").onclick=()=>run(async()=>sampleIndex());
+$("folder").onchange=e=>{const files=Array.from(e.target.files);if(files.length)run(o=>localIndex(files,o));e.target.value="";};
+$("import").onchange=e=>{const f=e.target.files[0];if(f)run(()=>readIndex(f));e.target.value="";};
+$("baseline").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)try{baseline=await readIndex(f);comparison();}catch(err){$("status").textContent=err.message;}};
+$("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=>githubIndex(name,o));};
+$("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
+$("export").onclick=()=>download("development-index.json",index);
+$("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,comparison:baseline?compareIndexes(index,baseline):null});
+for(const id of ["large","fanout","fanin"])$(id).onchange=render;
+for(const id of ["filter","flagged","sort"])$(id).oninput=()=>{page=0;renderTable();};
+$("prev").onclick=()=>{page--;renderTable();};$("next").onclick=()=>{page++;renderTable();};
+$("query-form").onsubmit=e=>{e.preventDefault();context=JSON.stringify(selectDevelopmentContext({index,query:$("query").value,maxChars:12000}),null,2);$("context").textContent=context;$("copy-context").disabled=false;};
+$("copy-context").onclick=async()=>{try{await navigator.clipboard.writeText(context);$("status").textContent="Context copied.";}catch{$("status").textContent="Clipboard unavailable; select and copy the context manually.";}};
+activate(sampleIndex());$("status").textContent="Synthetic demonstration loaded. Choose a real source above.";
