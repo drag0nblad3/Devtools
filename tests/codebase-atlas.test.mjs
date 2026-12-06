@@ -66,3 +66,17 @@ test("standalone HTML contains the complete application and parses as JavaScript
  assert.match(nodes.get("status").textContent,/Synthetic demonstration loaded/);
  assert.equal(nodes.get("files").children.length,6);
 });
+
+test("extensionless resolution is unique and refreshed when the indexed target changes",()=>{
+ const a={path:"src/app.tsx",source:'import {foo} from "./foo";'};
+ const f={path:"src/foo.ts",source:"export const foo=1"};
+ const j={path:"src/foo.js",source:"export const foo=1"};
+ const deps=i=>i.files.find(x=>x.path===a.path).dependencies;
+ const one=buildDevelopmentIndex({files:[a,f]});
+ assert.deepEqual(deps(one),["src/foo.ts"]);
+ const two=buildDevelopmentIndex({files:[a,f,j],previous:one});
+ assert.deepEqual(deps(two),["src/foo"]);
+ const three=buildDevelopmentIndex({files:[a,j],previous:two});
+ assert.deepEqual(deps(three),["src/foo.js"]);
+ assert.equal(three.reused,2);
+});
