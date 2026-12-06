@@ -17,17 +17,21 @@ export function buildStandalone(){
   ["architecture","./architecture.mjs",["health"],["validateArchitecturePolicy","architectureReport","directoryView"]],
   ["coverage","./coverage.mjs",["index"],["parseLcov","coverageReport"]],
   ["assignments","./assignments.mjs",["index","health"],["buildAssignments","assignmentsMarkdown"]],
-  ["app","./app.mjs",["index","health","sources","maintenance","history","portfolio","architecture","coverage","assignments"],[]]
+  ["workerTasks","./worker-tasks.mjs",["index","health","maintenance","assignments"],["computeWorkspace","runAtlasTask"]],
+  ["workerClient","./worker-client.mjs",["workerTasks"],["openAtlasWorker","executeAtlasTask"]],
+  ["app","./app.mjs",["index","health","sources","maintenance","history","portfolio","architecture","coverage","assignments","workerClient"],[]]
  ];
  const exportsBy=new Map(modules.map(([name,,,exports])=>[name,exports]));
- const script=modules.map(([name,path,deps,exports])=>{
+ const bundle=selected=>selected.map(([name,path,deps,exports])=>{
   const bindings=deps.map(dep=>"const {"+exportsBy.get(dep).join(",")+"} = __atlas_"+dep+";").join("\n");
   return "const __atlas_"+name+" = (()=>{\n"+bindings+"\n"+strip(read(path))+"\nreturn {"+exports.join(",")+"};\n})();";
  }).join("\n");
- if(/<\/script/i.test(script))throw Error("Unsafe script terminator in bundled source");
+ const script=bundle(modules);
+ const worker=bundle(modules.filter(([name])=>["signals","dependencyAdapters","index","health","maintenance","assignments","workerTasks"].includes(name)))+"\nconst {runAtlasTask}=__atlas_workerTasks;\n"+strip(read("./index-worker.mjs"));
+ if(/<\/script/i.test(script)||/<\/script/i.test(worker))throw Error("Unsafe script terminator in bundled source");
  return read("./index.html").replace('<link rel="stylesheet" href="style.css">',()=>"<style>"+read("./style.css")+"</style>")
  .replace('<a href="../">DEV TOOLS / STUDIO</a>',"<small>DEV TOOLS / STUDIO</small>")
- .replace('<script type="module" src="app.mjs"></script>',()=>'<script type="module">\n'+script+'\n</script>');
+ .replace('<script type="module" src="app.mjs"></script>',()=>'<script type="text/plain" id="atlas-worker-source">\n'+worker+'\n</script><script type="module">\n'+script+'\n</script>');
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const output=process.argv[2];if(!output)throw Error("Usage: node studio/codebase-atlas/build.mjs OUTPUT.html");
