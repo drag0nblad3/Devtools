@@ -4,9 +4,9 @@
 <body><header><a href="../">DEV TOOLS / STUDIO</a><h1>Codebase Atlas <span>&amp; Health Analyzer</span></h1><p>Inspect architecture, dependencies and maintenance candidates without executing project code.</p></header>
 <main>
 <section class="panel"><h2>Source workspace</h2>
-<div class="toolbar"><button id="demo">Load demo</button><label class="upload">Local folder<input id="folder" type="file" webkitdirectory multiple></label><label class="upload">Import index<input id="import" type="file" accept=".json,application/json"></label><button id="cancel" disabled>Cancel scan</button></div>
+<div class="toolbar"><button id="demo">Load demo</button><label class="upload">Local folder<input id="folder" type="file" webkitdirectory multiple></label><label class="upload">Import index<input id="import" type="file" accept=".json,application/json"></label><button id="cancel" disabled>Cancel scan</button><button id="cache-clear">Clear public scan cache</button></div>
 <form id="repo-form"><label for="repo">Public GitHub repository</label><div class="toolbar"><input id="repo" placeholder="owner/repository" required maxlength="200" value="drag0nblad3/Devtools"><button>Scan repository</button></div></form>
-<p class="muted">Local files stay in the browser. Public scans use anonymous GitHub requests; no credentials, code execution or repository writes. Browser scan budget: 500 files / 10 MB. Use the existing CLI for larger tracked checkouts.</p><p id="status" role="status"></p>
+<p class="muted">Local files stay in the browser. Public scans use anonymous GitHub requests; no credentials, code execution or repository writes. Browser scan budget: 500 files / 10 MB. Repeat public scans reuse unchanged Git blobs in a session-only cache. Source indexing and initial reports use a cancellable background worker when supported. Use the existing CLI for larger tracked checkouts.</p><p id="status" role="status"></p>
 </section>
 <section class="panel"><div class="toolbar"><h2 id="project">Workspace</h2><button id="export">Export index</button><button id="report">Export report</button><label class="upload">Compare baseline<input id="baseline" type="file" accept=".json,application/json"></label></div>
 <p id="coverage" class="muted"></p><div id="metrics" class="metrics"></div></section>
