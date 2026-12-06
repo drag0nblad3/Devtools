@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebase Atlas | Dev Tools Studio</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="../">DEV TOOLS / STUDIO</a><h1>Codebase Atlas <span>&amp; Health Analyzer</span></h1><p>Inspect architecture, dependencies and maintenance candidates without executing project code.</p></header>
+<main>
+<section class="panel"><h2>Source workspace</h2>
+<div class="toolbar"><button id="demo">Load demo</button><label class="upload">Local folder<input id="folder" type="file" webkitdirectory multiple></label><label class="upload">Import index<input id="import" type="file" accept=".json,application/json"></label><button id="cancel" disabled>Cancel scan</button></div>
+<form id="repo-form"><label for="repo">Public GitHub repository</label><div class="toolbar"><input id="repo" placeholder="owner/repository" required maxlength="200" value="drag0nblad3/Devtools"><button>Scan repository</button></div></form>
+<p class="muted">Local files stay in the browser. Public scans use anonymous GitHub requests; no credentials, code execution or repository writes. Browser scan budget: 500 files / 10 MB. Use the existing CLI for larger tracked checkouts.</p><p id="status" role="status"></p>
+</section>
+<section class="panel"><div class="toolbar"><h2 id="project">Workspace</h2><button id="export">Export index</button><button id="report">Export report</button><label class="upload">Compare baseline<input id="baseline" type="file" accept=".json,application/json"></label></div>
+<p id="coverage" class="muted"></p><div id="metrics" class="metrics"></div></section>
+<section class="panel"><h2>Architecture map</h2><div id="groups"></div><h3>Cross-directory dependencies</h3><div id="boundaries"></div></section>
+<section class="panel"><h2>Health worklist</h2><p class="muted">Flags are inspection candidates, not defects. High fan-in often identifies valuable shared modules.</p>
+<div class="toolbar"><label>Large file ≥ <input id="large" type="number" min="1" max="1000000" value="500"></label><label>Fan-out ≥ <input id="fanout" type="number" min="1" max="1000000" value="12"></label><label>Fan-in ≥ <input id="fanin" type="number" min="1" max="1000000" value="15"></label></div>
+<div class="toolbar"><input id="filter" placeholder="Filter paths" aria-label="Filter paths"><label><input id="flagged" type="checkbox"> Flagged only</label><select id="sort" aria-label="Sort files"><option value="priority">Flag count</option><option value="lines">Lines</option><option value="incoming">Fan-in</option><option value="outgoing">Fan-out</option><option value="path">Path</option></select></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Lines</th><th>In</th><th>Out</th><th>Signals</th></tr></thead><tbody id="files"></tbody></table></div>
+<div class="toolbar"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<section class="panel" id="detail"><h2>Dependency explorer</h2><p id="selection" class="muted">Select a file above.</p><div id="graph"></div><div class="columns"><div><h3>Imports</h3><div id="imports"></div></div><div><h3>Imported by</h3><div id="dependents"></div></div><div><h3>Possible impact</h3><div id="impact"></div></div></div><h3>Indexed symbols</h3><div id="symbols"></div></section>
+<section class="panel"><h2>Additional findings</h2><div class="columns"><div><h3>Dependency cycles</h3><div id="cycles"></div></div><div><h3>Duplicate candidates</h3><div id="duplicates"></div></div><div><h3>Unresolved references</h3><div id="unresolved"></div></div></div><p class="muted">Unresolved references may reflect excluded, external or unrecognized paths. Duplicate fingerprints are not semantic equivalence. No unused-code or complexity claims.</p></section>
+<section class="panel"><h2>Task context</h2><form id="query-form" class="toolbar"><input id="query" placeholder="e.g. combat effects" required maxlength="200" aria-label="Task query"><button>Find relevant files</button><button id="copy-context" type="button" disabled>Copy context JSON</button></form><pre id="context"></pre></section>
+<section class="panel"><h2>Baseline comparison</h2><div id="comparison" class="muted">Import a prior development-index JSON file above.</div></section>
+</main><footer>Heuristic static analysis • Review source and run full regression before refactoring. Index exports contain source-derived metadata; review before sharing.</footer><script type="module" src="app.mjs"></script></body></html>
