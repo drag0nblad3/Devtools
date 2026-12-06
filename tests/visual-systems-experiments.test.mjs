@@ -55,3 +55,16 @@ test("rate sweep sorted, fixed seeds, no mutation",()=>{
  assert.equal(base.flows[0].rate,2);
  assert.throws(()=>sweepRates(base,{flow:"produce",stock:"food",values:[1,1]}));
 });
+
+test("stock-driven productivity uses opening state and saturates safely",()=>{
+ const model={version:1,name:"Driven",stocks:[{id:"workers",name:"Workers",initial:4,capacity:100},{id:"food",name:"Food",initial:0,capacity:100}],flows:[
+ {id:"hire",name:"Hire",rate:2,priority:10,inputs:[],outputs:[{stock:"workers",units:1}]},
+ {id:"produce",name:"Produce",rate:1,priority:0,inputs:[],outputs:[{stock:"food",units:1}],driver:{stock:"workers",per:2,increment:3,cap:8}}
+ ]};
+ const r=runModel(model,{ticks:2});
+ assert.deepEqual(r.series.map(x=>x.stocks.food),[0,7,15]);
+ assert.equal(r.receipts[1].flows.find(f=>f.id==="produce").drivenRate,8);
+ const f=model.flows[1];assert.throws(()=>validateModel({...model,flows:[{...f,driver:{...f.driver,per:0}}]}));
+ const extreme={...model,stocks:[{id:"workers",name:"Workers",initial:1000000000,capacity:1000000000},{id:"food",name:"Food",initial:0,capacity:1000000000}],flows:[{...f,driver:{stock:"workers",per:1,increment:1000000000,cap:1000000000}}]};
+ assert.equal(runModel(extreme,{ticks:1}).final.food,1000000000);
+});
