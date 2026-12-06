@@ -7,7 +7,7 @@ test("hardware tuning chooses training winner only after holdout and semantic pa
  let now=0;const candidates=[{id:"base",settings:{cost:10}},{id:"fast",settings:{cost:4}},{id:"wrong",settings:{cost:1}}];
  const req={candidates,baselineId:"base",train:[{id:"train"}],holdout:[{id:"hold"}],hardware:"synthetic clock",clock:()=>now,makeCase:(c,w)=>({case:"fixed",workload:w.id,engine:"test",configuration:c.id,run:()=>{now+=c.settings.cost;return {hash:fingerprint(c.id==="wrong"?2:1),metrics:{count:1}}}})};
  const r=calibrateHardware(req);assert.equal(r.selected,"fast");assert.equal(r.training.find(x=>x.id==="wrong").eligible,false);assert.equal(r.status,"evaluated");
- const failed=calibrateHardware({...req,makeCase:(c,w)=>({case:"fixed",workload:w.id,engine:"test",configuration:c.id,run:()=>{now+=w.id==="hold"&&c.id==="fast"?20:c.settings.cost;return {hash:fingerprint(1),metrics:{count:1}}}})});assert.equal(failed.status,"holdout_failed");assert.equal(failed.selected,null);
+ const failed=calibrateHardware({...req,makeCase:(c,w)=>({case:"fixed",workload:w.id,engine:"test",configuration:c.id,run:()=>{now+=w.id==="hold"&&c.id==="fast"?20:c.settings.cost;return {hash:fingerprint(c.id==="wrong"?2:1),metrics:{count:1}}}})});assert.equal(failed.status,"holdout_failed");assert.equal(failed.selected,null);
 });
 const definitions=()=>[{id:"slow",version:1,period:10,initial:0,step:({state})=>state+1},{id:"fast",version:1,period:2,requires:[{id:"slow",maxAge:9}],initial:0,step:({state,dependencies})=>state+dependencies.slow.state}];
 test("multirate dependency ordering, sparse work, checkpoint split equivalence",()=>{

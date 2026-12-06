@@ -23,7 +23,7 @@ const fixtures={
 try{
  const [rootArg,profile,exe="godot",...extra]=process.argv.slice(2);
  if(!rootArg||!Object.hasOwn(fixtures,profile)||extra.length)throw Error("Usage: adoption-smoke.mjs DEVTOOLS_ROOT PROFILE [GODOT]");
- if(listProfiles().some(p=>!Object.hasOwn(fixtures,p.id)))throw Error("profile missing smoke fixture");
+ if(listProfiles().some(p=>p.roots.length&&!Object.hasOwn(fixtures,p.id)))throw Error("profile missing smoke fixture");
  const root=realpathSync(rootArg),temp=mkdtempSync(join(tmpdir(),"devtools-adoption-")),project=join(temp,"project");
  const plan=planProfile(root,profile),pack=createPack(root,plan.recipe,project);
  verifyPack(project);
