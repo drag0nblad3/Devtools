@@ -117,6 +117,8 @@ function renderMaintenance(){
  const clone=$("clone-blocks");clone.replaceChildren();
  for(const g of maintenance.cloneGroups.slice(0,15)){const box=make("div",undefined,"findings stack");for(const o of g.occurrences.slice(0,10))box.append(fileLink(o.path),make("small","Lines "+o.start+"–"+o.end));if(g.occurrences.length>10)box.append(make("small","More occurrences in export"));clone.append(box);}
  if(!maintenance.cloneGroups.length)clone.append(make("p","No matching blocks in available metadata","muted"));
+ const structural=$("structural-blocks");structural.replaceChildren(make("p",maintenance.structuralMetadataFiles+" files with structural fingerprints · "+maintenance.structuralCandidateCount+" candidate groups. Weaker than exact matches; inspect original source.","muted"));
+ for(const g of maintenance.structuralGroups.slice(0,15)){const box=make("div",undefined,"findings stack");for(const o of g.occurrences.slice(0,5))box.append(fileLink(o.path),make("small","Lines "+o.start+"–"+o.end));if(g.fileCount>5)box.append(make("small",g.fileCount+" matching files; more in export"));structural.append(box);}
  const plans=$("plans");plans.replaceChildren();
  for(const p of maintenance.plans){const box=make("div",undefined,"findings stack");box.append(make("strong",p.kind+" · "+p.reason));for(const path of p.paths.slice(0,10))box.append(fileLink(path));box.append(make("small",p.affected+" potentially affected files · "+p.testCount+" candidate tests"+(p.impactTruncated?" · truncated impact":"")));for(const test of p.tests.slice(0,4))box.append(fileLink(test));plans.append(box);}
  if(!maintenance.plans.length)plans.append(make("p","No recommended review batches","muted"));
