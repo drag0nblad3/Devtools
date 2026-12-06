@@ -8,7 +8,7 @@ export function buildStandalone(){
  const modules=[
   ["signals","../../lib/source-health-signals.mjs",[],["sourceHealthSignals","SOURCE_HEALTH_VERSION"]],
   ["dependencyAdapters","../../lib/source-dependency-adapters.mjs",[],["extractDependencyHints","createDependencyResolver","DEPENDENCY_ADAPTER_VERSION"]],
-  ["index","../../lib/development-index.mjs",["signals","dependencyAdapters"],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex"]],
+  ["index","../../lib/development-index.mjs",["signals","dependencyAdapters"],["allowedSourcePath","buildDevelopmentIndex","selectDevelopmentContext","analyzeDevelopmentIndex","createDevelopmentAnalyzer"]],
   ["health","./health.mjs",["index"],["buildHealth","checkIndex","compareIndexes"]],
   ["sources","./sources.mjs",["index"],["sampleIndex","localIndex","githubIndex"]],
   ["maintenance","./maintenance.mjs",["index","health"],["maintenanceReport"]],
