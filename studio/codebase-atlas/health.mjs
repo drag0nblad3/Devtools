@@ -3,9 +3,9 @@ import {analyzeDevelopmentIndex,allowedSourcePath} from "../../lib/development-i
 const isCode = f => ["source","cli","example","test"].includes(f.type);
 const group = p => p.includes("/") ? p.split("/")[0] : "(root)";
 function validSignals(s){
- return s.version===1&&Number.isSafeInteger(s.decisionTokens)&&s.decisionTokens>=0&&
+ return [1,2].includes(s.version)&&Number.isSafeInteger(s.decisionTokens)&&s.decisionTokens>=0&&
  Array.isArray(s.regions)&&s.regions.length<=1000&&s.regions.every(r=>typeof r.name==="string"&&[r.start,r.end,r.span,r.decisions].every(n=>Number.isSafeInteger(n)&&n>=0)&&r.start>=1&&r.end>=r.start&&r.span===r.end-r.start+1)&&
- Array.isArray(s.blocks)&&s.blocks.length<=256&&s.blocks.every(b=>typeof b.key==="string"&&/^[a-f0-9]{16}$/.test(b.key)&&Number.isSafeInteger(b.start)&&Number.isSafeInteger(b.end)&&b.start>=1&&b.end>=b.start);
+ Array.isArray(s.blocks)&&s.blocks.length<=256&&s.blocks.every(b=>typeof b.key==="string"&&/^[a-f0-9]{16}$/.test(b.key)&&Number.isSafeInteger(b.start)&&Number.isSafeInteger(b.end)&&b.start>=1&&b.end>=b.start&&(b.shape==null||typeof b.shape==="string"&&/^[a-f0-9]{16}$/.test(b.shape)));
 }
 export function checkIndex(index) {
  if(index?.version!==1 || !Array.isArray(index.files) || index.files.length>20000 ||
