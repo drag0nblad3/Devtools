@@ -43,3 +43,17 @@ Import the resulting JSON in Recent change hotspots. It must match the exact com
 ## Comparing projects
 
 Capture a summary snapshot after scanning each repository. The portfolio displays code file counts, line totals, flagged files per 100 code files and cyclic files. Compare thresholds and coverage before interpreting rates. The same known clean revision and label replaces its previous snapshot; unknown/dirty revisions are separate captures. Up to 100 snapshots per portfolio, newest first. Export/import JSON for persistence; nothing is stored automatically in browser storage. The project label and revision are still source-derived metadata. No source text, file paths or credentials are included in the portfolio.
+
+## Architecture contracts and directory navigation
+
+Use the directory explorer to expand one directory at a time. Child nodes show aggregate indexed code lines, flag counts and incoming/outgoing links across child boundaries. Internal links within one child are excluded from boundary counts. Click a file to inspect its dependencies.
+
+Import a JSON policy (the workbench exports an example). Layers have unique IDs and literal repository-relative path prefixes; the longest matching component prefix wins. Rules specify a source layer, permitted destination layers and warning/error severity. Include the source layer itself if internal imports are permitted. Unclassified and unresolved edges are not treated as compliant. A violation is against the user-supplied policy, not an automatic judgment of architectural quality.
+
+## Measured LCOV coverage
+
+Supply a merged LCOV report, its exact 40-character commit SHA and optionally the absolute checkout path prefix. The importer does not run tests or claim the supplied SHA is independently certified. Reports must match a clean/immutable index revision. Line, branch and function totals are based on actual coverage counters or reported totals. Missing files are unknown, not zero. Duplicate source records and inconsistent totals are rejected; merge them with your coverage tool first. Only indexed source and CLI files contribute to aggregate coverage. Unmatched paths are reported. Coverage reports and their path metadata are sensitive; review before sharing.
+
+## Worker assignments
+
+Export Markdown from the maintenance planner. The assignment generator groups independent inspection targets into waves, separating jobs whose indexed reverse-dependency impact, tests or documentation overlap. Incomplete indexes, dirty/unknown revisions or truncated impacts force serial assignments. The wave count is a conservative heuristic, not a guarantee of conflict-free editing. Review source, repository instructions, shared configuration, active branches and integration requirements before assigning. No agents are launched and no code changes are performed by the tool.
