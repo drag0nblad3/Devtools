@@ -64,3 +64,17 @@ Export Markdown from the maintenance planner. The assignment generator groups in
     node bin/atlas-policy.mjs /tmp/game-index.json path/to/policy.json --strict-scope
 
 The command prints a JSON report and exits 1 for error-severity violations (or strict-scope gaps), 2 for invalid inputs, and 0 otherwise. Strict scope also rejects unclassified files/edges, incomplete scans and unresolved indexed code references; it does not prove absence of undiscovered dynamic imports. No automatic policy is enabled in consumer games. Keep the policy in the consuming repository only after explicit adoption.
+
+## Dependency adapters and structural matches
+
+The index recognizes single-line Python imports (repository root, src root, and package-relative paths), Godot resources under the nearest indexed project.godot, relative literal load/preload paths, and TypeScript runtime-extension substitutions when unique. Multiple possible targets are not guessed. @/ and ~/ aliases remain explicit unresolved hints pending configuration-aware resolution. Dynamic imports, multiline Python imports, re-exports, external packages and runtime references remain incomplete; this is lexical analysis, not a compiler. A project.godot marker is indexed as configuration. The strict policy gate rejects unresolved hints as well as unresolved indexed references. This can include legitimate external Python imports; review before adopting strict mode.
+
+Source-health metadata version 2 additionally fingerprints windows of six substantive lines after consistent identifier renaming, numeric generalization and approximate string/comment masking. Member names and operators are preserved. Only cross-file groups with distinct exact fingerprints are shown in the structural panel; these weaker candidates are not automatically added to refactor assignments. Older indexes remain readable but require rebuilding for these signals. Window counts and report sizes are bounded; absence of a match does not prove uniqueness.
+
+## Prepared impact analysis
+
+The reusable createDevelopmentAnalyzer(index) function prepares the reverse dependency graph once for an immutable index snapshot. Use the returned function for multiple impact queries; reconstruct after index changes. The one-off analyzeDevelopmentIndex interface remains available. Each query queues a path at most once. Maintenance plans, worker waves and file navigation reuse prepared graphs. Unresolved adapter hints make targeted test selection advisory. The synthetic benchmark compares results with the one-off interface over 3,000 files and 40 queries, reports graph preparation counts and elapsed times, and asserts identical results. Run:
+
+    node examples/atlas-analysis-benchmark.mjs
+
+Timing is machine/workload dependent; no runtime speedup is guaranteed. The Atlas CI workflow runs this benchmark without a fragile wall-clock threshold.
