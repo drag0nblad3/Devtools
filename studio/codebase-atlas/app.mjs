@@ -7,6 +7,7 @@ import {projectSnapshot,validatePortfolio,saveProjectSnapshot,comparePortfolio} 
 import {validateArchitecturePolicy,architectureReport,directoryView} from "./architecture.mjs";
 import {parseLcov,coverageReport} from "./coverage.mjs";
 import {buildAssignments,assignmentsMarkdown} from "./assignments.mjs";
+import {executeAtlasTask} from "./worker-client.mjs";
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const empty=(id,text)=>$(id).replaceChildren(make("p",text,"muted"));
@@ -71,10 +72,10 @@ function renderMeasuredCoverage(){
  for(const f of r.rows.slice(0,50)){const box=make("div",undefined,"findings stack");box.append(fileLink(f.path),make("small","Lines "+format(f.lines)+" · branches "+format(f.branches)+" · functions "+format(f.functions)));el.append(box);}
  el.append(make("p",r.note,"muted"));
 }
-function renderAssignments(){
+function renderAssignments(precomputed=null){
  const workers=Number($("worker-count").value)||4;
  if(!Number.isSafeInteger(workers)||workers<1||workers>16){$("worker-count").value="4";return renderAssignments();}
- assignmentPlan=buildAssignments(index,maintenance,{maxWorkers:workers});
+ assignmentPlan=precomputed??buildAssignments(index,maintenance,{maxWorkers:workers});
  const el=$("assignments");el.replaceChildren(make("p",assignmentPlan.taskCount+" assignments across "+assignmentPlan.waves.length+" waves. "+assignmentPlan.note,"muted"));
  for(const w of assignmentPlan.waves){const box=make("div",undefined,"findings stack");box.append(make("strong","Wave "+w.number));for(const t of w.tasks)box.append(make("div",t.id+" · "+t.kind+" · "+t.targets.length+" edit targets · "+t.affectedCount+" potentially affected"));el.append(box);}
 }
@@ -108,8 +109,8 @@ function comparison(){
  for(const row of diff.rows.slice(0,100)){const el=make("div",undefined,"stack");el.append(fileLink(row.path),make("small",row.state+(row.delta===null?"":" · "+(row.delta>0?"+":"")+row.delta+" lines")));container.append(el);}
  if(diff.rows.length>100)container.append(make("p","First 100 shown; export full report."));
 }
-function renderMaintenance(){
- maintenance=maintenanceReport(index,health);
+function renderMaintenance(precomputed=null){
+ maintenance=precomputed??maintenanceReport(index,health);
  $("signal-coverage").textContent=maintenance.metadataFiles+" / "+maintenance.codeFiles+" code files contain lexical health metadata · "+maintenance.truncatedFiles+" block scans capped. Declaration spans are not AST function boundaries; decision tokens are not measured cyclomatic complexity.";
  const hot=$("hot-regions");hot.replaceChildren();
  for(const h of maintenance.hotRegions.slice(0,20)){const box=make("div",undefined,"findings stack");box.append(fileLink(h.path),make("span",h.name+" · lines "+h.start+"–"+h.end+" · "+h.decisions+" decision tokens"));hot.append(box);}
@@ -143,23 +144,32 @@ function renderPortfolio(){
  const td=make("td"),button=make("button","Remove");button.onclick=()=>{portfolio.snapshots.splice(s.position,1);renderPortfolio();};td.append(button);row.append(td);tbody.append(row);}
  table.append(tbody);wrapper.append(table);el.append(wrapper);
 }
-function render(){
- const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
- if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return render();}
- health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
+function thresholdsNow(){
+ const values=["large","fanout","fanin"].map(id=>Number($(id).value));
+ if(!values.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return thresholdsNow();}
+ return {large:values[0],fanOut:values[1],fanIn:values[2]};
+}
+function workersNow(){const n=Number($("worker-count").value);if(!Number.isSafeInteger(n)||n<1||n>16){$("worker-count").value="4";return 4;}return n;}
+function render(precomputed=null){
+ const thresholds=thresholdsNow();
+ health=precomputed?.health??buildHealth(index,thresholds);
  $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
- renderArchitecture();renderDirectory();renderTable();renderMaintenance();renderAssignments();renderPolicy();renderMeasuredCoverage();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved.concat(health.unresolvedHints.map(h=>h.path+" · "+h.kind+": "+h.value)));
+ renderArchitecture();renderDirectory();renderTable();renderMaintenance(precomputed?.maintenance);renderAssignments(precomputed?.assignmentPlan);renderPolicy();renderMeasuredCoverage();renderHistory();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved.concat(health.unresolvedHints.map(h=>h.path+" · "+h.kind+": "+h.value)));
  if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols","regions"])empty(id,"No indexed files");}
  comparison();renderPortfolio();
 }
-function activate(next){checkIndex(next);index=next;analyzeImpact=createDevelopmentAnalyzer(index);page=0;selected=null;directory="";context="";$("context").textContent="";$("copy-context").disabled=true;render();}
+function activate(next,computed=null){checkIndex(next);index=next;analyzeImpact=createDevelopmentAnalyzer(index);page=0;selected=null;directory="";context="";$("context").textContent="";$("copy-context").disabled=true;render(computed);}
 async function run(load){
  controller?.abort();const own=new AbortController();controller=own;$("cancel").disabled=false;
+ const locked=["large","fanout","fanin","worker-count"];for(const id of locked)$(id).disabled=true;
  $("status").textContent="Reading source metadata…";
- try{const next=await load({signal:own.signal,onProgress:(n,total)=>{if(controller===own)$("status").textContent="Read "+n+" of "+total+" eligible paths";}});if(controller!==own||own.signal.aborted)return;activate(next);$("status").textContent="Loaded "+next.files.length+" indexed files.";}
+ const task=(kind,payload)=>executeAtlasTask(kind,payload,{signal:own.signal,onMode:mode=>{if(controller===own)$("status").textContent="Computing "+kind+" ("+mode+")…";}});
+ try{const next=await load({signal:own.signal,buildIndex:payload=>task("index",payload),onProgress:(n,total)=>{if(controller===own)$("status").textContent="Read "+n+" of "+total+" eligible paths";}});if(controller!==own||own.signal.aborted)return;
+  const computed=await task("workspace",{index:next,thresholds:thresholdsNow(),maxWorkers:workersNow()});if(controller!==own||own.signal.aborted)return;
+  activate(next,computed);$("status").textContent="Loaded "+next.files.length+" indexed files."; }
  catch(e){if(controller===own)$("status").textContent=own.signal.aborted?"Scan cancelled":String(e.message||e);}
- finally{if(controller===own){controller=null;$("cancel").disabled=true;}}
+ finally{if(controller===own){controller=null;$("cancel").disabled=true;for(const id of locked)$(id).disabled=false;}}
 }
 async function readIndex(file){if(!file||file.size>100000000)throw Error("Choose a JSON index under 100 MB");return checkIndex(JSON.parse(await file.text()));}
 function download(name,obj){const text=typeof obj==="string"?obj:JSON.stringify(obj,null,2);const url=URL.createObjectURL(new Blob([text],{type:typeof obj==="string"?"text/plain":"application/json"}));const a=make("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -180,11 +190,11 @@ $("policy-example").onclick=()=>download("atlas-policy.json",{version:1,layers:[
 $("policy-clear").onclick=()=>{policy=null;renderPolicy();};
 $("coverage-input").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>30000000)throw Error("LCOV exceeds 30 MB");measuredCoverage=parseLcov(await f.text(),{revision:$("coverage-revision").value.trim(),sourcePrefix:$("coverage-prefix").value.trim()});renderMeasuredCoverage();}catch(err){$("status").textContent=err.message;}};
 $("coverage-clear").onclick=()=>{measuredCoverage=null;renderMeasuredCoverage();};
-$("worker-count").onchange=renderAssignments;
+$("worker-count").onchange=()=>renderAssignments();
 $("assignments-export").onclick=()=>download("atlas-worker-assignments.md",assignmentsMarkdown(assignmentPlan));
 $("export").onclick=()=>download("development-index.json",index);
 $("report").onclick=()=>download("atlas-report.json",{label:index.label,revision:index.revision,health,maintenance,architecturePolicy:policyReport,coverage:measuredReport,assignments:assignmentPlan,history:historyReport,comparison:baseline?compareIndexes(index,baseline):null});
-for(const id of ["large","fanout","fanin"])$(id).onchange=render;
+for(const id of ["large","fanout","fanin"])$(id).onchange=()=>render();
 for(const id of ["filter","flagged","sort"])$(id).oninput=()=>{page=0;renderTable();};
 $("prev").onclick=()=>{page--;renderTable();};$("next").onclick=()=>{page++;renderTable();};
 $("query-form").onsubmit=e=>{e.preventDefault();context=JSON.stringify(selectDevelopmentContext({index,query:$("query").value,maxChars:12000}),null,2);$("context").textContent=context;$("copy-context").disabled=false;};
