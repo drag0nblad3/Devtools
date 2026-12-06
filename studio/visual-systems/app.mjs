@@ -32,12 +32,12 @@ function renderGraph(){
  model.flows.forEach((n,i)=>nodes.set(n.id,{x:480,y:20+i*78,n,stock:false}));
  const edge=(a,b,units,gate=false)=>{const p=nodes.get(a),q=nodes.get(b),x1=p.stock?p.x+230:p.x,x2=q.stock?q.x+230:q.x,y1=p.y+(p.stock?24:39),y2=q.y+(q.stock?39:24),mid=(x1+x2)/2;
   s.append(svg("path",{d:"M"+x1+" "+y1+" C"+mid+" "+y1+" "+mid+" "+y2+" "+x2+" "+y2,fill:"none",stroke:gate?"#d6bd78":"#8cabc4","stroke-width":1.5,"stroke-dasharray":gate?"5 4":"","marker-end":"url(#arrow)"}));s.append(svg("text",{x:mid,y:(y1+y2)/2-3,"font-size":11,"text-anchor":"middle"},String(units)));};
- for(const f of model.flows){for(const p of f.inputs)edge(p.stock,f.id,p.units);for(const p of f.outputs)edge(f.id,p.stock,p.units);if(f.gate)edge(f.gate.stock,f.id,f.gate.op+" "+f.gate.threshold,true);}
+ for(const f of model.flows){for(const p of f.inputs)edge(p.stock,f.id,p.units);for(const p of f.outputs)edge(f.id,p.stock,p.units);if(f.gate)edge(f.gate.stock,f.id,f.gate.op+" "+f.gate.threshold,true);if(f.driver)edge(f.driver.stock,f.id,"+ "+f.driver.increment+"/"+f.driver.per,true);}
  for(const {x,y,n,stock} of nodes.values()){
   const g=svg("g",{tabindex:0,role:"button","aria-label":n.name});g.append(svg("rect",{x,y,width:230,height:59,rx:9,fill:stock?"#23455b":"#3d385c",stroke:selection===n.id?"#a5e9fc":"#7187a0","stroke-width":selection===n.id?3:1}),svg("text",{x:x+10,y:y+21,"font-size":14},n.name.slice(0,28)),svg("text",{x:x+10,y:y+41,"font-size":12},stock?n.initial+" / "+n.capacity:"Rate "+n.rate+" · priority "+n.priority));
   g.onclick=()=>select(n.id);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n.id);}};s.append(g);
  }
- $("graph").replaceChildren(s);$("legend").replaceChildren(el("small","Blue: stock · Purple: flow · Dashed: gate · Edge label: units per execution"));
+ $("graph").replaceChildren(s);$("legend").replaceChildren(el("small","Blue: stock · Purple: flow · Dashed: gate or productivity driver · Edge label: units per execution"));
 }
 function renderEditor(){
  const panel=$("editor");panel.replaceChildren();const stock=model.stocks.find(x=>x.id===selection),flow=model.flows.find(x=>x.id===selection),n=stock??flow;
@@ -53,10 +53,11 @@ function renderEditor(){
   }
   const inputs=ports("Inputs",flow.inputs),outputs=ports("Outputs",flow.outputs),gate=el("select"),op=el("select");
   gate.append(option("","No gate"),...model.stocks.map(s=>option(s.id,s.name)));gate.value=flow.gate?.stock??"";op.append(option("gte","At least"),option("lt","Below"));op.value=flow.gate?.op??"gte";form.append(el("strong","Optional opening-stock gate"),gate,op);const threshold=field(form,"Threshold",flow.gate?.threshold??0,"number");
-  read=()=>({...flow,name:name.value,rate:Number(rate.value),priority:Number(priority.value),jitter:Number(jitter.value),inputs:inputs(),outputs:outputs(),gate:gate.value?{stock:gate.value,op:op.value,threshold:Number(threshold.value)}:null});
+  const driver=el("select");driver.append(option("","No driver"),...model.stocks.map(s=>option(s.id,s.name)));driver.value=flow.driver?.stock??"";form.append(el("strong","Optional stock-driven productivity"),driver);const per=field(form,"Stock units per group",flow.driver?.per??1,"number"),increment=field(form,"Extra runs per group",flow.driver?.increment??1,"number"),cap=field(form,"Rate cap",flow.driver?.cap??100,"number");
+  read=()=>({...flow,driver:driver.value?{stock:driver.value,per:Number(per.value),increment:Number(increment.value),cap:Number(cap.value)}:null,name:name.value,rate:Number(rate.value),priority:Number(priority.value),jitter:Number(jitter.value),inputs:inputs(),outputs:outputs(),gate:gate.value?{stock:gate.value,op:op.value,threshold:Number(threshold.value)}:null});
  }
  const save=el("button","Apply changes");save.type="submit";form.append(save,button("Delete selection",()=>attempt(()=>{
-  if(stock&&model.flows.some(f=>f.inputs.concat(f.outputs).some(p=>p.stock===stock.id)||f.gate?.stock===stock.id))throw Error("Remove connected ports and gates before deleting this stock.");
+  if(stock&&model.flows.some(f=>f.inputs.concat(f.outputs).some(p=>p.stock===stock.id)||f.gate?.stock===stock.id||f.driver?.stock===stock.id))throw Error("Remove connected ports, gates and productivity drivers before deleting this stock.");
   if(model.events.some(e=>e.target===n.id))throw Error("Remove scheduled events targeting this node first.");
   const next={...model,stocks:model.stocks.filter(s=>s.id!==n.id),flows:model.flows.filter(f=>f.id!==n.id)};selection=null;commit(next);
  })));
@@ -79,7 +80,7 @@ function showResults(){
  s.append(svg("text",{x:left,y:260,"font-size":12},"Tick 0"),svg("text",{x:width-75,y:260,"font-size":12},"Tick "+result.ticks));$("chart").replaceChildren(s);
  const legend=el("div");legend.className="toolbar";for(const [i,stock] of model.stocks.entries()){const label=el("span",stock.name+" · final "+result.final[stock.id]);label.style.color=colors[i%colors.length];legend.append(label);}$("chart").append(legend);
  const holder=$("inspect-tick");holder.replaceChildren();const tick=field(holder,"Inspect tick",result.ticks,"number"),detail=el("div");tick.min=0;tick.max=result.ticks;holder.append(detail);
- const inspect=()=>attempt(()=>{const n=Number(tick.value);if(!Number.isSafeInteger(n)||n<0||n>result.ticks)throw Error("Invalid inspection tick");detail.replaceChildren(table(["Stock","Units"],model.stocks.map(s=>[s.name,result.series[n].stocks[s.id]])));if(n&&result.receipts[n-1].events.length)detail.append(table(["Event","Target","Before","After"],result.receipts[n-1].events.map(e=>[e.kind,e.target,e.before,e.after])));if(n)detail.append(table(["Flow","Executed","Constraints"],result.receipts[n-1].flows.map(f=>[f.id,f.executed,f.enabled?f.limiting.map(x=>x.stock+" ("+x.reason+")").join(", ")||"None":"Gate closed"])));});tick.onchange=inspect;inspect();$("results-export").disabled=false;
+ const inspect=()=>attempt(()=>{const n=Number(tick.value);if(!Number.isSafeInteger(n)||n<0||n>result.ticks)throw Error("Invalid inspection tick");detail.replaceChildren(table(["Stock","Units"],model.stocks.map(s=>[s.name,result.series[n].stocks[s.id]])));if(n&&result.receipts[n-1].events.length)detail.append(table(["Event","Target","Before","After"],result.receipts[n-1].events.map(e=>[e.kind,e.target,e.before,e.after])));if(n)detail.append(table(["Flow","Base","Driven","Requested","Executed","Constraints"],result.receipts[n-1].flows.map(f=>[f.id,f.baseRate,f.drivenRate,f.requested,f.executed,f.enabled?f.limiting.map(x=>x.stock+" ("+x.reason+")").join(", ")||"None":"Gate closed"])));});tick.onchange=inspect;inspect();$("results-export").disabled=false;
 }
 function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $("template").append(...templates.map((t,i)=>option(String(i),t.name)));
