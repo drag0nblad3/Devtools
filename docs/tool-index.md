@@ -2,6 +2,12 @@
 
 Select by task. Start with [integration guide](integration-guide.md) and [choosing algorithms](choosing-tools.md). Paths beginning `runtime/` are under `godot-lab/runtime/`. Primary entries, not every dependency.
 
+## Independent workbenches
+
+| Tool | Guide | Entry point |
+|---|---|---|
+| Visual stock-and-flow systems builder | [visual-systems](visual-systems.md) | `studio/visual-systems/index.html` |
+
 ## Evolving landscapes and living ecosystems
 
 | Tool | Guide | Entry point |

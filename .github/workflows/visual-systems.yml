@@ -1,0 +1,37 @@
+name: Visual Systems Builder
+on:
+  pull_request:
+    paths:
+      - 'studio/visual-systems/**'
+      - 'tests/visual-systems*.test.mjs'
+      - '.github/workflows/visual-systems.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/visual-systems*.test.mjs
+      - run: node studio/visual-systems/build.mjs /tmp/visual-systems.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-systems-preview
+          path: /tmp/visual-systems.html
+      - name: Browser startup smoke
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/visual-systems.html > /tmp/systems-dom.html
+            grep -F 'Example model loaded. Edit nodes or run simulation.' /tmp/systems-dom.html
+            node studio/visual-systems/smoke.mjs /tmp/visual-systems-smoke.html
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/visual-systems-smoke.html > /tmp/systems-interaction.html
+            grep -F '<p id="browser-smoke-result">VISUAL_SYSTEMS_INTERACTION_PASS</p>' /tmp/systems-interaction.html
+          else
+            echo 'Chrome unavailable; browser smoke skipped.'
+          fi
+      - run: node --test
