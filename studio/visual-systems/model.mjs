@@ -41,7 +41,15 @@ export function validateModel(raw){
   if(e.kind==="stockDelta"?(!stocks.has(e.target)||!signed(e.value)):(!flowIds.has(e.target)||!qty(e.value)))throw Error("Invalid event target or value");
   return {id:e.id,tick:e.tick,kind:e.kind,target:e.target,value:e.value};
  }).sort((a,b)=>a.tick-b.tick||(a.id<b.id?-1:1));
- return {version:1,name:raw.name,stocks:nodes,flows,events:schedule};
+ const checks=raw.checks??[];
+ if(!Array.isArray(checks)||checks.length>200)throw Error("Invalid model checks");
+ const checkIds=new Set();
+ const requirements=checks.map(c=>{
+  const stockMetric=["final","min","max","emptyTicks","fullTicks"].includes(c?.metric),flowMetric=["executed","blockedTicks","gateTicks"].includes(c?.metric);
+  if(!c||!idOK(c.id)||checkIds.has(c.id)||(!stockMetric&&!flowMetric)||!(stockMetric?stocks.has(c.target):flowIds.has(c.target))||!["gte","lte","eq"].includes(c.op)||!Number.isSafeInteger(c.value)||c.value<0||c.value>1000000000000)throw Error("Invalid model check");
+  checkIds.add(c.id);return {id:c.id,target:c.target,metric:c.metric,op:c.op,value:c.value};
+ });
+ return {version:1,name:raw.name,stocks:nodes,flows,events:schedule,checks:requirements};
 }
 // Random access by seed, tick and stable flow ID. Independent of execution
 // order and gates, enabling paired scenario comparisons.
