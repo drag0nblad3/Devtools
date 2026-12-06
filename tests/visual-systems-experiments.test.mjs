@@ -75,3 +75,12 @@ test("declarative checks evaluate detailed or summary runs identically",()=>{
  assert.deepEqual(a,b);assert.equal(a.passedCount,2);assert.equal(a.failedCount,1);assert.equal(a.passed,false);
  assert.throws(()=>validateModel({...model,checks:[{...model.checks[0],target:"eat"}]}));
 });
+
+test("trial and sweep acceptance results are derived from individual runs",()=>{
+ const model={...base,checks:[{id:"reserve",target:"food",metric:"final",op:"gte",value:3}]};
+ const r=monteCarlo(model,{ticks:10,runs:25,seed:1});
+ const passes=Array.from({length:25},(_,i)=>evaluateChecks(model,runModel(model,{ticks:10,seed:1+i,stochastic:true})).passed).filter(Boolean).length;
+ assert.equal(r.allChecksPassFraction,passes/25);assert.equal(r.checks[0].passFraction,passes/25);
+ const sweep=sweepRates(model,{ticks:10,flow:"produce",stock:"food",values:[0,5]});
+ assert.deepEqual(sweep.rows.map(r=>r.checksPassed),[false,true]);
+});
