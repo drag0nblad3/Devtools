@@ -1,0 +1,48 @@
+name: Codebase Atlas
+on:
+  pull_request:
+    paths:
+      - 'studio/**'
+      - 'lib/development-index.mjs'
+      - 'lib/source-health-signals.mjs'
+      - 'lib/source-dependency-adapters.mjs'
+      - 'tests/atlas-dependency-adapters.test.mjs'
+      - 'tests/atlas-worker-cache.test.mjs'
+      - 'tests/source-health-signals.test.mjs'
+      - 'tests/atlas-history.test.mjs'
+      - 'tests/atlas-portfolio.test.mjs'
+      - 'tests/atlas-architecture-coverage.test.mjs'
+      - 'bin/atlas-history.mjs'
+      - 'bin/atlas-policy.mjs'
+      - 'examples/atlas-analysis-benchmark.mjs'
+      - 'tests/codebase-atlas.test.mjs'
+      - '.github/workflows/codebase-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/codebase-atlas.test.mjs tests/source-health-signals.test.mjs tests/atlas-history.test.mjs tests/atlas-portfolio.test.mjs tests/atlas-architecture-coverage.test.mjs tests/atlas-dependency-adapters.test.mjs tests/atlas-worker-cache.test.mjs
+      - run: node examples/atlas-analysis-benchmark.mjs
+      - run: node studio/codebase-atlas/build.mjs /tmp/codebase-atlas.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codebase-atlas-preview
+          path: /tmp/codebase-atlas.html
+          if-no-files-found: error
+      - name: Browser smoke (when Chrome is installed)
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/codebase-atlas.html > /tmp/atlas-dom.html
+            grep -F 'Synthetic demonstration loaded. Choose a real source above.' /tmp/atlas-dom.html
+          else
+            echo 'Chrome unavailable; browser smoke not run.'
+          fi
+      - run: node --test
