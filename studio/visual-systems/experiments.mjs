@@ -13,12 +13,15 @@ export function monteCarlo(raw,{ticks=60,runs=50,seed=1,overrides={},initial={}}
  if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");
  const stocks=new Map(model.stocks.map(s=>[s.id,{final:[],empty:0,full:0}]));
  const flows=new Map(model.flows.map(f=>[f.id,{executed:[],blocked:0}]));
+ const checks=new Map(model.checks.map(c=>[c.id,0]));let allPass=0;
  for(let i=0;i<runs;i++){
   const result=runModel(model,{ticks,seed:(seed+i)>>>0,stochastic:true,overrides,initial,detail:false});
+  const evaluation=evaluateChecks(model,result);if(evaluation.passed)allPass++;for(const c of evaluation.rows)if(c.passed)checks.set(c.id,checks.get(c.id)+1);
   for(const s of result.stockStats){const a=stocks.get(s.id);a.final.push(result.final[s.id]);if(s.emptyTicks)a.empty++;if(s.fullTicks)a.full++;}
   for(const f of result.totals){const a=flows.get(f.id);a.executed.push(f.executed);if(f.blockedTicks)a.blocked++;}
  }
  return {version:1,ticks,runs,seed,stocks:[...stocks].map(([id,a])=>({id,final:distribution(a.final),emptyRunFraction:a.empty/runs,fullRunFraction:a.full/runs})),flows:[...flows].map(([id,a])=>({id,executed:distribution(a.executed),blockedRunFraction:a.blocked/runs})),
+ checks:model.checks.map(c=>({...c,passFraction:checks.get(c.id)/runs})),allChecksPassFraction:model.checks.length?allPass/runs:null,
  note:"Empirical distributions over consecutive seeded trials, not confidence intervals or real-world probabilities."};
 }
 // Fixed seed paired comparisons isolate parameter changes from random draws.
@@ -28,7 +31,7 @@ export function sweepRates(raw,{ticks=60,flow,values,stock,seed=1,stochastic=fal
  budget(model,ticks,values.length);
  return {flow,stock,ticks,seed,stochastic,rows:[...values].sort((a,b)=>a-b).map(rate=>{
   const r=runModel(model,{ticks,seed,stochastic,overrides:{[flow]:rate},detail:false}),s=r.stockStats.find(s=>s.id===stock),f=r.totals.find(f=>f.id===flow);
-  return {rate,final:r.final[stock],min:s.min,max:s.max,mean:s.mean,emptyTicks:s.emptyTicks,executed:f.executed,blockedTicks:f.blockedTicks};
+  return {rate,final:r.final[stock],min:s.min,max:s.max,mean:s.mean,emptyTicks:s.emptyTicks,executed:f.executed,blockedTicks:f.blockedTicks,checksPassed:model.checks.length?evaluateChecks(model,r).passed:null};
  })};
 }
 // Derive diagnostics from exact receipts, never infer causality from correlation.
