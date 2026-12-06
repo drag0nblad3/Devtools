@@ -1,0 +1,87 @@
+import {validateModel,runModel,compareScenarios} from "./model.mjs";
+import {templates} from "./examples.mjs";
+const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const svg=(tag,attrs={},text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
+const button=(text,fn)=>{const n=el("button",text);n.type="button";n.onclick=fn;return n;};
+const field=(parent,name,value,type="text")=>{const l=el("label",name),i=el("input");i.type=type;i.value=value;if(type==="number")i.step="1";l.append(i);parent.append(l);return i;};
+const option=(value,text)=>{const o=el("option",text);o.value=value;return o;};
+const colors=["#68c9e8","#f4aa64","#a0d58d","#c4a1ff","#f087a7","#e1cd78"];
+let model=validateModel(templates[0]),selection=null,result=null,undo=[],redo=[];
+function attempt(fn){try{fn();}catch(e){$("status").textContent=e.message;}}
+function clearResults(){result=null;$("results").replaceChildren();$("chart").replaceChildren();$("inspect-tick").replaceChildren();$("scenario-result").replaceChildren();$("results-export").disabled=true;}
+function commit(next){const clean=validateModel(next);undo.push(model);if(undo.length>50)undo.shift();redo=[];model=clean;clearResults();render();$("status").textContent="Model updated.";}
+function select(id){selection=id;renderLists();renderGraph();renderEditor();}
+function unique(prefix){let i=1;const ids=new Set([...model.stocks,...model.flows].map(n=>n.id));while(ids.has(prefix+i))i++;return prefix+i;}
+function renderLists(){
+ for(const [id,rows] of [["stocks",model.stocks],["flows",model.flows]]){
+  const list=$ (id);list.replaceChildren();
+  for(const n of rows){const row=el("div");row.className="item"+(selection===n.id?" selected":"");row.append(button(n.name,()=>select(n.id)),el("small",n.id+" · "+(id==="stocks"?n.initial+"/"+n.capacity:"rate "+n.rate+" · priority "+n.priority)));list.append(row);}
+ }
+ const prev=$("scenario-flow").value;$("scenario-flow").replaceChildren(...model.flows.map(f=>option(f.id,f.name)));if(model.flows.some(f=>f.id===prev))$("scenario-flow").value=prev;
+ $("compare").disabled=!model.flows.length;$("add-flow").disabled=!model.stocks.length;
+}
+function renderGraph(){
+ const width=760,height=Math.max(180,Math.max(model.stocks.length,model.flows.length)*78+30),s=svg("svg",{width,height,viewBox:"0 0 "+width+" "+height,role:"img","aria-label":"Resource flow diagram"});
+ const defs=svg("defs"),marker=svg("marker",{id:"arrow",markerWidth:8,markerHeight:8,refX:7,refY:3,orient:"auto"});marker.append(svg("path",{d:"M0 0 L7 3 L0 6 Z",fill:"#8cabc4"}));defs.append(marker);s.append(defs);
+ const nodes=new Map();
+ model.stocks.forEach((n,i)=>nodes.set(n.id,{x:20,y:20+i*78,n,stock:true}));
+ model.flows.forEach((n,i)=>nodes.set(n.id,{x:480,y:20+i*78,n,stock:false}));
+ const edge=(a,b,units,gate=false)=>{const p=nodes.get(a),q=nodes.get(b),x1=p.stock?p.x+230:p.x,x2=q.stock?q.x+230:q.x,y1=p.y+(p.stock?24:39),y2=q.y+(q.stock?39:24),mid=(x1+x2)/2;
+  s.append(svg("path",{d:"M"+x1+" "+y1+" C"+mid+" "+y1+" "+mid+" "+y2+" "+x2+" "+y2,fill:"none",stroke:gate?"#d6bd78":"#8cabc4","stroke-width":1.5,"stroke-dasharray":gate?"5 4":"","marker-end":"url(#arrow)"}));s.append(svg("text",{x:mid,y:(y1+y2)/2-3,"font-size":11,"text-anchor":"middle"},String(units)));};
+ for(const f of model.flows){for(const p of f.inputs)edge(p.stock,f.id,p.units);for(const p of f.outputs)edge(f.id,p.stock,p.units);if(f.gate)edge(f.gate.stock,f.id,f.gate.op+" "+f.gate.threshold,true);}
+ for(const {x,y,n,stock} of nodes.values()){
+  const g=svg("g",{tabindex:0,role:"button","aria-label":n.name});g.append(svg("rect",{x,y,width:230,height:59,rx:9,fill:stock?"#23455b":"#3d385c",stroke:selection===n.id?"#a5e9fc":"#7187a0","stroke-width":selection===n.id?3:1}),svg("text",{x:x+10,y:y+21,"font-size":14},n.name.slice(0,28)),svg("text",{x:x+10,y:y+41,"font-size":12},stock?n.initial+" / "+n.capacity:"Rate "+n.rate+" · priority "+n.priority));
+  g.onclick=()=>select(n.id);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n.id);}};s.append(g);
+ }
+ $("graph").replaceChildren(s);$("legend").replaceChildren(el("small","Blue: stock · Purple: flow · Dashed: gate · Edge label: units per execution"));
+}
+function renderEditor(){
+ const panel=$("editor");panel.replaceChildren();const stock=model.stocks.find(x=>x.id===selection),flow=model.flows.find(x=>x.id===selection),n=stock??flow;
+ if(!n){panel.append(el("p","Select a stock or flow to edit."));return;}
+ const form=el("form"),name=field(form,"Name",n.name);form.append(el("small","Stable ID: "+n.id));
+ let read;
+ if(stock){const initial=field(form,"Initial units",stock.initial,"number"),capacity=field(form,"Capacity",stock.capacity,"number");read=()=>({...stock,name:name.value,initial:Number(initial.value),capacity:Number(capacity.value)});}
+ else{
+  const rate=field(form,"Executions per tick",flow.rate,"number"),priority=field(form,"Priority",flow.priority,"number");
+  function ports(title,rows){const wrapper=el("div"),items=[];wrapper.className="ports";wrapper.append(el("strong",title));
+   const add=p=>{const row=el("div"),pick=el("select"),units=el("input");row.className="port";pick.replaceChildren(...model.stocks.map(s=>option(s.id,s.name)));pick.value=p.stock;units.type="number";units.min="1";units.value=p.units;const entry={pick,units,row};items.push(entry);row.append(pick,units,button("Remove",()=>{items.splice(items.indexOf(entry),1);row.remove();}));wrapper.append(row);};
+   for(const p of rows)add(p);form.append(wrapper,button("Add "+title.toLowerCase()+" port",()=>add({stock:model.stocks[0].id,units:1})));return ()=>items.map(x=>({stock:x.pick.value,units:Number(x.units.value)}));
+  }
+  const inputs=ports("Inputs",flow.inputs),outputs=ports("Outputs",flow.outputs),gate=el("select"),op=el("select");
+  gate.append(option("","No gate"),...model.stocks.map(s=>option(s.id,s.name)));gate.value=flow.gate?.stock??"";op.append(option("gte","At least"),option("lt","Below"));op.value=flow.gate?.op??"gte";form.append(el("strong","Optional opening-stock gate"),gate,op);const threshold=field(form,"Threshold",flow.gate?.threshold??0,"number");
+  read=()=>({...flow,name:name.value,rate:Number(rate.value),priority:Number(priority.value),inputs:inputs(),outputs:outputs(),gate:gate.value?{stock:gate.value,op:op.value,threshold:Number(threshold.value)}:null});
+ }
+ const save=el("button","Apply changes");save.type="submit";form.append(save,button("Delete selection",()=>attempt(()=>{
+  if(stock&&model.flows.some(f=>f.inputs.concat(f.outputs).some(p=>p.stock===stock.id)||f.gate?.stock===stock.id))throw Error("Remove connected ports and gates before deleting this stock.");
+  const next={...model,stocks:model.stocks.filter(s=>s.id!==n.id),flows:model.flows.filter(f=>f.id!==n.id)};selection=null;commit(next);
+ })));
+ form.onsubmit=e=>{e.preventDefault();attempt(()=>commit({...model,stocks:stock?model.stocks.map(s=>s.id===n.id?read():s):model.stocks,flows:flow?model.flows.map(f=>f.id===n.id?read():f):model.flows}));};panel.append(form);
+}
+function render(){$("name").value=model.name;$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;renderLists();renderGraph();renderEditor();}
+function table(headers,rows){const t=el("table"),head=el("tr");head.append(...headers.map(h=>el("th",h)));t.append(head);for(const values of rows){const row=el("tr");row.append(...values.map(v=>el("td",String(v))));t.append(row);}return t;}
+function showResults(){
+ $("results").replaceChildren(table(["Flow","Requested","Executed","Blocked ticks","Gate ticks"],result.totals.map(t=>[model.flows.find(f=>f.id===t.id).name,t.requested,t.executed,t.blockedTicks,t.gateTicks])));
+ const width=760,height=280,max=Math.max(1,...model.stocks.map(s=>s.capacity)),s=svg("svg",{width,height,viewBox:"0 0 "+width+" "+height,role:"img","aria-label":"Stock levels over simulation ticks"});
+ const left=50,bottom=235,span=width-left-20;
+ for(let i=0;i<=4;i++){const y=bottom-i*50;s.append(svg("line",{x1:left,x2:width-20,y1:y,y2:y,stroke:"#39485f"}),svg("text",{x:5,y:y+4,"font-size":11},Math.round(max*i/4)));}
+ for(const [i,stock] of model.stocks.entries()){const color=colors[i%colors.length],points=result.series.map(r=>(left+span*r.tick/Math.max(1,result.ticks))+","+(bottom-200*r.stocks[stock.id]/max)).join(" ");s.append(svg("polyline",{points,fill:"none",stroke:color,"stroke-width":2}));}
+ s.append(svg("text",{x:left,y:260,"font-size":12},"Tick 0"),svg("text",{x:width-75,y:260,"font-size":12},"Tick "+result.ticks));$("chart").replaceChildren(s);
+ const legend=el("div");legend.className="toolbar";for(const [i,stock] of model.stocks.entries()){const label=el("span",stock.name+" · final "+result.final[stock.id]);label.style.color=colors[i%colors.length];legend.append(label);}$("chart").append(legend);
+ const holder=$("inspect-tick");holder.replaceChildren();const tick=field(holder,"Inspect tick",result.ticks,"number"),detail=el("div");tick.min=0;tick.max=result.ticks;holder.append(detail);
+ const inspect=()=>attempt(()=>{const n=Number(tick.value);if(!Number.isSafeInteger(n)||n<0||n>result.ticks)throw Error("Invalid inspection tick");detail.replaceChildren(table(["Stock","Units"],model.stocks.map(s=>[s.name,result.series[n].stocks[s.id]])));if(n)detail.append(table(["Flow","Executed","Constraints"],result.receipts[n-1].flows.map(f=>[f.id,f.executed,f.enabled?f.limiting.map(x=>x.stock+" ("+x.reason+")").join(", ")||"None":"Gate closed"])));});tick.onchange=inspect;inspect();$("results-export").disabled=false;
+}
+function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("template").append(...templates.map((t,i)=>option(String(i),t.name)));
+$("load-template").onclick=()=>attempt(()=>{selection=null;commit(templates[Number($("template").value)]);});
+$("new").onclick=()=>attempt(()=>{selection=null;commit({version:1,name:"New system",stocks:[],flows:[]});});
+$("name").onchange=()=>attempt(()=>commit({...model,name:$("name").value}));
+$("add-stock").onclick=()=>attempt(()=>{const id=unique("stock");selection=id;commit({...model,stocks:[...model.stocks,{id,name:"New stock",initial:0,capacity:100}]});});
+$("add-flow").onclick=()=>attempt(()=>{const id=unique("flow");selection=id;commit({...model,flows:[...model.flows,{id,name:"New flow",rate:1,priority:0,inputs:[],outputs:[{stock:model.stocks[0].id,units:1}],gate:null}]});});
+$("undo").onclick=()=>{if(!undo.length)return;redo.push(model);model=undo.pop();selection=null;clearResults();render();};
+$("redo").onclick=()=>{if(!redo.length)return;undo.push(model);model=redo.pop();selection=null;clearResults();render();};
+$("import").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>1000000)throw Error("Model exceeds 1 MB");const next=validateModel(JSON.parse(await f.text()));selection=null;commit(next);}catch(err){$("status").textContent=err.message;}};
+$("export").onclick=()=>download("systems-model.json",model);
+$("run").onclick=()=>attempt(()=>{result=runModel(model,{ticks:Number($("ticks").value)});showResults();$("status").textContent="Simulation complete."});
+$("results-export").onclick=()=>{if(result)download("systems-results.json",{model,result});};
+$("compare").onclick=()=>attempt(()=>{const id=$("scenario-flow").value,rate=Number($("scenario-rate").value),r=compareScenarios(model,{ticks:Number($("ticks").value),scenarios:[{name:"Alternative",overrides:{[id]:rate}}]}),alt=r.scenarios[0];$("scenario-result").replaceChildren(table(["Stock","Baseline","Alternative","Difference"],model.stocks.map(s=>[s.name,r.baseline.final[s.id],alt.final[s.id],alt.delta[s.id]])));});
+render();$("status").textContent="Example model loaded. Edit nodes or run simulation.";
