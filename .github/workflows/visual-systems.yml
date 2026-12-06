@@ -28,6 +28,9 @@ jobs:
           if command -v google-chrome >/dev/null; then
             google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/visual-systems.html > /tmp/systems-dom.html
             grep -F 'Example model loaded. Edit nodes or run simulation.' /tmp/systems-dom.html
+            node studio/visual-systems/smoke.mjs /tmp/visual-systems-smoke.html
+            google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom file:///tmp/visual-systems-smoke.html > /tmp/systems-interaction.html
+            grep -F '<p id="browser-smoke-result">VISUAL_SYSTEMS_INTERACTION_PASS</p>' /tmp/systems-interaction.html
           else
             echo 'Chrome unavailable; browser smoke skipped.'
           fi
