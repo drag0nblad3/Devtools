@@ -20,3 +20,30 @@ test("step limits distinguish observed stagnation from a proven softlock",()=>{
  const r=runPlaytestCampaign({adapter,scenario,policies:[{id:"wait",choose:()=>0}],seeds:[1],maxSteps:12});
  assert.equal(r.counts.limit,1);assert.equal(r.summaries[0].progress.stagnationCandidate,true);assert.equal(r.summaries[0].progress.longestUnchanged,12);
 });
+
+test("campaign offsets preserve policy/seed ordering and bounded primary work",()=>{
+ const adapter={id:"bounded",version:1,validate:()=>({legal:true}),invariant:s=>s.n>=0,apply:(s,c)=>({state:{n:c==="break"?-1:s.n+1},events:[],revealed:false,reversible:false})};
+ const scenario={create:()=>({n:0}),done:s=>s.n>=2,commands:()=>["wait","break"],observe:s=>s};
+ const opts={adapter,scenario,policies:[{id:"z-safe",choose:()=>0},{id:"a-fail",choose:()=>1}],seeds:[7,8,9],maxSteps:5,reduceTrials:3};
+ const whole=runPlaytestCampaign(opts),first=runPlaytestCampaign({...opts,maxWorkSteps:15}),second=runPlaytestCampaign({...opts,startRun:first.nextRun,maxWorkSteps:15});
+ assert.equal(first.status,"budget");assert.equal(first.runs,3);assert.equal(first.workSteps,15);assert.equal(first.nextRun,3);assert.equal(first.failures[0].reproducible,null);
+ assert.equal(second.status,"complete");assert.equal(second.nextRun,null);assert.equal(second.workSteps,15);assert.deepEqual([...first.summaries,...second.summaries],whole.summaries);
+ assert.equal(runPlaytestCampaign({...opts,maxWorkSteps:4}).runs,0);
+ assert.throws(()=>runPlaytestCampaign({...opts,startRun:7}),/offset/);
+});
+test("failure signature remains bounded for escaped long diagnostics",()=>{
+ const adapter={id:"long-error",version:1,validate:()=>({legal:true}),invariant:()=>true,apply:()=>{throw Error(String.fromCharCode(34,92,1).repeat(300))}};
+ const scenario={create:()=>0,done:()=>false,commands:()=>["fail"],observe:s=>s};
+ const r=runPlaytestCampaign({adapter,scenario,policies:[{id:"p",choose:()=>0}],seeds:[1],maxSteps:5});
+ assert.equal(r.failures[0].signature.length,64);assert.equal(r.failures[0].reproducible,true);assert.equal(r.failures[0].reduction.status,"complete");
+});
+
+test("progress callback error is attributed after the committed command",async()=>{
+ const {runGameplay,reproduceGameplay}=await import("../lib/gameplay-regression.mjs");
+ const adapter={id:"progress-failure",version:1,validate:()=>({legal:true}),invariant:()=>true,apply:s=>({state:s+1,events:[],revealed:false,reversible:false})};
+ const scenario={create:()=>0,done:()=>false,commands:()=>["wait"],progress:()=>{throw Error("bad progress")}};
+ const report=runGameplay(adapter,scenario,{maxSteps:2});
+ assert.equal(report.phase,"progress");assert.equal(report.trace.length,1);assert.equal(report.trace[0].status,"committed");
+ assert.equal(reproduceGameplay(adapter,scenario,report,{maxSteps:2}).ok,true);
+ assert.equal(reproduceGameplay(adapter,scenario,{...report,initialHash:"changed"},{maxSteps:2}).ok,false);
+});
