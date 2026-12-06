@@ -40,7 +40,7 @@ function renderTable(){
  $("page").textContent=(page+1)+" / "+pages+" · "+rows.length+" files";$("prev").disabled=page===0;$("next").disabled=page>=pages-1;
 }
 function showFile(path){
- const f=index.files.find(x=>x.path===path);if(!f){empty("graph","Not present in this index");return;}
+ const f=index.files.find(x=>x.path===path);if(!f){selected=null;$("selection").textContent=path+" · not present in current index";for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"Not present in this index");return;}
  selected=path;const r=health.rows.find(x=>x.path===path),incoming=r?.dependents??index.files.filter(x=>x.dependencies.includes(path)).map(x=>x.path),outgoing=r?.dependencies??f.dependencies;
  $("selection").textContent=path+" · "+f.lines+" lines · "+f.type;
  const graph=make("div",undefined,"graph");
@@ -60,12 +60,12 @@ function comparison(){
 }
 function render(){
  const thresholds=["large","fanout","fanin"].map(id=>Number($(id).value));
- if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0))return;
+ if(!thresholds.every(n=>Number.isSafeInteger(n)&&n>0)){["large","fanout","fanin"].forEach((id,i)=>$(id).value=[500,12,15][i]);return render();}
  health=buildHealth(index,{large:thresholds[0],fanOut:thresholds[1],fanIn:thresholds[2]});
  $("project").textContent=index.label||"Imported index";$("coverage").textContent=(index.complete?"Within index scope":"Partial index — findings are lower bounds")+" · revision "+(index.revision||"not recorded")+" · "+index.omitted.length+" omitted · source path filters apply";
  $("metrics").replaceChildren(...Object.entries(health.summary).filter(([k])=>k!=="complete").map(([k,v])=>{const el=make("div",undefined,"metric");el.append(make("strong",v.toLocaleString()),make("span",k));return el;}));
  renderArchitecture();renderTable();groupList("cycles",health.components);groupList("duplicates",health.duplicates);list("unresolved",health.unresolved);
- if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"No indexed files");}
+ if(selected&&index.files.some(f=>f.path===selected))showFile(selected);else if(health.rows.length)showFile(health.rows[0].path);else {selected=null;$("selection").textContent="No indexed code files";for(const id of ["graph","imports","dependents","impact","symbols"])empty(id,"No indexed files");}
  comparison();
 }
 function activate(next){checkIndex(next);index=next;page=0;selected=null;context="";$("context").textContent="";$("copy-context").disabled=true;render();}
