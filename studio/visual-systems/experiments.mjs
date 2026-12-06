@@ -4,9 +4,9 @@ function distribution(values){
  const sorted=[...values].sort((a,b)=>a-b);
  return {min:sorted[0],p10:quantile(sorted,.1),median:quantile(sorted,.5),p90:quantile(sorted,.9),max:sorted.at(-1),mean:sorted.reduce((a,b)=>a+b,0)/sorted.length};
 }
-const work=m=>m.stocks.length+m.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0);
+const work=m=>m.stocks.length+m.events.length+m.checks.length+m.flows.reduce((n,f)=>n+1+f.inputs.length+f.outputs.length,0);
 function budget(model,ticks,runs){
- if(!Number.isSafeInteger(ticks)||ticks<0||ticks>1000||!Number.isSafeInteger(runs)||runs<1||runs>256||ticks*runs*Math.max(1,work(model))>3000000)throw Error("Experiment work budget exceeded");
+ if(!Number.isSafeInteger(ticks)||ticks<0||ticks>1000||!Number.isSafeInteger(runs)||runs<1||runs>256||Math.max(1,ticks)*runs*Math.max(1,work(model))>3000000)throw Error("Experiment work budget exceeded");
 }
 export function monteCarlo(raw,{ticks=60,runs=50,seed=1,overrides={},initial={}}={}){
  const model=validateModel(raw);budget(model,ticks,runs);
