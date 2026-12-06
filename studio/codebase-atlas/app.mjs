@@ -3,7 +3,7 @@ import {buildHealth,checkIndex,compareIndexes} from "./health.mjs";
 import {sampleIndex,localIndex,githubIndex,createPublicScanCache} from "./sources.mjs";
 import {maintenanceReport} from "./maintenance.mjs";
 import {historyHotspots} from "./history.mjs";
-import {projectSnapshot,validatePortfolio,saveProjectSnapshot,comparePortfolio} from "./portfolio.mjs";
+import {projectSnapshot,validatePortfolio,saveProjectSnapshot,comparePortfolio,portfolioTrends} from "./portfolio.mjs";
 import {validateArchitecturePolicy,architectureReport,directoryView} from "./architecture.mjs";
 import {parseLcov,coverageReport} from "./coverage.mjs";
 import {buildAssignments,assignmentsMarkdown} from "./assignments.mjs";
@@ -133,7 +133,17 @@ function renderHistory(){
  const el=$("history");el.replaceChildren(make("p",historyReport.commits+" recent non-merge commits"+(historyReport.truncated?" · bounded sample":"")+" · "+historyReport.rows.length+" changed indexed code files"));
  for(const r of historyReport.rows.slice(0,30)){const box=make("div",undefined,"findings stack");box.append(fileLink(r.path),make("small",r.commits+" commits · "+r.lines+" lines · "+(r.flags.join(", ")||"no size/coupling flags")));el.append(box);}
 }
+function renderTrends(){
+ const el=$("portfolio-trends");el.replaceChildren();
+ const groups=portfolioTrends(portfolio).filter(g=>g.points.length>=2);
+ if(!groups.length){el.append(make("p","Capture at least two snapshots of the same project.","muted"));return;}
+ for(const g of groups){const box=make("div",undefined,"findings stack");box.append(make("strong",g.label));const max=Math.max(1,...g.points.map(p=>p.lines));
+ for(const p of g.points){const row=make("div",undefined,"barrow"),track=make("div",undefined,"bartrack"),bar=make("div",undefined,"bar");bar.style.width=(100*p.lines/max)+"%";track.append(bar);row.append(make("small",p.capturedAt===null?(p.revision||"unversioned").slice(0,12):new Date(p.capturedAt).toLocaleDateString()),track,make("small",p.lines+" L"));box.append(row,make("small",p.delta?"Change: "+(p.delta.lines>=0?"+":"")+p.delta.lines+" lines · "+(p.delta.flaggedPer100===null?"flag rate unknown":(p.delta.flaggedPer100>=0?"+":"")+p.delta.flaggedPer100.toFixed(1)+" flags per 100"):"No comparable previous capture","muted"));}
+ el.append(box);}
+ el.append(make("p","Capture order, not verified commit ancestry. Matching project label and complete scope still do not prove identical scan scope.","muted"));
+}
 function renderPortfolio(){
+ renderTrends();
  const report=comparePortfolio(portfolio),el=$("portfolio");
  el.replaceChildren(make("p",report.rows.length+" captured snapshots · "+(report.sameThresholds?"Matching size/coupling thresholds":"Different thresholds; compare cautiously")+" · "+(report.completeScopes?"Within indexed scopes":"Some scans incomplete"),"muted"));
  if(!report.rows.length)return;
@@ -182,7 +192,7 @@ $("repo-form").onsubmit=e=>{e.preventDefault();const name=$("repo").value;run(o=
 $("cache-clear").onclick=()=>{publicCache.clear();$("status").textContent="Public source cache cleared.";};
 $("cancel").onclick=()=>{controller?.abort();$("status").textContent="Cancelling scan…";};
 $("history-input").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>20000000)throw Error("History JSON exceeds 20 MB");historyData=JSON.parse(await f.text());renderHistory();}catch(err){$("status").textContent=err.message;}};
-$("portfolio-save").onclick=()=>{try{portfolio=saveProjectSnapshot(portfolio,projectSnapshot(index,health,maintenance,{large:Number($("large").value),fanOut:Number($("fanout").value),fanIn:Number($("fanin").value)}));renderPortfolio();}catch(e){$("status").textContent=e.message;}};
+$("portfolio-save").onclick=()=>{try{portfolio=saveProjectSnapshot(portfolio,projectSnapshot(index,health,maintenance,{large:Number($("large").value),fanOut:Number($("fanout").value),fanIn:Number($("fanin").value)},Date.now()));renderPortfolio();}catch(e){$("status").textContent=e.message;}};
 $("portfolio-export").onclick=()=>download("atlas-portfolio.json",portfolio);
 $("portfolio-import").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>1000000)throw Error("Portfolio JSON exceeds 1 MB");portfolio=validatePortfolio(JSON.parse(await f.text()));renderPortfolio();}catch(err){$("status").textContent=err.message;}};
 $("portfolio-clear").onclick=()=>{if(confirm("Clear all captured portfolio snapshots?")){portfolio={version:1,snapshots:[]};renderPortfolio();}};
