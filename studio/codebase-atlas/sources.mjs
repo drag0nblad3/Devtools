@@ -53,16 +53,36 @@ async function request(url,signal,asJson=true){
  if(!response.ok)throw Error("GitHub request failed: "+response.status);
  return asJson?response.json():response.text();
 }
+// Session-only cache for public GitHub source. No private folder bytes are retained.
+export function createPublicScanCache(){
+ let current=null,epoch=0;
+ return {
+  begin(repo){const ticket=++epoch,old=current?.repo===repo?current:null;return {ticket,old};},
+  commit(ticket,repo,blobs,index){if(ticket===epoch)current={repo,blobs,index};},
+  clear(){epoch++;current=null;},
+  summary(){return current?{repo:current.repo,blobs:current.blobs.size,chars:[...current.blobs.values()].reduce((n,s)=>n+s.length,0)}:{repo:null,blobs:0,chars:0};}
+ };
+}
 export async function githubIndex(repo,options={}){
  const name=repo.trim().replace(/^https:\/\/github\.com\//,"").replace(/\/$/,"");
  if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name)||name.split("/").some(x=>x==="."||x===".."))throw Error("Enter owner/repository for a public GitHub repository");
- const api="https://api.github.com/repos/"+name, signal=options.signal;
- const meta=await request(api,signal);
- const commit=await request(api+"/commits/"+encodeURIComponent(meta.default_branch),signal);
+ const api="https://api.github.com/repos/"+name, signal=options.signal, get=options.request??request;
+ const meta=await get(api,signal);
+ const commit=await get(api+"/commits/"+encodeURIComponent(meta.default_branch),signal);
  if(!/^[a-f0-9]{40}$/i.test(commit.sha)||!/^[a-f0-9]{40}$/i.test(commit.commit.tree.sha))throw Error("Invalid GitHub revision");
- const tree=await request(api+"/git/trees/"+commit.commit.tree.sha+"?recursive=1",signal);
+ const tree=await get(api+"/git/trees/"+commit.commit.tree.sha+"?recursive=1",signal);
  const entries=tree.tree.filter(e=>e.type==="blob"&&/^100[0-9]{3}$/.test(e.mode)&&Number.isFinite(e.size));
- const index=await collect(entries,(e,s)=>request("https://raw.githubusercontent.com/"+name+"/"+commit.sha+"/"+e.path.split("/").map(encodeURIComponent).join("/"),s,false),
- {...options,label:name,revision:commit.sha,complete:!tree.truncated});
- return {...index,dirty:false};
+ const scan=options.cache?.begin(name.toLowerCase()),blobs=new Map();let hits=0,downloads=0,cacheChars=0;
+ const index=await collect(entries,async(e,s)=>{
+  const key=/^[a-f0-9]{40}$/i.test(e.sha??"")?e.sha.toLowerCase():null;
+  let source=key?scan?.old?.blobs.get(key):undefined;
+  if(source!==undefined)hits++;
+  else {downloads++;source=await get("https://raw.githubusercontent.com/"+name+"/"+commit.sha+"/"+e.path.split("/").map(encodeURIComponent).join("/"),s,false);}
+  if(key&&typeof source==="string"&&!source.includes("\0")&&source.length<=LIMITS.maxFileChars&&!blobs.has(key)&&cacheChars+source.length<=LIMITS.maxChars){blobs.set(key,source);cacheChars+=source.length;}
+  return source;
+ },{...options,previous:scan?.old?.index??null,label:name,revision:commit.sha,complete:!tree.truncated});
+ signal?.throwIfAborted();
+ const result={...index,dirty:false,scanStats:{cacheHits:hits,downloadAttempts:downloads,metadataReused:index.reused}};
+ if(scan)options.cache.commit(scan.ticket,name.toLowerCase(),blobs,result);
+ return result;
 }
