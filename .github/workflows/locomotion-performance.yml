@@ -1,0 +1,32 @@
+name: Locomotion performance
+on:
+  push:
+    paths:
+      - 'lib/**'
+      - 'examples/locomotion-performance.mjs'
+      - 'tests/locomotion-performance.test.mjs'
+      - '.github/workflows/locomotion-performance.yml'
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'examples/locomotion-performance.mjs'
+      - 'tests/locomotion-performance.test.mjs'
+      - '.github/workflows/locomotion-performance.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/locomotion-performance.test.mjs
+      - run: node examples/locomotion-performance.mjs > /tmp/locomotion-performance.json
+      - run: cat /tmp/locomotion-performance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locomotion-performance
+          path: /tmp/locomotion-performance.json

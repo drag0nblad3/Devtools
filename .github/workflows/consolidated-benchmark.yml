@@ -1,0 +1,34 @@
+name: Consolidated portable benchmarks
+on:
+  push:
+    branches:
+      - 'devtools/consolidated-game-systems'
+    paths:
+      - 'lib/**'
+      - 'examples/consolidated-benchmark.mjs'
+      - 'examples/advanced-migrating-regions.mjs'
+      - '.github/workflows/consolidated-benchmark.yml'
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'examples/consolidated-benchmark.mjs'
+      - 'examples/advanced-migrating-regions.mjs'
+      - '.github/workflows/consolidated-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/consolidated-integration.test.mjs tests/consolidated-adoption-benchmark.test.mjs
+      - run: node examples/consolidated-benchmark.mjs > /tmp/consolidated-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-portable-benchmark
+          path: /tmp/consolidated-benchmark.json
+          if-no-files-found: error
