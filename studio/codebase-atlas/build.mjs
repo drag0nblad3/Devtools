@@ -13,8 +13,8 @@ export function buildStandalone(){
  ];
  const exportsBy=new Map(modules.map(([name,,,exports])=>[name,exports]));
  const script=modules.map(([name,path,deps,exports])=>{
-  const bindings=deps.map(dep=>"const {"+exportsBy.get(dep).join(",")+"} = "+dep+";").join("\n");
-  return "const "+name+" = (()=>{\n"+bindings+"\n"+strip(read(path))+"\nreturn {"+exports.join(",")+"};\n})();";
+  const bindings=deps.map(dep=>"const {"+exportsBy.get(dep).join(",")+"} = __atlas_"+dep+";").join("\n");
+  return "const __atlas_"+name+" = (()=>{\n"+bindings+"\n"+strip(read(path))+"\nreturn {"+exports.join(",")+"};\n})();";
  }).join("\n");
  if(/<\/script/i.test(script))throw Error("Unsafe script terminator in bundled source");
  return read("./index.html").replace('<link rel="stylesheet" href="style.css">',()=>"<style>"+read("./style.css")+"</style>")
