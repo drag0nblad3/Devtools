@@ -19,7 +19,8 @@ export function checkIndex(index) {
      !f.dependencies.every(p=>typeof p==="string"&&p.length<=512) ||
      !f.symbols.every(s=>typeof s?.name==="string"&&Number.isSafeInteger(s.line)) ||
      !f.terms.every(t=>Array.isArray(t)&&typeof t[0]==="string"&&Number.isFinite(t[1])) ||
-     (f.healthSignals!=null&&!validSignals(f.healthSignals))) throw Error("Malformed index record");
+     (f.healthSignals!=null&&!validSignals(f.healthSignals)) ||
+     (f.unresolvedHints!=null&&(!Array.isArray(f.unresolvedHints)||f.unresolvedHints.length>1024||!f.unresolvedHints.every(h=>typeof h?.kind==="string"&&h.kind.length<=32&&typeof h.value==="string"&&h.value.length<=512)))) throw Error("Malformed index record");
   seen.add(f.path); edges+=f.dependencies.length; symbols+=f.symbols.length;
   blocks+=f.healthSignals?.blocks.length??0;
   if(edges>250000||symbols>500000||blocks>1000000)throw Error("Index exceeds display budget");
@@ -73,7 +74,9 @@ export function buildHealth(index,{large=500,fanOut=12,fanIn=15}={}){
   edges:[...graph.values()].reduce((s,a)=>s+a.length,0),flagged:rows.filter(r=>r.priority).length,
   cyclic:cyclic.size,omitted:index.omitted.length,complete:index.complete},
   rows,components,boundaries:[...boundaries.values()].sort((a,b)=>b.count-a.count||a.from.localeCompare(b.from)),
-  architecture:audit.architecture,duplicates:audit.duplicateCandidates,unresolved:audit.unresolvedReferences};
+  architecture:audit.architecture,duplicates:audit.duplicateCandidates,unresolved:audit.unresolvedReferences,
+  unresolvedHints:index.files.flatMap(f=>(f.unresolvedHints??[]).map(h=>({path:f.path,...h}))).slice(0,10000),
+  unresolvedHintCount:index.files.reduce((n,f)=>n+(f.unresolvedHints?.length??0),0)};
 }
 export function compareIndexes(current,baseline){
  checkIndex(current);checkIndex(baseline);
