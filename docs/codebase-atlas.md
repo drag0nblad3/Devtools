@@ -57,3 +57,10 @@ Supply a merged LCOV report, its exact 40-character commit SHA and optionally th
 ## Worker assignments
 
 Export Markdown from the maintenance planner. The assignment generator groups independent inspection targets into waves, separating jobs whose indexed reverse-dependency impact, tests or documentation overlap. Incomplete indexes, dirty/unknown revisions or truncated impacts force serial assignments. The wave count is a conservative heuristic, not a guarantee of conflict-free editing. Review source, repository instructions, shared configuration, active branches and integration requirements before assigning. No agents are launched and no code changes are performed by the tool.
+
+### Optional CI architecture gate
+
+    node bin/atlas-policy.mjs /tmp/game-index.json path/to/policy.json
+    node bin/atlas-policy.mjs /tmp/game-index.json path/to/policy.json --strict-scope
+
+The command prints a JSON report and exits 1 for error-severity violations (or strict-scope gaps), 2 for invalid inputs, and 0 otherwise. Strict scope also rejects unclassified files/edges, incomplete scans and unresolved indexed code references; it does not prove absence of undiscovered dynamic imports. No automatic policy is enabled in consumer games. Keep the policy in the consuming repository only after explicit adoption.
